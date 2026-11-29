@@ -14,6 +14,10 @@
 .g-title{font-family:var(--f-display);font-weight:400;font-size:var(--fs-hero);line-height:1.04;letter-spacing:.05em;max-width:11em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.4)}
 .g-tag{font-size:var(--fs-lead);letter-spacing:.08em}
 .g-lead{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.04em}
+/* last updated: a short gold rule, the words, then the date */
+.g-hero-txt > .g-updated{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:var(--fs-label);letter-spacing:.2em;color:var(--fg-2)}
+.g-updated::before{content:"";width:28px;height:1px;background:var(--g-gold)}
+.g-updated time{font-family:var(--f-display);letter-spacing:.12em;color:var(--g-gold);font-variant-numeric:tabular-nums}
 .g-sec{padding-block:clamp(56px,8vw,112px)}
 .g-sec + .g-sec{border-top:1px solid var(--line)}
 .g-head{display:grid;gap:10px;margin-bottom:clamp(28px,4vw,52px)}

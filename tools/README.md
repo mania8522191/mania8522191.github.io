@@ -41,7 +41,7 @@
 | `img/ab/x/` | 畫冊跨頁原尺寸：3D 檢視和放大檢視用 |
 | `img/ab/<slug>_foil.webp` | 燙箔遮罩（目前只有 FF43） |
 | `img/nsfw/` | NSFW 區的三張模糊預覽 |
-| `img/cards/`、`img/char*.webp`、`img/shot*.webp` | 遊戲頁 |
+| `img/cards/`、`img/char*.webp`、`img/shot*.webp` | 遊戲頁（遊戲頁有新內容時，順便改 `index.html` 遊戲頁大圖下的「最後更新」日期：`<time>` 的 `datetime` 和顯示的日期都要改） |
 | `img/yt/` | 縮時影片的封面 |
 | `img/goods-<slug>-<n>.webp`、`img/goods-bg.webp` | 周邊商品頁：去背的商品（`goods_pieces.py`）、拿出商品時品書右邊展開的背景（`catalog_bg.py`） |
 | `img/share-og.jpg`、`img/share-x.jpg` | 分享預覽圖：網址貼到其他社群時顯示的圖（見「分享預覽圖」） |
