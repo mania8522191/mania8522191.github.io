@@ -182,9 +182,9 @@ function curtainTo(r) {
         curtainEl.classList.remove('cur-in', 'cur-out');
         curtainBusy = false;
         if (location.pathname !== shown) route();   // another tab was chosen while the curtain was up
-      }, 260);
-    }, 90);
-  }, 200);
+      }, 700);
+    }, 400);
+  }, 540);
 }
 const navEl = $('.nav'), navInk = el('span', 'nav-ink');
 navInk.setAttribute('aria-hidden', 'true');
