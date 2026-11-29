@@ -1,7 +1,7 @@
 /* Sound: background music, switched on and off by the button beside the languages, and a soft click on every button
    and link. The music starts off (a browser only lets a page make sound once the visitor has touched it); the click
    plays whether the music is on or off. Volumes are set here: the music file is loud, so it plays well under it. */
-const BGM_SRC = 'audio/bgm.mp3', CLICK_SRC = 'audio/click.mp3';
+const BGM_SRC = '/audio/bgm.mp3', CLICK_SRC = '/audio/click.mp3';
 const BGM_VOL = 0.35, CLICK_VOL = 0.7;
 const sndBtns = document.querySelectorAll('.snd');
 let actx = null, clickBuf = null, bgm = null, bgmGain = null, bgmOn = false, bgmRest = 0;

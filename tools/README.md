@@ -69,6 +69,28 @@
 - 網站裡寫著網址的地方：`index.html` 的分享預覽和語言連結、`tools/check_deploy.py`、留言板後台 `worker/wrangler.toml` 的
   `SITE`（通知信裡的連結）和 `ORIGINS`（哪些網址可以用留言板；改了要 `npx wrangler deploy`）。
 
+### 網頁的網址（2026-11-28 起，照選單分資料夾）
+
+| 頁面 | 網址 |
+| --- | --- |
+| 首頁 | `/` |
+| Illustrations 作品牆 | `/illustrations`；分類 `/illustrations/fan-art`、`/original-art`、`/nsfw` |
+| 一件作品 | `/illustrations/<年>/<編號>`，例如 `/illustrations/2026/09` |
+| 合集裡的一張 | `/illustrations/<年>/<編號>/<第幾張>`，例如 `/illustrations/2020/04/03` |
+| tag 頁 | `/illustrations/tags/<tag>` |
+| Art Books、一本畫冊 | `/art-books`、`/art-books/<年>/<編號>`，例如 FF47 是 `/art-books/2026/02` |
+| Goods、一場的品書、一件周邊 | `/goods`、`/goods/<年>/<場次>`（`/goods/2026/ff47`）、`/goods/<年>/<場次>/<編號>`（`/goods/2026/ff47/01`） |
+| 其他 | `/event`、`/game`、`/profile`、`/contact`、`/board`（審核 `/board/admin`） |
+
+- 編號是自動算的：作品、畫冊照完成日期（作品牆上的日期）在那一年由舊到新排 01、02…；周邊照品書的頁序。
+  加一件比同年其他作品還早的作品，同年後面作品的編號會往後推一號（分享出去的舊連結就會指到別件），所以新作品照常放最新的就好。
+- 舊網址（`#w-<pixiv 編號>`、`#about`、`#g-set-a`…）都還能打開，會自動換成新網址。
+- 網址是這樣來的：Cloudflare 有一條「Rewrite URL」規則，把沒有副檔名的網址（`/illustrations/2026/09`）都回傳 `index.html`，
+  網址列不變，網站的程式再照網址打開那一頁（`js/core.js` 的 `pagePath`／`pageName`、`js/router.js`）。
+  沒經過 Cloudflare 時（DNS only），GitHub 會給 `404.html`，它把訪客轉回首頁再打開那一頁。
+- 本機預覽要用 `python tools/serve.py`（跟線上一樣會回傳 index.html），不能用 `python -m http.server`。
+- 網頁裡的圖片和檔案路徑都從根目錄寫（`/img/…`、`/site.js`），因為網址有好幾層。
+
 ## 規則
 
 - **放大檢視一律用原尺寸**（`img/z/`、`img/ab/x/`、`img/proc/z/`），不縮小。只有頁面上的小圖會縮。
@@ -88,7 +110,7 @@
 1. 在 `js/data.js` 的 `WORKS` 加一行，放在同分類作品裡日期對應的位置。欄位：
    - `id`：pixiv 作品編號；原創作品用 `o-<編號>`；沒有放上 pixiv 的同人作品用 `f-<資料夾>`（例如 `f-202408-01`），作品頁不顯示 pixiv 連結
    - `t` 標題，`cat` 分類：`"fan"` 或 `"original"`，`lab` 標籤（例如 `"hololive"`、`"Original Art"`），`tags` pixiv 標籤。
-     作品頁上的每個 tag 都可以點，打開那個 tag 的標籤頁（`#t-<tag>`）：有這個 tag 的全部作品，排成跟作品牆一樣的拼貼，
+     作品頁上的每個 tag 都可以點，打開那個 tag 的標籤頁（`/illustrations/tags/<tag>`）：有這個 tag 的全部作品，排成跟作品牆一樣的拼貼，
      標題下面列出這些作品的相關周邊和收錄畫冊（周邊的 `works`、`books`，畫冊的 `works`）。
      Fan Art 作品牆上方的角色按鈕也通往標籤頁，名單寫在 `js/data.js` 的 `CHARACTERS`：`shown` 一直顯示，
      `more` 收在「更多角色」裡。名字要跟 tag 一字不差；還沒有作品的名字不會出現
@@ -107,7 +129,7 @@
 5. 本機預覽，再上線（見下方）。
 
 **合集**（好幾張各自獨立的圖，例如塗鴉合集）：作品頁先把全部完稿排成跟作品牆一樣的拼貼（共用 `js/wall.js` 的
-`makeCover`、`collage`），點一張進到那張自己的頁面（`#w-<id>/<n>`），完稿旁邊放差分和草稿；
+`makeCover`、`collage`），點一張進到那張自己的頁面（`/illustrations/<年>/<編號>/<第幾張>`），完稿旁邊放差分和草稿；
 左右鍵和頁尾的 Previous / Next 會換到上一張、下一張。
 1. `WORKS` 那一行多加 `"pieces": true`。標題 `t` 可以寫成三種語言：`{"zh": "…", "en": "…", "ja": "…"}`（其他作品也可以）
 2. 完稿照順序當成每一頁：`python tools/work_images.py <id> <完稿1> <完稿2> ... --save`
@@ -144,13 +166,13 @@
 
 ## 周邊（Goods）
 
-周邊頁（`#goods`）依年份排：上面一排年份按鈕，旁邊可以切換由新到舊、由舊到新（跟畫冊列表一樣），
+周邊頁（`/goods`）依年份排：上面一排年份按鈕，旁邊可以切換由新到舊、由舊到新（跟畫冊列表一樣），
 每一年一段（大標題是年份），放那年各場次的品書；點品書進到品書頁，那場的周邊都在品書頁的品書下面。
 沒有品書的場次，周邊直接列在周邊頁。只會列出有周邊或品書的場次，不會有空的段落。
 - 周邊寫在 `js/data.js` 的 `GOODS`，一件一行，新的場次放最上面；`ev` 是場次（例如 `"FF48"`），
   同一個 `ev` 的周邊排在一起；場次的年份照它品書的日期（`d`），沒有品書就照同場次畫冊或活動的日期；兩者都沒有時，在該場商品填 `year`。
   新的一年會自動多一顆按鈕；周邊照品書的順序排（`GOODS` 裡的順序）
-- 品書寫在 `js/data.js` 的 `CATALOGS`，以 `ev` 配對周邊。FF47 的お品書き不放在作品牆，有自己的一頁 `#g-ff47-catalog`。
+- 品書寫在 `js/data.js` 的 `CATALOGS`，以 `ev` 配對周邊。FF47 的お品書き不放在作品牆，有自己的一頁 `/goods/2026/ff47`。
   舊的作品網址 `#w-148499079` 也會轉到這一頁
 - 周邊頁上的品書（沒有外框）：左邊是前三頁疊成一手牌（跟作品牆的塗鴉合集一樣），
   頁碼從左到右，第一張在最上面；右邊是場次全名（金色小標，例如 Fancy Frontier 47，跟畫冊卡片上的場次一樣大）、
@@ -197,7 +219,7 @@
 
 ## 首頁輪播
 
-首頁（`#home`）輪播的作品寫在 `js/data.js` 的 `HOME_SLIDES`，一張一行。
+首頁（`/`）輪播的作品寫在 `js/data.js` 的 `HOME_SLIDES`，一張一行。
 每次打開、重新整理或按 Home（包括左上角的名字），都會從裡面重新隨機挑 5 張、隨機排順序
 （張數是 `js/home.js` 的 `HERO_N`）；新的第一張不會跟剛才畫面上那張一樣：
 - `id`：作品編號，要是 `WORKS` 裡有的作品
@@ -206,7 +228,7 @@
   例如 Super Nova 是直的圖，順時針轉成橫的放；這時 `pos` 指的是轉過之後畫面上的位置
 
 改完跑 `python tools/build.py`。
-作品牆在 `#work`；舊的 `#fanart`、`#original`、`#nsfw`、`#timeline` 網址也會到這裡。
+作品牆在 `/illustrations`（分類 `/illustrations/fan-art`、`/original-art`、`/nsfw`）；舊的 `#work`、`#fanart`、`#original`、`#nsfw`、`#timeline` 網址也會到這裡。
 
 ## 音樂和音效
 
@@ -337,8 +359,8 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
 ## 頁首選單
 
 - 頁首：Home、Work、Event、Game、About。Work 和 About 旁邊有小箭頭，各管三頁：
-  Work → Illustrations（作品牆 `#work`）、Art Books（畫冊 `#artbook`）、Goods（周邊 `#goods`）；
-  About → Profile（`#about`）、Contact（`#contact`）、Board（`#board`）
+  Work → Illustrations（作品牆 `/illustrations`）、Art Books（畫冊 `/art-books`）、Goods（周邊 `/goods`）；
+  About → Profile（`/profile`）、Contact（`/contact`）、Board（`/board`）
 - 電腦：滑鼠移到 Work 或 About 上，頁首往下延伸出一條（沒有框），三頁橫排在名字正下方；點一下、
   或用鍵盤（Enter 打開、Esc 關閉）也可以。正在看其中一頁時，底線停在 Work 或 About 下面，
   延伸出來的那一條裡，那一頁是灰色加底線
@@ -359,7 +381,7 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
     商品回到品書（沒有品書的回到周邊頁），品書回到周邊頁，畫冊回到畫冊列表。往上一層不會多一筆上一頁紀錄
 - 大分類（選單裡的每一頁：Illustrations、Art Books、Goods……）：在同一個大分類裡換頁（作品牆 → 作品 → 上一頁）會保持原樣，
   圖片回到原本的位置；從別的大分類點回來，就回到初始狀態：Illustrations 是 Fan Art、由新到舊，Art Books 和 Goods 是由新到舊，
-  Game 的截圖回到第 1 張，About 回到照片，都從頁面最上面開始。網址有寫分類的（例如 `#original`）照網址
+  Game 的截圖回到第 1 張，About 回到照片，都從頁面最上面開始。網址有寫分類的（例如 `/illustrations/original-art`）照網址
 - 作品牆和 tag 頁的拼貼（`js/wall.js` 的 `collage`）：某一年只有一件作品時，只有在作品牆（有年份標題）才會置中；
   tag 頁沒有年份標題，置中會疊到另一欄的作品上
 
@@ -386,7 +408,7 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
   它有哪些網址、各做什麼，寫在 `worker/src/index.js` 的開頭
 - 網站連到後台的網址（`BD_API`）和驗證框的 Site Key（`BD_TS_KEY`，空的就是不驗證）寫在 `js/board.js` 開頭，兩個都可以公開
 
-**審核**：打開 `https://mania8522191.com/#board-admin`（網站上沒有連結過去），輸入審核密碼。登入會記住 30 天；換了審核密碼，舊的登入就失效。
+**審核**：打開 `https://mania8522191.com/board/admin`（網站上沒有連結過去），輸入審核密碼。登入會記住 30 天；換了審核密碼，舊的登入就失效。
 - 待審核：每則可以「接受並公開」或「刪除」。刪除會先問一次，刪了就救不回來，圖片也一起刪掉。
   圖片下面的「下載原檔」可以存下訪客傳的圖，拿去改
 - 回覆／改圖：寫回覆、加圖，按「儲存回覆」。第一張改圖跟訪客第一張圖的長寬比例一樣時，網站上兩張會疊在一起，可以左右拖曳比對

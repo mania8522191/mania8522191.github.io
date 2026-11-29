@@ -13,7 +13,7 @@ for (let n = 1; n <= 18; n++) {
   li.dataset.d = `${((n - 1) % 6) * 0.06}s`;
   const box = el('span', 'char-img mask');
   const img = el('img');
-  img.src = `img/char${has ? n : 0}.webp`;
+  img.src = `/img/char${has ? n : 0}.webp`;
   img.width = 500; img.height = 1364;
   img.loading = 'lazy'; img.decoding = 'async';
   img.alt = has ? '' : tr('chars.tbd', { n });
@@ -21,7 +21,7 @@ for (let n = 1; n <= 18; n++) {
   if (has && CHAR_CARD.has(n)) {
     const wrap = el('span', 'char-cardwrap');
     for (const cls of ['char-card-bg', 'char-card']) {
-      const c = el('img', cls); c.src = `img/cards/char${n}.webp`; c.width = 336; c.height = 960; c.alt = ''; c.loading = 'lazy'; c.decoding = 'async';
+      const c = el('img', cls); c.src = `/img/cards/char${n}.webp`; c.width = 336; c.height = 960; c.alt = ''; c.loading = 'lazy'; c.decoding = 'async';
       wrap.appendChild(c);
     }
     box.appendChild(wrap);
@@ -55,8 +55,8 @@ const deckTrack = $('#deck-track');
     grp.cards.forEach((f) => {
       const li = el('li');
       const b = el('button', 'deck-card'); b.type = 'button'; b.dataset.i = i++;
-      b.style.setProperty('--card', cssUrl(`img/cards/${f}.webp`));   // shapes the sheen to the card
-      const im = el('img'); im.src = `img/cards/${f}.webp`; im.width = 336; im.height = 960; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      b.style.setProperty('--card', cssUrl(`/img/cards/${f}.webp`));   // shapes the sheen to the card
+      const im = el('img'); im.src = `/img/cards/${f}.webp`; im.width = 336; im.height = 960; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
       b.appendChild(im);
       li.append(b, el('span', 'deck-name', CARD_NAMES[f] || ''));
       ol.appendChild(li);
@@ -174,7 +174,7 @@ function gameText() {
 }
 function showShot(i, animate = true) {
   shotAt = (i + SHOTS.length) % SHOTS.length;
-  shotImg.src = `img/shot${shotAt + 1}.webp`;
+  shotImg.src = `/img/shot${shotAt + 1}.webp`;
   shotText();
   $('#shot-no').textContent = `${no2(shotAt + 1)} / ${no2(SHOTS.length)}`;
   shotThumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === shotAt)));
@@ -185,7 +185,7 @@ SHOTS.forEach((cap, i) => {
   b.type = 'button';
   b.setAttribute('aria-label', tr('shots.thumb', { n: i + 1, t: tr(cap) }));
   const im = el('img');
-  im.src = `img/shot${i + 1}-t.webp`; im.width = 400; im.height = 225; im.alt = ''; im.loading = 'lazy';
+  im.src = `/img/shot${i + 1}-t.webp`; im.width = 400; im.height = 225; im.alt = ''; im.loading = 'lazy';
   b.appendChild(im);
   b.addEventListener('click', () => showShot(i));
   shotThumbs.appendChild(b);

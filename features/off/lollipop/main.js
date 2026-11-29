@@ -12,7 +12,7 @@
   let loading = null;
   dialog.id = 'lollipop-dialog'; heading.id = 'lollipop-heading'; hint.id = 'lollipop-help';
   dialog.setAttribute('aria-labelledby',heading.id); frame.setAttribute('aria-describedby',hint.id);
-  close.type = 'button'; original.href = '#w-'+id;
+  close.type = 'button'; original.href = pagePath('w-'+id);
   poster.alt = ''; deck.setAttribute('aria-hidden','true'); frame.tabIndex = 0; frame.setAttribute('role','group');
   frame.append(poster,deck); bar.append(heading,close); dialog.append(bar,frame,hint,original); document.body.append(dialog);
   function offset(x,y) {
@@ -31,12 +31,12 @@
     if (loading || motion.matches) return;
     const photos = ['back','figures','lights'].map(name => {
       const im = el('img','lollipop-'+name); im.alt=''; im.draggable=false;
-      im.src='features/lollipop/art/'+name+'.webp'; return im;
+      im.src='/features/lollipop/art/'+name+'.webp'; return im;
     });
     loading=Promise.all(photos.map(im=>im.decode())).then(()=>deck.replaceChildren(...photos)).catch(()=>{loading=null;});
   }
   function open() {
-    poster.src='img/z/137332578.webp'; reset(); dialog.showModal(); layers(); close.focus();
+    poster.src='/img/z/137332578.webp'; reset(); dialog.showModal(); layers(); close.focus();
   }
   function update() {
     work.hidden = view !== 'work' || lastWork !== id;

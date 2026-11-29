@@ -10,7 +10,7 @@ const byBook = Object.fromEntries(BOOKS.map((b, i) => [b.slug, i]));
 const evName = (ev) => `Fancy Frontier ${ev.slice(2)}`;   // an event's full name ("FF47")
 const $ = (s) => document.querySelector(s);
 const dot = (d) => d.replaceAll('-', '.');
-const src = (id, n) => `img/${id}${n ? '_p' + n : ''}.webp`;
+const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board') };
 
@@ -32,5 +32,62 @@ function linkLine(box, words, links) {
   box.hidden = !links.length;
 }
 
+/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
+     /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
+       a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
+       wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
+     /art-books, a book /art-books/<year>/<no.> (numbered the same way)
+     /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
+     /event /game /profile /contact /board (its review page /board/admin)
+   The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
+   'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
+   takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
+const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
+  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
+  contact: 'contact', board: 'board', 'board-admin': 'board/admin', timeline: 'illustrations' };
+const two = (n) => String(n).padStart(2, '0');
+let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
+function addresses() {
+  if (addressBook) return addressBook;
+  const to = new Map(), from = new Map();
+  const put = (name, path) => { to.set(name, path); from.set(path, name); };
+  const numbered = (list, year, order, name, section) => {   // by year, then oldest first: 01, 02…
+    const years = new Map();
+    for (const x of list) years.set(year(x), [...(years.get(year(x)) || []), x]);
+    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => put(name(x), `${section}/${y}/${two(k + 1)}`)));
+  };
+  numbered(WORKS, (w) => madeOn(w).slice(0, 4), (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id),
+    (w) => 'w-' + w.id, 'illustrations');
+  numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
+  /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
+  const evYear = (ev) => (CATALOGS.find((c) => c.ev === ev)?.d || BOOKS.find((b) => b.ev === ev)?.ym || String(GOODS.find((g) => g.ev === ev && g.year)?.year || '0000')).slice(0, 4);
+  for (const ev of new Set(GOODS.map((g) => g.ev).concat(CATALOGS.map((c) => c.ev)))) {
+    const dir = `goods/${evYear(ev)}/${ev.toLowerCase()}`;
+    if (CATALOGS.some((c) => c.ev === ev)) put(`g-${ev.toLowerCase()}-catalog`, dir);
+    GOODS.filter((g) => g.ev === ev).sort((a, b) => (a.pg ?? 0) - (b.pg ?? 0)).forEach((g, k) => put('g-' + g.slug, `${dir}/${two(k + 1)}`));
+  }
+  return (addressBook = { to, from });
+}
+function pagePath(name) {
+  const h = String(name).replace(/^#/, '');
+  if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
+  if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
+  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'
+  const path = addresses().to.get(base);
+  return path ? '/' + path + (piece ? '/' + two(piece) : '') : '/' + h;   // (an unknown page: the router shows Home)
+}
+function pageName(path) {
+  const p = String(path).replace(/^\/+|\/+$/g, '');
+  const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
+  if (section) return section;
+  if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
+  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+)\/(\d+)$/.exec(p);
+  if (from.has(p)) return from.get(p);
+  if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
+  return p || 'home';
+}
+/* a picture's path from the data (img/…, as the files are named there), from the site's root */
+const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);
+
 /* a url() for a CSS custom property, made absolute so it points at the same file whichever stylesheet uses it */
-const cssUrl = (path) => `url("${new URL(path, location.href).href}")`;
+const cssUrl = (path) => `url("${new URL(path, location.origin + '/').href}")`;

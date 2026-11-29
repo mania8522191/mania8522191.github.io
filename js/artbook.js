@@ -40,7 +40,7 @@ function renderBooks() {
     hd.append(el('span', 'wy-n', y), el('span', 'wy-line'), el('span', 'wy-c'));
     const grid = el('div', 'ab-grid');
     list.filter((b) => b.ym.startsWith(y)).forEach((b, k) => {
-      const a = el('a', 'ab-card'); a.id = 'abc-' + b.slug; a.href = '#ab-' + b.slug; a.dataset.rv = 'up'; a.dataset.d = `${(k * 0.12).toFixed(2)}s`;
+      const a = el('a', 'ab-card'); a.id = 'abc-' + b.slug; a.href = pagePath('ab-' + b.slug); a.dataset.rv = 'up'; a.dataset.d = `${(k * 0.12).toFixed(2)}s`;
       const fr = el('span', 'ab-stage'), box = b3Lazy(b3Make(b, false));
       fr.style.aspectRatio = b3StageRatio(b);
       fr.append(box);
@@ -95,7 +95,7 @@ function renderBook(i) {
   $('#bk-cover').replaceChildren(...b3Hero(b));
   $('#bk-imgs').replaceChildren(...b.pages.map(([W, H], n) => {
     const img = el('img');
-    img.src = `img/ab/${b.slug}_p${n}.webp`; img.width = W; img.height = H; img.dataset.n = n;
+    img.src = `/img/ab/${b.slug}_p${n}.webp`; img.width = W; img.height = H; img.dataset.n = n;
     img.loading = n < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
     img.style.aspectRatio = `${W} / ${H}`;
     if (!blur.includes(n)) { img.dataset.rv = 'up'; return img; }
@@ -106,8 +106,8 @@ function renderBook(i) {
   }));
   const list = abBooks(), k = list.indexOf(b);   // previous / next follow the list's order
   const p = list[(k - 1 + list.length) % list.length], nx = list[(k + 1) % list.length];
-  $('#bk-prev').href = '#ab-' + p.slug; $('#bk-prev-t').textContent = p.t;
-  $('#bk-next').href = '#ab-' + nx.slug; $('#bk-next-t').textContent = nx.t;
+  $('#bk-prev').href = pagePath('ab-' + p.slug); $('#bk-prev-t').textContent = p.t;
+  $('#bk-next').href = pagePath('ab-' + nx.slug); $('#bk-next-t').textContent = nx.t;
   fitLine($('#bk-prev-t')); fitLine($('#bk-next-t'));
   bookText(i);
 }
@@ -124,7 +124,7 @@ function bookText(i) {
   ];
   $('#bk-spec').querySelectorAll('dd').forEach((dd, index) => { dd.textContent = values[index]; });
   /* cross-link: the goods it comes in */
-  linkLine($('#bk-goods'), tr('bk.goods'), GOODS.filter((g) => (g.books || []).includes(b.slug)).map((g) => [L(g.name), '#g-' + g.slug]));
+  linkLine($('#bk-goods'), tr('bk.goods'), GOODS.filter((g) => (g.books || []).includes(b.slug)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   $('#bk-imgs').querySelectorAll('img').forEach((img) => {
     const n = +img.dataset.n;
     img.alt = tr(n === 0 ? 'bk.coverAlt' : blur.includes(n) ? 'bk.blurAlt' : 'bk.pageAlt', { t: bkName(b), n });

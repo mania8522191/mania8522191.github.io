@@ -1,5 +1,5 @@
 /* The message board's back end, a Cloudflare Worker (tools/README.md: 留言板).
-   Visitors' posts wait here until the site's owner accepts them on the review page (the site's #board-admin); the
+   Visitors' posts wait here until the site's owner accepts them on the review page (the site's /board/admin); the
    board shows only accepted ones. D1 (DB) keeps the posts and their pictures' details (schema.sql), KV (PICS) the
    pictures: each as sent (<id>/o) and a small copy for the board (<id>/s), both made in the sender's browser.
    The secrets are set with `npx wrangler secret put <NAME>`, never written in a file here: ADMIN_PASSWORD (the review
@@ -220,7 +220,7 @@ async function newPost(req, env, ctx) {
 async function notify(env, name, text, pics) {
   if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) return;
   const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const link = `${env.SITE}/#board-admin`, words = text || '（只有圖片）', count = pics.length ? `圖片 ${pics.length} 張（在附件）` : '';
+  const link = `${env.SITE}/board/admin`, words = text || '（只有圖片）', count = pics.length ? `圖片 ${pics.length} 張（在附件）` : '';
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

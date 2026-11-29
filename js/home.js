@@ -82,7 +82,7 @@ function heroLoad(s) {
     phone.media = '(max-width: 600px), (pointer: coarse) and (max-height: 600px)';
     phone.srcset = page;
     s.img.before(phone);
-    s.img.srcset = `${page} ${w}w, ${page.replace('img/', 'img/z/')} ${zw}w`;
+    s.img.srcset = `${page} ${w}w, ${page.replace('/img/', '/img/z/')} ${zw}w`;
   }
   s.img.src = page;
 }
@@ -115,7 +115,7 @@ function heroShow(i) {
   else s.img.addEventListener('load', preloadNext, { once: true });
   s.box.classList.add('on');
   SLIDES.forEach((x, k) => x.dot.setAttribute('aria-current', String(k === i)));
-  heroCap.href = '#w-' + s.w.id;
+  heroCap.href = pagePath('w-' + s.w.id);
   heroCap.querySelector('.hero-cap-t').textContent = L(s.w.t);
   if (!first && !CALM) heroCap.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
 }
@@ -190,7 +190,7 @@ function ytText() {
   });
   statText(ytGrid);
 }
-fetch('yt-latest.json', { cache: 'no-cache' })
+fetch('/yt-latest.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(({ videos }) => {
     ytGrid.replaceChildren(...videos.slice(0, 3).map((v) => {
@@ -292,12 +292,12 @@ function xLayout() {
   });
   xWall.style.height = `${Math.ceil(y - gap)}px`;
 }
-fetch('x-latest.json', { cache: 'no-cache' })
+fetch('/x-latest.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(({ posts }) => {
     const shown = posts.filter((p) => p.imgs && p.imgs.length).slice(0, 5);
     xWall.replaceChildren(...shown.map((p) => {
-      const a = makeCover(p.url, xPicks(p.imgs), '50% 50%', false);
+      const a = makeCover(p.url, xPicks(p.imgs.map(([f, w, h]) => [fromRoot(f), w, h])), '50% 50%', false);
       a.target = '_blank'; a.rel = 'noopener';
       delete a.dataset.rv;   // no scroll reveal in a window
       a.dataset.d = p.d; a.dataset.rt = p.rt || 0; a.dataset.like = p.like || 0;

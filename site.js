@@ -165,7 +165,7 @@ const byBook = Object.fromEntries(BOOKS.map((b, i) => [b.slug, i]));
 const evName = (ev) => `Fancy Frontier ${ev.slice(2)}`;   // an event's full name ("FF47")
 const $ = (s) => document.querySelector(s);
 const dot = (d) => d.replaceAll('-', '.');
-const src = (id, n) => `img/${id}${n ? '_p' + n : ''}.webp`;
+const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board') };
 
@@ -187,8 +187,65 @@ function linkLine(box, words, links) {
   box.hidden = !links.length;
 }
 
+/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
+     /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
+       a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
+       wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
+     /art-books, a book /art-books/<year>/<no.> (numbered the same way)
+     /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
+     /event /game /profile /contact /board (its review page /board/admin)
+   The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
+   'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
+   takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
+const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
+  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
+  contact: 'contact', board: 'board', 'board-admin': 'board/admin', timeline: 'illustrations' };
+const two = (n) => String(n).padStart(2, '0');
+let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
+function addresses() {
+  if (addressBook) return addressBook;
+  const to = new Map(), from = new Map();
+  const put = (name, path) => { to.set(name, path); from.set(path, name); };
+  const numbered = (list, year, order, name, section) => {   // by year, then oldest first: 01, 02…
+    const years = new Map();
+    for (const x of list) years.set(year(x), [...(years.get(year(x)) || []), x]);
+    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => put(name(x), `${section}/${y}/${two(k + 1)}`)));
+  };
+  numbered(WORKS, (w) => madeOn(w).slice(0, 4), (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id),
+    (w) => 'w-' + w.id, 'illustrations');
+  numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
+  /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
+  const evYear = (ev) => (CATALOGS.find((c) => c.ev === ev)?.d || BOOKS.find((b) => b.ev === ev)?.ym || String(GOODS.find((g) => g.ev === ev && g.year)?.year || '0000')).slice(0, 4);
+  for (const ev of new Set(GOODS.map((g) => g.ev).concat(CATALOGS.map((c) => c.ev)))) {
+    const dir = `goods/${evYear(ev)}/${ev.toLowerCase()}`;
+    if (CATALOGS.some((c) => c.ev === ev)) put(`g-${ev.toLowerCase()}-catalog`, dir);
+    GOODS.filter((g) => g.ev === ev).sort((a, b) => (a.pg ?? 0) - (b.pg ?? 0)).forEach((g, k) => put('g-' + g.slug, `${dir}/${two(k + 1)}`));
+  }
+  return (addressBook = { to, from });
+}
+function pagePath(name) {
+  const h = String(name).replace(/^#/, '');
+  if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
+  if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
+  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'
+  const path = addresses().to.get(base);
+  return path ? '/' + path + (piece ? '/' + two(piece) : '') : '/' + h;   // (an unknown page: the router shows Home)
+}
+function pageName(path) {
+  const p = String(path).replace(/^\/+|\/+$/g, '');
+  const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
+  if (section) return section;
+  if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
+  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+)\/(\d+)$/.exec(p);
+  if (from.has(p)) return from.get(p);
+  if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
+  return p || 'home';
+}
+/* a picture's path from the data (img/…, as the files are named there), from the site's root */
+const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);
+
 /* a url() for a CSS custom property, made absolute so it points at the same file whichever stylesheet uses it */
-const cssUrl = (path) => `url("${new URL(path, location.href).href}")`;
+const cssUrl = (path) => `url("${new URL(path, location.origin + '/').href}")`;
 
 /* ==================== js/i18n.js ==================== */
 /* Translations (zh / en / ja) and the helpers that pick the text in the current language */
@@ -1079,7 +1136,7 @@ for (let n = 1; n <= 18; n++) {
   li.dataset.d = `${((n - 1) % 6) * 0.06}s`;
   const box = el('span', 'char-img mask');
   const img = el('img');
-  img.src = `img/char${has ? n : 0}.webp`;
+  img.src = `/img/char${has ? n : 0}.webp`;
   img.width = 500; img.height = 1364;
   img.loading = 'lazy'; img.decoding = 'async';
   img.alt = has ? '' : tr('chars.tbd', { n });
@@ -1087,7 +1144,7 @@ for (let n = 1; n <= 18; n++) {
   if (has && CHAR_CARD.has(n)) {
     const wrap = el('span', 'char-cardwrap');
     for (const cls of ['char-card-bg', 'char-card']) {
-      const c = el('img', cls); c.src = `img/cards/char${n}.webp`; c.width = 336; c.height = 960; c.alt = ''; c.loading = 'lazy'; c.decoding = 'async';
+      const c = el('img', cls); c.src = `/img/cards/char${n}.webp`; c.width = 336; c.height = 960; c.alt = ''; c.loading = 'lazy'; c.decoding = 'async';
       wrap.appendChild(c);
     }
     box.appendChild(wrap);
@@ -1121,8 +1178,8 @@ const deckTrack = $('#deck-track');
     grp.cards.forEach((f) => {
       const li = el('li');
       const b = el('button', 'deck-card'); b.type = 'button'; b.dataset.i = i++;
-      b.style.setProperty('--card', cssUrl(`img/cards/${f}.webp`));   // shapes the sheen to the card
-      const im = el('img'); im.src = `img/cards/${f}.webp`; im.width = 336; im.height = 960; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+      b.style.setProperty('--card', cssUrl(`/img/cards/${f}.webp`));   // shapes the sheen to the card
+      const im = el('img'); im.src = `/img/cards/${f}.webp`; im.width = 336; im.height = 960; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
       b.appendChild(im);
       li.append(b, el('span', 'deck-name', CARD_NAMES[f] || ''));
       ol.appendChild(li);
@@ -1240,7 +1297,7 @@ function gameText() {
 }
 function showShot(i, animate = true) {
   shotAt = (i + SHOTS.length) % SHOTS.length;
-  shotImg.src = `img/shot${shotAt + 1}.webp`;
+  shotImg.src = `/img/shot${shotAt + 1}.webp`;
   shotText();
   $('#shot-no').textContent = `${no2(shotAt + 1)} / ${no2(SHOTS.length)}`;
   shotThumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === shotAt)));
@@ -1251,7 +1308,7 @@ SHOTS.forEach((cap, i) => {
   b.type = 'button';
   b.setAttribute('aria-label', tr('shots.thumb', { n: i + 1, t: tr(cap) }));
   const im = el('img');
-  im.src = `img/shot${i + 1}-t.webp`; im.width = 400; im.height = 225; im.alt = ''; im.loading = 'lazy';
+  im.src = `/img/shot${i + 1}-t.webp`; im.width = 400; im.height = 225; im.alt = ''; im.loading = 'lazy';
   b.appendChild(im);
   b.addEventListener('click', () => showShot(i));
   shotThumbs.appendChild(b);
@@ -1273,7 +1330,7 @@ const ZV_TOP = 3;   // the wheel zooms up to this many times a picture's actual 
 const ZV_POP = new Set(['shots', 'chars', 'cards']);   // the game page's pictures: the pop-up
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
-    src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('img/', 'img/z/') : null,
+    src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
     w: W, h: H, zw: ZW || W,
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
@@ -1283,7 +1340,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
   proc: (id) => {   // a work's process animations; the full-size one, where there is one, on zoom
     const w = WORKS[byId[id]], list = w.proc || [];
     return list.map(([f, W, H, ZW], n) => ({
-      src: `img/proc/${f}`, zsrc: ZW ? `img/proc/z/${f}` : null, eager: true,
+      src: `/img/proc/${f}`, zsrc: ZW ? `/img/proc/z/${f}` : null, eager: true,
       w: W, h: H, zw: ZW || W,
       no: `${n + 1} / ${list.length}`, cap: `${L(w.t)} · ${tr('proc.h')}`,
       alt: tr('proc.alt', { t: L(w.t) }),
@@ -1299,23 +1356,23 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     return list.map((q, k) => {
       const [W, H, ZW] = q.d;
       return {
-        src: q.src, zsrc: ZW ? q.src.replace('img/', 'img/z/') : null,
+        src: q.src, zsrc: ZW ? q.src.replace('/img/', '/img/z/') : null,
         w: W, h: H, zw: ZW || W,
         no: `${k + 1} / ${list.length}`, cap: `${t} · No.${no2(n + 1)}${k ? ' · ' + tr('wk.' + q.k, { n: q.j }) : ''}`,
         alt: tr(`wk.${q.k}Alt`, { t, n: n + 1, k: q.j }),
       };
     });
   },
-  shots: () => SHOTS.map((s, i) => ({ src: `img/shot${i + 1}.webp`, w: 1600, h: 900, zw: 1600, no: `${no2(i + 1)} / ${no2(SHOTS.length)}`, cap: tr(s), alt: tr(s) })),
+  shots: () => SHOTS.map((s, i) => ({ src: `/img/shot${i + 1}.webp`, w: 1600, h: 900, zw: 1600, no: `${no2(i + 1)} / ${no2(SHOTS.length)}`, cap: tr(s), alt: tr(s) })),
   chars: () => artChars.map((n) => (CHAR_CARD.has(n)
-    ? { src: `img/cards/pair${n}.webp`, w: PAIR_W[n], h: 1364, zw: PAIR_W[n], no: `No.${no2(n)}`, cap: `char${n} · CARD`, alt: tr('chars.pairAlt', { n }),
+    ? { src: `/img/cards/pair${n}.webp`, w: PAIR_W[n], h: 1364, zw: PAIR_W[n], no: `No.${no2(n)}`, cap: `char${n} · CARD`, alt: tr('chars.pairAlt', { n }),
         tags: { cols: `500fr 48fr ${PAIR_W[n] - 548}fr`, l: tr('pair.art'), r: `${tr('pair.card')} · ${CARD_NAMES[`char${n}`] || `char${n}`}` } }
-    : { src: `img/char${n}.webp`, w: 500, h: 1364, zw: 500, no: `No.${no2(n)}`, cap: `char${n}`, alt: tr('chars.full', { n }) })),
+    : { src: `/img/char${n}.webp`, w: 500, h: 1364, zw: 500, no: `No.${no2(n)}`, cap: `char${n}`, alt: tr('chars.full', { n }) })),
   book: (slug) => {
     const b = BOOKS[byBook[slug]], blur = b.blur || [];
     const pages = b.pages.map((d, n) => [d, n]).filter(([, n]) => !blur.includes(n));   // the cover spread, then the inside pages
     return pages.map(([[W, H, ZW], n], k) => ({
-      src: `img/ab/${b.slug}_p${n}.webp`, zsrc: ZW ? `img/ab/x/${b.slug}_p${n}.webp` : null, eager: true,   // x: the full-size spread
+      src: `/img/ab/${b.slug}_p${n}.webp`, zsrc: ZW ? `/img/ab/x/${b.slug}_p${n}.webp` : null, eager: true,   // x: the full-size spread
       w: W, h: H, zw: ZW || W,
       no: `${k + 1} / ${pages.length}`, cap: bkName(b),
       alt: tr(n ? 'bk.pageAlt' : 'bk.coverAlt', { t: bkName(b), n }),
@@ -1324,7 +1381,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
-    return { src: `img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
+    return { src: `/img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
   }),
 };
 const zvWins = [];   // the open windows (those in the dock too) and the pop-up
@@ -1876,7 +1933,7 @@ document.addEventListener('click', (e) => {   // a page chosen, or a click anywh
   const t = e.target instanceof Element ? e.target : null;
   navGrps.forEach((g) => { if (g.classList.contains('nav-grp') && g.classList.contains('open') && (!t || !g.contains(t) || t.closest('a'))) grpSet(g, false); });
 });
-addEventListener('hashchange', () => grpsShut());
+document.addEventListener('portfolio-view', () => grpsShut());   // on every page change
 let navW = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== navW) { navW = innerWidth; grpsShut(); } });   // a new width: the band would be out of place
 function setMenu(open) {
@@ -1930,7 +1987,7 @@ let goodsOrder = 'new', currentCatalog = null;
 
 /* A standalone product photo or the matching event's catalog page, in the same [path, width, height] format. */
 function goodsImage(g) {
-  if (g.image) return g.image;
+  if (g.image) return [fromRoot(g.image[0]), g.image[1], g.image[2]];
   const catalog = catalogByEvent.get(g.ev), dims = catalog?.dims[g.pg];
   return dims ? [src(catalog.id, g.pg), dims[0], dims[1]] : null;
 }
@@ -1938,7 +1995,7 @@ function goodsImage(g) {
    language) */
 function goodsCard(g, i, inCatalog = false) {
   const a = el('a', 'g-card');
-  a.href = '#g-' + g.slug;
+  a.href = pagePath('g-' + g.slug);
   a.id = 'gc-' + g.slug;
   a.dataset.rv = 'clip';
   a.dataset.d = `${(i % 3) * 0.1}s`;
@@ -1974,7 +2031,7 @@ function goodsGrid(items) {
 function catalogCover(catalog) {
   const a = el('a', 'catalog-cover');
   a.id = 'gc-' + catalogSlug(catalog);
-  a.href = '#g-' + catalogSlug(catalog);
+  a.href = pagePath('g-' + catalogSlug(catalog));
   const hand = handOf(catalog.dims.slice(0, 3).map(([W, H], n) => [src(catalog.id, n), W, H]), true);
   const fan = el('span', 'catalog-hand frame fan');
   fan.style.cssText = `--ar:${hand.r.toFixed(4)};--cw:${hand.cwp}`;
@@ -2358,7 +2415,7 @@ function renderItem(i) {
   else itPage.removeAttribute('src');
   const bg = itStage.querySelector('.gd-bg');
   bg.removeAttribute('src');
-  bg.dataset.src = interactive ? catalog?.bg || '' : '';
+  bg.dataset.src = interactive && catalog?.bg ? fromRoot(catalog.bg) : '';
   bg.hidden = !bg.dataset.src;
   bg.loading = 'eager';   // the source is set only after the visitor opens the item
   if (interactive) {
@@ -2372,7 +2429,7 @@ function renderItem(i) {
   itGoods.replaceChildren(...parts.map(([x, y, w, h], n) => {
     const p = el('img');
     const [, W, H] = media;
-    p.dataset.src = `img/goods-${g.slug}-${n + 1}.webp`; p.width = w; p.height = h; p.alt = ''; p.draggable = false; p.decoding = 'async';
+    p.dataset.src = `/img/goods-${g.slug}-${n + 1}.webp`; p.width = w; p.height = h; p.alt = ''; p.draggable = false; p.decoding = 'async';
     p.style.cssText = p.dataset.home = `left:${(x / W * 100).toFixed(3)}%;top:${(y / H * 100).toFixed(3)}%;width:${(w / W * 100).toFixed(3)}%`;
     return p;
   }));
@@ -2395,7 +2452,7 @@ function renderItem(i) {
   $('#it-works-box').hidden = !g.works?.length;
   $('#it-works').replaceChildren(...(g.works || []).filter((id) => id in byId).map((id, n) => {
     const w = WORKS[byId[id]];
-    const a = el('a'); a.href = '#w-' + id;
+    const a = el('a'); a.href = pagePath('w-' + id);
     a.dataset.rv = 'up'; a.dataset.d = `${n * 0.1}s`;
     const im = el('img'); im.src = src(id, 0); im.alt = ''; im.loading = 'lazy'; im.style.objectPosition = w.pos;
     a.append(im, el('span'));
@@ -2404,8 +2461,8 @@ function renderItem(i) {
 
   const p = GOODS[(i - 1 + GOODS.length) % GOODS.length];
   const nx = GOODS[(i + 1) % GOODS.length];
-  $('#it-prev').href = '#g-' + p.slug;
-  $('#it-next').href = '#g-' + nx.slug;
+  $('#it-prev').href = pagePath('g-' + p.slug);
+  $('#it-next').href = pagePath('g-' + nx.slug);
   itemText(i);
 }
 
@@ -2413,7 +2470,7 @@ function itemText(i) {
   const g = GOODS[i];
   $('#it-lab').textContent = L(g.eyebrow);
   $('#it-title').textContent = L(g.name);
-  linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, '#ab-' + s]));
+  linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, pagePath('ab-' + s)]));
   itPage.alt = tr('item.imgAlt', { t: L(g.name) });
   if (itStage.getAttribute('role') === 'button') itStage.setAttribute('aria-label', tr(itHint.dataset.i18n));
   $('#it-spec').querySelectorAll('dd').forEach((dd) => {
@@ -2423,7 +2480,7 @@ function itemText(i) {
     while (list.childElementCount > value.length) list.lastElementChild.remove();
     value.forEach((t, index) => { (list.children[index] || list.appendChild(el('li'))).textContent = t; });
   });
-  $('#it-works').querySelectorAll('a').forEach((a) => { a.lastElementChild.textContent = L(WORKS[byId[a.hash.slice(3)]].t); });
+  $('#it-works').querySelectorAll('a').forEach((a) => { a.lastElementChild.textContent = L(WORKS[byId[pageName(a.pathname).slice(2)]].t); });
   $('#it-prev-t').textContent = L(GOODS[(i - 1 + GOODS.length) % GOODS.length].name);
   $('#it-next-t').textContent = L(GOODS[(i + 1) % GOODS.length].name);
 }
@@ -2533,7 +2590,7 @@ function coverText(a, t, meta, label) {
 }
 WORKS.forEach((w) => {
   const picks = w.pieces ? coverPieces(w) : [0];
-  const a = makeCover('#w-' + w.id, picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, false);
+  const a = makeCover(pagePath('w-' + w.id), picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, false);
   a.id = 'c-' + w.id;
   a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
@@ -2925,7 +2982,7 @@ function renderWork(i, piece = -1) {
   $('#wk-link').href = 'https://www.pixiv.net/artworks/' + (px || w.id);
   $('#wk-link-li').hidden = !px && (w.cat !== 'fan' || !/^\d+$/.test(w.id));   // the original pieces, and fan pieces not posted there (f-…), are not on pixiv
   $('#wk-all-li').hidden = !one;   // a piece's page: back to the whole collection
-  $('#wk-all').href = '#w-' + w.id;
+  $('#wk-all').href = pagePath('w-' + w.id);
 
   const tags = $('#wk-tags');   // each opens its tag's page: every work with it (js/tag.js)
   tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a', '', '#' + t); a.href = tagHref(t); li.append(a); return li; }));
@@ -2963,7 +3020,7 @@ function renderWork(i, piece = -1) {
     const card = el('a', 'tl-card');
     card.href = url; card.target = '_blank'; card.rel = 'noopener';
     const im = el('img');
-    im.src = `img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
+    im.src = `/img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
     card.append(im, el('span', 'tl-play'), el('span', 'tl-dur', w.yt.dur));
     if (window.SELF_HOSTED) ytInline(card, w.yt.id, w.yt.t);
     $('#wk-tl-box').replaceChildren(card);
@@ -2976,7 +3033,7 @@ function renderWork(i, piece = -1) {
   /* process animations (stage-by-stage) the artist made for this piece */
   $('#wk-proc').hidden = !w.proc;
   $('#wk-proc-box').replaceChildren(...(w.proc || []).map(([f, W, H]) => {
-    const im = el('img'); im.src = `img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
+    const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
     return im;
   }));
@@ -2987,18 +3044,18 @@ function renderWork(i, piece = -1) {
   $('#wk-next .lbl').textContent = one ? 'Next Piece →' : 'Next Project →';
   if (one) {
     const m = w.dims.length, p = (piece - 1 + m) % m, nx = (piece + 1) % m;
-    $('#wk-prev').href = `#w-${w.id}/${p + 1}`; $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
-    $('#wk-next').href = `#w-${w.id}/${nx + 1}`; $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
+    $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
+    $('#wk-next').href = pagePath(`w-${w.id}/${nx + 1}`); $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
   } else {
     const list = wallSort === 'old' ? [...CAT_LIST[w.cat]].reverse() : CAT_LIST[w.cat], k = list.indexOf(w);
-    $('#wk-prev').href = '#w-' + list[(k - 1 + list.length) % list.length].id;
-    $('#wk-next').href = '#w-' + list[(k + 1) % list.length].id;
+    $('#wk-prev').href = pagePath('w-' + list[(k - 1 + list.length) % list.length].id);
+    $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }
   workText(i, piece);
 }
 /* a collection's piece on its collage: a cover like the wall's, linking to the piece's page */
 function pieceCover(w, n, W, H) {
-  const a = makeCover(`#w-${w.id}/${n + 1}`, [[src(w.id, n), W, H]], w.pos, n < 4);
+  const a = makeCover(pagePath(`w-${w.id}/${n + 1}`), [[src(w.id, n), W, H]], w.pos, n < 4);
   a.dataset.n = n;
   a.dataset.date = madeOn(w);   // one date for them all: the collage pairs them in order
   return a;
@@ -3017,8 +3074,8 @@ function pieceImgs(w, n) {
   const sk = w.sk && w.sk[n];
   return [
     { k: 'final', src: src(w.id, n), d: w.dims[n] },
-    ...((w.alt && w.alt[n]) || []).map((d, j) => ({ k: 'alt', j: j + 1, src: `img/${w.id}_a${n}_${j + 1}.webp`, d })),
-    ...(sk ? [{ k: 'sketch', src: `img/${w.id}_s${n}.webp`, d: sk }] : []),
+    ...((w.alt && w.alt[n]) || []).map((d, j) => ({ k: 'alt', j: j + 1, src: `/img/${w.id}_a${n}_${j + 1}.webp`, d })),
+    ...(sk ? [{ k: 'sketch', src: `/img/${w.id}_s${n}.webp`, d: sk }] : []),
   ];
 }
 /* a piece's page: its pictures, each with its caption (written by workText) */
@@ -3040,7 +3097,7 @@ function workText(i, piece = -1) {
   $('#wk-date').textContent = tr(w.cat === 'original' ? 'wk.made' : 'wk.posted', { d: dot(w.d) });
   $('#wk-pages').textContent = one ? `No.${no2(piece + 1)} / ${no2(w.dims.length)}` : pagesText(w.dims.length);
   if (!one) {   // the names of the works before and after this one (a piece's page shows the pieces' numbers)
-    for (const k of ['prev', 'next']) $(`#wk-${k}-t`).textContent = L(WORKS[byId[$(`#wk-${k}`).getAttribute('href').slice(3)]].t);   // href: #w-<id>
+    for (const k of ['prev', 'next']) $(`#wk-${k}-t`).textContent = L(WORKS[byId[pageName($(`#wk-${k}`).getAttribute('href')).slice(2)]].t);   // href: #w-<id>
   }
   const box = $('#wk-imgs');
   if (one) {   // a piece's page: each picture's caption and description
@@ -3059,7 +3116,7 @@ function workText(i, piece = -1) {
     box.querySelectorAll('img').forEach((img, n) => { img.alt = w.dims.length > 1 ? tr('wk.imgAlt', { t, n: n + 1, m: w.dims.length }) : t; });
   }
   /* cross-link: the goods made from this piece */
-  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), '#g-' + g.slug]));
+  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
   const procs = $('#wk-proc-box').querySelectorAll('img');
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });
@@ -3100,7 +3157,7 @@ const tagWall = $('#tag-wall');
 const TAG_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while browsing like the wall's
 let tagNow = null;   // the tag on the page
 const tagWorks = (tag) => WORKS.filter((w) => w.tags.includes(tag));
-const tagHref = (tag) => '#t-' + encodeURIComponent(tag);
+const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
 /* the Fan Art wall's character buttons (CHARACTERS in js/data.js): shortcuts to their tags' pages, the first few in
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
@@ -3127,7 +3184,7 @@ function renderTag(tag) {
   if (wallSort === 'old') works.reverse();
   tagWall.replaceChildren(...works.map((w, i) => {
     const picks = w.pieces ? coverPieces(w) : [0];   // a collection: three of its pieces, as on the wall
-    const a = makeCover('#w-' + w.id, picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, i < 4);
+    const a = makeCover(pagePath('w-' + w.id), picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, i < 4);
     a.id = 'tc-' + w.id;
     a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js)
     a.dataset.date = madeOn(w);
@@ -3158,8 +3215,8 @@ function tagLinks() {
   const books = BOOKS.filter((b) => (b.works || []).some((id) => ids.has(id)));
   const slugs = new Set(books.map((b) => b.slug));
   const goods = GOODS.filter((g) => (g.works || []).some((id) => ids.has(id)) || (g.books || []).some((s) => slugs.has(s)));
-  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), '#g-' + g.slug]));
-  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, '#ab-' + b.slug]));
+  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), pagePath('g-' + g.slug)]));
+  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, pagePath('ab-' + b.slug)]));
   $('#tag-rel').hidden = !goods.length && !books.length;
 }
 function layoutTag() {
@@ -3213,7 +3270,7 @@ function renderBooks() {
     hd.append(el('span', 'wy-n', y), el('span', 'wy-line'), el('span', 'wy-c'));
     const grid = el('div', 'ab-grid');
     list.filter((b) => b.ym.startsWith(y)).forEach((b, k) => {
-      const a = el('a', 'ab-card'); a.id = 'abc-' + b.slug; a.href = '#ab-' + b.slug; a.dataset.rv = 'up'; a.dataset.d = `${(k * 0.12).toFixed(2)}s`;
+      const a = el('a', 'ab-card'); a.id = 'abc-' + b.slug; a.href = pagePath('ab-' + b.slug); a.dataset.rv = 'up'; a.dataset.d = `${(k * 0.12).toFixed(2)}s`;
       const fr = el('span', 'ab-stage'), box = b3Lazy(b3Make(b, false));
       fr.style.aspectRatio = b3StageRatio(b);
       fr.append(box);
@@ -3268,7 +3325,7 @@ function renderBook(i) {
   $('#bk-cover').replaceChildren(...b3Hero(b));
   $('#bk-imgs').replaceChildren(...b.pages.map(([W, H], n) => {
     const img = el('img');
-    img.src = `img/ab/${b.slug}_p${n}.webp`; img.width = W; img.height = H; img.dataset.n = n;
+    img.src = `/img/ab/${b.slug}_p${n}.webp`; img.width = W; img.height = H; img.dataset.n = n;
     img.loading = n < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
     img.style.aspectRatio = `${W} / ${H}`;
     if (!blur.includes(n)) { img.dataset.rv = 'up'; return img; }
@@ -3279,8 +3336,8 @@ function renderBook(i) {
   }));
   const list = abBooks(), k = list.indexOf(b);   // previous / next follow the list's order
   const p = list[(k - 1 + list.length) % list.length], nx = list[(k + 1) % list.length];
-  $('#bk-prev').href = '#ab-' + p.slug; $('#bk-prev-t').textContent = p.t;
-  $('#bk-next').href = '#ab-' + nx.slug; $('#bk-next-t').textContent = nx.t;
+  $('#bk-prev').href = pagePath('ab-' + p.slug); $('#bk-prev-t').textContent = p.t;
+  $('#bk-next').href = pagePath('ab-' + nx.slug); $('#bk-next-t').textContent = nx.t;
   fitLine($('#bk-prev-t')); fitLine($('#bk-next-t'));
   bookText(i);
 }
@@ -3297,7 +3354,7 @@ function bookText(i) {
   ];
   $('#bk-spec').querySelectorAll('dd').forEach((dd, index) => { dd.textContent = values[index]; });
   /* cross-link: the goods it comes in */
-  linkLine($('#bk-goods'), tr('bk.goods'), GOODS.filter((g) => (g.books || []).includes(b.slug)).map((g) => [L(g.name), '#g-' + g.slug]));
+  linkLine($('#bk-goods'), tr('bk.goods'), GOODS.filter((g) => (g.books || []).includes(b.slug)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   $('#bk-imgs').querySelectorAll('img').forEach((img) => {
     const n = +img.dataset.n;
     img.alt = tr(n === 0 ? 'bk.coverAlt' : blur.includes(n) ? 'bk.blurAlt' : 'bk.pageAlt', { t: bkName(b), n });
@@ -3325,7 +3382,7 @@ const b3Unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x /
 const B3_LIGHT = [0, -0.35, 0.94].map((v, _, a) => v / Math.hypot(...a));   // above and in front of the book
 const B3_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 0 1 14.5-5.8M20.4 12a8.4 8.4 0 0 1-14.5 5.8"/><path d="M18.4 2.9v3.5h-3.5M5.6 21.1v-3.5h3.5"/></svg>';
 const bkName = (b) => `${b.t} · ${b.ev}`;   // a book's name and its Fancy Frontier, for captions and labels
-const b3Src = (b, big) => `img/ab/${big ? 'z/' : ''}${b.slug}_p0.webp`;
+const b3Src = (b, big) => `/img/ab/${big ? 'z/' : ''}${b.slug}_p0.webp`;
 const b3At = (box, p) => ({ rx: p.rx, ry: box._rtl ? -p.ry : p.ry });   // a right-bound book turns the other way to show its spine
 const b3Tilt = (v) => Math.min(70, Math.max(-70, v));
 const b3StageRatio = (b) => ((b.pages[0][0] / 2 / b.pages[0][1]) * 0.62 + 0.7).toFixed(3);   // wide books get a wide stage
@@ -3345,7 +3402,7 @@ function b3Make(b, big) {
     if (mat === 'ivory' && (f === 'front' || f === 'back')) face.append(el('span', 'b3-sh'));   // the paper's faint, fibrous sheen
     if (f === 'front' && b.foil) {
       const foil = el('span', 'b3-foil');
-      foil.style.setProperty('--foil', cssUrl(`img/ab/${b.slug}_foil.webp`));
+      foil.style.setProperty('--foil', cssUrl(`/img/ab/${b.slug}_foil.webp`));
       foil.append(el('i', 'b3-rim'));   // the bright edge of the stamping
       face.append(foil);
     }
@@ -3567,7 +3624,7 @@ function b3vOpen(b, from) {
     lang: name,
   });
   name();
-  book._src = `img/ab/x/${b.slug}_p0.webp`;   // full size: the viewer zooms in; the page's copy shows until it is ready
+  book._src = `/img/ab/x/${b.slug}_p0.webp`;   // full size: the viewer zooms in; the page's copy shows until it is ready
   book.style.setProperty('--img', from.style.getPropertyValue('--img'));
   b3Load(book);
   w.zoomEl.replaceChildren(book);
@@ -3871,7 +3928,7 @@ function heroLoad(s) {
     phone.media = '(max-width: 600px), (pointer: coarse) and (max-height: 600px)';
     phone.srcset = page;
     s.img.before(phone);
-    s.img.srcset = `${page} ${w}w, ${page.replace('img/', 'img/z/')} ${zw}w`;
+    s.img.srcset = `${page} ${w}w, ${page.replace('/img/', '/img/z/')} ${zw}w`;
   }
   s.img.src = page;
 }
@@ -3904,7 +3961,7 @@ function heroShow(i) {
   else s.img.addEventListener('load', preloadNext, { once: true });
   s.box.classList.add('on');
   SLIDES.forEach((x, k) => x.dot.setAttribute('aria-current', String(k === i)));
-  heroCap.href = '#w-' + s.w.id;
+  heroCap.href = pagePath('w-' + s.w.id);
   heroCap.querySelector('.hero-cap-t').textContent = L(s.w.t);
   if (!first && !CALM) heroCap.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
 }
@@ -3979,7 +4036,7 @@ function ytText() {
   });
   statText(ytGrid);
 }
-fetch('yt-latest.json', { cache: 'no-cache' })
+fetch('/yt-latest.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(({ videos }) => {
     ytGrid.replaceChildren(...videos.slice(0, 3).map((v) => {
@@ -4081,12 +4138,12 @@ function xLayout() {
   });
   xWall.style.height = `${Math.ceil(y - gap)}px`;
 }
-fetch('x-latest.json', { cache: 'no-cache' })
+fetch('/x-latest.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(({ posts }) => {
     const shown = posts.filter((p) => p.imgs && p.imgs.length).slice(0, 5);
     xWall.replaceChildren(...shown.map((p) => {
-      const a = makeCover(p.url, xPicks(p.imgs), '50% 50%', false);
+      const a = makeCover(p.url, xPicks(p.imgs.map(([f, w, h]) => [fromRoot(f), w, h])), '50% 50%', false);
       a.target = '_blank'; a.rel = 'noopener';
       delete a.dataset.rv;   // no scroll reveal in a window
       a.dataset.d = p.d; a.dataset.rt = p.rt || 0; a.dataset.like = p.like || 0;
@@ -4186,8 +4243,12 @@ function snsShow(on) {
 }
 
 /* ==================== js/router.js ==================== */
-/* Page changes: hash routing, the category curtain, page morphs, the nav underline */
-/* ---------- hash routing: #home (the carousel), #work #fanart #original #nsfw (the wall), #artbook #ab-<book> #goods #event #about #contact #board (#board-admin: its review page) #w-<work id> (#w-<id>/<n>: piece n of a collection) #t-<tag> (every work with it) #g-<goods slug> ---------- */
+/* Page changes: routing by the address's path, the category curtain, page morphs, the nav underline */
+/* ---------- pages by path (names and paths: pagePath in js/core.js): / (the carousel), /work /fanart /original /nsfw
+   (the wall), /artbook /artbook/<book> /goods /goods/<slug> /event /game /about /contact /board (/board-admin: its review
+   page), /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
+   changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
+   404.html sends a visitor back here when GitHub is reached without it ---------- */
 let view = null, lastWork = null, lastPiece = -1, lastItem = null;
 /* where each page was scrolled when it was left (by its address), to come back to it there. The site places the page
    itself on every change, so the browser's own scroll restoration is off: on Back it scrolled the page being left
@@ -4198,18 +4259,26 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 /* back to a list (or a collection's grid) from one of its pages: just where it was left, so the picture goes back
    into its place; if it does not show there (another page was opened since), it comes to the middle of the screen */
 function backTo(e) {
-  const y = leftAt.get(location.hash);
+  const y = leftAt.get(location.pathname);
   if (y != null) scrollTo(0, y);
   if (!onScreen(e)) e.scrollIntoView({ block: 'center' });
 }
 function parse() {
-  let h = location.hash.slice(1);
+  let h = pageName(location.pathname);
+  /* an address from before (#w-<id>), or the page 404.html sent here (?p=<path>): that page, under its path */
+  const q = new URLSearchParams(location.search), sent = q.get('p'), old = location.hash.slice(1);
+  if (sent || old) {
+    h = sent ? pageName(sent) : old;
+    q.delete('p');
+    const rest = q.toString();
+    history.replaceState(history.state, '', pagePath(h) + (rest ? '?' + rest : ''));
+  }
   try { h = decodeURIComponent(h); } catch (e) { /* malformed shared URL: fall back to the home page */ }
   const catalog = CATALOGS.find((c) => h === 'g-' + catalogSlug(c) || h === 'w-' + c.id);
   if (catalog) {
     if (h.startsWith('w-')) {
       h = 'g-' + catalogSlug(catalog);
-      history.replaceState(history.state, '', '#' + h);
+      history.replaceState(history.state, '', pagePath(h) + location.search);
     }
     return { h, next: 'catalog', catalog };
   }
@@ -4218,7 +4287,7 @@ function parse() {
   if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
   if (h.startsWith('w-')) {
-    if (h.slice(2) in MOVED) { history.replaceState(history.state, '', '#w-' + MOVED[h.slice(2)]); return parse(); }   // now a collection's piece
+    if (h.slice(2) in MOVED) { history.replaceState(history.state, '', pagePath('w-' + MOVED[h.slice(2)]) + location.search); return parse(); }   // now a collection's piece
     const [id, pn] = h.slice(2).split('/'), n = Number(pn);
     if (id in byId) {
       const w = WORKS[byId[id]];
@@ -4229,7 +4298,8 @@ function parse() {
   if (h.startsWith('g-') && h.slice(2) in bySlug) return { h, next: 'item', idx: bySlug[h.slice(2)] };
   if (h === 'artbook') return { h, next: 'artbook', idx: -1 };
   if (h.startsWith('ab-') && h.slice(3) in byBook) return { h, next: 'book', idx: byBook[h.slice(3)] };
-  return { h, next: 'home', idx: -1 };
+  if (h !== 'home') history.replaceState(history.state, '', '/' + location.search);   // an address with no page: Home, under its own
+  return { h: 'home', next: 'home', idx: -1 };
 }
 
 /* the parts of the site, as the menu has them: moving inside one (a list, its pages, and back) keeps it as it is; come
@@ -4340,7 +4410,7 @@ const TOP_VIEWS = new Set(['home', 'works', 'artbook', 'goods', 'event', 'game',
 let curtainBusy = false;
 function curtainTo(r) {
   curtainBusy = true;
-  const shown = location.hash;   // the address this curtain is for
+  const shown = location.pathname;   // the address this curtain is for
   const key = r.next;
   $('#curtain-t').replaceChildren(...[...CUR_NAME[key]].map((ch, i) => { const sp = el('span', '', ch === ' ' ? '\u00a0' : ch); sp.style.setProperty('--i', i); return sp; }));
   $('#curtain-s').textContent = tr('cur.' + key);
@@ -4356,7 +4426,7 @@ function curtainTo(r) {
         curtainEl.hidden = true;
         curtainEl.classList.remove('cur-in', 'cur-out');
         curtainBusy = false;
-        if (location.hash !== shown) route();   // another tab was chosen while the curtain was up
+        if (location.pathname !== shown) route();   // another tab was chosen while the curtain was up
       }, 260);
     }, 90);
   }, 200);
@@ -4417,33 +4487,40 @@ if (window.ResizeObserver) new ResizeObserver(backFit).observe(document.body);
 let visitAt = -1, goingUp = false;   // this page's place in the visit (0: the first)
 function upFrom() {
   const r = parse();
-  if (r.next === 'work') return r.piece >= 0 ? '#w-' + WORKS[r.idx].id : WORKS[r.idx].cat === 'original' ? '#original' : '#fanart';
-  if (r.next === 'tag') return '#work';
+  if (r.next === 'work') return r.piece >= 0 ? 'w-' + WORKS[r.idx].id : WORKS[r.idx].cat === 'original' ? 'original' : 'fanart';
+  if (r.next === 'tag') return 'work';
   if (r.next === 'item') {
     const catalog = catalogByEvent.get(GOODS[r.idx].ev);
-    return catalog ? '#g-' + catalogSlug(catalog) : '#goods';
+    return catalog ? 'g-' + catalogSlug(catalog) : 'goods';
   }
-  if (r.next === 'catalog') return '#goods';
-  if (r.next === 'book') return '#artbook';
-  return '#home';   // (not reached: the button is only on the pages inside a part)
+  if (r.next === 'catalog') return 'goods';
+  if (r.next === 'book') return 'artbook';
+  return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
   if (visitAt > 0) { history.back(); return; }
   goingUp = true;   // in place of this entry: going on pressing it climbs, and never back down
-  location.replace(location.pathname + location.search + upFrom());
+  history.replaceState(null, '', pagePath(upFrom()) + location.search);
+  route();
 });
+
+/* to another page of the site: a new entry in the history, then the page (route) */
+function go(path) {
+  history.pushState(null, '', path);
+  route();
+}
 
 /* page change: cross-fade with the View Transitions API, and morph the clicked image into the next page */
 function route() {
   if (curtainBusy) return;
   const st = history.state;
-  if (shownAt !== null && shownAt !== location.hash) leftAt.set(shownAt, scrollY);   // the page being left
+  if (shownAt !== null && shownAt !== location.pathname) leftAt.set(shownAt, scrollY);   // the page being left
   const r = parse();
   /* a new entry has no place yet: one after the page before (going up: the same place) */
   visitAt = st && Number.isInteger(st.at) ? st.at : goingUp ? Math.max(0, visitAt) : visitAt + 1;
   goingUp = false;
   if (!history.state || history.state.at !== visitAt) history.replaceState({ ...(history.state || {}), at: visitAt }, '');
-  shownAt = location.hash;   // (parse may have rewritten an old address)
+  shownAt = location.pathname;   // (parse may have rewritten an old address)
   const from = view;
   if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
@@ -4496,8 +4573,8 @@ function route() {
 const aboutMain = $('#about-main'), aboutSwap = $('#about-swap');
 const aboutBadge = aboutSwap.querySelector('img'), aboutIc = aboutSwap.querySelector('.about-swap-ic');
 const ABOUT_PICS = {
-  photo: { big: 'img/me.webp', small: 'img/me-badge.webp', alt: 'about.photoAlt' },
-  plush: { big: 'img/about-plush.webp', small: 'img/about-badge.webp', alt: 'about.alt' },
+  photo: { big: '/img/me.webp', small: '/img/me-badge.webp', alt: 'about.photoAlt' },
+  plush: { big: '/img/about-plush.webp', small: '/img/about-badge.webp', alt: 'about.alt' },
 };
 let aboutPlush = false;   // false: the photo is the big picture
 function paintAbout() {
@@ -5205,7 +5282,7 @@ function swapLang(l) {
 /* Sound: background music, switched on and off by the button beside the languages, and a soft click on every button
    and link. The music starts off (a browser only lets a page make sound once the visitor has touched it); the click
    plays whether the music is on or off. Volumes are set here: the music file is loud, so it plays well under it. */
-const BGM_SRC = 'audio/bgm.mp3', CLICK_SRC = 'audio/click.mp3';
+const BGM_SRC = '/audio/bgm.mp3', CLICK_SRC = '/audio/click.mp3';
 const BGM_VOL = 0.35, CLICK_VOL = 0.7;
 const sndBtns = document.querySelectorAll('.snd');
 let actx = null, clickBuf = null, bgm = null, bgmGain = null, bgmOn = false, bgmRest = 0;
@@ -5378,7 +5455,7 @@ document.addEventListener('visibilitychange', bgmSync);
   function product(row) { return products.find(g => g.slug === row.slug); }
   function thumbnail(row) {
     const n = artOrder[row.slug]?.[row.variant];
-    return n ? 'img/goods-' + row.slug + '-' + n + '.webp' : goodsImage(product(row))[0];
+    return n ? '/img/goods-' + row.slug + '-' + n + '.webp' : goodsImage(product(row))[0];
   }
   function title(row) {
     const g = product(row);
@@ -5542,10 +5619,18 @@ document.addEventListener('visibilitychange', bgmSync);
 document.addEventListener('click', (e) => { const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang); });
 applyStatic();
 setTimeout(() => document.documentElement.classList.remove('intro'), 3400);
-addEventListener('hashchange', route);
+addEventListener('popstate', route);   // Back and Forward, and an old address with # typed in
+/* a link to one of the site's pages changes the page in place (go, js/router.js); files (pictures, downloads), other
+   sites, new tabs and clicks with a key held go on as usual. The page on screen again: drawn again (Home: a new pick) */
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if ((a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
+  if (/\.[a-z0-9]+$/i.test(a.pathname) || a.pathname.startsWith('/cdn-cgi/')) return;
+  e.preventDefault();   // (an old-style link, #w-<id>, goes to its page's path; the address's ?… stays, as it did)
+  const to = (a.hash && a.pathname === location.pathname ? pagePath(a.hash) : a.pathname) + (a.search || location.search);
+  if (to === location.pathname + location.search) route();
+  else go(to);
 });
 /* the artwork can't be saved from the right-click (or long-press) menu, or dragged out of the page;
    a picture under an overlay counts too: the titles on the wall, the NSFW labels, the play buttons, the lightbox, the 3D books */
@@ -5559,7 +5644,7 @@ document.addEventListener('dragstart', (e) => {
 addEventListener('keydown', (e) => {
   if (zvInWin(e) || (view !== 'work' && view !== 'item' && view !== 'book') || e.altKey || e.metaKey || e.ctrlKey) return;
   const k = view === 'work' ? 'wk' : view === 'book' ? 'bk' : 'it';
-  if (e.key === 'ArrowRight') location.hash = $(`#${k}-next`).getAttribute('href');
-  if (e.key === 'ArrowLeft') location.hash = $(`#${k}-prev`).getAttribute('href');
+  if (e.key === 'ArrowRight') go($(`#${k}-next`).getAttribute('href'));
+  if (e.key === 'ArrowLeft') go($(`#${k}-prev`).getAttribute('href'));
 });
 route();

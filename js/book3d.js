@@ -11,7 +11,7 @@ const b3Unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x /
 const B3_LIGHT = [0, -0.35, 0.94].map((v, _, a) => v / Math.hypot(...a));   // above and in front of the book
 const B3_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 0 1 14.5-5.8M20.4 12a8.4 8.4 0 0 1-14.5 5.8"/><path d="M18.4 2.9v3.5h-3.5M5.6 21.1v-3.5h3.5"/></svg>';
 const bkName = (b) => `${b.t} · ${b.ev}`;   // a book's name and its Fancy Frontier, for captions and labels
-const b3Src = (b, big) => `img/ab/${big ? 'z/' : ''}${b.slug}_p0.webp`;
+const b3Src = (b, big) => `/img/ab/${big ? 'z/' : ''}${b.slug}_p0.webp`;
 const b3At = (box, p) => ({ rx: p.rx, ry: box._rtl ? -p.ry : p.ry });   // a right-bound book turns the other way to show its spine
 const b3Tilt = (v) => Math.min(70, Math.max(-70, v));
 const b3StageRatio = (b) => ((b.pages[0][0] / 2 / b.pages[0][1]) * 0.62 + 0.7).toFixed(3);   // wide books get a wide stage
@@ -31,7 +31,7 @@ function b3Make(b, big) {
     if (mat === 'ivory' && (f === 'front' || f === 'back')) face.append(el('span', 'b3-sh'));   // the paper's faint, fibrous sheen
     if (f === 'front' && b.foil) {
       const foil = el('span', 'b3-foil');
-      foil.style.setProperty('--foil', cssUrl(`img/ab/${b.slug}_foil.webp`));
+      foil.style.setProperty('--foil', cssUrl(`/img/ab/${b.slug}_foil.webp`));
       foil.append(el('i', 'b3-rim'));   // the bright edge of the stamping
       face.append(foil);
     }
@@ -253,7 +253,7 @@ function b3vOpen(b, from) {
     lang: name,
   });
   name();
-  book._src = `img/ab/x/${b.slug}_p0.webp`;   // full size: the viewer zooms in; the page's copy shows until it is ready
+  book._src = `/img/ab/x/${b.slug}_p0.webp`;   // full size: the viewer zooms in; the page's copy shows until it is ready
   book.style.setProperty('--img', from.style.getPropertyValue('--img'));
   b3Load(book);
   w.zoomEl.replaceChildren(book);

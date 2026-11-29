@@ -12,7 +12,7 @@ const ZV_TOP = 3;   // the wheel zooms up to this many times a picture's actual 
 const ZV_POP = new Set(['shots', 'chars', 'cards']);   // the game page's pictures: the pop-up
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
-    src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('img/', 'img/z/') : null,
+    src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
     w: W, h: H, zw: ZW || W,
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
@@ -22,7 +22,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
   proc: (id) => {   // a work's process animations; the full-size one, where there is one, on zoom
     const w = WORKS[byId[id]], list = w.proc || [];
     return list.map(([f, W, H, ZW], n) => ({
-      src: `img/proc/${f}`, zsrc: ZW ? `img/proc/z/${f}` : null, eager: true,
+      src: `/img/proc/${f}`, zsrc: ZW ? `/img/proc/z/${f}` : null, eager: true,
       w: W, h: H, zw: ZW || W,
       no: `${n + 1} / ${list.length}`, cap: `${L(w.t)} · ${tr('proc.h')}`,
       alt: tr('proc.alt', { t: L(w.t) }),
@@ -38,23 +38,23 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     return list.map((q, k) => {
       const [W, H, ZW] = q.d;
       return {
-        src: q.src, zsrc: ZW ? q.src.replace('img/', 'img/z/') : null,
+        src: q.src, zsrc: ZW ? q.src.replace('/img/', '/img/z/') : null,
         w: W, h: H, zw: ZW || W,
         no: `${k + 1} / ${list.length}`, cap: `${t} · No.${no2(n + 1)}${k ? ' · ' + tr('wk.' + q.k, { n: q.j }) : ''}`,
         alt: tr(`wk.${q.k}Alt`, { t, n: n + 1, k: q.j }),
       };
     });
   },
-  shots: () => SHOTS.map((s, i) => ({ src: `img/shot${i + 1}.webp`, w: 1600, h: 900, zw: 1600, no: `${no2(i + 1)} / ${no2(SHOTS.length)}`, cap: tr(s), alt: tr(s) })),
+  shots: () => SHOTS.map((s, i) => ({ src: `/img/shot${i + 1}.webp`, w: 1600, h: 900, zw: 1600, no: `${no2(i + 1)} / ${no2(SHOTS.length)}`, cap: tr(s), alt: tr(s) })),
   chars: () => artChars.map((n) => (CHAR_CARD.has(n)
-    ? { src: `img/cards/pair${n}.webp`, w: PAIR_W[n], h: 1364, zw: PAIR_W[n], no: `No.${no2(n)}`, cap: `char${n} · CARD`, alt: tr('chars.pairAlt', { n }),
+    ? { src: `/img/cards/pair${n}.webp`, w: PAIR_W[n], h: 1364, zw: PAIR_W[n], no: `No.${no2(n)}`, cap: `char${n} · CARD`, alt: tr('chars.pairAlt', { n }),
         tags: { cols: `500fr 48fr ${PAIR_W[n] - 548}fr`, l: tr('pair.art'), r: `${tr('pair.card')} · ${CARD_NAMES[`char${n}`] || `char${n}`}` } }
-    : { src: `img/char${n}.webp`, w: 500, h: 1364, zw: 500, no: `No.${no2(n)}`, cap: `char${n}`, alt: tr('chars.full', { n }) })),
+    : { src: `/img/char${n}.webp`, w: 500, h: 1364, zw: 500, no: `No.${no2(n)}`, cap: `char${n}`, alt: tr('chars.full', { n }) })),
   book: (slug) => {
     const b = BOOKS[byBook[slug]], blur = b.blur || [];
     const pages = b.pages.map((d, n) => [d, n]).filter(([, n]) => !blur.includes(n));   // the cover spread, then the inside pages
     return pages.map(([[W, H, ZW], n], k) => ({
-      src: `img/ab/${b.slug}_p${n}.webp`, zsrc: ZW ? `img/ab/x/${b.slug}_p${n}.webp` : null, eager: true,   // x: the full-size spread
+      src: `/img/ab/${b.slug}_p${n}.webp`, zsrc: ZW ? `/img/ab/x/${b.slug}_p${n}.webp` : null, eager: true,   // x: the full-size spread
       w: W, h: H, zw: ZW || W,
       no: `${k + 1} / ${pages.length}`, cap: bkName(b),
       alt: tr(n ? 'bk.pageAlt' : 'bk.coverAlt', { t: bkName(b), n }),
@@ -63,7 +63,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
-    return { src: `img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
+    return { src: `/img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
   }),
 };
 const zvWins = [];   // the open windows (those in the dock too) and the pop-up

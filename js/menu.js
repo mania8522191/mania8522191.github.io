@@ -41,7 +41,7 @@ document.addEventListener('click', (e) => {   // a page chosen, or a click anywh
   const t = e.target instanceof Element ? e.target : null;
   navGrps.forEach((g) => { if (g.classList.contains('nav-grp') && g.classList.contains('open') && (!t || !g.contains(t) || t.closest('a'))) grpSet(g, false); });
 });
-addEventListener('hashchange', () => grpsShut());
+document.addEventListener('portfolio-view', () => grpsShut());   // on every page change
 let navW = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== navW) { navW = innerWidth; grpsShut(); } });   // a new width: the band would be out of place
 function setMenu(open) {

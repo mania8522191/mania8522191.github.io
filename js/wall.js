@@ -68,7 +68,7 @@ function coverText(a, t, meta, label) {
 }
 WORKS.forEach((w) => {
   const picks = w.pieces ? coverPieces(w) : [0];
-  const a = makeCover('#w-' + w.id, picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, false);
+  const a = makeCover(pagePath('w-' + w.id), picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, false);
   a.id = 'c-' + w.id;
   a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers

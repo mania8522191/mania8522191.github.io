@@ -3,8 +3,8 @@
 const aboutMain = $('#about-main'), aboutSwap = $('#about-swap');
 const aboutBadge = aboutSwap.querySelector('img'), aboutIc = aboutSwap.querySelector('.about-swap-ic');
 const ABOUT_PICS = {
-  photo: { big: 'img/me.webp', small: 'img/me-badge.webp', alt: 'about.photoAlt' },
-  plush: { big: 'img/about-plush.webp', small: 'img/about-badge.webp', alt: 'about.alt' },
+  photo: { big: '/img/me.webp', small: '/img/me-badge.webp', alt: 'about.photoAlt' },
+  plush: { big: '/img/about-plush.webp', small: '/img/about-badge.webp', alt: 'about.alt' },
 };
 let aboutPlush = false;   // false: the photo is the big picture
 function paintAbout() {

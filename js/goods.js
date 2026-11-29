@@ -31,7 +31,7 @@ let goodsOrder = 'new', currentCatalog = null;
 
 /* A standalone product photo or the matching event's catalog page, in the same [path, width, height] format. */
 function goodsImage(g) {
-  if (g.image) return g.image;
+  if (g.image) return [fromRoot(g.image[0]), g.image[1], g.image[2]];
   const catalog = catalogByEvent.get(g.ev), dims = catalog?.dims[g.pg];
   return dims ? [src(catalog.id, g.pg), dims[0], dims[1]] : null;
 }
@@ -39,7 +39,7 @@ function goodsImage(g) {
    language) */
 function goodsCard(g, i, inCatalog = false) {
   const a = el('a', 'g-card');
-  a.href = '#g-' + g.slug;
+  a.href = pagePath('g-' + g.slug);
   a.id = 'gc-' + g.slug;
   a.dataset.rv = 'clip';
   a.dataset.d = `${(i % 3) * 0.1}s`;
@@ -75,7 +75,7 @@ function goodsGrid(items) {
 function catalogCover(catalog) {
   const a = el('a', 'catalog-cover');
   a.id = 'gc-' + catalogSlug(catalog);
-  a.href = '#g-' + catalogSlug(catalog);
+  a.href = pagePath('g-' + catalogSlug(catalog));
   const hand = handOf(catalog.dims.slice(0, 3).map(([W, H], n) => [src(catalog.id, n), W, H]), true);
   const fan = el('span', 'catalog-hand frame fan');
   fan.style.cssText = `--ar:${hand.r.toFixed(4)};--cw:${hand.cwp}`;
@@ -459,7 +459,7 @@ function renderItem(i) {
   else itPage.removeAttribute('src');
   const bg = itStage.querySelector('.gd-bg');
   bg.removeAttribute('src');
-  bg.dataset.src = interactive ? catalog?.bg || '' : '';
+  bg.dataset.src = interactive && catalog?.bg ? fromRoot(catalog.bg) : '';
   bg.hidden = !bg.dataset.src;
   bg.loading = 'eager';   // the source is set only after the visitor opens the item
   if (interactive) {
@@ -473,7 +473,7 @@ function renderItem(i) {
   itGoods.replaceChildren(...parts.map(([x, y, w, h], n) => {
     const p = el('img');
     const [, W, H] = media;
-    p.dataset.src = `img/goods-${g.slug}-${n + 1}.webp`; p.width = w; p.height = h; p.alt = ''; p.draggable = false; p.decoding = 'async';
+    p.dataset.src = `/img/goods-${g.slug}-${n + 1}.webp`; p.width = w; p.height = h; p.alt = ''; p.draggable = false; p.decoding = 'async';
     p.style.cssText = p.dataset.home = `left:${(x / W * 100).toFixed(3)}%;top:${(y / H * 100).toFixed(3)}%;width:${(w / W * 100).toFixed(3)}%`;
     return p;
   }));
@@ -496,7 +496,7 @@ function renderItem(i) {
   $('#it-works-box').hidden = !g.works?.length;
   $('#it-works').replaceChildren(...(g.works || []).filter((id) => id in byId).map((id, n) => {
     const w = WORKS[byId[id]];
-    const a = el('a'); a.href = '#w-' + id;
+    const a = el('a'); a.href = pagePath('w-' + id);
     a.dataset.rv = 'up'; a.dataset.d = `${n * 0.1}s`;
     const im = el('img'); im.src = src(id, 0); im.alt = ''; im.loading = 'lazy'; im.style.objectPosition = w.pos;
     a.append(im, el('span'));
@@ -505,8 +505,8 @@ function renderItem(i) {
 
   const p = GOODS[(i - 1 + GOODS.length) % GOODS.length];
   const nx = GOODS[(i + 1) % GOODS.length];
-  $('#it-prev').href = '#g-' + p.slug;
-  $('#it-next').href = '#g-' + nx.slug;
+  $('#it-prev').href = pagePath('g-' + p.slug);
+  $('#it-next').href = pagePath('g-' + nx.slug);
   itemText(i);
 }
 
@@ -514,7 +514,7 @@ function itemText(i) {
   const g = GOODS[i];
   $('#it-lab').textContent = L(g.eyebrow);
   $('#it-title').textContent = L(g.name);
-  linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, '#ab-' + s]));
+  linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, pagePath('ab-' + s)]));
   itPage.alt = tr('item.imgAlt', { t: L(g.name) });
   if (itStage.getAttribute('role') === 'button') itStage.setAttribute('aria-label', tr(itHint.dataset.i18n));
   $('#it-spec').querySelectorAll('dd').forEach((dd) => {
@@ -524,7 +524,7 @@ function itemText(i) {
     while (list.childElementCount > value.length) list.lastElementChild.remove();
     value.forEach((t, index) => { (list.children[index] || list.appendChild(el('li'))).textContent = t; });
   });
-  $('#it-works').querySelectorAll('a').forEach((a) => { a.lastElementChild.textContent = L(WORKS[byId[a.hash.slice(3)]].t); });
+  $('#it-works').querySelectorAll('a').forEach((a) => { a.lastElementChild.textContent = L(WORKS[byId[pageName(a.pathname).slice(2)]].t); });
   $('#it-prev-t').textContent = L(GOODS[(i - 1 + GOODS.length) % GOODS.length].name);
   $('#it-next-t').textContent = L(GOODS[(i + 1) % GOODS.length].name);
 }

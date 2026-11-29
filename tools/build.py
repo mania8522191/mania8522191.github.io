@@ -35,7 +35,7 @@ for path in sorted(feature_root.glob('*/style.css')):
     CSS.append('../features/' + path.parent.name + '/style')
 for path in sorted(feature_root.glob('*/main.js')):
     JS.insert(-1, '../features/' + path.parent.name + '/main')
-REF = re.compile(r'((?:href|src)=")(site\.(?:css|js))(?:\?v=\w*)?(")')
+REF = re.compile(r'((?:href|src)="/?)(site\.(?:css|js))(?:\?v=\w*)?(")')   # /site.css: from the site's root, as every page's path is deeper
 
 
 def joined(kind, names):

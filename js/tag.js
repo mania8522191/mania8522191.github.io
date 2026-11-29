@@ -7,7 +7,7 @@ const tagWall = $('#tag-wall');
 const TAG_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while browsing like the wall's
 let tagNow = null;   // the tag on the page
 const tagWorks = (tag) => WORKS.filter((w) => w.tags.includes(tag));
-const tagHref = (tag) => '#t-' + encodeURIComponent(tag);
+const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
 /* the Fan Art wall's character buttons (CHARACTERS in js/data.js): shortcuts to their tags' pages, the first few in
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
@@ -34,7 +34,7 @@ function renderTag(tag) {
   if (wallSort === 'old') works.reverse();
   tagWall.replaceChildren(...works.map((w, i) => {
     const picks = w.pieces ? coverPieces(w) : [0];   // a collection: three of its pieces, as on the wall
-    const a = makeCover('#w-' + w.id, picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, i < 4);
+    const a = makeCover(pagePath('w-' + w.id), picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]), w.pos, i < 4);
     a.id = 'tc-' + w.id;
     a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js)
     a.dataset.date = madeOn(w);
@@ -65,8 +65,8 @@ function tagLinks() {
   const books = BOOKS.filter((b) => (b.works || []).some((id) => ids.has(id)));
   const slugs = new Set(books.map((b) => b.slug));
   const goods = GOODS.filter((g) => (g.works || []).some((id) => ids.has(id)) || (g.books || []).some((s) => slugs.has(s)));
-  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), '#g-' + g.slug]));
-  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, '#ab-' + b.slug]));
+  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), pagePath('g-' + g.slug)]));
+  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, pagePath('ab-' + b.slug)]));
   $('#tag-rel').hidden = !goods.length && !books.length;
 }
 function layoutTag() {

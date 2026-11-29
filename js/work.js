@@ -10,7 +10,7 @@ function renderWork(i, piece = -1) {
   $('#wk-link').href = 'https://www.pixiv.net/artworks/' + (px || w.id);
   $('#wk-link-li').hidden = !px && (w.cat !== 'fan' || !/^\d+$/.test(w.id));   // the original pieces, and fan pieces not posted there (f-…), are not on pixiv
   $('#wk-all-li').hidden = !one;   // a piece's page: back to the whole collection
-  $('#wk-all').href = '#w-' + w.id;
+  $('#wk-all').href = pagePath('w-' + w.id);
 
   const tags = $('#wk-tags');   // each opens its tag's page: every work with it (js/tag.js)
   tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a', '', '#' + t); a.href = tagHref(t); li.append(a); return li; }));
@@ -48,7 +48,7 @@ function renderWork(i, piece = -1) {
     const card = el('a', 'tl-card');
     card.href = url; card.target = '_blank'; card.rel = 'noopener';
     const im = el('img');
-    im.src = `img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
+    im.src = `/img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
     card.append(im, el('span', 'tl-play'), el('span', 'tl-dur', w.yt.dur));
     if (window.SELF_HOSTED) ytInline(card, w.yt.id, w.yt.t);
     $('#wk-tl-box').replaceChildren(card);
@@ -61,7 +61,7 @@ function renderWork(i, piece = -1) {
   /* process animations (stage-by-stage) the artist made for this piece */
   $('#wk-proc').hidden = !w.proc;
   $('#wk-proc-box').replaceChildren(...(w.proc || []).map(([f, W, H]) => {
-    const im = el('img'); im.src = `img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
+    const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
     return im;
   }));
@@ -72,18 +72,18 @@ function renderWork(i, piece = -1) {
   $('#wk-next .lbl').textContent = one ? 'Next Piece →' : 'Next Project →';
   if (one) {
     const m = w.dims.length, p = (piece - 1 + m) % m, nx = (piece + 1) % m;
-    $('#wk-prev').href = `#w-${w.id}/${p + 1}`; $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
-    $('#wk-next').href = `#w-${w.id}/${nx + 1}`; $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
+    $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
+    $('#wk-next').href = pagePath(`w-${w.id}/${nx + 1}`); $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
   } else {
     const list = wallSort === 'old' ? [...CAT_LIST[w.cat]].reverse() : CAT_LIST[w.cat], k = list.indexOf(w);
-    $('#wk-prev').href = '#w-' + list[(k - 1 + list.length) % list.length].id;
-    $('#wk-next').href = '#w-' + list[(k + 1) % list.length].id;
+    $('#wk-prev').href = pagePath('w-' + list[(k - 1 + list.length) % list.length].id);
+    $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }
   workText(i, piece);
 }
 /* a collection's piece on its collage: a cover like the wall's, linking to the piece's page */
 function pieceCover(w, n, W, H) {
-  const a = makeCover(`#w-${w.id}/${n + 1}`, [[src(w.id, n), W, H]], w.pos, n < 4);
+  const a = makeCover(pagePath(`w-${w.id}/${n + 1}`), [[src(w.id, n), W, H]], w.pos, n < 4);
   a.dataset.n = n;
   a.dataset.date = madeOn(w);   // one date for them all: the collage pairs them in order
   return a;
@@ -102,8 +102,8 @@ function pieceImgs(w, n) {
   const sk = w.sk && w.sk[n];
   return [
     { k: 'final', src: src(w.id, n), d: w.dims[n] },
-    ...((w.alt && w.alt[n]) || []).map((d, j) => ({ k: 'alt', j: j + 1, src: `img/${w.id}_a${n}_${j + 1}.webp`, d })),
-    ...(sk ? [{ k: 'sketch', src: `img/${w.id}_s${n}.webp`, d: sk }] : []),
+    ...((w.alt && w.alt[n]) || []).map((d, j) => ({ k: 'alt', j: j + 1, src: `/img/${w.id}_a${n}_${j + 1}.webp`, d })),
+    ...(sk ? [{ k: 'sketch', src: `/img/${w.id}_s${n}.webp`, d: sk }] : []),
   ];
 }
 /* a piece's page: its pictures, each with its caption (written by workText) */
@@ -125,7 +125,7 @@ function workText(i, piece = -1) {
   $('#wk-date').textContent = tr(w.cat === 'original' ? 'wk.made' : 'wk.posted', { d: dot(w.d) });
   $('#wk-pages').textContent = one ? `No.${no2(piece + 1)} / ${no2(w.dims.length)}` : pagesText(w.dims.length);
   if (!one) {   // the names of the works before and after this one (a piece's page shows the pieces' numbers)
-    for (const k of ['prev', 'next']) $(`#wk-${k}-t`).textContent = L(WORKS[byId[$(`#wk-${k}`).getAttribute('href').slice(3)]].t);   // href: #w-<id>
+    for (const k of ['prev', 'next']) $(`#wk-${k}-t`).textContent = L(WORKS[byId[pageName($(`#wk-${k}`).getAttribute('href')).slice(2)]].t);   // href: #w-<id>
   }
   const box = $('#wk-imgs');
   if (one) {   // a piece's page: each picture's caption and description
@@ -144,7 +144,7 @@ function workText(i, piece = -1) {
     box.querySelectorAll('img').forEach((img, n) => { img.alt = w.dims.length > 1 ? tr('wk.imgAlt', { t, n: n + 1, m: w.dims.length }) : t; });
   }
   /* cross-link: the goods made from this piece */
-  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), '#g-' + g.slug]));
+  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
   const procs = $('#wk-proc-box').querySelectorAll('img');
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });

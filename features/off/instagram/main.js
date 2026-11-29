@@ -18,14 +18,14 @@
   updateText();
   document.addEventListener('portfolio-language', updateText);
 
-  fetch('ig-latest.json', { cache: 'no-cache' })
+  fetch('/ig-latest.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(({ posts }) => {
       igGrid.replaceChildren(...posts.map((p) => {
         const a = el('a', p.kind === 'image' ? 'ig-item' : `ig-item ig-${p.kind}`), im = el('img');
         a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
         a.dataset.d = p.d;
-        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = p.img;
+        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = fromRoot(p.img);
         a.append(im);
         return a;
       }));

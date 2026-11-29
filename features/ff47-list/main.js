@@ -77,7 +77,7 @@
   function product(row) { return products.find(g => g.slug === row.slug); }
   function thumbnail(row) {
     const n = artOrder[row.slug]?.[row.variant];
-    return n ? 'img/goods-' + row.slug + '-' + n + '.webp' : goodsImage(product(row))[0];
+    return n ? '/img/goods-' + row.slug + '-' + n + '.webp' : goodsImage(product(row))[0];
   }
   function title(row) {
     const g = product(row);
