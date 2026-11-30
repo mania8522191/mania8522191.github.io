@@ -163,6 +163,11 @@
 .steps-pics img.on{opacity:1}
 .steps-dots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,32px));justify-content:center;width:100%}
 .steps-dots > .dot-btn{width:auto}
+/* a long picture, scrolled through like the finished one (js/work.js): its dots stay at the foot of the screen,
+   on a dark pill over the picture (the page's own colour where they end up under it); a column, not a grid, so they
+   can rise out of their own row */
+.steps.tall{display:flex;flex-direction:column;align-items:center}
+.steps.tall .steps-dots{position:sticky;bottom:10px;z-index:1;width:fit-content;max-width:100%;padding:0 6px;border-radius:999px;background:rgba(11,11,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .tl-card{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;background:var(--bg-2)}
 .tl-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),opacity .4s}
 .tl-card:hover img{transform:scale(1.03);opacity:.85}

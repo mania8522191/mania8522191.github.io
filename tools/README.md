@@ -131,6 +131,8 @@
    `02.psd:1-12` 是名稱 1 到 12 的圖層，`11-2.psd:11` 是名稱 11 的那一層。
    例：`python tools/process_steps.py 147595537 202608/11/11.psd:1-10 202608/11/11-2.psd:11 202608/11/11-2.psd --save`
    （存進 `steps`：`{"n": 步數, "d": [頁面寬, 高, 原尺寸寬, 高]}`）
+   長圖（高超過寬的兩倍）加 `--width 900`，跟完稿一樣寬，在頁面上往下捲著看，圓點會一直留在畫面下方：
+   `python tools/process_steps.py 148923743 202608/07/07.psd:1-12 --width 900 --save`
    以前做的過程動畫（一個會動的 WebP，階段圖照順序；或一個 GIF）還是用：
    `python tools/process_anim.py <id> <階段圖1> <階段圖2> ... --save <id>`
    同一件作品第二頁的動畫，名稱用 `<id>_p1`。
@@ -536,7 +538,7 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 |---|---|
 | `work_images.py` | 作品圖：頁面用的（長邊 1200）和原尺寸 |
 | `process_anim.py` | 過程動畫：頁面用的（寬 1000）和原尺寸 |
-| `process_steps.py` | 製作過程的每一步：頁面用的（長邊 1200）和原尺寸，可以直接從 PSD 的圖層做 |
+| `process_steps.py` | 製作過程的每一步：頁面用的（長邊 1200，長圖寬 900）和原尺寸，可以直接從 PSD 的圖層做 |
 | `book_images.py` | 畫冊圖：跨頁（寬 1400）、3D 書封面（2560）、原尺寸、R18 模糊頁 |
 | `foil_mask.py` | 燙箔遮罩，從封面 PSD 的圖層做 |
 | `nsfw_preview.py` | NSFW 區的模糊預覽 |

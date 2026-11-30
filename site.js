@@ -14,8 +14,8 @@ const WORKS = [
   {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","proc":[["151727321.webp",1000,2000]],"cat":"fan"},
   {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","proc":[["151696428.webp",1000,1000],["151696428_p1.webp",1000,1000,2100,2100]],"cat":"fan"},
   {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","proc":[["151695370.webp",1000,1400,1500,2100]],"cat":"fan"},
-  {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
-  {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
+  {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
+  {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148313240","t":"チビキーホルダー","ym":"2026.08","d":"2026-08-12","lab":"hololive","tags":["バーチャルYouTuber","hololive","星街すいせい","ほしまちぎゃらりー","HololiveEN","一伊那尓栖"],"dims":[[1000,1001],[1000,1001],[1000,1001],[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148068024","t":"あのそよ「ブレンドの香る窓辺で」","ym":"2026.08","d":"2026-08-06","lab":"BanG Dream!","tags":["バンドリ","BanG_Dream!","千早愛音","長崎そよ","あのそよ"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"JLrV-DkgcAM","dur":"57:59","t":"あのそよ「ブレンドの香る窓辺で」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"147595537","t":"miComet「シュガーラッシュ」「Lollipop」","ym":"","d":"2026-07-25","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","miComet","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"5IpNSzgaoDE","dur":"25:03","t":"miComet「シュガーラッシュ」「Lollipop」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
@@ -3172,7 +3172,8 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over; like the home
-   carousel, there is a dot for each under them. A dot shows its stage, which then stays a while before the turns go
+   carousel, there is a dot for each under them (a long picture's stay at the foot of the screen while it is
+   scrolled through). A dot shows its stage, which then stays a while before the turns go
    on. They hold still while the visitor is on the dots, and turn only while the pictures are on screen in a visible
    tab, never for visitors who prefer less motion. A click on the picture opens the stage shown in a window, where
    zooming gets the full size (js/lightbox.js). ---------- */
@@ -3188,11 +3189,14 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   Object.assign(wkSteps, { pics: [], dots: [], at: 0, picked: false, hold: false, seen: !stepsIO });
   if (!w.steps) return [];
-  const { n, d: [W, H] } = w.steps, r = (W / H).toFixed(4);
-  const box = el('div', 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  const { n, d: [W, H] } = w.steps, r = W / H;
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
   pics.style.aspectRatio = `${W} / ${H}`;
-  pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r}))`;
-  pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r}))`;   // the whole of it on screen, the dots too
+  if (r < 0.5) pics.style.width = `min(100%, 760px, ${W}px)`;   // a long picture: as wide as the finished one, scrolled through
+  else {
+    pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r.toFixed(4)}))`;
+    pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the dots too
+  }
   dots.setAttribute('role', 'group');
   dots.style.setProperty('--n', n);
   for (let k = 0; k < n; k++) {

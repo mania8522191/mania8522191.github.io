@@ -2,7 +2,7 @@
 turns like a GIF and start over, and a dot under them picks any stage (js/work.js); a click opens the stage shown at
 full size.
 
-usage: python tools/process_steps.py <work id> <stage> [<stage> ...] [--save] [--out DIR]
+usage: python tools/process_steps.py <work id> <stage> [<stage> ...] [--width N] [--save] [--out DIR]
 
 A stage is
   a picture file (JPG, PNG, ...)                  e.g. 11/11-2.jpg
@@ -16,7 +16,9 @@ canvas is cut to it).
   img/steps/<id>_<k>.webp     on the work page: long side 1200 (k from 1)
   img/steps/z/<id>_<k>.webp   full size for the zoom view, never shrunk
 
-  --save       write the work's "steps" in js/data.js: {"n": how many, "d": [W, H, ZW, ZH]}
+  --width N    page copies N px wide instead: a long picture, scrolled through on its page like the finished one
+               (e.g. --width 900, the width tools/work_images.py gives the finished picture)
+  --save      write the work's "steps" in js/data.js: {"n": how many, "d": [W, H, ZW, ZH]}
                (no ZW, ZH when the full size is no bigger than the page one)
   --out DIR    write under DIR instead of the site, to try it out
 
@@ -80,9 +82,17 @@ def stages_of(args):
     return out
 
 
+def page_copy(im, width):
+    """The copy on the work page: long side 1200, or `width` px wide (never enlarged)."""
+    if width:
+        return C.fit_width(im, width) if im.width > width else im.copy()
+    return C.fit_long(im, C.PAGE_LONG)
+
+
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
+    width = int(C.option(argv, '--width', 0))
     if len(argv) < 2:
         C.usage(__doc__)
     wid, stages = argv[0], stages_of(argv[1:])
@@ -90,7 +100,7 @@ def main(argv):
         sys.exit(f'{wid} is not a work in js/data.js')
     W, H = stages[0][1].size
     for k, (name, im) in enumerate(stages, 1):
-        page = C.fit_long(im, C.PAGE_LONG)
+        page = page_copy(im, width)
         p = C.save_webp(page, os.path.join(out, 'img', 'steps', f'{wid}_{k}.webp'), C.PAGE_Q)
         msg = f'{k:>2} {name}: page {page.width}x{page.height} {p / 1e3:.0f} KB'
         if W > page.width:
@@ -104,7 +114,7 @@ def main(argv):
             if m and int(m.group(1)) > len(stages):
                 os.remove(os.path.join(d, f))
                 print('removed', os.path.join('img', 'steps', folder, f))
-    page = C.fit_long(stages[0][1], C.PAGE_LONG).size
+    page = page_copy(stages[0][1], width).size
     entry = {'n': len(stages), 'd': [*page, W, H] if W > page[0] else [*page]}
     print('"steps":', entry)
     if save:

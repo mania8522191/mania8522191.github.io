@@ -178,7 +178,8 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over; like the home
-   carousel, there is a dot for each under them. A dot shows its stage, which then stays a while before the turns go
+   carousel, there is a dot for each under them (a long picture's stay at the foot of the screen while it is
+   scrolled through). A dot shows its stage, which then stays a while before the turns go
    on. They hold still while the visitor is on the dots, and turn only while the pictures are on screen in a visible
    tab, never for visitors who prefer less motion. A click on the picture opens the stage shown in a window, where
    zooming gets the full size (js/lightbox.js). ---------- */
@@ -194,11 +195,14 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   Object.assign(wkSteps, { pics: [], dots: [], at: 0, picked: false, hold: false, seen: !stepsIO });
   if (!w.steps) return [];
-  const { n, d: [W, H] } = w.steps, r = (W / H).toFixed(4);
-  const box = el('div', 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  const { n, d: [W, H] } = w.steps, r = W / H;
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
   pics.style.aspectRatio = `${W} / ${H}`;
-  pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r}))`;
-  pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r}))`;   // the whole of it on screen, the dots too
+  if (r < 0.5) pics.style.width = `min(100%, 760px, ${W}px)`;   // a long picture: as wide as the finished one, scrolled through
+  else {
+    pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r.toFixed(4)}))`;
+    pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the dots too
+  }
   dots.setAttribute('role', 'group');
   dots.style.setProperty('--n', n);
   for (let k = 0; k < n; k++) {
