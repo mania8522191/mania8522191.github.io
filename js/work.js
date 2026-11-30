@@ -58,9 +58,9 @@ function renderWork(i, piece = -1) {
     $('#wk-tl-box').replaceChildren();
   }
 
-  /* process animations (stage-by-stage) the artist made for this piece */
-  $('#wk-proc').hidden = !w.proc;
-  $('#wk-proc-box').replaceChildren(...(w.proc || []).map(([f, W, H]) => {
+  /* the process: its stages one by one (steps), and the process animations the artist made for this piece */
+  $('#wk-proc').hidden = !w.proc && !w.steps;
+  $('#wk-proc-box').replaceChildren(...stepsMake(w), ...(w.proc || []).map(([f, W, H]) => {
     const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
     return im;
@@ -146,8 +146,9 @@ function workText(i, piece = -1) {
   /* cross-link: the goods made from this piece */
   linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
-  const procs = $('#wk-proc-box').querySelectorAll('img');
+  const procs = $('#wk-proc-box').querySelectorAll(':scope > img');   // the animations (the steps have their own words)
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });
+  stepsText(t);
   const card = $('#wk-tl-box .tl-card');
   if (card) card.setAttribute('aria-label', tr('tl.play', { t: w.yt.t }));
 }
@@ -173,4 +174,80 @@ function stopWorkVideo() {
   ytPlaying.forEach((card, f) => f.replaceWith(card));
   ytPlaying.clear();
   bgmSync();
+}
+
+/* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
+   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over; like the home
+   carousel, there is a dot for each under them. A dot shows its stage, which then stays a while before the turns go
+   on. They hold still while the visitor is on the dots, and turn only while the pictures are on screen in a visible
+   tab, never for visitors who prefer less motion. A click on the picture opens the stage shown in a window, where
+   zooming gets the full size (js/lightbox.js). ---------- */
+const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
+const STEP_STAY = 6500;   // a stage picked with a dot, before the turns go on (the home carousel's time for a work)
+const wkSteps = { pics: [], dots: [], at: 0, timer: 0, picked: false, hold: false, seen: false };
+const stepsIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver((es) => { wkSteps.seen = es[es.length - 1].isIntersecting; stepsPlay(); })
+  : null;
+/* the stages' pictures on top of each other, and the dots under them; nothing for a work without steps */
+function stepsMake(w) {
+  clearTimeout(wkSteps.timer);
+  if (stepsIO) stepsIO.disconnect();
+  Object.assign(wkSteps, { pics: [], dots: [], at: 0, picked: false, hold: false, seen: !stepsIO });
+  if (!w.steps) return [];
+  const { n, d: [W, H] } = w.steps, r = (W / H).toFixed(4);
+  const box = el('div', 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  pics.style.aspectRatio = `${W} / ${H}`;
+  pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r}))`;
+  pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r}))`;   // the whole of it on screen, the dots too
+  dots.setAttribute('role', 'group');
+  dots.style.setProperty('--n', n);
+  for (let k = 0; k < n; k++) {
+    const im = el('img'), dot = el('button', 'dot-btn');
+    im.src = `/img/steps/${w.id}_${k + 1}.webp`;
+    im.width = W; im.height = H;
+    im.loading = 'lazy'; im.decoding = 'async';
+    dot.type = 'button';
+    dot.append(el('i'));
+    dot.addEventListener('click', () => stepsShow(k, true));
+    wkSteps.pics.push(im);
+    wkSteps.dots.push(dot);
+  }
+  pics.append(...wkSteps.pics);
+  dots.append(...wkSteps.dots);
+  dots.addEventListener('pointerenter', () => { wkSteps.hold = true; stepsPlay(); });
+  dots.addEventListener('pointerleave', () => { wkSteps.hold = false; stepsPlay(); });
+  dots.addEventListener('focusin', (e) => { wkSteps.hold = e.target.matches(':focus-visible'); stepsPlay(); });
+  dots.addEventListener('focusout', () => { wkSteps.hold = false; stepsPlay(); });
+  box.append(pics, dots);
+  stepsShow(0, false);
+  if (stepsIO) stepsIO.observe(pics);
+  return [box];
+}
+/* show stage k (picked: chosen with its dot) */
+function stepsShow(k, picked) {
+  wkSteps.pics.forEach((im, j) => { im.classList.toggle('on', j === k); im.setAttribute('aria-hidden', String(j !== k)); });
+  wkSteps.dots.forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
+  wkSteps.at = k;
+  wkSteps.picked = picked;
+  stepsPlay();
+}
+/* the next turn, unless something holds it */
+function stepsPlay() {
+  clearTimeout(wkSteps.timer);
+  if (CALM || wkSteps.hold || !wkSteps.seen || document.hidden || view !== 'work' || wkSteps.pics.length < 2) return;
+  wkSteps.timer = setTimeout(stepsNext, wkSteps.picked ? STEP_STAY : STEP_MS);
+}
+/* the next stage, once its picture is here */
+function stepsNext() {
+  const k = (wkSteps.at + 1) % wkSteps.pics.length, im = wkSteps.pics[k];
+  if (im.complete) stepsShow(k, false);
+  else for (const t of ['load', 'error']) im.addEventListener(t, stepsPlay, { once: true });
+}
+document.addEventListener('visibilitychange', stepsPlay);
+/* the words: what each stage shows, and each dot's name; again after a language change */
+function stepsText(t) {
+  const m = wkSteps.pics.length;
+  wkSteps.pics.forEach((im, k) => { im.alt = tr('steps.alt', { t, n: k + 1, m }); });
+  wkSteps.dots.forEach((d, k) => d.setAttribute('aria-label', tr('steps.dot', { n: k + 1, m })));
+  if (m) wkSteps.dots[0].parentElement.setAttribute('aria-label', tr('steps.dots'));
 }

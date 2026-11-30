@@ -30,7 +30,7 @@ function heroMake(item, i) {
     s.box.classList.add('turned');
     s.box.append(t);
   } else s.box.append(picture);
-  s.dot = el('button', 'hero-dot');
+  s.dot = el('button', 'dot-btn');
   s.dot.type = 'button';
   s.dot.append(el('i'));
   s.dot.addEventListener('click', () => { heroShow(i); heroPlay(); });

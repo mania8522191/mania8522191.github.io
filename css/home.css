@@ -12,7 +12,8 @@
 .hero-turn{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(var(--turn))}
 .hero-txt{will-change:transform}   /* not opacity: that would cut the event pill's blur off from the pictures behind it */
 .hero-name .hl{display:inline-block}
-/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work */
+/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn: the
+   same dots pick a stage of a work's process, js/work.js) */
 /* the latest videos and X posts (js/home.js): a round button for each, with its logo, in the bottom right
    corner of the home page. A button's ring opens into its window: it stretches toward the top left from where the
    button is, keeping the ring's curve at all four corners, and the logo stays at the bottom right corner (pressing it
@@ -118,12 +119,12 @@
 .hero-cap:hover .hero-cap-ar{transform:translateX(5px)}
 .hero-cap:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .hero-dots{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,32px);display:flex;justify-content:center;gap:2px}
-.hero-dot{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
-.hero-dot i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(242,239,233,.75);transition:background-color .45s,border-color .45s,transform .45s var(--ease-out)}
-.hero-dot:hover i{border-color:var(--fg);transform:scale(1.25)}
-.hero-dot[aria-current="true"] i{background:var(--g-gold);border-color:var(--g-gold)}
-.hero-dot:focus-visible{outline:none}
-.hero-dot:focus-visible i{outline:1px solid var(--fg);outline-offset:4px}
+.dot-btn{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.dot-btn i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(242,239,233,.75);transition:background-color .45s,border-color .45s,transform .45s var(--ease-out)}
+.dot-btn:hover i{border-color:var(--fg);transform:scale(1.25)}
+.dot-btn[aria-current="true"] i{background:var(--g-gold);border-color:var(--g-gold)}
+.dot-btn:focus-visible{outline:none}
+.dot-btn:focus-visible i{outline:1px solid var(--fg);outline-offset:4px}
 .hero::after{content:"";position:absolute;inset:0;background:var(--veil);z-index:-1}
 .hero-txt{padding-left:var(--pad-l);padding-right:var(--pad-r)}
 .hero-by{margin:0 0 4px;font-size:var(--fs-lead);letter-spacing:.03em}

@@ -17,9 +17,9 @@ const WORKS = [
   {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148313240","t":"チビキーホルダー","ym":"2026.08","d":"2026-08-12","lab":"hololive","tags":["バーチャルYouTuber","hololive","星街すいせい","ほしまちぎゃらりー","HololiveEN","一伊那尓栖"],"dims":[[1000,1001],[1000,1001],[1000,1001],[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan"},
-  {"id":"148068024","t":"あのそよ「ブレンドの香る窓辺で」","ym":"2026.08","d":"2026-08-06","lab":"BanG Dream!","tags":["バンドリ","BanG_Dream!","千早愛音","長崎そよ","あのそよ"],"dims":[[1200,800,4500,3000],[1500,12000]],"pos":"50% 35%","yt":{"id":"JLrV-DkgcAM","dur":"57:59","t":"あのそよ「ブレンドの香る窓辺で」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
-  {"id":"147595537","t":"miComet「シュガーラッシュ」「Lollipop」","ym":"","d":"2026-07-25","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","miComet","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,800,4500,3000],[1500,12000]],"pos":"50% 35%","yt":{"id":"5IpNSzgaoDE","dur":"25:03","t":"miComet「シュガーラッシュ」「Lollipop」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
-  {"id":"146954644","t":"星街すいせい×宝鐘マリン「Chatter Chatter」","ym":"","d":"2026-07-08","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー","宝鐘マリン","マリンのお宝"],"dims":[[1200,675,4800,2700],[1200,8100]],"pos":"50% 35%","yt":{"id":"3D9UhNnYtnw","dur":"49:12","t":"星街すいせい×宝鐘マリン「Chatter Chatter」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
+  {"id":"148068024","t":"あのそよ「ブレンドの香る窓辺で」","ym":"2026.08","d":"2026-08-06","lab":"BanG Dream!","tags":["バンドリ","BanG_Dream!","千早愛音","長崎そよ","あのそよ"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"JLrV-DkgcAM","dur":"57:59","t":"あのそよ「ブレンドの香る窓辺で」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
+  {"id":"147595537","t":"miComet「シュガーラッシュ」「Lollipop」","ym":"","d":"2026-07-25","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","miComet","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"5IpNSzgaoDE","dur":"25:03","t":"miComet「シュガーラッシュ」「Lollipop」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
+  {"id":"146954644","t":"星街すいせい×宝鐘マリン「Chatter Chatter」","ym":"","d":"2026-07-08","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー","宝鐘マリン","マリンのお宝"],"dims":[[1200,675,4800,2700]],"steps":{"n":12,"d":[1200,675,5334,3000]},"pos":"50% 35%","yt":{"id":"3D9UhNnYtnw","dur":"49:12","t":"星街すいせい×宝鐘マリン「Chatter Chatter」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"f-202408-01","t":"星街すいせい「SheenderellaDay」- 202408","ym":"2024.08","d":"2026-06-28","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー","アイドルマスターシンデレラガールズ","高垣楓"],"dims":[[1200,608,5870,2976]],"pos":"50% 35%","cat":"fan","proc":[["f-202408-01.webp",1500,760]]},
   {"id":"146544263","t":"星街すいせい「SheenderellaDay」","ym":"2024.08","d":"2026-06-28","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー","アイドルマスターシンデレラガールズ","高垣楓"],"dims":[[1200,608,1500,760]],"pos":"50% 35%","cat":"fan","proc":[["146544263.webp",1500,760]]},
   {"id":"146544204","t":"星街すいせい「SheenderellaDay」","ym":"2024.08","d":"2026-06-28","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,608,1500,760]],"pos":"50% 35%","cat":"fan","proc":[["146544204.webp",1500,760]]},
@@ -410,6 +410,9 @@ const I18N = {
     "zv.workAlt": "{t}（第 {n} 張）",
     "proc.h": "製作過程",
     "proc.alt": "{t} 的製作過程",
+    "steps.alt": "{t} 的製作過程：第 {n} 步，共 {m} 步",
+    "steps.dot": "第 {n} 步",
+    "steps.dots": "選擇步驟",
     "cards.h": "卡牌一覽",
     "cards.sub": "左右滑動看更多卡牌，點卡牌可以放大。",
     "cards.prev": "上一組卡牌",
@@ -697,6 +700,9 @@ const I18N = {
     "zv.workAlt": "{t} (image {n})",
     "proc.h": "Process",
     "proc.alt": "{t}: work in progress",
+    "steps.alt": "{t}: work in progress, step {n} of {m}",
+    "steps.dot": "Step {n}",
+    "steps.dots": "Choose a step",
     "cards.h": "Cards",
     "cards.sub": "Swipe sideways to see more cards; click a card to enlarge it.",
     "cards.prev": "Previous cards",
@@ -984,6 +990,9 @@ const I18N = {
     "zv.workAlt": "{t}（{n}枚目）",
     "proc.h": "制作過程",
     "proc.alt": "{t} の制作過程",
+    "steps.alt": "{t} の制作過程：ステップ {n}／{m}",
+    "steps.dot": "ステップ {n}",
+    "steps.dots": "ステップを選ぶ",
     "cards.h": "カード一覧",
     "cards.sub": "左右にスワイプしてカードを見られます。カードをクリックすると拡大します。",
     "cards.prev": "前のカード",
@@ -1347,6 +1356,15 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
       w: W, h: H, zw: ZW || W,
       no: `${n + 1} / ${list.length}`, cap: `${L(w.t)} · ${tr('proc.h')}`,
       alt: tr('proc.alt', { t: L(w.t) }),
+    }));
+  },
+  steps: (id) => {   // a work's process, stage by stage (js/work.js); the full size of each on zoom
+    const w = WORKS[byId[id]], { n, d: [W, H, ZW] } = w.steps, t = L(w.t);
+    return Array.from({ length: n }, (_, k) => ({
+      src: `/img/steps/${id}_${k + 1}.webp`, zsrc: ZW ? `/img/steps/z/${id}_${k + 1}.webp` : null, eager: true,
+      w: W, h: H, zw: ZW || W,
+      no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
+      alt: tr('steps.alt', { t, n: k + 1, m: n }),
     }));
   },
   catalog: (ev) => { const c = catalogByEvent.get(ev); return galleryPages(c, catalogName(c)); },
@@ -1863,7 +1881,7 @@ function zvMake(kind, key, set, from) {
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
 function zvOpen(kind, i, from) {
-  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
+  const key = kind === 'work' || kind === 'proc' || kind === 'steps' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; same.at0 = at; zvBack(same); return; }
@@ -1888,8 +1906,9 @@ $('#wk-imgs').addEventListener('click', (e) => {
   zvOpen(lastPiece >= 0 ? 'piece' : 'work', [...$('#wk-imgs').querySelectorAll('img')].indexOf(im), im);
 });
 $('#wk-proc-box').addEventListener('click', (e) => {
+  if (e.target.closest('.steps-pics')) return zvOpen('steps', wkSteps.at, wkSteps.pics[wkSteps.at]);   // the stage shown
   const im = e.target.closest('img');
-  if (im) zvOpen('proc', [...$('#wk-proc-box').querySelectorAll('img')].indexOf(im), im);
+  if (im) zvOpen('proc', [...$('#wk-proc-box').querySelectorAll(':scope > img')].indexOf(im), im);
 });
 
 /* ==================== js/menu.js ==================== */
@@ -3033,9 +3052,9 @@ function renderWork(i, piece = -1) {
     $('#wk-tl-box').replaceChildren();
   }
 
-  /* process animations (stage-by-stage) the artist made for this piece */
-  $('#wk-proc').hidden = !w.proc;
-  $('#wk-proc-box').replaceChildren(...(w.proc || []).map(([f, W, H]) => {
+  /* the process: its stages one by one (steps), and the process animations the artist made for this piece */
+  $('#wk-proc').hidden = !w.proc && !w.steps;
+  $('#wk-proc-box').replaceChildren(...stepsMake(w), ...(w.proc || []).map(([f, W, H]) => {
     const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
     return im;
@@ -3121,8 +3140,9 @@ function workText(i, piece = -1) {
   /* cross-link: the goods made from this piece */
   linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
-  const procs = $('#wk-proc-box').querySelectorAll('img');
+  const procs = $('#wk-proc-box').querySelectorAll(':scope > img');   // the animations (the steps have their own words)
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });
+  stepsText(t);
   const card = $('#wk-tl-box .tl-card');
   if (card) card.setAttribute('aria-label', tr('tl.play', { t: w.yt.t }));
 }
@@ -3148,6 +3168,82 @@ function stopWorkVideo() {
   ytPlaying.forEach((card, f) => f.replaceWith(card));
   ytPlaying.clear();
   bgmSync();
+}
+
+/* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
+   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over; like the home
+   carousel, there is a dot for each under them. A dot shows its stage, which then stays a while before the turns go
+   on. They hold still while the visitor is on the dots, and turn only while the pictures are on screen in a visible
+   tab, never for visitors who prefer less motion. A click on the picture opens the stage shown in a window, where
+   zooming gets the full size (js/lightbox.js). ---------- */
+const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
+const STEP_STAY = 6500;   // a stage picked with a dot, before the turns go on (the home carousel's time for a work)
+const wkSteps = { pics: [], dots: [], at: 0, timer: 0, picked: false, hold: false, seen: false };
+const stepsIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver((es) => { wkSteps.seen = es[es.length - 1].isIntersecting; stepsPlay(); })
+  : null;
+/* the stages' pictures on top of each other, and the dots under them; nothing for a work without steps */
+function stepsMake(w) {
+  clearTimeout(wkSteps.timer);
+  if (stepsIO) stepsIO.disconnect();
+  Object.assign(wkSteps, { pics: [], dots: [], at: 0, picked: false, hold: false, seen: !stepsIO });
+  if (!w.steps) return [];
+  const { n, d: [W, H] } = w.steps, r = (W / H).toFixed(4);
+  const box = el('div', 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  pics.style.aspectRatio = `${W} / ${H}`;
+  pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r}))`;
+  pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r}))`;   // the whole of it on screen, the dots too
+  dots.setAttribute('role', 'group');
+  dots.style.setProperty('--n', n);
+  for (let k = 0; k < n; k++) {
+    const im = el('img'), dot = el('button', 'dot-btn');
+    im.src = `/img/steps/${w.id}_${k + 1}.webp`;
+    im.width = W; im.height = H;
+    im.loading = 'lazy'; im.decoding = 'async';
+    dot.type = 'button';
+    dot.append(el('i'));
+    dot.addEventListener('click', () => stepsShow(k, true));
+    wkSteps.pics.push(im);
+    wkSteps.dots.push(dot);
+  }
+  pics.append(...wkSteps.pics);
+  dots.append(...wkSteps.dots);
+  dots.addEventListener('pointerenter', () => { wkSteps.hold = true; stepsPlay(); });
+  dots.addEventListener('pointerleave', () => { wkSteps.hold = false; stepsPlay(); });
+  dots.addEventListener('focusin', (e) => { wkSteps.hold = e.target.matches(':focus-visible'); stepsPlay(); });
+  dots.addEventListener('focusout', () => { wkSteps.hold = false; stepsPlay(); });
+  box.append(pics, dots);
+  stepsShow(0, false);
+  if (stepsIO) stepsIO.observe(pics);
+  return [box];
+}
+/* show stage k (picked: chosen with its dot) */
+function stepsShow(k, picked) {
+  wkSteps.pics.forEach((im, j) => { im.classList.toggle('on', j === k); im.setAttribute('aria-hidden', String(j !== k)); });
+  wkSteps.dots.forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
+  wkSteps.at = k;
+  wkSteps.picked = picked;
+  stepsPlay();
+}
+/* the next turn, unless something holds it */
+function stepsPlay() {
+  clearTimeout(wkSteps.timer);
+  if (CALM || wkSteps.hold || !wkSteps.seen || document.hidden || view !== 'work' || wkSteps.pics.length < 2) return;
+  wkSteps.timer = setTimeout(stepsNext, wkSteps.picked ? STEP_STAY : STEP_MS);
+}
+/* the next stage, once its picture is here */
+function stepsNext() {
+  const k = (wkSteps.at + 1) % wkSteps.pics.length, im = wkSteps.pics[k];
+  if (im.complete) stepsShow(k, false);
+  else for (const t of ['load', 'error']) im.addEventListener(t, stepsPlay, { once: true });
+}
+document.addEventListener('visibilitychange', stepsPlay);
+/* the words: what each stage shows, and each dot's name; again after a language change */
+function stepsText(t) {
+  const m = wkSteps.pics.length;
+  wkSteps.pics.forEach((im, k) => { im.alt = tr('steps.alt', { t, n: k + 1, m }); });
+  wkSteps.dots.forEach((d, k) => d.setAttribute('aria-label', tr('steps.dot', { n: k + 1, m })));
+  if (m) wkSteps.dots[0].parentElement.setAttribute('aria-label', tr('steps.dots'));
 }
 
 /* ==================== js/tag.js ==================== */
@@ -3879,7 +3975,7 @@ function heroMake(item, i) {
     s.box.classList.add('turned');
     s.box.append(t);
   } else s.box.append(picture);
-  s.dot = el('button', 'hero-dot');
+  s.dot = el('button', 'dot-btn');
   s.dot.type = 'button';
   s.dot.append(el('i'));
   s.dot.addEventListener('click', () => { heroShow(i); heroPlay(); });

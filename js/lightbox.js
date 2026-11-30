@@ -28,6 +28,15 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
       alt: tr('proc.alt', { t: L(w.t) }),
     }));
   },
+  steps: (id) => {   // a work's process, stage by stage (js/work.js); the full size of each on zoom
+    const w = WORKS[byId[id]], { n, d: [W, H, ZW] } = w.steps, t = L(w.t);
+    return Array.from({ length: n }, (_, k) => ({
+      src: `/img/steps/${id}_${k + 1}.webp`, zsrc: ZW ? `/img/steps/z/${id}_${k + 1}.webp` : null, eager: true,
+      w: W, h: H, zw: ZW || W,
+      no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
+      alt: tr('steps.alt', { t, n: k + 1, m: n }),
+    }));
+  },
   catalog: (ev) => { const c = catalogByEvent.get(ev); return galleryPages(c, catalogName(c)); },
   work: (id) => {
     const w = WORKS[byId[id]];
@@ -542,7 +551,7 @@ function zvMake(kind, key, set, from) {
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
 function zvOpen(kind, i, from) {
-  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
+  const key = kind === 'work' || kind === 'proc' || kind === 'steps' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; same.at0 = at; zvBack(same); return; }
@@ -567,6 +576,7 @@ $('#wk-imgs').addEventListener('click', (e) => {
   zvOpen(lastPiece >= 0 ? 'piece' : 'work', [...$('#wk-imgs').querySelectorAll('img')].indexOf(im), im);
 });
 $('#wk-proc-box').addEventListener('click', (e) => {
+  if (e.target.closest('.steps-pics')) return zvOpen('steps', wkSteps.at, wkSteps.pics[wkSteps.at]);   // the stage shown
   const im = e.target.closest('img');
-  if (im) zvOpen('proc', [...$('#wk-proc-box').querySelectorAll('img')].indexOf(im), im);
+  if (im) zvOpen('proc', [...$('#wk-proc-box').querySelectorAll(':scope > img')].indexOf(im), im);
 });
