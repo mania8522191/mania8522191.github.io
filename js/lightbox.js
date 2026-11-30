@@ -10,6 +10,7 @@ const zwLayer = $('#zw-layer'), zvDock = $('#zv-dock');
 const ZV_MIN_W = 240, ZV_MIN_H = 180;   // the smallest a window can be made
 const ZV_TOP = 3;   // the wheel zooms up to this many times a picture's actual size
 const ZV_POP = new Set(['shots', 'chars', 'cards']);   // the game page's pictures: the pop-up
+const ZV_KEEP = new Set(['steps']);   // the stages of one picture, all one size: the next keeps the zoom and the place shown (zvSwap)
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
     src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
@@ -174,6 +175,7 @@ function zvShow(w, i, opening) {
   const it = w.set[w.at];
   ++w.token;
   w.load.hidden = true;
+  if (!opening && ZV_KEEP.has(w.kind)) { zvText(w); zvSize(w); zvSwap(w); return; }
   w.zoomed = false;
   w.el.classList.remove('zoomed');
   w.zoomBtn.setAttribute('aria-pressed', 'false');
@@ -188,6 +190,34 @@ function zvShow(w, i, opening) {
   w.img.classList.remove('swap');
   if (!opening) { void w.img.offsetWidth; w.img.classList.add('swap'); }   // the next one swaps in; the first one flies in (zvFly)
   if (w.kind === 'shots' && w.at !== shotAt) showShot(w.at, false);
+}
+/* the next stage of a process (ZV_KEEP), at the size and in the place the last one was shown, zoomed in or out: once
+   it is here, it fades in over that one (in its full size when shown bigger than the page copy, as zooming gets it).
+   The stages either side of it come ahead in their full size then, for the next press */
+function zvSwap(w) {
+  const it = w.set[w.at], t = w.token, img = w.img;
+  const want = it.zsrc && img.offsetWidth * (devicePixelRatio || 1) > it.w ? it.zsrc : it.src, pre = new Image();
+  pre.src = want;
+  const slow = setTimeout(() => { if (t === w.token) w.load.hidden = false; }, 250);   // the note only when it takes a while
+  pre.decode().catch(() => {}).then(() => {
+    clearTimeout(slow);
+    if (t !== w.token) return;
+    w.load.hidden = true;
+    w.stage.querySelectorAll('.zv-was').forEach((o) => o.remove());
+    if (!CALM && img.getAttribute('src')) {   // the one shown till now, on top, fading out
+      const was = img.cloneNode();
+      was.className = 'zv-img zv-was';
+      was.style.cssText = `left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px`;
+      w.stage.append(was);
+      const gone = () => was.remove();
+      was.animate({ opacity: [1, 0] }, { duration: 450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(gone, gone);
+    }
+    img.style.transition = 'none';
+    img.style.transform = '';
+    img.classList.remove('swap');
+    img.src = want;
+  });
+  if (want === it.zsrc) w.near = [-1, 1].map((d) => { const o = new Image(); o.src = w.set[(w.at + d + w.set.length) % w.set.length].zsrc; return o; });
 }
 /* the picture that was clicked, where it is on the screen (null if it is not showing) */
 function zvRectOf(e) {
@@ -497,7 +527,7 @@ function zvMake(kind, key, set, from) {
   q('.zv-prev').hidden = q('.zv-next').hidden = set.length < 2;
   Object.assign(w, {
     stage: q('.zv-stage'), img: q('.zv-img'), tags: q('.zv-tags'), zoomBtn: q('.zv-zoom'), zoomT: q('.zv-zoom .zv-t'), load: q('.zv-load'),
-    key, set, at: 0, at0: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null,
+    key, set, at: 0, at0: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null, near: [],
     fit: (live) => { if (w.img.getAttribute('src')) zvSize(w, live); },
     want: (maxW, maxH, side) => {
       const it = w.set[w.at], r = it.h / it.w;

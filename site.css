@@ -120,8 +120,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-turn{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(var(--turn))}
 .hero-txt{will-change:transform}   /* not opacity: that would cut the event pill's blur off from the pictures behind it */
 .hero-name .hl{display:inline-block}
-/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn: the
-   same dots pick a stage of a work's process, js/work.js) */
+/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn) */
 /* the latest videos and X posts (js/home.js): a round button for each, with its logo, in the bottom right
    corner of the home page. A button's ring opens into its window: it stretches toward the top left from where the
    button is, keeping the ring's curve at all four corners, and the logo stays at the bottom right corner (pressing it
@@ -528,19 +527,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proc-box{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(16px,2vw,28px);width:100%}
 .proc-box > img{display:block;width:min(100%,560px);height:auto;background:var(--bg-2);cursor:zoom-in}
 .proc-box > img.wide{width:min(100%,1000px)}   /* landscape pieces get room to read */
-/* a work's process, step by step (js/work.js): the stages on top of each other, one fading into the next, and under
-   them a dot for each, the home carousel's (.dot-btn); on a narrow screen the dots share the width */
-.steps{display:grid;justify-items:center;gap:8px;width:100%}
+/* a work's process, step by step (js/work.js): the stages on top of each other, one fading into the next; under them
+   the stages' numbers in a row (sharing its width) over a fine line. The gold runs along the line, a spark at its head
+   while the turns go on; the numbers it has passed are lighter, the stage shown's is gold */
+.steps{display:grid;justify-items:center;gap:14px;width:100%}
 .steps-pics{position:relative;max-width:100%;background:var(--bg-2);cursor:zoom-in}
 .steps-pics img{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s var(--ease-io)}
 .steps-pics img.on{opacity:1}
-.steps-dots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,32px));justify-content:center;width:100%}
-.steps-dots > .dot-btn{width:auto}
-/* a long picture, scrolled through like the finished one (js/work.js): its dots stay at the foot of the screen,
-   on a dark pill over the picture (the page's own colour where they end up under it); a column, not a grid, so they
-   can rise out of their own row */
+.steps-nav{width:min(100%,600px);font-family:var(--f-display);font-size:var(--fs-label);line-height:1;letter-spacing:.06em}
+.steps-dots{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.steps-line{position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));bottom:6px;height:1px;background:rgba(242,239,233,.16);pointer-events:none}
+.steps-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(208,166,90,.3),var(--g-gold))}
+.steps-fill::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#f6e2b4;box-shadow:0 0 6px 1px rgba(208,166,90,.85);opacity:0;transition:opacity .4s}
+.steps-nav.run .steps-fill::after{opacity:1}
+.step-btn{display:grid;justify-items:center;align-content:start;height:38px;padding:7px 0 0;border:0;background:none;font:inherit;color:var(--mute);cursor:pointer;transition:color .45s}
+.step-btn b{font-weight:400}
+.step-btn:has(~ [aria-current="true"]){color:var(--fg-2)}
+.step-btn[aria-current="true"]{color:var(--g-gold)}
+.step-btn:hover:not([aria-current="true"]){color:var(--fg)}
+.step-btn:focus-visible{outline:none}
+.step-btn:focus-visible b{outline:1px solid var(--fg);outline-offset:4px}
+/* a long picture, scrolled through like the finished one (js/work.js): its numbers stay at the foot of the screen, on
+   a dark pill over the picture with the corner buttons' gold ring (where they end up under the picture, on the page's
+   own colour); a column, not a grid, so they can rise out of their own row */
 .steps.tall{display:flex;flex-direction:column;align-items:center}
-.steps.tall .steps-dots{position:sticky;bottom:10px;z-index:1;width:fit-content;max-width:100%;padding:0 6px;border-radius:999px;background:rgba(11,11,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.steps.tall .steps-nav{position:sticky;bottom:10px;z-index:1;padding:0 18px;border:1px solid var(--ring-line);border-radius:999px;background:rgba(11,11,11,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:var(--ring-shadow)}
+@media (max-width:560px){.steps.tall .steps-nav{padding:0 10px}}
 .tl-card{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;background:var(--bg-2)}
 .tl-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),opacity .4s}
 .tl-card:hover img{transform:scale(1.03);opacity:.85}
@@ -967,6 +979,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zv-img{display:block;max-width:none;background:var(--bg-2);-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .zv-img.swap{animation:lb-swap .5s var(--ease-out)}
 @keyframes lb-swap{from{opacity:0;transform:scale(.97)}}
+.zv-img.zv-was{position:absolute;pointer-events:none}   /* a process's last stage, fading out over the next (js/lightbox.js: zvSwap) */
 .zv-ghost{position:fixed;z-index:40;margin:0;max-width:none;transform-origin:0 0;pointer-events:none;background:var(--bg-2)}   /* the copy that flies (js/lightbox.js) */
 .zv-hint,.zv-load{position:absolute;left:50%;bottom:14px;z-index:1;width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);margin:0;padding:8px 14px;border:1px solid var(--line);background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.08em;color:var(--fg-2);text-align:center;pointer-events:none}
 .zv-hint{animation:hint 3.4s var(--ease-out) both}

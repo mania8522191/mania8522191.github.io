@@ -177,69 +177,97 @@ function stopWorkVideo() {
 }
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
-   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over; like the home
-   carousel, there is a dot for each under them (a long picture's stay at the foot of the screen while it is
-   scrolled through). A dot shows its stage, which then stays a while before the turns go
-   on. They hold still while the visitor is on the dots, and turn only while the pictures are on screen in a visible
-   tab, never for visitors who prefer less motion. A click on the picture opens the stage shown in a window, where
-   zooming gets the full size (js/lightbox.js). ---------- */
+   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over. Under them, the
+   stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while it
+   is scrolled through). Gold runs along the line: it comes under a stage's number as the stage is shown, then goes on
+   toward the next one, and the turn comes when it gets there. A number shows its stage, which then stays a while
+   before the turns go on. They hold still while the visitor is on the numbers, and turn only while the pictures are
+   on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens the stage shown
+   in a window, where zooming gets the full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
-const STEP_STAY = 6500;   // a stage picked with a dot, before the turns go on (the home carousel's time for a work)
-const wkSteps = { pics: [], dots: [], at: 0, timer: 0, picked: false, hold: false, seen: false };
+const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
+const STEP_IN = 500;      // the gold coming under a stage's number, while the stage fades in
+const wkSteps = { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: false, nav: null, fill: null };
 const stepsIO = 'IntersectionObserver' in window
   ? new IntersectionObserver((es) => { wkSteps.seen = es[es.length - 1].isIntersecting; stepsPlay(); })
   : null;
-/* the stages' pictures on top of each other, and the dots under them; nothing for a work without steps */
+/* the stages' pictures on top of each other, and the line under them; nothing for a work without steps */
 function stepsMake(w) {
-  clearTimeout(wkSteps.timer);
+  if (wkSteps.run) wkSteps.run.cancel();
   if (stepsIO) stepsIO.disconnect();
-  Object.assign(wkSteps, { pics: [], dots: [], at: 0, picked: false, hold: false, seen: !stepsIO });
+  Object.assign(wkSteps, { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO });
   if (!w.steps) return [];
   const { n, d: [W, H] } = w.steps, r = W / H;
   const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
   pics.style.aspectRatio = `${W} / ${H}`;
   if (r < 0.5) pics.style.width = `min(100%, 760px, ${W}px)`;   // a long picture: as wide as the finished one, scrolled through
   else {
     pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r.toFixed(4)}))`;
-    pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the dots too
+    pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the numbers too
   }
   dots.setAttribute('role', 'group');
   dots.style.setProperty('--n', n);
   for (let k = 0; k < n; k++) {
-    const im = el('img'), dot = el('button', 'dot-btn');
+    const im = el('img'), dot = el('button', 'step-btn');
     im.src = `/img/steps/${w.id}_${k + 1}.webp`;
     im.width = W; im.height = H;
     im.loading = 'lazy'; im.decoding = 'async';
     dot.type = 'button';
-    dot.append(el('i'));
+    dot.append(el('b', '', no2(k + 1)));
     dot.addEventListener('click', () => stepsShow(k, true));
     wkSteps.pics.push(im);
     wkSteps.dots.push(dot);
   }
   pics.append(...wkSteps.pics);
-  dots.append(...wkSteps.dots);
-  dots.addEventListener('pointerenter', () => { wkSteps.hold = true; stepsPlay(); });
-  dots.addEventListener('pointerleave', () => { wkSteps.hold = false; stepsPlay(); });
-  dots.addEventListener('focusin', (e) => { wkSteps.hold = e.target.matches(':focus-visible'); stepsPlay(); });
-  dots.addEventListener('focusout', () => { wkSteps.hold = false; stepsPlay(); });
-  box.append(pics, dots);
+  line.append(fill);
+  dots.append(line, ...wkSteps.dots);
+  nav.append(dots);
+  nav.addEventListener('pointerenter', () => { wkSteps.hold = true; stepsPlay(); });
+  nav.addEventListener('pointerleave', () => { wkSteps.hold = false; stepsPlay(); });
+  nav.addEventListener('focusin', (e) => { wkSteps.hold = e.target.matches(':focus-visible'); stepsPlay(); });
+  nav.addEventListener('focusout', () => { wkSteps.hold = false; stepsPlay(); });
+  Object.assign(wkSteps, { nav, fill });
+  box.append(pics, nav);
   stepsShow(0, false);
   if (stepsIO) stepsIO.observe(pics);
   return [box];
 }
-/* show stage k (picked: chosen with its dot) */
+/* show stage k (picked: chosen with its number) */
 function stepsShow(k, picked) {
   wkSteps.pics.forEach((im, j) => { im.classList.toggle('on', j === k); im.setAttribute('aria-hidden', String(j !== k)); });
   wkSteps.dots.forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
   wkSteps.at = k;
   wkSteps.picked = picked;
+  stepsRun();
   stepsPlay();
 }
-/* the next turn, unless something holds it */
+/* the gold on the line: from where it is to under the number of the stage shown, then on toward the next number for
+   as long as the stage stays; the next turn comes when it gets there */
+function stepsRun() {
+  const { fill, at: k, picked } = wkSteps, n = wkSteps.pics.length, to = (j) => `${(j / Math.max(1, n - 1)) * 100}%`;
+  const from = fill.offsetParent ? `${fill.offsetWidth}px` : to(k);   // (not on screen yet: from there)
+  if (wkSteps.run) wkSteps.run.cancel();
+  wkSteps.run = null;
+  fill.style.width = to(k);
+  if (CALM || n < 2) return;
+  const ms = picked ? STEP_STAY : STEP_MS;
+  wkSteps.run = fill.animate([
+    { width: from, easing: 'cubic-bezier(.16,1,.3,1)' },
+    { width: to(k), offset: STEP_IN / ms, easing: 'linear' },
+    { width: to(Math.min(k + 1, n - 1)) },
+  ], { duration: ms, fill: 'forwards' });
+  wkSteps.run.onfinish = stepsNext;
+}
+/* the gold goes on, unless something holds it: then it waits where it is (and its spark goes out) */
 function stepsPlay() {
-  clearTimeout(wkSteps.timer);
-  if (CALM || wkSteps.hold || !wkSteps.seen || document.hidden || view !== 'work' || wkSteps.pics.length < 2) return;
-  wkSteps.timer = setTimeout(stepsNext, wkSteps.picked ? STEP_STAY : STEP_MS);
+  const run = wkSteps.run;
+  if (!run) return;
+  const go = !wkSteps.hold && wkSteps.seen && !document.hidden && view === 'work';
+  wkSteps.nav.classList.toggle('run', go);
+  if (!go) { if (run.playState === 'running') run.pause(); }
+  else if (run.playState === 'paused') run.play();
+  else if (run.playState === 'finished') stepsNext();   // it got there while the next picture was on its way
 }
 /* the next stage, once its picture is here */
 function stepsNext() {

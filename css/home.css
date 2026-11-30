@@ -12,8 +12,7 @@
 .hero-turn{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(var(--turn))}
 .hero-txt{will-change:transform}   /* not opacity: that would cut the event pill's blur off from the pictures behind it */
 .hero-name .hl{display:inline-block}
-/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn: the
-   same dots pick a stage of a work's process, js/work.js) */
+/* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn) */
 /* the latest videos and X posts (js/home.js): a round button for each, with its logo, in the bottom right
    corner of the home page. A button's ring opens into its window: it stretches toward the top left from where the
    button is, keeping the ring's curve at all four corners, and the logo stays at the bottom right corner (pressing it
