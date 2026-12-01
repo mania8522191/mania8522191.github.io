@@ -19,11 +19,12 @@ function renderWork(i, piece = -1) {
   box.removeAttribute('style');   // a collage's height, a piece page's columns
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
+  box.classList.toggle('lit', !!w.cut);   // a cut-out work's: each on a round light (pageLight)
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
   } else if (w.pieces) box.replaceChildren(...w.dims.map(([W, H], n) => pieceCover(w, n, W, H)));
-  else box.replaceChildren(...w.dims.map(([W, H], n) => {
+  else box.replaceChildren(...w.dims.flatMap(([W, H], n) => {
     const img = document.createElement('img');
     const r = W / H;
     img.src = src(w.id, n);
@@ -38,7 +39,7 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100vh - 150px) * ${r.toFixed(4)}))`;
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
-    return img;
+    return w.cut ? [img, pageLight(img, n)] : img;
   }));
 
   /* process timelapse: a thumbnail card that opens YouTube (artifact pages cannot embed players);
@@ -81,6 +82,24 @@ function renderWork(i, piece = -1) {
     $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }
   workText(i, piece);
+}
+/* a cut-out work's picture: a round light behind its character, as on its cover (css/works.css .wk-lit). It sits in
+   the picture's own row of the grid, round the middle of the art, 1.2 times as wide as the art is tall, and shows
+   once the picture has come (and with it, when it comes into view) */
+function pageLight(img, n) {
+  const l = el('span', 'wk-lit');
+  l.style.gridRow = `${n + 1} / span 1`;
+  const put = () => {
+    const b = artOf(img);
+    if (!b) return;
+    const d = 1.2 * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.width / img.height)) / d;   // the art off the middle, in the light's widths
+    l.style.top = `${((b.y + b.h / 2) * 100).toFixed(2)}%`;
+    l.style.height = `${(d * 100).toFixed(2)}%`;
+    l.style.translate = `calc(-50% + ${(dx * 100).toFixed(2)}%) -50%`;
+    l.classList.add('on');
+  };
+  if (img.complete && img.naturalWidth) put(); else img.addEventListener('load', put, { once: true });
+  return l;
 }
 /* a collection's piece on its collage: a cover like the wall's, linking to the piece's page */
 function pieceCover(w, n, W, H) {

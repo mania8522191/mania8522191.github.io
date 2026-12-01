@@ -1373,7 +1373,7 @@ const ZV_KEEP = new Set(['steps']);   // the stages of one picture, all one size
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
     src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
-    w: W, h: H, zw: ZW || W, clear: !!w.clear,   // see-through round the art: no box behind it
+    w: W, h: H, zw: ZW || W, clear: !!w.clear, lit: !!w.cut,   // see-through round the art: no box behind it; a cut-out character: a round light
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
   }));
@@ -1542,6 +1542,7 @@ function zvShow(w, i, opening) {
   w.img.style.transform = '';
   w.img.src = it.src;
   w.img.classList.toggle('clear', !!it.clear);
+  w.img.classList.toggle('lit', !!it.lit);
   zvText(w);
   if (it.tags) { w.tags.classList.remove('swap'); void w.tags.offsetWidth; w.tags.classList.add('swap'); }
   zvSize(w);
@@ -1599,7 +1600,7 @@ function zvFly(w) {
   const c = w.img.getBoundingClientRect(), s = w.stage.getBoundingClientRect(), a = zvRectOf(w.from);
   if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return;
   const ghost = w.img.cloneNode(false);
-  ghost.className = w.img.classList.contains('clear') ? 'zv-ghost clear' : 'zv-ghost';
+  ghost.className = ['zv-ghost', ...['clear', 'lit'].filter((c) => w.img.classList.contains(c))].join(' ');
   ghost.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
   document.body.append(ghost);
   w.ghost = ghost;
@@ -2634,14 +2635,19 @@ function picTag([s, W, H], eager) {
 /* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (for a .frame.fan whose
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
-   characters cut out (cut, dealFigures: each its own width, an even share of it as cw) */
+   characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
+   lights under them all, 1.2 times as wide as the character is tall) */
 function handOf(pics, eager, cut) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H])) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const cards = pics.map((p, k) => {
     const c = fan.cards[k];
     return `<span class="fan-c" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
-  return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards };
+  const lights = cut ? fan.cards.map((c) => {
+    const d = 1.2 * c.h;
+    return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
+  }).join('') : '';
+  return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };
 }
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
    it (the last in front), each at a slight turn of its own that grows from left to right, with a little chance in
@@ -2667,8 +2673,8 @@ function dealCards(as) {
    right, each a little lower than the one before and over it (the last in front), overlapping it by about a third,
    at a slight turn that goes from left to right across them, with a little chance in every step and turn (new on
    every page load). They keep their sizes to each other. sizes: [width, height] of each. Returns the box round them
-   (width / height), their mean width (cw) and each one's width (w), top left corner before it turns (l, t) and turn
-   in degrees (r): fractions of that box. */
+   (width / height), their mean width (cw) and each one's width and height (w, h), top left corner before it turns
+   (l, t) and turn in degrees (r): fractions of that box. */
 function dealFigures(sizes) {
   const n = sizes.length, top = Math.max(...sizes.map(([, h]) => h)), wobble = (m) => (Math.random() * 2 - 1) * m;
   const ws = sizes.map(([w]) => w / top), hs = sizes.map(([, h]) => h / top);
@@ -2688,7 +2694,7 @@ function dealFigures(sizes) {
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
   return { r: W / H, cw: ws.reduce((s, w) => s + w, 0) / n / W,
-    cards: figs.map((f) => ({ w: f.w / W, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r })) };
+    cards: figs.map((f) => ({ w: f.w / W, h: f.h / H, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r })) };
 }
 /* a collection on the wall shows three of its pieces, any of them whatever its shape, a new pick on every page load,
    in number order along the deal (the last in front) */
@@ -3113,11 +3119,12 @@ function renderWork(i, piece = -1) {
   box.removeAttribute('style');   // a collage's height, a piece page's columns
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
+  box.classList.toggle('lit', !!w.cut);   // a cut-out work's: each on a round light (pageLight)
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
   } else if (w.pieces) box.replaceChildren(...w.dims.map(([W, H], n) => pieceCover(w, n, W, H)));
-  else box.replaceChildren(...w.dims.map(([W, H], n) => {
+  else box.replaceChildren(...w.dims.flatMap(([W, H], n) => {
     const img = document.createElement('img');
     const r = W / H;
     img.src = src(w.id, n);
@@ -3132,7 +3139,7 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100vh - 150px) * ${r.toFixed(4)}))`;
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
-    return img;
+    return w.cut ? [img, pageLight(img, n)] : img;
   }));
 
   /* process timelapse: a thumbnail card that opens YouTube (artifact pages cannot embed players);
@@ -3175,6 +3182,24 @@ function renderWork(i, piece = -1) {
     $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }
   workText(i, piece);
+}
+/* a cut-out work's picture: a round light behind its character, as on its cover (css/works.css .wk-lit). It sits in
+   the picture's own row of the grid, round the middle of the art, 1.2 times as wide as the art is tall, and shows
+   once the picture has come (and with it, when it comes into view) */
+function pageLight(img, n) {
+  const l = el('span', 'wk-lit');
+  l.style.gridRow = `${n + 1} / span 1`;
+  const put = () => {
+    const b = artOf(img);
+    if (!b) return;
+    const d = 1.2 * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.width / img.height)) / d;   // the art off the middle, in the light's widths
+    l.style.top = `${((b.y + b.h / 2) * 100).toFixed(2)}%`;
+    l.style.height = `${(d * 100).toFixed(2)}%`;
+    l.style.translate = `calc(-50% + ${(dx * 100).toFixed(2)}%) -50%`;
+    l.classList.add('on');
+  };
+  if (img.complete && img.naturalWidth) put(); else img.addEventListener('load', put, { once: true });
+  return l;
 }
 /* a collection's piece on its collage: a cover like the wall's, linking to the piece's page */
 function pieceCover(w, n, W, H) {
@@ -4824,10 +4849,15 @@ function cutKeys(pairs, back) {
     });
   }
 }
-/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture.
-   Read from the picture's alpha the first time (reading it also gets the picture ready to show); while it has not
-   come, a fair guess (a character standing in the middle) */
+/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture;
+   while the picture has not come, a fair guess (a character standing in the middle) */
 function artBox(img, [pw, ph], [cw, ch]) {
+  const b = artOf(img) || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
+  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
+}
+/* the box round a see-through picture's art (fractions of the picture), read from its alpha once it has come (reading
+   it also gets the picture ready to show) and kept on it; null before (also js/work.js pageLight) */
+function artOf(img) {
   if (!img._art && img.complete && img.naturalWidth) {
     try {
       const n = 256, m = Math.max(1, Math.round((n * img.naturalHeight) / img.naturalWidth)), cv = document.createElement('canvas');
@@ -4842,10 +4872,9 @@ function artBox(img, [pw, ph], [cw, ch]) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
       if (x1 >= 0) img._art = { x: x0 / n, y: y0 / m, w: (x1 + 1 - x0) / n, h: (y1 + 1 - y0) / m };
-    } catch (_) { /* not readable: the guess */ }
+    } catch (_) { /* not readable */ }
   }
-  const b = img._art || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
-  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
+  return img._art || null;
 }
 
 /* ==================== js/about.js ==================== */

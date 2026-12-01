@@ -372,10 +372,15 @@ function cutKeys(pairs, back) {
     });
   }
 }
-/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture.
-   Read from the picture's alpha the first time (reading it also gets the picture ready to show); while it has not
-   come, a fair guess (a character standing in the middle) */
+/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture;
+   while the picture has not come, a fair guess (a character standing in the middle) */
 function artBox(img, [pw, ph], [cw, ch]) {
+  const b = artOf(img) || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
+  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
+}
+/* the box round a see-through picture's art (fractions of the picture), read from its alpha once it has come (reading
+   it also gets the picture ready to show) and kept on it; null before (also js/work.js pageLight) */
+function artOf(img) {
   if (!img._art && img.complete && img.naturalWidth) {
     try {
       const n = 256, m = Math.max(1, Math.round((n * img.naturalHeight) / img.naturalWidth)), cv = document.createElement('canvas');
@@ -390,8 +395,7 @@ function artBox(img, [pw, ph], [cw, ch]) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
       if (x1 >= 0) img._art = { x: x0 / n, y: y0 / m, w: (x1 + 1 - x0) / n, h: (y1 + 1 - y0) / m };
-    } catch (_) { /* not readable: the guess */ }
+    } catch (_) { /* not readable */ }
   }
-  const b = img._art || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
-  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
+  return img._art || null;
 }

@@ -37,6 +37,9 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --ring-line:rgba(208,166,90,.42);
   --ring-halo:rgba(208,166,90,.08);
   --ring-shadow:0 6px 22px rgba(0,0,0,.5);
+  /* the round soft light behind a cut-out character, to show its black outline on the dark ground: on its cover, its
+     page and in its window (css/works.css .fan-l .wk-lit, css/lightbox.css) */
+  --lit:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,255,255,.08) 50%,rgba(255,255,255,0));
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -468,8 +471,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fan-c{position:absolute;width:var(--cw);aspect-ratio:var(--ca);overflow:hidden;background:var(--bg-2);box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .6s var(--ease-out)}
 .cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)))}
 /* a work whose cover is its characters cut out ("cut", js/wall.js dealFigures): dealt like the cards, all of them, but
-   bare: no card, only a soft shadow round each one */
-.frame.cut .fan-c{overflow:visible;background:none;box-shadow:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+   bare: no card and no shadow, each on a round light under them all (.fan-l, js/wall.js handOf) that shows its black
+   outline; on hover the lights dim with the characters */
+.frame.cut .fan-c{overflow:visible;background:none;box-shadow:none}
+.fan-l{position:absolute;background:var(--lit);pointer-events:none;transition:opacity .5s var(--ease-out)}
+.cover:hover .fan-l,.cover:focus-visible .fan-l{opacity:.48}
 /* a work whose picture is see-through round its art ("clear": the 2025 round one): no box, a soft shadow round the art */
 .cover .frame.clear{background:none;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
 /* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past
@@ -511,6 +517,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proj-imgs{display:grid;justify-items:center;gap:clamp(16px,3vw,44px)}
 .proj-imgs img{display:block;height:auto;max-width:100%;background:var(--bg-2)}
 .proj-imgs.clear img{background:none}   /* see-through round the art ("clear", js/work.js) */
+/* a cut-out work's pictures: each on a round light, as on its cover (.wk-lit, js/work.js pageLight). The light sits
+   in its picture's row, under it, and comes with it */
+.proj-imgs.lit{position:relative}
+.proj-imgs.lit>img{position:relative;z-index:1}
+.wk-lit{position:absolute;grid-column:1 / 2;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
+.wk-lit.on{opacity:1}
+.proj-imgs>img.rv-pre:not(.rv-in)+.wk-lit{opacity:0}
 /* a collection's piece on its own page: the finished picture, its other versions and its sketch, two to a row (one
    under the other on narrow screens) */
 .pc-pair{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;align-items:start;gap:clamp(16px,3vw,44px)}
@@ -987,6 +1000,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes lb-swap{from{opacity:0;transform:scale(.97)}}
 .zv-img.zv-was{position:absolute;pointer-events:none}   /* a process's last stage, fading out over the next (js/lightbox.js: zvSwap) */
 .zv-img.clear,.zv-ghost.clear{background:none}   /* a picture see-through round its art: no box behind it */
+.zv-img.lit,.zv-ghost.lit{background:var(--lit)}   /* a cut-out character: on a round light, as on its page (css/works.css .wk-lit) */
 .zv-ghost{position:fixed;z-index:40;margin:0;max-width:none;transform-origin:0 0;pointer-events:none;background:var(--bg-2)}   /* the copy that flies (js/lightbox.js) */
 .zv-hint,.zv-load{position:absolute;left:50%;bottom:14px;z-index:1;width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);margin:0;padding:8px 14px;border:1px solid var(--line);background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.08em;color:var(--fg-2);text-align:center;pointer-events:none}
 .zv-hint{animation:hint 3.4s var(--ease-out) both}

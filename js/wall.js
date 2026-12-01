@@ -31,14 +31,19 @@ function picTag([s, W, H], eager) {
 /* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (for a .frame.fan whose
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
-   characters cut out (cut, dealFigures: each its own width, an even share of it as cw) */
+   characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
+   lights under them all, 1.2 times as wide as the character is tall) */
 function handOf(pics, eager, cut) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H])) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const cards = pics.map((p, k) => {
     const c = fan.cards[k];
     return `<span class="fan-c" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
-  return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards };
+  const lights = cut ? fan.cards.map((c) => {
+    const d = 1.2 * c.h;
+    return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
+  }).join('') : '';
+  return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };
 }
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
    it (the last in front), each at a slight turn of its own that grows from left to right, with a little chance in
@@ -64,8 +69,8 @@ function dealCards(as) {
    right, each a little lower than the one before and over it (the last in front), overlapping it by about a third,
    at a slight turn that goes from left to right across them, with a little chance in every step and turn (new on
    every page load). They keep their sizes to each other. sizes: [width, height] of each. Returns the box round them
-   (width / height), their mean width (cw) and each one's width (w), top left corner before it turns (l, t) and turn
-   in degrees (r): fractions of that box. */
+   (width / height), their mean width (cw) and each one's width and height (w, h), top left corner before it turns
+   (l, t) and turn in degrees (r): fractions of that box. */
 function dealFigures(sizes) {
   const n = sizes.length, top = Math.max(...sizes.map(([, h]) => h)), wobble = (m) => (Math.random() * 2 - 1) * m;
   const ws = sizes.map(([w]) => w / top), hs = sizes.map(([, h]) => h / top);
@@ -85,7 +90,7 @@ function dealFigures(sizes) {
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
   return { r: W / H, cw: ws.reduce((s, w) => s + w, 0) / n / W,
-    cards: figs.map((f) => ({ w: f.w / W, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r })) };
+    cards: figs.map((f) => ({ w: f.w / W, h: f.h / H, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r })) };
 }
 /* a collection on the wall shows three of its pieces, any of them whatever its shape, a new pick on every page load,
    in number order along the deal (the last in front) */

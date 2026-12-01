@@ -87,6 +87,7 @@
 @keyframes lb-swap{from{opacity:0;transform:scale(.97)}}
 .zv-img.zv-was{position:absolute;pointer-events:none}   /* a process's last stage, fading out over the next (js/lightbox.js: zvSwap) */
 .zv-img.clear,.zv-ghost.clear{background:none}   /* a picture see-through round its art: no box behind it */
+.zv-img.lit,.zv-ghost.lit{background:var(--lit)}   /* a cut-out character: on a round light, as on its page (css/works.css .wk-lit) */
 .zv-ghost{position:fixed;z-index:40;margin:0;max-width:none;transform-origin:0 0;pointer-events:none;background:var(--bg-2)}   /* the copy that flies (js/lightbox.js) */
 .zv-hint,.zv-load{position:absolute;left:50%;bottom:14px;z-index:1;width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);margin:0;padding:8px 14px;border:1px solid var(--line);background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.08em;color:var(--fg-2);text-align:center;pointer-events:none}
 .zv-hint{animation:hint 3.4s var(--ease-out) both}
