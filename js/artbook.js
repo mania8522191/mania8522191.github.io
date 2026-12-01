@@ -9,26 +9,6 @@ function abVars() {
   const ys = BOOKS.map((b) => b.ym.slice(0, 4)).sort();
   return { n: BOOKS.length, a: ys[0], b: ys[ys.length - 1] };
 }
-/* a book's name stays on one line: when it is too long for the line, its font shrinks to fit (down to a floor) */
-function fitLine(el) {
-  el.style.fontSize = '';
-  const w = el.clientWidth, sw = el.scrollWidth;
-  el._fitW = w;
-  if (w && sw > w + 1) el.style.fontSize = `${Math.max(el._fitMin || 9, parseFloat(getComputedStyle(el).fontSize) * w / sw * 0.985).toFixed(2)}px`;
-  if (el.parentElement && el.parentElement.classList.contains('ttl')) backFit();   // a page's title: the back button keeps to its words (a card's name may not be in the page yet)
-}
-const fitRO = 'ResizeObserver' in window
-  ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.clientWidth !== e.target._fitW) fitLine(e.target); }))   // a new width, not just a new font
-  : null;
-function fitWatch(el, min) {
-  el.classList.add('fit');
-  el._fitMin = min;
-  fitLine(el);
-  if (fitRO) fitRO.observe(el);
-  return el;
-}
-if (!fitRO) addEventListener('resize', () => document.querySelectorAll('.fit').forEach(fitLine));
-if (document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(fitLine));   // measured again in the real font
 function renderBooks() {
   abBuilt = true;
   const list = abBooks();
@@ -86,7 +66,7 @@ const abSortText = sortControl($('#ab-sort'), (dir) => {
 const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
-fitWatch($('#bk-title'), 9); fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);
+fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);   // (the title: js/core.js)
 function renderBook(i) {
   const b = BOOKS[i], blur = b.blur || [];
   $('#bk-title').textContent = b.t;

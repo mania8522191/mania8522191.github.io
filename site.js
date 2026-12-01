@@ -187,6 +187,35 @@ function linkLine(box, words, links) {
   box.hidden = !links.length;
 }
 
+/* a line of words that stays on one line (a page's title, a book's name): when it is too long for its line, its font
+   shrinks to fit (down to a floor). Measured again when the line's width changes, and once more fonts have come */
+function fitLine(el) {
+  el.style.fontSize = '';
+  const w = el.clientWidth, sw = el.scrollWidth;
+  el._fitW = w;
+  if (w && sw > w + 1) el.style.fontSize = `${Math.max(el._fitMin || 9, parseFloat(getComputedStyle(el).fontSize) * w / sw * 0.985).toFixed(2)}px`;
+  if (el.parentElement && el.parentElement.classList.contains('ttl')) backFit();   // a page's title: the back button keeps to its words (a card's name may not be in the page yet)
+}
+const fitRO = 'ResizeObserver' in window
+  ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.clientWidth !== e.target._fitW) fitLine(e.target); }))   // a new width, not just a new font
+  : null;
+function fitWatch(el, min) {
+  el.classList.add('fit');
+  el._fitMin = min;
+  fitLine(el);
+  if (fitRO) fitRO.observe(el);
+  return el;
+}
+if (!fitRO) addEventListener('resize', () => document.querySelectorAll('.fit').forEach(fitLine));
+if (document.fonts) {   // measured again in the real font (a title's glyphs may come in a font file of their own, later)
+  const refit = () => document.querySelectorAll('.fit').forEach(fitLine);
+  document.fonts.ready.then(refit);
+  document.fonts.addEventListener('loadingdone', refit);
+}
+/* the titles of the pages inside a part (a work, a book, a catalog, an item): one line, as wide as the line allows up
+   to the one width they share (css/nav.css .ttl), a long one in a smaller font */
+['#wk-title', '#bk-title', '#catalog-title', '#it-title'].forEach((s) => fitWatch($(s), 9));
+
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
      /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
        a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
@@ -2209,6 +2238,7 @@ function catalogText() {
   if (!currentCatalog) return;
   const catalog = currentCatalog, m = catalog.dims.length;
   $('#catalog-title').textContent = catalogName(catalog);
+  fitLine($('#catalog-title'));
   $('#catalog-date').textContent = tr('wk.posted', { d: dot(catalog.d) });
   $('#catalog-count').textContent = pagesText(m);
   [...catalogPages.children].forEach((img, i) => { img.alt = tr('wk.imgAlt', { t: catalogName(catalog), n: i + 1, m }); });
@@ -2522,6 +2552,7 @@ function itemText(i) {
   const g = GOODS[i];
   $('#it-lab').textContent = L(g.eyebrow);
   $('#it-title').textContent = L(g.name);
+  fitLine($('#it-title'));
   linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, pagePath('ab-' + s)]));
   itPage.alt = tr('item.imgAlt', { t: L(g.name) });
   if (itStage.getAttribute('role') === 'button') itStage.setAttribute('aria-label', tr(itHint.dataset.i18n));
@@ -3146,6 +3177,7 @@ function pieceFigs(w, n) {
 function workText(i, piece = -1) {
   const w = WORKS[i], t = L(w.t), one = w.pieces && piece >= 0;
   $('#wk-title').textContent = t;
+  fitLine($('#wk-title'));
   $('#wk-date').textContent = tr(w.cat === 'original' ? 'wk.made' : 'wk.posted', { d: dot(w.d) });
   $('#wk-pages').textContent = one ? `No.${no2(piece + 1)} / ${no2(w.dims.length)}` : pagesText(w.dims.length);
   if (!one) {   // the names of the works before and after this one (a piece's page shows the pieces' numbers)
@@ -3203,14 +3235,15 @@ function stopWorkVideo() {
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over. Under them, the
    stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while it
-   is scrolled through). Gold runs along the line: it comes under a stage's number as the stage is shown, then goes on
-   toward the next one, and the turn comes when it gets there. A number shows its stage, which then stays a while
-   before the turns go on. They hold still while the visitor is on the numbers, and turn only while the pictures are
-   on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens the stage shown
-   in a window, where zooming gets the full size (js/lightbox.js). ---------- */
+   is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
+   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
+   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
+   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
+   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
+   full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
-const STEP_IN = 500;      // the gold coming under a stage's number, while the stage fades in
+const STEP_IN = 500;      // the gold coming under a picked stage's number, while the stage fades in
 const wkSteps = { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: false, nav: null, fill: null };
 const stepsIO = 'IntersectionObserver' in window
   ? new IntersectionObserver((es) => { wkSteps.seen = es[es.length - 1].isIntersecting; stepsPlay(); })
@@ -3266,21 +3299,30 @@ function stepsShow(k, picked) {
   stepsRun();
   stepsPlay();
 }
-/* the gold on the line: from where it is to under the number of the stage shown, then on toward the next number for
-   as long as the stage stays; the next turn comes when it gets there */
+/* the gold on the line while stage k is shown, the next turn coming when it ends:
+   - on from under its number to under the next one, evenly;
+   - the first: it comes out there (its spark fades in) as it sets off;
+   - the last: it stays whole a moment as its tail runs on after it (gently, quickly), then its spark goes out there;
+   - a picked stage: it comes to its number from where it was, then goes on slowly for as long as the stage stays */
 function stepsRun() {
-  const { fill, at: k, picked } = wkSteps, n = wkSteps.pics.length, to = (j) => `${(j / Math.max(1, n - 1)) * 100}%`;
-  const from = fill.offsetParent ? `${fill.offsetWidth}px` : to(k);   // (not on screen yet: from there)
+  const { fill, at: k, picked } = wkSteps, last = wkSteps.pics.length - 1, pc = (j) => (j / Math.max(1, last)) * 100;
+  const upTo = (x, o = 1) => ({ left: '0%', width: `${x}%`, opacity: o });   // the gold from the first number to x% of the line
+  const now = fill.offsetParent ? { left: `${fill.offsetLeft}px`, width: `${fill.offsetWidth}px`, opacity: +getComputedStyle(fill).opacity } : upTo(pc(k));
   if (wkSteps.run) wkSteps.run.cancel();
   wkSteps.run = null;
-  fill.style.width = to(k);
-  if (CALM || n < 2) return;
-  const ms = picked ? STEP_STAY : STEP_MS;
-  wkSteps.run = fill.animate([
-    { width: from, easing: 'cubic-bezier(.16,1,.3,1)' },
-    { width: to(k), offset: STEP_IN / ms, easing: 'linear' },
-    { width: to(Math.min(k + 1, n - 1)) },
-  ], { duration: ms, fill: 'forwards' });
+  Object.assign(fill.style, upTo(pc(k)));
+  if (CALM || last < 1) return;
+  const ms = picked ? STEP_STAY : STEP_MS, keys = [];
+  if (picked) keys.push({ ...now, easing: 'cubic-bezier(.16,1,.3,1)' }, { ...upTo(pc(k)), offset: STEP_IN / ms });
+  if (k < last) {
+    if (!picked && !k) keys.push(upTo(0, 0), { ...upTo(pc(1) * 0.25), offset: 0.25 });   // coming out at the first number
+    else if (!picked) keys.push(upTo(pc(k)));
+    keys.push(upTo(pc(k + 1)));
+  } else {   // the last: the tail runs on to it over the stage's last STEP_MS, then the spark goes out
+    const o = (t) => 1 - t * (STEP_MS / ms);   // a share of STEP_MS, counted back from the end
+    keys.push({ ...upTo(100), offset: o(1), easing: 'cubic-bezier(.65,0,.35,1)' }, { left: '100%', width: '0%', opacity: 1, offset: o(0.28) }, { left: '100%', width: '0%', opacity: 0 });
+  }
+  wkSteps.run = fill.animate(keys, { duration: ms, fill: 'forwards' });
   wkSteps.run.onfinish = stepsNext;
 }
 /* the gold goes on, unless something holds it: then it waits where it is (and its spark goes out) */
@@ -3400,26 +3442,6 @@ function abVars() {
   const ys = BOOKS.map((b) => b.ym.slice(0, 4)).sort();
   return { n: BOOKS.length, a: ys[0], b: ys[ys.length - 1] };
 }
-/* a book's name stays on one line: when it is too long for the line, its font shrinks to fit (down to a floor) */
-function fitLine(el) {
-  el.style.fontSize = '';
-  const w = el.clientWidth, sw = el.scrollWidth;
-  el._fitW = w;
-  if (w && sw > w + 1) el.style.fontSize = `${Math.max(el._fitMin || 9, parseFloat(getComputedStyle(el).fontSize) * w / sw * 0.985).toFixed(2)}px`;
-  if (el.parentElement && el.parentElement.classList.contains('ttl')) backFit();   // a page's title: the back button keeps to its words (a card's name may not be in the page yet)
-}
-const fitRO = 'ResizeObserver' in window
-  ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.clientWidth !== e.target._fitW) fitLine(e.target); }))   // a new width, not just a new font
-  : null;
-function fitWatch(el, min) {
-  el.classList.add('fit');
-  el._fitMin = min;
-  fitLine(el);
-  if (fitRO) fitRO.observe(el);
-  return el;
-}
-if (!fitRO) addEventListener('resize', () => document.querySelectorAll('.fit').forEach(fitLine));
-if (document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(fitLine));   // measured again in the real font
 function renderBooks() {
   abBuilt = true;
   const list = abBooks();
@@ -3477,7 +3499,7 @@ const abSortText = sortControl($('#ab-sort'), (dir) => {
 const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
-fitWatch($('#bk-title'), 9); fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);
+fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);   // (the title: js/core.js)
 function renderBook(i) {
   const b = BOOKS[i], blur = b.blur || [];
   $('#bk-title').textContent = b.t;

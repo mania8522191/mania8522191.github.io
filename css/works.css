@@ -116,8 +116,7 @@
 .proj{max-width:1320px;margin:0 auto;padding-block:clamp(56px,8vw,112px) clamp(64px,8vw,110px)}
 .proj-head{display:grid;justify-items:center;gap:14px;text-align:center;margin-bottom:clamp(48px,7vw,96px)}
 .eyebrow{margin:0;font-size:var(--fs-label);letter-spacing:.24em;color:var(--g-gold)}
-.proj-title{margin:0;max-width:min(100%,18em);font-family:var(--f-display);font-weight:400;font-size:var(--fs-title);letter-spacing:.05em;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
-.proj-title.fit{justify-self:stretch;max-width:none;white-space:nowrap;overflow:hidden}   /* a book's name: one line, its font shrinks to fit */
+.proj-title{margin:0;font-family:var(--f-display);font-weight:400;font-size:var(--fs-title);letter-spacing:.05em;line-height:1.25;white-space:nowrap;overflow:hidden}   /* one line: a long title's font shrinks to fit (js/core.js: fitLine) */
 .bk-spec{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;margin:8px 0 0;padding:0}
 .bk-spec div{display:grid;gap:5px;align-content:start;padding:2px clamp(14px,2.2vw,28px);text-align:center;border-left:1px solid var(--line)}
 .bk-spec div:first-child{border-left:0}

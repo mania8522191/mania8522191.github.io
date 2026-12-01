@@ -201,6 +201,7 @@ function catalogText() {
   if (!currentCatalog) return;
   const catalog = currentCatalog, m = catalog.dims.length;
   $('#catalog-title').textContent = catalogName(catalog);
+  fitLine($('#catalog-title'));
   $('#catalog-date').textContent = tr('wk.posted', { d: dot(catalog.d) });
   $('#catalog-count').textContent = pagesText(m);
   [...catalogPages.children].forEach((img, i) => { img.alt = tr('wk.imgAlt', { t: catalogName(catalog), n: i + 1, m }); });
@@ -514,6 +515,7 @@ function itemText(i) {
   const g = GOODS[i];
   $('#it-lab').textContent = L(g.eyebrow);
   $('#it-title').textContent = L(g.name);
+  fitLine($('#it-title'));
   linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, pagePath('ab-' + s)]));
   itPage.alt = tr('item.imgAlt', { t: L(g.name) });
   if (itStage.getAttribute('role') === 'button') itStage.setAttribute('aria-label', tr(itHint.dataset.i18n));

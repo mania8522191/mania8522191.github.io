@@ -32,6 +32,35 @@ function linkLine(box, words, links) {
   box.hidden = !links.length;
 }
 
+/* a line of words that stays on one line (a page's title, a book's name): when it is too long for its line, its font
+   shrinks to fit (down to a floor). Measured again when the line's width changes, and once more fonts have come */
+function fitLine(el) {
+  el.style.fontSize = '';
+  const w = el.clientWidth, sw = el.scrollWidth;
+  el._fitW = w;
+  if (w && sw > w + 1) el.style.fontSize = `${Math.max(el._fitMin || 9, parseFloat(getComputedStyle(el).fontSize) * w / sw * 0.985).toFixed(2)}px`;
+  if (el.parentElement && el.parentElement.classList.contains('ttl')) backFit();   // a page's title: the back button keeps to its words (a card's name may not be in the page yet)
+}
+const fitRO = 'ResizeObserver' in window
+  ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.clientWidth !== e.target._fitW) fitLine(e.target); }))   // a new width, not just a new font
+  : null;
+function fitWatch(el, min) {
+  el.classList.add('fit');
+  el._fitMin = min;
+  fitLine(el);
+  if (fitRO) fitRO.observe(el);
+  return el;
+}
+if (!fitRO) addEventListener('resize', () => document.querySelectorAll('.fit').forEach(fitLine));
+if (document.fonts) {   // measured again in the real font (a title's glyphs may come in a font file of their own, later)
+  const refit = () => document.querySelectorAll('.fit').forEach(fitLine);
+  document.fonts.ready.then(refit);
+  document.fonts.addEventListener('loadingdone', refit);
+}
+/* the titles of the pages inside a part (a work, a book, a catalog, an item): one line, as wide as the line allows up
+   to the one width they share (css/nav.css .ttl), a long one in a smaller font */
+['#wk-title', '#bk-title', '#catalog-title', '#it-title'].forEach((s) => fitWatch($(s), 9));
+
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
      /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
        a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
