@@ -226,20 +226,19 @@ function zvRectOf(e) {
   const r = (e.tagName === 'IMG' ? e : e.querySelector('img') || e).getBoundingClientRect();
   return r.width && r.height && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth ? r : null;
 }
-/* opening, the picture flies from the one that was clicked to its place in the window; closing, back again. A copy
-   flies, fixed to the screen, while the picture itself waits hidden: inside the window's scrolling area it would be
-   cut off at the edge. A picture bigger than its window (zoomed in, a long strip), or with nothing on screen to fly
-   to, just fades with the window. Returns how long it takes (ms). */
+/* opening, the picture flies from the one that was clicked to its place in the window (closing, the window only
+   fades where it is: zvClose). A copy flies, fixed to the screen, while the picture itself waits hidden: inside the
+   window's scrolling area it would be cut off at the edge. A picture bigger than its window (a long strip), or with
+   nothing on screen to fly from, just fades in with the window. */
 function zvGhostOut(w) {
   if (w.ghost) { w.ghost.remove(); w.ghost = null; }
   w.img.style.visibility = '';
 }
-function zvFly(w, out) {
+function zvFly(w) {
   zvGhostOut(w);
-  if (CALM || !w.img.animate) return 0;
-  const c = w.img.getBoundingClientRect(), s = w.stage.getBoundingClientRect();
-  const a = zvRectOf(!out || w.at === w.at0 || w.kind === 'shots' ? w.from : null);   // shots: the page keeps showing the one in the window
-  if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return 0;
+  if (CALM || !w.img.animate) return;
+  const c = w.img.getBoundingClientRect(), s = w.stage.getBoundingClientRect(), a = zvRectOf(w.from);
+  if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return;
   const ghost = w.img.cloneNode(false);
   ghost.className = w.img.classList.contains('clear') ? 'zv-ghost clear' : 'zv-ghost';
   ghost.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
@@ -247,10 +246,8 @@ function zvFly(w, out) {
   w.ghost = ghost;
   w.img.style.visibility = 'hidden';
   const away = { transform: `translate(${(a.left - c.left).toFixed(1)}px,${(a.top - c.top).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)},${(a.height / c.height).toFixed(4)})` };
-  const here = { transform: 'none' }, ms = out ? 380 : 520;
-  const fly = ghost.animate(out ? [here, away] : [away, here], { duration: ms, easing: out ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
-  if (!out) fly.finished.then(() => { if (w.ghost === ghost) zvGhostOut(w); }, () => {});   // landed: the picture itself takes over
-  return ms;
+  ghost.animate([away, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' })
+    .finished.then(() => { if (w.ghost === ghost) zvGhostOut(w); }, () => {});   // landed: the picture itself takes over
 }
 
 /* ---- windows: their place and size, moving, resizing, maximize, minimize ---- */
@@ -466,8 +463,9 @@ function zvClose(w) {
     return;
   }
   if (w.morph) w.morph.cancel();
-  w.el.classList.add('zw-out');
-  setTimeout(done, w.leave(true) || 380);
+  w.land();   // (closed while still flying in)
+  w.el.classList.add('zw-out');   // it fades where it is, nothing flies back to the page
+  setTimeout(done, 380);
 }
 /* going to another part of the site: every window closes at once (under the curtain, or as the page changes) */
 function zvCloseAll() {
@@ -494,8 +492,8 @@ function zvLang() {
 
 /* a window's frame from the template in index.html: the bar with its caption and the minimize, maximize and close
    buttons, the edges that resize it. What it shows goes in after the bar; the hooks it sets say how it behaves:
-   fit (what it shows takes the window's size), want (the size it would like), keys, leave (flying out on closing),
-   land (anything flying lands now), end (stop all on closing), badge (its chip in the dock), lang */
+   fit (what it shows takes the window's size), want (the size it would like), keys, land (anything flying lands
+   now), end (stop all on closing), badge (its chip in the dock), lang */
 function zvFrame(kind, from, pop) {
   const el = $('#zv-tpl').content.firstElementChild.cloneNode(true);
   const w = { el, bar: el.querySelector('.zv-bar'), cap: el.querySelector('.zv-cap'), kind, from, pop: !!pop,
@@ -528,7 +526,7 @@ function zvMake(kind, key, set, from) {
   q('.zv-prev').hidden = q('.zv-next').hidden = set.length < 2;
   Object.assign(w, {
     stage: q('.zv-stage'), img: q('.zv-img'), tags: q('.zv-tags'), zoomBtn: q('.zv-zoom'), zoomT: q('.zv-zoom .zv-t'), load: q('.zv-load'),
-    key, set, at: 0, at0: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null, near: [],
+    key, set, at: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null, near: [],
     fit: (live) => { if (w.img.getAttribute('src')) zvSize(w, live); },
     want: (maxW, maxH, side) => {
       const it = w.set[w.at], r = it.h / it.w;
@@ -543,7 +541,6 @@ function zvMake(kind, key, set, from) {
       else return false;
       return true;
     },
-    leave: (out) => zvFly(w, out),
     land: () => zvGhostOut(w),
     end: () => { ++w.token; zvGhostOut(w); },
     badge: () => { const it = w.set[w.at]; return { src: it.src, name: it.cap, full: `${it.no} · ${it.cap}` }; },
@@ -585,12 +582,12 @@ function zvOpen(kind, i, from) {
   const key = kind === 'work' || kind === 'proc' || kind === 'steps' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
-  if (same) { same.from = from; same.at0 = at; zvBack(same); return; }
+  if (same) { same.from = from; zvBack(same); return; }
   const w = zvMake(kind, key, set, from);
-  w.at = w.at0 = at;
+  w.at = at;
   zvPut(w);
   zvShow(w, at, true);
-  zvFly(w, false);
+  zvFly(w);
 }
 addEventListener('resize', () => zvWins.forEach((w) => (w.pop || w.max ? zvFull(w) : zvBox(w, w.box.x, w.box.y, w.box.w, w.box.h))));
 addEventListener('keydown', (e) => {   // the pop-up takes the keys wherever the focus is (a window, when the focus is in it)

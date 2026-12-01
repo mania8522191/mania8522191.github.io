@@ -197,33 +197,21 @@ function b3vSharpen(w) {
   void w.zoomEl.offsetWidth;
   w.zoomEl.classList.remove('settle');
 }
-/* opening, the book rises from where it sat on the page into its window; closing, it flies back, turning back to how
-   it sits there, as the window fades (.lift lets it out of the window on the way). With the page's book not on the
-   screen, it grows in or fades out where it is. Returns how long it takes (ms). */
-function b3vFly(w, out) {
-  if (CALM || !w.fly.animate) return 0;
+/* opening, the book rises from where it sat on the page into its window (.lift lets it out of the window on the way);
+   with the page's book not on the screen, it grows in where it is. Closing, the window only fades (zvClose). */
+function b3vFly(w) {
+  if (CALM || !w.fly.animate) return;
   w.fly.getAnimations().forEach((x) => x.cancel());
   const a = zvRectOf(w.from), c = w.book.getBoundingClientRect();
   if (!a || !c.width) {
-    const away = { opacity: 0, transform: 'scale(.92)' }, here = { opacity: 1, transform: 'none' };
-    w.fly.animate(out ? [here, away] : [away, here], { duration: out ? 380 : 520, easing: out ? 'cubic-bezier(.4,0,.2,1)' : EASE_OUT, fill: out ? 'forwards' : 'none' });
-    return out ? 380 : 520;
+    w.fly.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EASE_OUT });
+    return;
   }
   w.el.classList.add('lift');
-  if (!out) {
-    w.fly.animate([
-      { transform: `translate(${(a.left + a.width / 2 - c.left - c.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - c.top - c.height / 2).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)})` },
-      { transform: 'none' },
-    ], { duration: 720, easing: EASE_OUT }).finished.then(() => w.el.classList.remove('lift'), () => {});
-    return 720;
-  }
-  /* the fly layer scales about its centre, so aim the book's centre, wherever the visitor moved it, at its place */
-  const f = w.fly.getBoundingClientRect(), k = a.width / c.width, fx = f.left + f.width / 2, fy = f.top + f.height / 2;
-  const tx = a.left + a.width / 2 - fx - k * (c.left + c.width / 2 - fx), ty = a.top + a.height / 2 - fy - k * (c.top + c.height / 2 - fy);
-  w.fly.animate([{ transform: 'none' }, { transform: `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})` }],
-    { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-  if (w.from._pose) b3Tween(w.book, w.from._pose, 420);
-  return 420;
+  w.fly.animate([
+    { transform: `translate(${(a.left + a.width / 2 - c.left - c.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - c.top - c.height / 2).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)})` },
+    { transform: 'none' },
+  ], { duration: 720, easing: EASE_OUT }).finished.then(() => w.el.classList.remove('lift'), () => {});
 }
 /* open a book's 3D cover in a window (the book page's cover, clicked); one that is open already comes to the front */
 function b3vOpen(b, from) {
@@ -246,7 +234,6 @@ function b3vOpen(b, from) {
       return [Math.min(maxW, Math.max(side ? 0 : 480, (0.62 * sh * arn) / 0.6 + 2)), maxH];
     },
     keys: (e) => b3vKey(w, e),
-    leave: (out) => b3vFly(w, out),
     land: () => { w.fly.getAnimations().forEach((x) => x.finish()); w.el.classList.remove('lift'); },
     end: () => { cancelAnimationFrame(w.spin); cancelAnimationFrame(book._tw); clearTimeout(w.settle); w.ptr.clear(); w.drag = w.pinch = w.pan = null; },
     badge: () => ({ src: b3Src(b, false), pos: b.rtl ? '25% 50%' : '75% 50%', name: bkName(b), full: `COVER · ${bkName(b)}` }),   // the chip shows the front cover
@@ -262,7 +249,7 @@ function b3vOpen(b, from) {
   zvPut(w);
   b3vView(w, 1, 0, 0, true);
   b3Pose(book, from._pose.rx, from._pose.ry);
-  b3vFly(w, false);
+  b3vFly(w);
   b3Tween(book, b3At(book, B3_VIEW), 1000);
 }
 function b3vReset(w) {

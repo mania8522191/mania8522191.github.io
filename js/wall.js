@@ -106,7 +106,7 @@ function workCover(w, eager) {
   const picks = w.pieces ? coverPieces(w) : [0];
   const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
   const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '');
-  a.dataset.n = w.cut ? 0 : picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js); cut out: on the page's first
+  a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js; cut out, cutMorph)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
   return a;
 }

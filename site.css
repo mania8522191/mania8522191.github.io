@@ -1001,14 +1001,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zw.pop .zv-hint,.zw.pop .zv-load{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .zv-open body{overflow:hidden}   /* the page keeps its width: html keeps the scrollbar's room (css/base.css) */
 
-/* the 3D viewer's window (js/book3d.js): its frame fades in and out by itself, so the book flies at full strength from
-   its place on the page and back (.lift lets it out of the window on the way) */
+/* the 3D viewer's window (js/book3d.js): its frame fades in by itself, so the book flies in at full strength from its
+   place on the page (.lift lets it out of the window on the way); closing, all of it fades where it is */
 .zw.b3v{border-color:transparent;background:none;box-shadow:none;animation:none}
 .zw.b3v::after{content:"";position:absolute;inset:-1px;z-index:-1;border:1px solid var(--line);background:var(--bg);box-shadow:0 22px 48px rgba(0,0,0,.6);transition:border-color .35s;pointer-events:none}
 .zw.b3v.front::after{border-color:rgba(208,166,90,.3)}
 .zw.b3v::after,.zw.b3v .zv-bar,.zw.b3v .zv-hint{animation:lb-in .35s var(--ease-out) both}   /* its hint stays */
-.zw.b3v.zw-out{animation:none}
-.zw.b3v.zw-out::after,.zw.b3v.zw-out .zv-bar,.zw.b3v.zw-out .zv-hint{animation:lb-out .38s var(--ease-io) both}
+.zw.b3v.zw-out{animation:lb-out .38s var(--ease-io) both}
 .zw.lift .b3v-stage{overflow:visible}
 
 /* the dock: minimized windows wait at the bottom left as pills, the picture and its name; a click brings one back */
@@ -1270,6 +1269,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   ::view-transition-new(root){animation:vt-in .75s var(--ease-out) .08s both}
   ::view-transition-group(shared){animation-duration:.85s;animation-timing-function:var(--ease-out)}
   ::view-transition-old(shared),::view-transition-new(shared){height:100%;object-fit:cover}
+  ::view-transition-group(*.fig){animation-duration:.85s;animation-timing-function:var(--ease-out)}   /* a cut-out cover's characters, each with its picture (js/router.js: cutMorph) */
+  ::view-transition-old(*.fig):only-child{animation-duration:.4s}   /* one with no picture to go to fades with the wall */
 }
 @keyframes vt-out{to{opacity:0;transform:translateY(-16px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(26px)}}

@@ -1585,20 +1585,19 @@ function zvRectOf(e) {
   const r = (e.tagName === 'IMG' ? e : e.querySelector('img') || e).getBoundingClientRect();
   return r.width && r.height && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth ? r : null;
 }
-/* opening, the picture flies from the one that was clicked to its place in the window; closing, back again. A copy
-   flies, fixed to the screen, while the picture itself waits hidden: inside the window's scrolling area it would be
-   cut off at the edge. A picture bigger than its window (zoomed in, a long strip), or with nothing on screen to fly
-   to, just fades with the window. Returns how long it takes (ms). */
+/* opening, the picture flies from the one that was clicked to its place in the window (closing, the window only
+   fades where it is: zvClose). A copy flies, fixed to the screen, while the picture itself waits hidden: inside the
+   window's scrolling area it would be cut off at the edge. A picture bigger than its window (a long strip), or with
+   nothing on screen to fly from, just fades in with the window. */
 function zvGhostOut(w) {
   if (w.ghost) { w.ghost.remove(); w.ghost = null; }
   w.img.style.visibility = '';
 }
-function zvFly(w, out) {
+function zvFly(w) {
   zvGhostOut(w);
-  if (CALM || !w.img.animate) return 0;
-  const c = w.img.getBoundingClientRect(), s = w.stage.getBoundingClientRect();
-  const a = zvRectOf(!out || w.at === w.at0 || w.kind === 'shots' ? w.from : null);   // shots: the page keeps showing the one in the window
-  if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return 0;
+  if (CALM || !w.img.animate) return;
+  const c = w.img.getBoundingClientRect(), s = w.stage.getBoundingClientRect(), a = zvRectOf(w.from);
+  if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return;
   const ghost = w.img.cloneNode(false);
   ghost.className = w.img.classList.contains('clear') ? 'zv-ghost clear' : 'zv-ghost';
   ghost.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
@@ -1606,10 +1605,8 @@ function zvFly(w, out) {
   w.ghost = ghost;
   w.img.style.visibility = 'hidden';
   const away = { transform: `translate(${(a.left - c.left).toFixed(1)}px,${(a.top - c.top).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)},${(a.height / c.height).toFixed(4)})` };
-  const here = { transform: 'none' }, ms = out ? 380 : 520;
-  const fly = ghost.animate(out ? [here, away] : [away, here], { duration: ms, easing: out ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
-  if (!out) fly.finished.then(() => { if (w.ghost === ghost) zvGhostOut(w); }, () => {});   // landed: the picture itself takes over
-  return ms;
+  ghost.animate([away, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' })
+    .finished.then(() => { if (w.ghost === ghost) zvGhostOut(w); }, () => {});   // landed: the picture itself takes over
 }
 
 /* ---- windows: their place and size, moving, resizing, maximize, minimize ---- */
@@ -1825,8 +1822,9 @@ function zvClose(w) {
     return;
   }
   if (w.morph) w.morph.cancel();
-  w.el.classList.add('zw-out');
-  setTimeout(done, w.leave(true) || 380);
+  w.land();   // (closed while still flying in)
+  w.el.classList.add('zw-out');   // it fades where it is, nothing flies back to the page
+  setTimeout(done, 380);
 }
 /* going to another part of the site: every window closes at once (under the curtain, or as the page changes) */
 function zvCloseAll() {
@@ -1853,8 +1851,8 @@ function zvLang() {
 
 /* a window's frame from the template in index.html: the bar with its caption and the minimize, maximize and close
    buttons, the edges that resize it. What it shows goes in after the bar; the hooks it sets say how it behaves:
-   fit (what it shows takes the window's size), want (the size it would like), keys, leave (flying out on closing),
-   land (anything flying lands now), end (stop all on closing), badge (its chip in the dock), lang */
+   fit (what it shows takes the window's size), want (the size it would like), keys, land (anything flying lands
+   now), end (stop all on closing), badge (its chip in the dock), lang */
 function zvFrame(kind, from, pop) {
   const el = $('#zv-tpl').content.firstElementChild.cloneNode(true);
   const w = { el, bar: el.querySelector('.zv-bar'), cap: el.querySelector('.zv-cap'), kind, from, pop: !!pop,
@@ -1887,7 +1885,7 @@ function zvMake(kind, key, set, from) {
   q('.zv-prev').hidden = q('.zv-next').hidden = set.length < 2;
   Object.assign(w, {
     stage: q('.zv-stage'), img: q('.zv-img'), tags: q('.zv-tags'), zoomBtn: q('.zv-zoom'), zoomT: q('.zv-zoom .zv-t'), load: q('.zv-load'),
-    key, set, at: 0, at0: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null, near: [],
+    key, set, at: 0, zoomed: false, pw: null, token: 0, ghost: null, pan: null, near: [],
     fit: (live) => { if (w.img.getAttribute('src')) zvSize(w, live); },
     want: (maxW, maxH, side) => {
       const it = w.set[w.at], r = it.h / it.w;
@@ -1902,7 +1900,6 @@ function zvMake(kind, key, set, from) {
       else return false;
       return true;
     },
-    leave: (out) => zvFly(w, out),
     land: () => zvGhostOut(w),
     end: () => { ++w.token; zvGhostOut(w); },
     badge: () => { const it = w.set[w.at]; return { src: it.src, name: it.cap, full: `${it.no} · ${it.cap}` }; },
@@ -1944,12 +1941,12 @@ function zvOpen(kind, i, from) {
   const key = kind === 'work' || kind === 'proc' || kind === 'steps' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
-  if (same) { same.from = from; same.at0 = at; zvBack(same); return; }
+  if (same) { same.from = from; zvBack(same); return; }
   const w = zvMake(kind, key, set, from);
-  w.at = w.at0 = at;
+  w.at = at;
   zvPut(w);
   zvShow(w, at, true);
-  zvFly(w, false);
+  zvFly(w);
 }
 addEventListener('resize', () => zvWins.forEach((w) => (w.pop || w.max ? zvFull(w) : zvBox(w, w.box.x, w.box.y, w.box.w, w.box.h))));
 addEventListener('keydown', (e) => {   // the pop-up takes the keys wherever the focus is (a window, when the focus is in it)
@@ -2712,7 +2709,7 @@ function workCover(w, eager) {
   const picks = w.pieces ? coverPieces(w) : [0];
   const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
   const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '');
-  a.dataset.n = w.cut ? 0 : picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js); cut out: on the page's first
+  a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js; cut out, cutMorph)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
   return a;
 }
@@ -3125,7 +3122,7 @@ function renderWork(i, piece = -1) {
     const r = W / H;
     img.src = src(w.id, n);
     img.width = W; img.height = H;
-    img.loading = n < 2 ? 'eager' : 'lazy';
+    img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
     if (n) img.dataset.rv = 'up';
     img.style.aspectRatio = `${W} / ${H}`;
@@ -3791,33 +3788,21 @@ function b3vSharpen(w) {
   void w.zoomEl.offsetWidth;
   w.zoomEl.classList.remove('settle');
 }
-/* opening, the book rises from where it sat on the page into its window; closing, it flies back, turning back to how
-   it sits there, as the window fades (.lift lets it out of the window on the way). With the page's book not on the
-   screen, it grows in or fades out where it is. Returns how long it takes (ms). */
-function b3vFly(w, out) {
-  if (CALM || !w.fly.animate) return 0;
+/* opening, the book rises from where it sat on the page into its window (.lift lets it out of the window on the way);
+   with the page's book not on the screen, it grows in where it is. Closing, the window only fades (zvClose). */
+function b3vFly(w) {
+  if (CALM || !w.fly.animate) return;
   w.fly.getAnimations().forEach((x) => x.cancel());
   const a = zvRectOf(w.from), c = w.book.getBoundingClientRect();
   if (!a || !c.width) {
-    const away = { opacity: 0, transform: 'scale(.92)' }, here = { opacity: 1, transform: 'none' };
-    w.fly.animate(out ? [here, away] : [away, here], { duration: out ? 380 : 520, easing: out ? 'cubic-bezier(.4,0,.2,1)' : EASE_OUT, fill: out ? 'forwards' : 'none' });
-    return out ? 380 : 520;
+    w.fly.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EASE_OUT });
+    return;
   }
   w.el.classList.add('lift');
-  if (!out) {
-    w.fly.animate([
-      { transform: `translate(${(a.left + a.width / 2 - c.left - c.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - c.top - c.height / 2).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)})` },
-      { transform: 'none' },
-    ], { duration: 720, easing: EASE_OUT }).finished.then(() => w.el.classList.remove('lift'), () => {});
-    return 720;
-  }
-  /* the fly layer scales about its centre, so aim the book's centre, wherever the visitor moved it, at its place */
-  const f = w.fly.getBoundingClientRect(), k = a.width / c.width, fx = f.left + f.width / 2, fy = f.top + f.height / 2;
-  const tx = a.left + a.width / 2 - fx - k * (c.left + c.width / 2 - fx), ty = a.top + a.height / 2 - fy - k * (c.top + c.height / 2 - fy);
-  w.fly.animate([{ transform: 'none' }, { transform: `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})` }],
-    { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-  if (w.from._pose) b3Tween(w.book, w.from._pose, 420);
-  return 420;
+  w.fly.animate([
+    { transform: `translate(${(a.left + a.width / 2 - c.left - c.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - c.top - c.height / 2).toFixed(1)}px) scale(${(a.width / c.width).toFixed(4)})` },
+    { transform: 'none' },
+  ], { duration: 720, easing: EASE_OUT }).finished.then(() => w.el.classList.remove('lift'), () => {});
 }
 /* open a book's 3D cover in a window (the book page's cover, clicked); one that is open already comes to the front */
 function b3vOpen(b, from) {
@@ -3840,7 +3825,6 @@ function b3vOpen(b, from) {
       return [Math.min(maxW, Math.max(side ? 0 : 480, (0.62 * sh * arn) / 0.6 + 2)), maxH];
     },
     keys: (e) => b3vKey(w, e),
-    leave: (out) => b3vFly(w, out),
     land: () => { w.fly.getAnimations().forEach((x) => x.finish()); w.el.classList.remove('lift'); },
     end: () => { cancelAnimationFrame(w.spin); cancelAnimationFrame(book._tw); clearTimeout(w.settle); w.ptr.clear(); w.drag = w.pinch = w.pan = null; },
     badge: () => ({ src: b3Src(b, false), pos: b.rtl ? '25% 50%' : '75% 50%', name: bkName(b), full: `COVER · ${bkName(b)}` }),   // the chip shows the front cover
@@ -3856,7 +3840,7 @@ function b3vOpen(b, from) {
   zvPut(w);
   b3vView(w, 1, 0, 0, true);
   b3Pose(book, from._pose.rx, from._pose.ry);
-  b3vFly(w, false);
+  b3vFly(w);
   b3Tween(book, b3At(book, B3_VIEW), 1000);
 }
 function b3vReset(w) {
@@ -4750,6 +4734,12 @@ function route() {
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
   const fromPiece = lastPiece;
   if (from === null || (from === r.next && !hop) || !VT) { apply(r); return; }
+  /* a work whose cover is its characters cut out, one picture each: they morph one by one (cutMorph) */
+  const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
+  if (cw && cw.cut && cw.cut.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
+    cutMorph(cw, from === 'tag' || r.next === 'tag' ? 'tc' : 'c', r, from === 'work');
+    return;
+  }
   /* the picture a work page shares with its wall cover: the cover's picture in front (a collection's cover deals a
      random three, the last on top), and on the page its first one, or on a collection's page that same piece */
   const coverPic = (id, on = 'c') => [...document.querySelectorAll(`#${on}-${id} img`)].pop();   // on the wall, or a tag's page (tc)
@@ -4788,6 +4778,74 @@ function route() {
     named.forEach((n) => { n.style.viewTransitionName = ''; });
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
   });
+}
+/* a work whose cover is its characters cut out, its pictures those characters one each in the same order (js/wall.js
+   workCover). Going back from its page, every picture goes into its own place in the cover, wherever it is on the
+   page (from off the screen too); going to the page, the first character becomes the first picture (and any other
+   then on the screen), the rest fade with the wall. on: the cover's prefix (c on the wall, tc on a tag's page) */
+function cutMorph(w, on, r, back) {
+  const cover = () => $(`#${on}-${w.id}`), figs = () => [...cover().querySelectorAll('img')], pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const named = [], pairs = [], boxes = [];
+  const name = (e, k) => { e.style.viewTransitionName = `fig-${k}`; e.style.viewTransitionClass = 'fig'; named.push(e); };
+  const unname = (e) => { e.style.viewTransitionName = e.style.viewTransitionClass = ''; };
+  const old = back ? pics() : figs();
+  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = artBox(e, w.dims[k], w.cut[k]); });   // the ones not come into view yet go too
+  if (back || onScreen(cover())) old.forEach(name);
+  const t = document.startViewTransition(async () => {
+    apply(r);
+    named.forEach(unname);
+    if (!named.length || (back && !onScreen(cover()))) return;
+    const now = back ? figs() : pics();
+    now.forEach((e, k) => { if (back || onScreen(e)) { name(e, k); pairs.push(k); showNow(e); } });
+    try { await Promise.race([Promise.all(pairs.map((k) => now[k].decode())), sleep(450)]); } catch (_) { /* show them as they are */ }
+    if (!back) pairs.forEach((k) => { boxes[k] = artBox(now[k], w.dims[k], w.cut[k]); });
+  });
+  t.ready.then(() => cutKeys(pairs.map((k) => [k, boxes[k]]), back), () => {});
+  t.finished.catch(() => {}).finally(() => {
+    named.forEach(unname);
+    document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
+  });
+}
+/* a picture and its character as they morph: the picture's art stays on the character all the way. The picture's
+   snapshot grows round the character's box, the character's sits on the picture's art, in step with the box that
+   carries them both (its own animation, css/motion.css) */
+function cutKeys(pairs, back) {
+  const de = document.documentElement, pc = (v) => `${(v * 100).toFixed(3)}%`;
+  const box = (x, y, w, h) => ({ left: pc(x), top: pc(y), width: pc(w), height: pc(h) });
+  for (const [k, b] of pairs) {
+    const g = document.getAnimations().find((a) => a.effect && a.effect.pseudoElement === `::view-transition-group(fig-${k})`);
+    if (!g) continue;
+    const timing = { duration: g.effect.getComputedTiming().duration, easing: (g.effect.getKeyframes()[0] || {}).easing || 'linear', fill: 'both' };
+    const whole = box(0, 0, 1, 1), art = box(b.x, b.y, b.w, b.h), round = box(-b.x / b.w, -b.y / b.h, 1 / b.w, 1 / b.h);
+    const pic = back ? [whole, round] : [round, whole], fig = back ? [art, whole] : [whole, art];
+    [['old', back ? pic : fig], ['new', back ? fig : pic]].forEach(([side, keys]) => {
+      const a = de.animate(keys, { ...timing, pseudoElement: `::view-transition-${side}(fig-${k})` });
+      if (g.startTime !== null) a.startTime = g.startTime;
+    });
+  }
+}
+/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture.
+   Read from the picture's alpha the first time (reading it also gets the picture ready to show); while it has not
+   come, a fair guess (a character standing in the middle) */
+function artBox(img, [pw, ph], [cw, ch]) {
+  if (!img._art && img.complete && img.naturalWidth) {
+    try {
+      const n = 256, m = Math.max(1, Math.round((n * img.naturalHeight) / img.naturalWidth)), cv = document.createElement('canvas');
+      cv.width = n; cv.height = m;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, n, m);
+      const d = cx.getImageData(0, 0, n, m).data;
+      let x0 = n, y0 = m, x1 = -1, y1 = -1;
+      for (let i = 3; i < d.length; i += 4) {
+        if (d[i] < 25) continue;
+        const p = (i - 3) / 4, x = p % n, y = (p - x) / n;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (x1 >= 0) img._art = { x: x0 / n, y: y0 / m, w: (x1 + 1 - x0) / n, h: (y1 + 1 - y0) / m };
+    } catch (_) { /* not readable: the guess */ }
+  }
+  const b = img._art || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
+  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
 }
 
 /* ==================== js/about.js ==================== */

@@ -65,6 +65,8 @@
   ::view-transition-new(root){animation:vt-in .75s var(--ease-out) .08s both}
   ::view-transition-group(shared){animation-duration:.85s;animation-timing-function:var(--ease-out)}
   ::view-transition-old(shared),::view-transition-new(shared){height:100%;object-fit:cover}
+  ::view-transition-group(*.fig){animation-duration:.85s;animation-timing-function:var(--ease-out)}   /* a cut-out cover's characters, each with its picture (js/router.js: cutMorph) */
+  ::view-transition-old(*.fig):only-child{animation-duration:.4s}   /* one with no picture to go to fades with the wall */
 }
 @keyframes vt-out{to{opacity:0;transform:translateY(-16px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(26px)}}

@@ -28,7 +28,7 @@ function renderWork(i, piece = -1) {
     const r = W / H;
     img.src = src(w.id, n);
     img.width = W; img.height = H;
-    img.loading = n < 2 ? 'eager' : 'lazy';
+    img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
     if (n) img.dataset.rv = 'up';
     img.style.aspectRatio = `${W} / ${H}`;

@@ -282,6 +282,12 @@ function route() {
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
   const fromPiece = lastPiece;
   if (from === null || (from === r.next && !hop) || !VT) { apply(r); return; }
+  /* a work whose cover is its characters cut out, one picture each: they morph one by one (cutMorph) */
+  const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
+  if (cw && cw.cut && cw.cut.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
+    cutMorph(cw, from === 'tag' || r.next === 'tag' ? 'tc' : 'c', r, from === 'work');
+    return;
+  }
   /* the picture a work page shares with its wall cover: the cover's picture in front (a collection's cover deals a
      random three, the last on top), and on the page its first one, or on a collection's page that same piece */
   const coverPic = (id, on = 'c') => [...document.querySelectorAll(`#${on}-${id} img`)].pop();   // on the wall, or a tag's page (tc)
@@ -320,4 +326,72 @@ function route() {
     named.forEach((n) => { n.style.viewTransitionName = ''; });
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
   });
+}
+/* a work whose cover is its characters cut out, its pictures those characters one each in the same order (js/wall.js
+   workCover). Going back from its page, every picture goes into its own place in the cover, wherever it is on the
+   page (from off the screen too); going to the page, the first character becomes the first picture (and any other
+   then on the screen), the rest fade with the wall. on: the cover's prefix (c on the wall, tc on a tag's page) */
+function cutMorph(w, on, r, back) {
+  const cover = () => $(`#${on}-${w.id}`), figs = () => [...cover().querySelectorAll('img')], pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const named = [], pairs = [], boxes = [];
+  const name = (e, k) => { e.style.viewTransitionName = `fig-${k}`; e.style.viewTransitionClass = 'fig'; named.push(e); };
+  const unname = (e) => { e.style.viewTransitionName = e.style.viewTransitionClass = ''; };
+  const old = back ? pics() : figs();
+  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = artBox(e, w.dims[k], w.cut[k]); });   // the ones not come into view yet go too
+  if (back || onScreen(cover())) old.forEach(name);
+  const t = document.startViewTransition(async () => {
+    apply(r);
+    named.forEach(unname);
+    if (!named.length || (back && !onScreen(cover()))) return;
+    const now = back ? figs() : pics();
+    now.forEach((e, k) => { if (back || onScreen(e)) { name(e, k); pairs.push(k); showNow(e); } });
+    try { await Promise.race([Promise.all(pairs.map((k) => now[k].decode())), sleep(450)]); } catch (_) { /* show them as they are */ }
+    if (!back) pairs.forEach((k) => { boxes[k] = artBox(now[k], w.dims[k], w.cut[k]); });
+  });
+  t.ready.then(() => cutKeys(pairs.map((k) => [k, boxes[k]]), back), () => {});
+  t.finished.catch(() => {}).finally(() => {
+    named.forEach(unname);
+    document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
+  });
+}
+/* a picture and its character as they morph: the picture's art stays on the character all the way. The picture's
+   snapshot grows round the character's box, the character's sits on the picture's art, in step with the box that
+   carries them both (its own animation, css/motion.css) */
+function cutKeys(pairs, back) {
+  const de = document.documentElement, pc = (v) => `${(v * 100).toFixed(3)}%`;
+  const box = (x, y, w, h) => ({ left: pc(x), top: pc(y), width: pc(w), height: pc(h) });
+  for (const [k, b] of pairs) {
+    const g = document.getAnimations().find((a) => a.effect && a.effect.pseudoElement === `::view-transition-group(fig-${k})`);
+    if (!g) continue;
+    const timing = { duration: g.effect.getComputedTiming().duration, easing: (g.effect.getKeyframes()[0] || {}).easing || 'linear', fill: 'both' };
+    const whole = box(0, 0, 1, 1), art = box(b.x, b.y, b.w, b.h), round = box(-b.x / b.w, -b.y / b.h, 1 / b.w, 1 / b.h);
+    const pic = back ? [whole, round] : [round, whole], fig = back ? [art, whole] : [whole, art];
+    [['old', back ? pic : fig], ['new', back ? fig : pic]].forEach(([side, keys]) => {
+      const a = de.animate(keys, { ...timing, pseudoElement: `::view-transition-${side}(fig-${k})` });
+      if (g.startTime !== null) a.startTime = g.startTime;
+    });
+  }
+}
+/* where a see-through picture's art is, as the box its character (cut to its art) fits: fractions of the picture.
+   Read from the picture's alpha the first time (reading it also gets the picture ready to show); while it has not
+   come, a fair guess (a character standing in the middle) */
+function artBox(img, [pw, ph], [cw, ch]) {
+  if (!img._art && img.complete && img.naturalWidth) {
+    try {
+      const n = 256, m = Math.max(1, Math.round((n * img.naturalHeight) / img.naturalWidth)), cv = document.createElement('canvas');
+      cv.width = n; cv.height = m;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, n, m);
+      const d = cx.getImageData(0, 0, n, m).data;
+      let x0 = n, y0 = m, x1 = -1, y1 = -1;
+      for (let i = 3; i < d.length; i += 4) {
+        if (d[i] < 25) continue;
+        const p = (i - 3) / 4, x = p % n, y = (p - x) / n;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (x1 >= 0) img._art = { x: x0 / n, y: y0 / m, w: (x1 + 1 - x0) / n, h: (y1 + 1 - y0) / m };
+    } catch (_) { /* not readable: the guess */ }
+  }
+  const b = img._art || { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, wd = (b.h * (cw / ch)) / (pw / ph);   // as wide as the character's shape, about its middle
+  return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
 }
