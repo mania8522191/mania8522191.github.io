@@ -4,7 +4,7 @@ files that are missing.
 usage: python tools/check_images.py
 
 It works out every picture the pages can ask for: the paths written in index.html and js/, plus the ones the
-scripts build from the data (works, process animations and steps, art books, goods, the game page) and the Instagram and X posts
+scripts build from the data (works, process animations and steps, cut-out covers, art books, goods, the game page) and the Instagram and X posts
 in ig-latest.json and x-latest.json (img/ig/ and img/x/, kept up to date by tools/ig_latest.py and tools/x_latest.py
 on GitHub). Sounds are named in full
 in js/ (js/sound.js). tools/build.py runs it every time it builds. It only reports; delete files yourself (they stay
@@ -68,6 +68,8 @@ def referenced():
                 refs.add(f'img/steps/{w["id"]}_{k}.webp')
                 if len(w['steps']['d']) > 2:
                     refs.add(f'img/steps/z/{w["id"]}_{k}.webp')
+        for k in range(1, len(w.get('cut') or []) + 1):   # its characters cut out, for its cover (tools/cover_cutouts.py)
+            refs.add(f'img/cut/{w["id"]}_{k}.webp')
         if w.get('yt'):
             refs.add(f'img/yt/{w["yt"]["id"]}.webp')
     for b in C.load('BOOKS'):
