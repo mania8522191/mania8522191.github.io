@@ -18,6 +18,7 @@ function renderWork(i, piece = -1) {
   const box = $('#wk-imgs');
   box.removeAttribute('style');   // a collage's height, a piece page's columns
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
+  box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));

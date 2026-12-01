@@ -98,10 +98,13 @@
 /* a work whose cover is its characters cut out ("cut", js/wall.js dealFigures): dealt like the cards, all of them, but
    bare: no card, only a soft shadow round each one */
 .frame.cut .fan-c{overflow:visible;background:none;box-shadow:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
-/* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past it */
-.frame.fan .ov{background:none}
-.fan-c img{transition:filter .5s var(--ease-out)}
-.cover:hover .frame.fan img,.cover:focus-visible .frame.fan img{filter:brightness(.48);transition:transform 1.4s var(--ease-out),filter .5s var(--ease-out)}
+/* a work whose picture is see-through round its art ("clear": the 2025 round one): no box, a soft shadow round the art */
+.cover .frame.clear{background:none;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+/* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past
+   it (a see-through picture darkens the same way: a box would show round its art) */
+.frame.fan .ov,.frame.clear .ov{background:none}
+.fan-c img,.frame.clear img{transition:filter .5s var(--ease-out)}
+.cover:hover .frame.fan img,.cover:focus-visible .frame.fan img,.cover:hover .frame.clear img,.cover:focus-visible .frame.clear img{filter:brightness(.48);transition:transform 1.4s var(--ease-out),filter .5s var(--ease-out)}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--veil);opacity:0}
 .ov-t{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.06em;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .ov-m{font-size:var(--fs-label);letter-spacing:.16em;color:var(--fg);opacity:.8}
@@ -135,6 +138,7 @@
 .proj-tags a:hover,.proj-tags a:focus-visible{color:var(--g-gold)}
 .proj-imgs{display:grid;justify-items:center;gap:clamp(16px,3vw,44px)}
 .proj-imgs img{display:block;height:auto;max-width:100%;background:var(--bg-2)}
+.proj-imgs.clear img{background:none}   /* see-through round the art ("clear", js/work.js) */
 /* a collection's piece on its own page: the finished picture, its other versions and its sketch, two to a row (one
    under the other on narrow screens) */
 .pc-pair{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;align-items:start;gap:clamp(16px,3vw,44px)}

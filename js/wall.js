@@ -5,9 +5,10 @@ const wall = $('#wall');
 /* a cover: a picture that links on, with its words over it on hover (under it on touch screens); it flies in from
    a direction of its own, new on every visit. The wall's works, and a collection's pieces on its work page.
    `pics`: [src, width, height] of one picture, or of three dealt as a hand of cards (a collection on the wall), or
-   of characters cut out (cut: dealt the same way, bare, see workCover). */
-function makeCover(href, pics, pos, eager, cut) {
-  const fan = (cut || pics.length > 1) && handOf(pics, eager, cut);
+   of characters cut out (look 'cut': dealt the same way, bare, see workCover). look 'clear': one picture see-through
+   round its art, bare too. */
+function makeCover(href, pics, pos, eager, look) {
+  const cut = look === 'cut', fan = (cut || pics.length > 1) && handOf(pics, eager, cut);
   const r = fan ? fan.r : pics[0][1] / pics[0][2], a = el('a', 'cover');
   a.href = href;
   a.dataset.rv = 'fly';
@@ -19,7 +20,7 @@ function makeCover(href, pics, pos, eager, cut) {
   a.style.setProperty('--fx', `${Math.round(Math.cos(ang) * dist)}px`);
   a.style.setProperty('--fy', `${Math.round(Math.sin(ang) * dist)}px`);
   a.style.setProperty('--fr', `${(Math.random() * 24 - 12).toFixed(1)}deg`);
-  const art = fan ? `<span class="frame mask fan${cut ? ' cut' : ''}" style="--cw:${fan.cwp}">${fan.cards}` : `<span class="frame mask">${picTag(pics[0], eager)}`;
+  const art = fan ? `<span class="frame mask fan${cut ? ' cut' : ''}" style="--cw:${fan.cwp}">${fan.cards}` : `<span class="frame mask${look === 'clear' ? ' clear' : ''}">${picTag(pics[0], eager)}`;
   a.innerHTML = `${art}<span class="ov" aria-hidden="true"><span class="ov-t"></span><span class="ov-m"></span></span></span><span class="cap" aria-hidden="true"><span class="cap-t"></span><span class="cap-m"></span></span>`;
   return a;
 }
@@ -98,12 +99,13 @@ function coverText(a, t, meta, label) {
   a.querySelector('.ov-m').textContent = a.querySelector('.cap-m').textContent = meta;
   a.setAttribute('aria-label', label);
 }
-/* a work's cover, on the wall and on a tag's page: its first picture; a collection's three pieces dealt as cards; a
-   work with its characters cut out ("cut"), all of them dealt bare, in order */
+/* a work's cover, on the wall and on a tag's page: its first picture (bare when see-through round its art, "clear");
+   a collection's three pieces dealt as cards; a work with its characters cut out ("cut"), all of them dealt bare, in
+   order */
 function workCover(w, eager) {
   const picks = w.pieces ? coverPieces(w) : [0];
   const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
-  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, !!w.cut);
+  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '');
   a.dataset.n = w.cut ? 0 : picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js); cut out: on the page's first
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
   return a;

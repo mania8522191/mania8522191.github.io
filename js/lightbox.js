@@ -14,7 +14,7 @@ const ZV_KEEP = new Set(['steps']);   // the stages of one picture, all one size
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
     src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
-    w: W, h: H, zw: ZW || W,
+    w: W, h: H, zw: ZW || W, clear: !!w.clear,   // see-through round the art: no box behind it
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
   }));
@@ -182,6 +182,7 @@ function zvShow(w, i, opening) {
   w.img.style.transition = 'none';
   w.img.style.transform = '';
   w.img.src = it.src;
+  w.img.classList.toggle('clear', !!it.clear);
   zvText(w);
   if (it.tags) { w.tags.classList.remove('swap'); void w.tags.offsetWidth; w.tags.classList.add('swap'); }
   zvSize(w);
@@ -240,7 +241,7 @@ function zvFly(w, out) {
   const a = zvRectOf(!out || w.at === w.at0 || w.kind === 'shots' ? w.from : null);   // shots: the page keeps showing the one in the window
   if (!a || !c.width || c.left < s.left - 1 || c.top < s.top - 1 || c.right > s.right + 1 || c.bottom > s.bottom + 1) return 0;
   const ghost = w.img.cloneNode(false);
-  ghost.className = 'zv-ghost';
+  ghost.className = w.img.classList.contains('clear') ? 'zv-ghost clear' : 'zv-ghost';
   ghost.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;
   document.body.append(ghost);
   w.ghost = ghost;
