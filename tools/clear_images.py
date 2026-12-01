@@ -2,17 +2,15 @@
 2026 chibi works, the 2025 round one). It is drawn again from the PSD layer that holds the art on a see-through
 ground, found in the picture as it is on the site (its scale and place, by matching), so no edge is cut by hand.
 
-usage: python tools/clear_images.py <work id> <n> <source> [<source> ...] [--save] [--out DIR]
+usage: python tools/clear_images.py <work id> <n> <source> [--save] [--out DIR]
 
   n        the picture: 0 the first (img/<id>.webp), 1 the second (img/<id>_p1.webp), ...
   source   <psd>:<layer>          the whole layer, e.g. 202508/03/3.psd:Layer28
            <psd>:<layer>#k/m      only its k-th character of m (left to right, told apart as tools/cover_cutouts.py
                                   does), e.g. 202602/12/12.psd:Layer76#3/6
-           Several sources: the picture is that many even bands side by side (a collage of the characters), each
-           found and drawn from its own source, left to right.
 
-The picture's full size (img/z/) is made too when the work has one, and the page copy from it. Each band is checked:
-drawn again on white it must look like the picture there, or the tool stops.
+The picture's full size (img/z/) is made too when the work has one, and the page copy from it. It is checked: drawn
+again on white it must look like the picture, or the tool stops.
 
   --save     write "clear": true into the work in js/data.js (its pictures get no box behind them on the site)
   --out DIR  write under DIR instead of the site, to try it out
@@ -31,7 +29,7 @@ import common as C   # noqa: E402
 from cover_cutouts import characters   # noqa: E402
 
 SMALL = 160     # the first search: on copies this many px long
-MATCH = 6.0     # drawn again on white, a band may differ from the picture by this much on average (0-255), no more
+MATCH = 6.0     # drawn again on white, it may differ from the picture by this much on average (0-255), no more
 
 
 def gray(im):
@@ -132,10 +130,8 @@ def find(src, pic):
     return s, x, y
 
 
-def source(spec, cache={}):
+def source(spec):
     """The source of a spec as a see-through picture the size of its PSD's canvas."""
-    if spec in cache:
-        return cache[spec]
     path, _, rest = spec.partition('.psd:')
     layer, _, part = rest.partition('#')
     psd = PSDImage.open(path + '.psd')
@@ -148,39 +144,32 @@ def source(spec, cache={}):
         im.putalpha(Image.fromarray(np.where(characters(im, m)[k - 1], np.asarray(im.getchannel('A')), 0).astype(np.uint8)))
     canvas = Image.new('RGBA', psd.size, (0, 0, 0, 0))
     canvas.paste(im, (found[0].left, found[0].top))
-    cache[spec] = canvas
     return canvas
 
 
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
-    if len(argv) < 3 or not all('.psd:' in a for a in argv[2:]):
+    if len(argv) != 3 or '.psd:' not in argv[2]:
         C.usage(__doc__)
-    wid, n, specs = argv[0], int(argv[1]), argv[2:]
+    wid, n, spec = argv[0], int(argv[1]), argv[2]
     w = C.find(C.load('WORKS'), 'id', wid)
     if not w or n >= len(w['dims']):
         sys.exit(f'{wid} has no picture {n} in js/data.js')
     name = f'{wid}{"_p" + str(n) if n else ""}.webp'
     big = len(w['dims'][n]) > 2 and w['dims'][n][2]   # it has a full size: match on that
     pic = C.open_rgb(os.path.join(C.ROOT, 'img', 'z' if big else '', name))
-    W, H = pic.size
-    edges = [round(W * k / len(specs)) for k in range(len(specs) + 1)]
-    whole = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    for k, spec in enumerate(specs):
-        band = pic.crop((edges[k], 0, edges[k + 1], H))
-        src = source(spec)
-        s, x, y = find(src, band)
-        drawn = draw(src, band.size, s, x, y)
-        diff = differs(src, band, s, x, y)
-        print(f'  band {k + 1}/{len(specs)} {spec}: scale {s:.5f}, at {x:.2f},{y:.2f}; differs by {diff:.1f}')
-        if diff > MATCH:
-            sys.exit(f'band {k + 1} does not match its source well enough ({diff:.1f} > {MATCH}): check the source and the band count')
-        whole.paste(drawn, (edges[k], 0))
+    src = source(spec)
+    s, x, y = find(src, pic)
+    diff = differs(src, pic, s, x, y)
+    print(f'  {spec}: scale {s:.5f}, at {x:.2f},{y:.2f}; differs by {diff:.1f}')
+    if diff > MATCH:
+        sys.exit(f'the picture does not match its source well enough ({diff:.1f} > {MATCH}): check the source')
+    whole = draw(src, pic.size, s, x, y)
     if big:
         z = C.save_webp(whole, os.path.join(out, 'img', 'z', name), C.ZOOM_Q, method=4, alpha_quality=100)
         page = whole.convert('RGBa').resize(tuple(w['dims'][n][:2]), Image.LANCZOS).convert('RGBA')
-        print(f'  img/z/{name}: {W}x{H} {z / 1e3:.0f} KB')
+        print(f'  img/z/{name}: {pic.width}x{pic.height} {z / 1e3:.0f} KB')
     else:
         page = whole
     p = C.save_webp(page, os.path.join(out, 'img', name), C.PAGE_Q, alpha_quality=100)
