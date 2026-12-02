@@ -379,7 +379,7 @@ function artBox(img, [pw, ph], [cw, ch]) {
   return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
 }
 /* the box round a see-through picture's art (fractions of the picture), read from its alpha once it has come (reading
-   it also gets the picture ready to show) and kept on it; null before (also js/work.js pageLight) */
+   it also gets the picture ready to show) and kept on it; null before (also js/work.js artLight) */
 function artOf(img) {
   if (!img._art && img.complete && img.naturalWidth) {
     try {

@@ -101,8 +101,15 @@
 .frame.cut .fan-c{overflow:visible;background:none;box-shadow:none}
 .fan-l{position:absolute;background:var(--lit);pointer-events:none;transition:opacity .5s var(--ease-out)}
 .cover:hover .fan-l,.cover:focus-visible .fan-l{opacity:.48}
-/* a work whose picture is see-through round its art ("clear": the 2025 round one): no box, a soft shadow round the art */
-.cover .frame.clear{background:none;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+/* a work whose picture is see-through round its art ("clear": the 2025 round one): no box and no shadow, on a round
+   light round it (.art-lit, js/wall.js makeCover) that dims with it on hover */
+.cover .frame.clear{background:none;box-shadow:none;overflow:visible}
+.frame.clear img{position:relative}   /* above its light */
+/* a round light behind a see-through picture's art, centred on it (js/work.js artLight): shown once the picture has come */
+.art-lit{position:absolute;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
+.art-lit.on{opacity:1}
+.cover .art-lit{transition-duration:.5s}
+.cover:hover .art-lit.on,.cover:focus-visible .art-lit.on{opacity:.48}
 /* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past
    it (a see-through picture darkens the same way: a box would show round its art) */
 .frame.fan .ov,.frame.clear .ov{background:none}
@@ -142,13 +149,12 @@
 .proj-imgs{display:grid;justify-items:center;gap:clamp(16px,3vw,44px)}
 .proj-imgs img{display:block;height:auto;max-width:100%;background:var(--bg-2)}
 .proj-imgs.clear img{background:none}   /* see-through round the art ("clear", js/work.js) */
-/* a cut-out work's pictures: each on a round light, as on its cover (.wk-lit, js/work.js pageLight). The light sits
-   in its picture's row, under it, and comes with it */
+/* a cut-out work's pictures and a round one's: each on its round light, as on its cover (.art-lit). The light sits in
+   its picture's row, under it, and comes with it */
 .proj-imgs.lit{position:relative}
 .proj-imgs.lit>img{position:relative;z-index:1}
-.wk-lit{position:absolute;grid-column:1 / 2;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
-.wk-lit.on{opacity:1}
-.proj-imgs>img.rv-pre:not(.rv-in)+.wk-lit{opacity:0}
+.proj-imgs.lit>.art-lit{grid-column:1 / 2}
+.proj-imgs>img.rv-pre:not(.rv-in)+.art-lit{opacity:0}
 /* a collection's piece on its own page: the finished picture, its other versions and its sketch, two to a row (one
    under the other on narrow screens) */
 .pc-pair{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;align-items:start;gap:clamp(16px,3vw,44px)}

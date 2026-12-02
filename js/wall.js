@@ -6,7 +6,7 @@ const wall = $('#wall');
    a direction of its own, new on every visit. The wall's works, and a collection's pieces on its work page.
    `pics`: [src, width, height] of one picture, or of three dealt as a hand of cards (a collection on the wall), or
    of characters cut out (look 'cut': dealt the same way, bare, see workCover). look 'clear': one picture see-through
-   round its art, bare too. */
+   round its art, bare too, on a round light (artLight). */
 function makeCover(href, pics, pos, eager, look) {
   const cut = look === 'cut', fan = (cut || pics.length > 1) && handOf(pics, eager, cut);
   const r = fan ? fan.r : pics[0][1] / pics[0][2], a = el('a', 'cover');
@@ -22,6 +22,7 @@ function makeCover(href, pics, pos, eager, look) {
   a.style.setProperty('--fr', `${(Math.random() * 24 - 12).toFixed(1)}deg`);
   const art = fan ? `<span class="frame mask fan${cut ? ' cut' : ''}" style="--cw:${fan.cwp}">${fan.cards}` : `<span class="frame mask${look === 'clear' ? ' clear' : ''}">${picTag(pics[0], eager)}`;
   a.innerHTML = `${art}<span class="ov" aria-hidden="true"><span class="ov-t"></span><span class="ov-m"></span></span></span><span class="cap" aria-hidden="true"><span class="cap-t"></span><span class="cap-m"></span></span>`;
+  if (look === 'clear') { const img = a.querySelector('img'); img.before(artLight(img, LIT.round)); }
   return a;
 }
 /* a picture [src, width, height] as an img tag */
@@ -32,7 +33,7 @@ function picTag([s, W, H], eager) {
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
-   lights under them all, 1.2 times as wide as the character is tall) */
+   lights under them all, LIT.fig times as wide as the character is tall) */
 function handOf(pics, eager, cut) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H])) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const cards = pics.map((p, k) => {
@@ -40,7 +41,7 @@ function handOf(pics, eager, cut) {
     return `<span class="fan-c" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
   const lights = cut ? fan.cards.map((c) => {
-    const d = 1.2 * c.h;
+    const d = LIT.fig * c.h;
     return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
   }).join('') : '';
   return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };

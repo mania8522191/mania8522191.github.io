@@ -19,7 +19,7 @@ function renderWork(i, piece = -1) {
   box.removeAttribute('style');   // a collage's height, a piece page's columns
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
-  box.classList.toggle('lit', !!w.cut);   // a cut-out work's: each on a round light (pageLight)
+  box.classList.toggle('lit', !!(w.cut || w.clear));   // each on a round light (artLight): a cut-out work's, a round one's
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
@@ -39,7 +39,10 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100vh - 150px) * ${r.toFixed(4)}))`;
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
-    return w.cut ? [img, pageLight(img, n)] : img;
+    if (!w.cut && !w.clear) return img;
+    const l = artLight(img, w.cut ? LIT.fig : LIT.round);
+    l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
+    return [img, l];
   }));
 
   /* process timelapse: a thumbnail card that opens YouTube (artifact pages cannot embed players);
@@ -83,16 +86,15 @@ function renderWork(i, piece = -1) {
   }
   workText(i, piece);
 }
-/* a cut-out work's picture: a round light behind its character, as on its cover (css/works.css .wk-lit). It sits in
-   the picture's own row of the grid, round the middle of the art, 1.2 times as wide as the art is tall, and shows
-   once the picture has come (and with it, when it comes into view) */
-function pageLight(img, n) {
-  const l = el('span', 'wk-lit');
-  l.style.gridRow = `${n + 1} / span 1`;
+/* a round light behind a see-through picture's art (css/works.css .art-lit), k times as wide as the art is tall (LIT).
+   It goes in a box as tall as the picture with its middle at the picture's (the cover's frame, the picture's row on
+   its page), centred on the art, and shows once the picture has come */
+function artLight(img, k) {
+  const l = el('span', 'art-lit');
   const put = () => {
     const b = artOf(img);
     if (!b) return;
-    const d = 1.2 * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.width / img.height)) / d;   // the art off the middle, in the light's widths
+    const d = k * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.naturalWidth / img.naturalHeight)) / d;   // the art off the middle, in the light's widths
     l.style.top = `${((b.y + b.h / 2) * 100).toFixed(2)}%`;
     l.style.height = `${(d * 100).toFixed(2)}%`;
     l.style.translate = `calc(-50% + ${(dx * 100).toFixed(2)}%) -50%`;

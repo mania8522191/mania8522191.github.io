@@ -166,6 +166,9 @@ const evName = (ev) => `Fancy Frontier ${ev.slice(2)}`;   // an event's full nam
 const $ = (s) => document.querySelector(s);
 const dot = (d) => d.replaceAll('-', '.');
 const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
+/* a round light behind a see-through picture's art (--lit), as wide as this many times the art is tall: a cut-out
+   character's; a round picture's, bigger, as the picture covers the light's middle */
+const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board') };
 
@@ -1373,7 +1376,8 @@ const ZV_KEEP = new Set(['steps']);   // the stages of one picture, all one size
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
     src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
-    w: W, h: H, zw: ZW || W, clear: !!w.clear, lit: !!w.cut,   // see-through round the art: no box behind it; a cut-out character: a round light
+    w: W, h: H, zw: ZW || W, clear: !!w.clear,   // see-through round the art: no box behind it
+    lit: w.cut ? 'fig' : w.clear ? 'round' : '',   // on a round light: a cut-out character's in its box, a round picture's round it
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
   }));
@@ -1457,6 +1461,7 @@ function zvSize(w, live) {
   const px = w.zoomed ? w.pw : fit;   // zoomed: the width it was zoomed to
   w.img.style.width = `${Math.round(px)}px`;
   w.img.style.height = `${Math.round(px * it.h / it.w)}px`;
+  if (it.lit === 'round') w.img.parentElement.style.setProperty('--zl', `${Math.round(LIT.round * px * it.h / it.w)}px`);   // its light's size
   w.tags.style.width = `${Math.round(px)}px`;
   /* the zoom button says what it does: show the actual size, or fit the window (at that share of the actual size).
      A picture that already fits at its actual size has nothing to zoom. */
@@ -1542,7 +1547,8 @@ function zvShow(w, i, opening) {
   w.img.style.transform = '';
   w.img.src = it.src;
   w.img.classList.toggle('clear', !!it.clear);
-  w.img.classList.toggle('lit', !!it.lit);
+  w.img.classList.toggle('lit', it.lit === 'fig');
+  w.img.parentElement.classList.toggle('lit', it.lit === 'round');
   zvText(w);
   if (it.tags) { w.tags.classList.remove('swap'); void w.tags.offsetWidth; w.tags.classList.add('swap'); }
   zvSize(w);
@@ -2610,7 +2616,7 @@ const wall = $('#wall');
    a direction of its own, new on every visit. The wall's works, and a collection's pieces on its work page.
    `pics`: [src, width, height] of one picture, or of three dealt as a hand of cards (a collection on the wall), or
    of characters cut out (look 'cut': dealt the same way, bare, see workCover). look 'clear': one picture see-through
-   round its art, bare too. */
+   round its art, bare too, on a round light (artLight). */
 function makeCover(href, pics, pos, eager, look) {
   const cut = look === 'cut', fan = (cut || pics.length > 1) && handOf(pics, eager, cut);
   const r = fan ? fan.r : pics[0][1] / pics[0][2], a = el('a', 'cover');
@@ -2626,6 +2632,7 @@ function makeCover(href, pics, pos, eager, look) {
   a.style.setProperty('--fr', `${(Math.random() * 24 - 12).toFixed(1)}deg`);
   const art = fan ? `<span class="frame mask fan${cut ? ' cut' : ''}" style="--cw:${fan.cwp}">${fan.cards}` : `<span class="frame mask${look === 'clear' ? ' clear' : ''}">${picTag(pics[0], eager)}`;
   a.innerHTML = `${art}<span class="ov" aria-hidden="true"><span class="ov-t"></span><span class="ov-m"></span></span></span><span class="cap" aria-hidden="true"><span class="cap-t"></span><span class="cap-m"></span></span>`;
+  if (look === 'clear') { const img = a.querySelector('img'); img.before(artLight(img, LIT.round)); }
   return a;
 }
 /* a picture [src, width, height] as an img tag */
@@ -2636,7 +2643,7 @@ function picTag([s, W, H], eager) {
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
-   lights under them all, 1.2 times as wide as the character is tall) */
+   lights under them all, LIT.fig times as wide as the character is tall) */
 function handOf(pics, eager, cut) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H])) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const cards = pics.map((p, k) => {
@@ -2644,7 +2651,7 @@ function handOf(pics, eager, cut) {
     return `<span class="fan-c" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
   const lights = cut ? fan.cards.map((c) => {
-    const d = 1.2 * c.h;
+    const d = LIT.fig * c.h;
     return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
   }).join('') : '';
   return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };
@@ -3119,7 +3126,7 @@ function renderWork(i, piece = -1) {
   box.removeAttribute('style');   // a collage's height, a piece page's columns
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
-  box.classList.toggle('lit', !!w.cut);   // a cut-out work's: each on a round light (pageLight)
+  box.classList.toggle('lit', !!(w.cut || w.clear));   // each on a round light (artLight): a cut-out work's, a round one's
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
@@ -3139,7 +3146,10 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100vh - 150px) * ${r.toFixed(4)}))`;
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
-    return w.cut ? [img, pageLight(img, n)] : img;
+    if (!w.cut && !w.clear) return img;
+    const l = artLight(img, w.cut ? LIT.fig : LIT.round);
+    l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
+    return [img, l];
   }));
 
   /* process timelapse: a thumbnail card that opens YouTube (artifact pages cannot embed players);
@@ -3183,16 +3193,15 @@ function renderWork(i, piece = -1) {
   }
   workText(i, piece);
 }
-/* a cut-out work's picture: a round light behind its character, as on its cover (css/works.css .wk-lit). It sits in
-   the picture's own row of the grid, round the middle of the art, 1.2 times as wide as the art is tall, and shows
-   once the picture has come (and with it, when it comes into view) */
-function pageLight(img, n) {
-  const l = el('span', 'wk-lit');
-  l.style.gridRow = `${n + 1} / span 1`;
+/* a round light behind a see-through picture's art (css/works.css .art-lit), k times as wide as the art is tall (LIT).
+   It goes in a box as tall as the picture with its middle at the picture's (the cover's frame, the picture's row on
+   its page), centred on the art, and shows once the picture has come */
+function artLight(img, k) {
+  const l = el('span', 'art-lit');
   const put = () => {
     const b = artOf(img);
     if (!b) return;
-    const d = 1.2 * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.width / img.height)) / d;   // the art off the middle, in the light's widths
+    const d = k * b.h, dx = ((b.x + b.w / 2 - 0.5) * (img.naturalWidth / img.naturalHeight)) / d;   // the art off the middle, in the light's widths
     l.style.top = `${((b.y + b.h / 2) * 100).toFixed(2)}%`;
     l.style.height = `${(d * 100).toFixed(2)}%`;
     l.style.translate = `calc(-50% + ${(dx * 100).toFixed(2)}%) -50%`;
@@ -4856,7 +4865,7 @@ function artBox(img, [pw, ph], [cw, ch]) {
   return { x: b.x + (b.w - wd) / 2, y: b.y, w: wd, h: b.h };
 }
 /* the box round a see-through picture's art (fractions of the picture), read from its alpha once it has come (reading
-   it also gets the picture ready to show) and kept on it; null before (also js/work.js pageLight) */
+   it also gets the picture ready to show) and kept on it; null before (also js/work.js artLight) */
 function artOf(img) {
   if (!img._art && img.complete && img.naturalWidth) {
     try {

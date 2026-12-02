@@ -37,8 +37,8 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --ring-line:rgba(208,166,90,.42);
   --ring-halo:rgba(208,166,90,.08);
   --ring-shadow:0 6px 22px rgba(0,0,0,.5);
-  /* the round soft light behind a cut-out character, to show its black outline on the dark ground: on its cover, its
-     page and in its window (css/works.css .fan-l .wk-lit, css/lightbox.css) */
+  /* the round soft light behind a cut-out character or a round picture, to show its outline on the dark ground: on its
+     cover, its page and in its window (css/works.css .fan-l .art-lit, css/lightbox.css) */
   --lit:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,255,255,.08) 50%,rgba(255,255,255,0));
   color-scheme:dark;
 }
@@ -476,8 +476,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .frame.cut .fan-c{overflow:visible;background:none;box-shadow:none}
 .fan-l{position:absolute;background:var(--lit);pointer-events:none;transition:opacity .5s var(--ease-out)}
 .cover:hover .fan-l,.cover:focus-visible .fan-l{opacity:.48}
-/* a work whose picture is see-through round its art ("clear": the 2025 round one): no box, a soft shadow round the art */
-.cover .frame.clear{background:none;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+/* a work whose picture is see-through round its art ("clear": the 2025 round one): no box and no shadow, on a round
+   light round it (.art-lit, js/wall.js makeCover) that dims with it on hover */
+.cover .frame.clear{background:none;box-shadow:none;overflow:visible}
+.frame.clear img{position:relative}   /* above its light */
+/* a round light behind a see-through picture's art, centred on it (js/work.js artLight): shown once the picture has come */
+.art-lit{position:absolute;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
+.art-lit.on{opacity:1}
+.cover .art-lit{transition-duration:.5s}
+.cover:hover .art-lit.on,.cover:focus-visible .art-lit.on{opacity:.48}
 /* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past
    it (a see-through picture darkens the same way: a box would show round its art) */
 .frame.fan .ov,.frame.clear .ov{background:none}
@@ -517,13 +524,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proj-imgs{display:grid;justify-items:center;gap:clamp(16px,3vw,44px)}
 .proj-imgs img{display:block;height:auto;max-width:100%;background:var(--bg-2)}
 .proj-imgs.clear img{background:none}   /* see-through round the art ("clear", js/work.js) */
-/* a cut-out work's pictures: each on a round light, as on its cover (.wk-lit, js/work.js pageLight). The light sits
-   in its picture's row, under it, and comes with it */
+/* a cut-out work's pictures and a round one's: each on its round light, as on its cover (.art-lit). The light sits in
+   its picture's row, under it, and comes with it */
 .proj-imgs.lit{position:relative}
 .proj-imgs.lit>img{position:relative;z-index:1}
-.wk-lit{position:absolute;grid-column:1 / 2;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
-.wk-lit.on{opacity:1}
-.proj-imgs>img.rv-pre:not(.rv-in)+.wk-lit{opacity:0}
+.proj-imgs.lit>.art-lit{grid-column:1 / 2}
+.proj-imgs>img.rv-pre:not(.rv-in)+.art-lit{opacity:0}
 /* a collection's piece on its own page: the finished picture, its other versions and its sketch, two to a row (one
    under the other on narrow screens) */
 .pc-pair{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;align-items:start;gap:clamp(16px,3vw,44px)}
@@ -1000,7 +1006,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes lb-swap{from{opacity:0;transform:scale(.97)}}
 .zv-img.zv-was{position:absolute;pointer-events:none}   /* a process's last stage, fading out over the next (js/lightbox.js: zvSwap) */
 .zv-img.clear,.zv-ghost.clear{background:none}   /* a picture see-through round its art: no box behind it */
-.zv-img.lit,.zv-ghost.lit{background:var(--lit)}   /* a cut-out character: on a round light, as on its page (css/works.css .wk-lit) */
+.zv-img.lit,.zv-ghost.lit{background:var(--lit)}   /* a cut-out character: on a round light in its box, as on its page (css/works.css .art-lit) */
+.zv-canvas.lit{background:var(--lit) 50% 50% / var(--zl) var(--zl) no-repeat}   /* a round picture: on a round light round it (--zl, js/lightbox.js zvSize) */
+.zw.zoomed .zv-canvas.lit{background:none}   /* zoomed in, the picture reaches past the window */
 .zv-ghost{position:fixed;z-index:40;margin:0;max-width:none;transform-origin:0 0;pointer-events:none;background:var(--bg-2)}   /* the copy that flies (js/lightbox.js) */
 .zv-hint,.zv-load{position:absolute;left:50%;bottom:14px;z-index:1;width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);margin:0;padding:8px 14px;border:1px solid var(--line);background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.08em;color:var(--fg-2);text-align:center;pointer-events:none}
 .zv-hint{animation:hint 3.4s var(--ease-out) both}

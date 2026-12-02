@@ -14,7 +14,8 @@ const ZV_KEEP = new Set(['steps']);   // the stages of one picture, all one size
 function galleryPages(w, t) {
   return w.dims.map(([W, H, ZW], n) => ({
     src: src(w.id, n), zsrc: ZW ? src(w.id, n).replace('/img/', '/img/z/') : null,
-    w: W, h: H, zw: ZW || W, clear: !!w.clear, lit: !!w.cut,   // see-through round the art: no box behind it; a cut-out character: a round light
+    w: W, h: H, zw: ZW || W, clear: !!w.clear,   // see-through round the art: no box behind it
+    lit: w.cut ? 'fig' : w.clear ? 'round' : '',   // on a round light: a cut-out character's in its box, a round picture's round it
     no: `${n + 1} / ${w.dims.length}`, cap: t,
     alt: w.dims.length > 1 ? tr('zv.workAlt', { t, n: n + 1 }) : t,
   }));
@@ -98,6 +99,7 @@ function zvSize(w, live) {
   const px = w.zoomed ? w.pw : fit;   // zoomed: the width it was zoomed to
   w.img.style.width = `${Math.round(px)}px`;
   w.img.style.height = `${Math.round(px * it.h / it.w)}px`;
+  if (it.lit === 'round') w.img.parentElement.style.setProperty('--zl', `${Math.round(LIT.round * px * it.h / it.w)}px`);   // its light's size
   w.tags.style.width = `${Math.round(px)}px`;
   /* the zoom button says what it does: show the actual size, or fit the window (at that share of the actual size).
      A picture that already fits at its actual size has nothing to zoom. */
@@ -183,7 +185,8 @@ function zvShow(w, i, opening) {
   w.img.style.transform = '';
   w.img.src = it.src;
   w.img.classList.toggle('clear', !!it.clear);
-  w.img.classList.toggle('lit', !!it.lit);
+  w.img.classList.toggle('lit', it.lit === 'fig');
+  w.img.parentElement.classList.toggle('lit', it.lit === 'round');
   zvText(w);
   if (it.tags) { w.tags.classList.remove('swap'); void w.tags.offsetWidth; w.tags.classList.add('swap'); }
   zvSize(w);

@@ -34,8 +34,8 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --ring-line:rgba(208,166,90,.42);
   --ring-halo:rgba(208,166,90,.08);
   --ring-shadow:0 6px 22px rgba(0,0,0,.5);
-  /* the round soft light behind a cut-out character, to show its black outline on the dark ground: on its cover, its
-     page and in its window (css/works.css .fan-l .wk-lit, css/lightbox.css) */
+  /* the round soft light behind a cut-out character or a round picture, to show its outline on the dark ground: on its
+     cover, its page and in its window (css/works.css .fan-l .art-lit, css/lightbox.css) */
   --lit:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,255,255,.08) 50%,rgba(255,255,255,0));
   color-scheme:dark;
 }
