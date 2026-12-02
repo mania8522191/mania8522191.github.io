@@ -2,12 +2,15 @@
 dealt like a collection's cards, all of them, in order, with nothing round them (js/wall.js).
 
 usage: python tools/cover_cutouts.py <work id> <psd>:<layer name> <count> [--save] [--out DIR]
+       python tools/cover_cutouts.py <work id> <picture> [<picture> ...] [--save] [--out DIR]
 
 The layer holds the characters side by side on a see-through ground (the PSD's other layers are the backgrounds), e.g.
   python tools/cover_cutouts.py 140064972 202602/12/12.psd:Layer76 6 --save
 Its parts that hang together are found; the count biggest are the characters, left to right. Every other part goes
 with the character nearest to it (a card held out beside one); a tiny one only when it lies right by a character's
 own lines, else it is a stray mark and is dropped (unseen on the PSD's white ground, plain on the site's dark one).
+Or each character on a see-through picture of its own (PNG), given in order, its stray marks dropped the same way:
+  python tools/cover_cutouts.py 137292428 202602/others/RE/12.png 202602/others/RE/13.png 202602/others/RE/14.png 202602/others/RE/15.png --save
 
   img/cut/<id>_<k>.webp   each character, see-through round it (k from 1, left to right), all at one scale: the
                           tallest is 900 px
@@ -106,25 +109,30 @@ def characters(im, count):
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
-    if len(argv) != 3 or '.psd:' not in argv[1]:
+    if len(argv) == 3 and '.psd:' in argv[1]:   # one layer, the characters side by side
+        wid, (path, layer), count = argv[0], argv[1].split('.psd:'), int(argv[2])
+        psd = PSDImage.open(path + '.psd')
+        found = [x for x in psd.descendants() if x.kind == 'pixel' and x.name == layer]
+        if len(found) != 1:
+            sys.exit(f'{path}.psd: {len(found)} pixel layers are named "{layer}"')
+        layers = [(found[0].topil().convert('RGBA'), count)]
+    elif len(argv) >= 2 and not any('.psd' in a for a in argv[1:]):   # a see-through picture for each character
+        wid, count = argv[0], len(argv) - 1
+        layers = [(Image.open(p).convert('RGBA'), 1) for p in argv[1:]]
+    else:
         C.usage(__doc__)
-    wid, (path, layer), count = argv[0], argv[1].split('.psd:'), int(argv[2])
     if save and not C.find(C.load('WORKS'), 'id', wid):
         sys.exit(f'{wid} is not a work in js/data.js')
-    psd = PSDImage.open(path + '.psd')
-    found = [x for x in psd.descendants() if x.kind == 'pixel' and x.name == layer]
-    if len(found) != 1:
-        sys.exit(f'{path}.psd: {len(found)} pixel layers are named "{layer}"')
-    im = found[0].topil().convert('RGBA')
-    alpha = np.asarray(im.getchannel('A'))
     cuts = []
-    for m in characters(im, count):
-        a = np.where(m, alpha, 0).astype(np.uint8)
-        ys, xs = np.nonzero(a)
-        box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
-        one = im.copy()
-        one.putalpha(Image.fromarray(a))
-        cuts.append(one.crop(box))
+    for im, n in layers:
+        alpha = np.asarray(im.getchannel('A'))
+        for m in characters(im, n):
+            a = np.where(m, alpha, 0).astype(np.uint8)
+            ys, xs = np.nonzero(a)
+            box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+            one = im.copy()
+            one.putalpha(Image.fromarray(a))
+            cuts.append(one.crop(box))
     s = min(1, TALL / max(c.height for c in cuts))   # one scale for all: they keep their sizes to each other
     sizes = []
     for k, c in enumerate(cuts, 1):

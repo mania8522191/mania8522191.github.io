@@ -5,10 +5,10 @@ const wall = $('#wall');
 /* a cover: a picture that links on, with its words over it on hover (under it on touch screens); it flies in from
    a direction of its own, new on every visit. The wall's works, and a collection's pieces on its work page.
    `pics`: [src, width, height] of one picture, or of three dealt as a hand of cards (a collection on the wall), or
-   of characters cut out (look 'cut': dealt the same way, bare, see workCover). look 'clear': one picture see-through
-   round its art, bare too, on a round light (artLight). */
-function makeCover(href, pics, pos, eager, look) {
-  const cut = look === 'cut', fan = (cut || pics.length > 1) && handOf(pics, eager, cut);
+   of characters cut out (look 'cut': dealt the same way, bare, see workCover; or as `deal` lays them out). look
+   'clear': one picture see-through round its art, bare too, on a round light (artLight). */
+function makeCover(href, pics, pos, eager, look, deal) {
+  const cut = look === 'cut', fan = (cut || pics.length > 1) && handOf(pics, eager, cut, deal);
   const r = fan ? fan.r : pics[0][1] / pics[0][2], a = el('a', 'cover');
   a.href = href;
   a.dataset.rv = 'fly';
@@ -34,11 +34,12 @@ function picTag([s, W, H], eager) {
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
    lights under them all, LIT.fig times as wide as the character is tall) */
-function handOf(pics, eager, cut) {
-  const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H])) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
-  const cards = pics.map((p, k) => {
-    const c = fan.cards[k];
-    return `<span class="fan-c" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
+function handOf(pics, eager, cut, deal) {
+  const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H]), deal) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
+  const order = pics.map((p, k) => k).sort((a, b) => (fan.cards[a].z ?? a) - (fan.cards[b].z ?? b));   // the one lying at the bottom first
+  const cards = order.map((k) => {
+    const p = pics[k], c = fan.cards[k];
+    return `<span class="fan-c" data-k="${k}" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
   const lights = cut ? fan.cards.map((c) => {
     const d = LIT.fig * c.h;
@@ -69,17 +70,19 @@ function dealCards(as) {
 /* characters cut out (a work's "cut", tools/cover_cutouts.py), dealt like the cards: all of them in order from left to
    right, each a little lower than the one before and over it (the last in front), overlapping it by about a third,
    at a slight turn that goes from left to right across them, with a little chance in every step and turn (new on
-   every page load). They keep their sizes to each other. sizes: [width, height] of each. Returns the box round them
-   (width / height), their mean width (cw) and each one's width and height (w, h), top left corner before it turns
-   (l, t) and turn in degrees (r): fractions of that box. */
-function dealFigures(sizes) {
+   every page load). They keep their sizes to each other. sizes: [width, height] of each. Or laid out by their
+   outlines, the same every time (deal: [middle x, middle y, turn, z] of each, x and y in heights of the tallest; z,
+   which lies on which, 0 at the bottom: tools/deal_cutouts.py). Returns the box round them (width / height), their
+   mean width (cw) and each one's width and height (w, h), top left corner before it turns (l, t), turn in degrees (r)
+   and z: fractions of that box. */
+function dealFigures(sizes, deal) {
   const n = sizes.length, top = Math.max(...sizes.map(([, h]) => h)), wobble = (m) => (Math.random() * 2 - 1) * m;
   const ws = sizes.map(([w]) => w / top), hs = sizes.map(([, h]) => h / top);
   let mx = ws[0] / 2;
-  const figs = ws.map((w, k) => {
+  const figs = deal ? deal.map(([x, y, r, z], k) => ({ w: ws[k], h: hs[k], mx: x, my: y, r, z })) : ws.map((w, k) => {
     if (k) mx += ((ws[k - 1] + w) / 2) * (0.66 + wobble(0.05));
     const bottom = 1 + (n > 1 ? (k / (n - 1)) * 0.1 : 0) + wobble(0.012);
-    return { w, h: hs[k], mx, my: bottom - hs[k] / 2, r: (n > 1 ? -6 + (12 * k) / (n - 1) : 0) + wobble(2) };
+    return { w, h: hs[k], mx, my: bottom - hs[k] / 2, r: (n > 1 ? -6 + (12 * k) / (n - 1) : 0) + wobble(2), z: k };
   });
   const xs = [], ys = [];
   for (const f of figs) {   // each one's corners, turned about its middle
@@ -91,7 +94,7 @@ function dealFigures(sizes) {
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
   return { r: W / H, cw: ws.reduce((s, w) => s + w, 0) / n / W,
-    cards: figs.map((f) => ({ w: f.w / W, h: f.h / H, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r })) };
+    cards: figs.map((f) => ({ w: f.w / W, h: f.h / H, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r, z: f.z })) };
 }
 /* a collection on the wall shows three of its pieces, any of them whatever its shape, a new pick on every page load,
    in number order along the deal (the last in front) */
@@ -111,7 +114,7 @@ function coverText(a, t, meta, label) {
 function workCover(w, eager) {
   const picks = w.pieces ? coverPieces(w) : [0];
   const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
-  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '');
+  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '', w.deal);
   a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js; cut out, cutMorph)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
   return a;

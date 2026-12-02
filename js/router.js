@@ -332,7 +332,8 @@ function route() {
    page (from off the screen too); going to the page, the first character becomes the first picture (and any other
    then on the screen), the rest fade with the wall. on: the cover's prefix (c on the wall, tc on a tag's page) */
 function cutMorph(w, on, r, back) {
-  const cover = () => $(`#${on}-${w.id}`), figs = () => [...cover().querySelectorAll('img')], pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const cover = () => $(`#${on}-${w.id}`), pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const figs = () => [...cover().querySelectorAll('.fan-c')].sort((a, b) => a.dataset.k - b.dataset.k).map((c) => c.querySelector('img'));   // in their pictures' order, whichever lies on which
   const named = [], pairs = [], boxes = [];
   const name = (e, k) => { e.style.viewTransitionName = `fig-${k}`; e.style.viewTransitionClass = 'fig'; named.push(e); };
   const unname = (e) => { e.style.viewTransitionName = e.style.viewTransitionClass = ''; };

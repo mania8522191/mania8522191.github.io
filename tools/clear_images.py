@@ -1,6 +1,7 @@
 """Make a work's page pictures see-through: the same picture, framed the same, but with nothing round the art (the
-2026 chibi works, the 2025 round one). It is drawn again from the PSD layer that holds the art on a see-through
-ground, found in the picture as it is on the site (its scale and place, by matching), so no edge is cut by hand.
+2026 chibi works, the 2025 round one, the ブルアカ ネグリジェ series). It is drawn again from the PSD layer that holds
+the art on a see-through ground (or a see-through picture of it), found in the picture as it is on the site (its scale
+and place, by matching), so no edge is cut by hand.
 
 usage: python tools/clear_images.py <work id> <n> <source> [--save] [--out DIR]
 
@@ -8,6 +9,7 @@ usage: python tools/clear_images.py <work id> <n> <source> [--save] [--out DIR]
   source   <psd>:<layer>          the whole layer, e.g. 202508/03/3.psd:Layer28
            <psd>:<layer>#k/m      only its k-th character of m (left to right, told apart as tools/cover_cutouts.py
                                   does), e.g. 202602/12/12.psd:Layer76#3/6
+           <picture>              a see-through picture of the art (PNG), e.g. 202602/others/RE/12.png
 
 The picture's full size (img/z/) is made too when the work has one, and the page copy from it. It is checked: drawn
 again on white it must look like the picture, or the tool stops.
@@ -131,7 +133,9 @@ def find(src, pic):
 
 
 def source(spec):
-    """The source of a spec as a see-through picture the size of its PSD's canvas."""
+    """The source of a spec as a see-through picture: the size of its PSD's canvas, or a picture file as it is."""
+    if '.psd:' not in spec:
+        return Image.open(spec).convert('RGBA')
     path, _, rest = spec.partition('.psd:')
     layer, _, part = rest.partition('#')
     psd = PSDImage.open(path + '.psd')
@@ -150,7 +154,7 @@ def source(spec):
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
-    if len(argv) != 3 or '.psd:' not in argv[2]:
+    if len(argv) != 3:
         C.usage(__doc__)
     wid, n, spec = argv[0], int(argv[1]), argv[2]
     w = C.find(C.load('WORKS'), 'id', wid)
