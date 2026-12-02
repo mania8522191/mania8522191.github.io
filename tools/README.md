@@ -137,8 +137,8 @@
    `python tools/process_steps.py 148923743 202608/07/07.psd:1-12 --width 900 --save`
    前幾步畫在直的畫布、後來才轉成橫的（像武道館）：那幾步後面加 `@90`（逆時針轉 90 度，`@-90` 是順時針），轉成跟完稿一樣：
    `python tools/process_steps.py 137386797 "202602/04/4.psd:Layer24(2),Layer30(2),Layer30(2)(2)(2),Layer30(2)(2)(2)(2),Layer31@90" 202602/04/4-2.psd:Layer35 "202602/04/4-3.psd:圖層 5,色調分離 1,Layer37,Layer42,Layer43" 202602/04/4-3.psd --save`
-   畫布比貼出去的圖大（像ガールズバンド第 3 張，下面多一截空白）：加 `--crop 左,上,右,下`，每一步都裁成那個範圍：
-   `python tools/process_steps.py 137296812 "202602/14/14.psd:Layer44(2),Layer44,Layer46,Layer46(2),Layer48,圖層 2" --crop 0,0,5334,2703 --save`
+   畫布比貼出去的圖大（像 BanG Dream!「MyGO!!!!!」那張，下面多一截空白）：加 `--crop 左,上,右,下`，每一步都裁成那個範圍：
+   `python tools/process_steps.py f-mygo "202602/14/14.psd:Layer44(2),Layer44,Layer46,Layer46(2),Layer48,圖層 2" --crop 0,0,5334,2703 --save`
    以前做的過程動畫（一個會動的 WebP，階段圖照順序；或一個 GIF）還是用：
    `python tools/process_anim.py <id> <階段圖1> <階段圖2> ... --save <id>`
    同一件作品第二頁的動畫，名稱用 `<id>_p1`。
