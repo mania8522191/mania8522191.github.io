@@ -86,6 +86,10 @@ def referenced():
         if isinstance(photo, list) and photo and isinstance(photo[0], str):
             refs.add(photo[0])
         refs |= {f'img/goods-{g["slug"]}-{n}.webp' for n in range(1, len(g.get('parts', [])) + 1)}   # its pieces (item page); its card is its catalog page
+    for p in C.load('FAN_PHOTOS'):   # the Fan Photos page (tools/fan_photos.py)
+        refs.add(f'img/fans/{p["id"]}.webp')
+        if len(p['pic']) > 2:
+            refs.add(f'img/fans/z/{p["id"]}.webp')
     game = js('game.js')
     art, cards, pairs = const(game, 'CHAR_ART'), const(game, 'CHAR_CARD'), const(game, 'PAIR_W')
     refs |= {f'img/char{n}.webp' for n in art} | {'img/char0.webp'}

@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
-<link rel="stylesheet" href="/site.css?v=c20a2e20">
+<link rel="stylesheet" href="/site.css?v=c2df6959">
 <!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
      work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
 <script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -81,11 +81,17 @@
       <a href="/event" data-v="event">Event</a>
       <a href="/game" data-v="game">Game</a>
       <div class="nav-grp">
-        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-about" data-v="about contact board"><span class="nav-lbl">About</span><span class="nav-car" aria-hidden="true"></span></button>
+        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-fans" data-v="board fanphotos"><span class="nav-lbl">Fans</span><span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-sub" id="nav-fans">
+          <a href="/board" data-v="board">Board</a>
+          <a href="/fan-photos" data-v="fanphotos">Fan Photos</a>
+        </div>
+      </div>
+      <div class="nav-grp">
+        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-about" data-v="about contact"><span class="nav-lbl">About</span><span class="nav-car" aria-hidden="true"></span></button>
         <div class="nav-sub" id="nav-about">
           <a href="/profile" data-v="about">Profile</a>
           <a href="/contact" data-v="contact">Contact</a>
-          <a href="/board" data-v="board">Board</a>
         </div>
       </div>
     </nav>
@@ -107,11 +113,17 @@
   <a href="/event" data-v="event">Event</a>
   <a href="/game" data-v="game">Game</a>
   <div class="m-grp">
+    <button class="m-top" type="button" aria-expanded="false" aria-controls="m-fans">Fans<span class="nav-car" aria-hidden="true"></span></button>
+    <div class="m-sub" id="m-fans"><div>
+      <a href="/board" data-v="board">Board</a>
+      <a href="/fan-photos" data-v="fanphotos">Fan Photos</a>
+    </div></div>
+  </div>
+  <div class="m-grp">
     <button class="m-top" type="button" aria-expanded="false" aria-controls="m-about">About<span class="nav-car" aria-hidden="true"></span></button>
     <div class="m-sub" id="m-about"><div>
       <a href="/profile" data-v="about">Profile</a>
       <a href="/contact" data-v="contact">Contact</a>
-      <a href="/board" data-v="board">Board</a>
     </div></div>
   </div>
   <div class="m-tools"><div class="lang" role="group" aria-label="Language / 語言 / 言語"><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button></div><button class="snd" type="button" aria-pressed="false" aria-label="背景音樂" data-i18n-aria="snd.label"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
@@ -507,6 +519,14 @@
     </div>
   </section>
 
+  <!-- fan photos: photos of my goods taken by the people who bought them, picked and added by me (js/fanphotos.js;
+       FAN_PHOTOS in js/data.js, tools/fan_photos.py) -->
+  <section class="view fans in" id="v-fanphotos" hidden>
+    <h1 class="sec-title">FAN PHOTOS</h1>
+    <p class="sec-sub" data-i18n="fans.sub">買了周邊的朋友拍下的照片，我挑選後放在這裡。謝謝每一位願意分享的人！</p>
+    <div class="fp-wall" id="fp-wall"></div>
+    <p class="fp-empty" id="fp-empty" data-i18n="fans.empty" hidden>還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。</p>
+  </section>
   <!-- board: visitors' posts, each shown only once accepted on the review page (#board-admin), and the form to send
        one (js/board.js; the back end is worker/, tools/README.md: 留言板) -->
   <section class="view board in" id="v-board" hidden>
@@ -654,6 +674,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=da97d453"></script>
+<script src="/site.js?v=a3c4c8f4"></script>
 </body>
 </html>

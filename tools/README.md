@@ -82,7 +82,7 @@
 | tag 頁 | `/illustrations/tags/<tag>` |
 | Art Books、一本畫冊 | `/art-books`、`/art-books/<年>/<編號>`，例如 FF47 是 `/art-books/2026/02` |
 | Goods、一場的品書、一件周邊 | `/goods`、`/goods/<年>/<場次>`（`/goods/2026/ff47`）、`/goods/<年>/<場次>/<編號>`（`/goods/2026/ff47/01`） |
-| 其他 | `/event`、`/game`、`/profile`、`/contact`、`/board`（審核 `/board/admin`） |
+| 其他 | `/event`、`/game`、`/profile`、`/contact`、`/board`（審核 `/board/admin`）、`/fan-photos` |
 
 - 編號是自動算的：作品、畫冊照完成日期（作品牆上的日期）在那一年由舊到新排 01、02…；周邊照品書的頁序。
   加一件比同年其他作品還早的作品，同年後面作品的編號會往後推一號（分享出去的舊連結就會指到別件），所以新作品照常放最新的就好。
@@ -394,15 +394,29 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
   不要把文字另外包一層 `<span data-i18n>`，那樣淡入淡出只有字在動，標誌不動
 - Contact 頁的圓圈沒有文字，靠 `js/lang-switch.js` 的 `TX_ALSO` 才會跟名稱一起淡出淡入（網站上的圖片則不動）
 
+## 粉絲開箱（Fan Photos）
+
+買了周邊的人拍的照片，放在 Fans → Fan Photos（`/fan-photos`）：新的在最前面，一欄一欄排，每張保持原本的比例；
+下面寫是誰拍的（有原文就連過去）、照片裡的周邊（連到它的頁面）和分享的日子，有填的才寫；點照片會用看圖視窗打開。
+只有我自己加，訪客不能上傳。加一張：
+`python tools/fan_photos.py <照片> --by 名字 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
+（四個都可以不寫，都沒寫的照片下面就沒有字；`--goods` 有好幾個時用逗號隔開）。
+照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
+拍攝地點、時間這些相機資料都不會留著；
+頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`。
+拿掉一張：`python tools/fan_photos.py --remove fp-003 --save`
+資料在 `js/data.js` 的 `FAN_PHOTOS`，程式是 `js/fanphotos.js`、`css/fanphotos.css`。
+
 ## 頁首選單
 
-- 頁首：Home、Work、Event、Game、About。Work 和 About 旁邊有小箭頭，各管三頁：
+- 頁首：Home、Work、Event、Game、Fans、About。Work、Fans 和 About 旁邊有小箭頭，打開是它管的頁：
   Work → Illustrations（作品牆 `/illustrations`）、Art Books（畫冊 `/art-books`）、Goods（周邊 `/goods`）；
-  About → Profile（`/profile`）、Contact（`/contact`）、Board（`/board`）
-- 電腦：滑鼠移到 Work 或 About 上，頁首往下延伸出一條（沒有框），三頁橫排在名字正下方；點一下、
-  或用鍵盤（Enter 打開、Esc 關閉）也可以。正在看其中一頁時，底線停在 Work 或 About 下面，
+  Fans → Board（留言板 `/board`）、Fan Photos（粉絲開箱 `/fan-photos`）；
+  About → Profile（`/profile`）、Contact（`/contact`）
+- 電腦：滑鼠移到 Work、Fans 或 About 上，頁首往下延伸出一條（沒有框），三頁橫排在名字正下方；點一下、
+  或用鍵盤（Enter 打開、Esc 關閉）也可以。正在看其中一頁時，底線停在那一組的名字下面，
   延伸出來的那一條裡，那一頁是灰色加底線
-- 960px 以下（手機，直拿橫拿都是；直立的平板）是全螢幕的手機選單：Work 和 About 點一下，在名字下面展開；
+- 960px 以下（手機，直拿橫拿都是；直立的平板）是全螢幕的手機選單：Work、Fans 和 About 點一下，在名字下面展開；
   打開選單時，正在看的那一頁所在的那組會先展開
 - 程式在 `index.html` 的 `.nav`（頁首）和 `.m-nav`（手機選單）、`css/base.css`（頁首往下延伸的那一條）、
   `css/responsive.css`（手機選單）、`js/menu.js`（打開、關閉）、`js/router.js`（哪個名字亮、底線）

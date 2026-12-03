@@ -1,0 +1,11 @@
+/* Fan Photos (/fan-photos, js/fanphotos.js): the photos in columns, each keeping its own shape, the words under it */
+.fp-wall{columns:3 300px;column-gap:clamp(16px,2.4vw,32px);max-width:1320px;margin:clamp(36px,5vw,64px) auto 0}
+.fp-card{break-inside:avoid;margin:0 0 clamp(20px,2.8vw,36px)}
+.fp-pic{display:block;width:100%;padding:0;border:0;background:var(--bg-2);cursor:zoom-in}
+.fp-pic img{display:block;width:100%;height:auto;transition:filter .5s var(--ease-out)}
+.fp-pic:hover img{filter:brightness(1.08)}
+.fp-pic:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.fp-cap{margin:10px 0 0;font-size:var(--fs-small);line-height:1.6;letter-spacing:.04em;color:var(--mute)}
+.fp-cap a{color:var(--fg-2);text-decoration:none;transition:color .3s}
+.fp-cap a:hover,.fp-cap a:focus-visible{color:var(--g-gold)}
+.fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}

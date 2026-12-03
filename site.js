@@ -1,4 +1,4 @@
-/* Built by tools/build.py from js/*.js in this order: data, core, i18n, game, lightbox, menu, goods, event, wall, work, tag, artbook, book3d, motion, home, router, about, board, lang-switch, sound, ../features/ff47-list/main, main. Edit those files, not this one. */
+/* Built by tools/build.py from js/*.js in this order: data, core, i18n, game, lightbox, menu, goods, event, wall, work, tag, artbook, book3d, motion, home, router, about, board, fanphotos, lang-switch, sound, ../features/ff47-list/main, main. Edit those files, not this one. */
 
 /* ==================== js/data.js ==================== */
 /* Site data. One item per line; the scripts in tools/ read and write this file (keep each list valid JSON).
@@ -152,6 +152,21 @@ const EVENTS = [
   {"name":"Fancy Frontier 47","from":"2026-08-21","to":"2026-08-23","venue":{"zh":"花博爭豔館","en":"Expo Dome","ja":"花博争艶館"},"city":{"zh":"台北","en":"Taipei","ja":"台北"}}
 ];
 
+/* Fan Photos (/fan-photos, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
+   by me with tools/fan_photos.py, newest first. id (the picture img/fans/<id>.webp), pic [W, H, ZW, ZH] (the page
+   copy; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs of
+   the goods in it), d (the day it was shared) */
+const FAN_PHOTOS = [
+  {"id":"fp-001","pic":[1200,900,4032,3024]},
+  {"id":"fp-002","pic":[1200,669,5308,2961]},
+  {"id":"fp-003","pic":[960,720]},
+  {"id":"fp-004","pic":[1200,900,3648,2736]},
+  {"id":"fp-005","pic":[1200,900,3648,2736]},
+  {"id":"fp-006","pic":[1200,900,3648,2736]},
+  {"id":"fp-007","pic":[1200,900,4032,3024]},
+  {"id":"fp-008","pic":[1200,800,5976,3984]}
+];
+
 /* ==================== js/core.js ==================== */
 /* Shared helpers: lookups, DOM shortcuts, the page views, cssUrl */
 const byId = Object.fromEntries(WORKS.map((w, i) => [w.id, i]));
@@ -170,7 +185,7 @@ const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
    character's; a round picture's, bigger, as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board') };
+const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
    links: [words, address] */
@@ -225,13 +240,13 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
-     /event /game /profile /contact /board (its review page /board/admin)
+     /event /game /profile /contact /board (its review page /board/admin) /fan-photos
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
    takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
 const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
   nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
-  contact: 'contact', board: 'board', 'board-admin': 'board/admin', timeline: 'illustrations' };
+  contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
 function addresses() {
@@ -475,6 +490,11 @@ const I18N = {
     "cur.contact": "聯絡方式",
     "cur.board": "留言板",
     "board.sub": "留下想說的話，或貼上你畫的圖讓我幫你改圖。每則留言都會先經過我審核，通過後才會公開在這裡。",
+    "cur.fanphotos": "粉絲開箱",
+    "fans.sub": "買了周邊的朋友拍下的照片，我挑選後放在這裡。謝謝每一位願意分享的人！",
+    "fans.empty": "還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。",
+    "fans.alt": "{n} 分享的照片",
+    "fans.altAnon": "粉絲分享的照片",
     "board.write": "寫留言",
     "board.name": "暱稱",
     "board.text": "留言",
@@ -765,6 +785,11 @@ const I18N = {
     "cur.contact": "Get in touch",
     "cur.board": "Message board",
     "board.sub": "Leave a message, or post a drawing of yours for me to paint over and give feedback on. Every post is reviewed first and shows up here once approved.",
+    "cur.fanphotos": "Fan photos",
+    "fans.sub": "My goods in their new homes: photos by the people who bought them, picked by me. Thank you for sharing!",
+    "fans.empty": "No photos yet. Share a photo of the goods you bought with me, and it may show up here.",
+    "fans.alt": "A photo shared by {n}",
+    "fans.altAnon": "A photo shared by a fan",
     "board.write": "Write a post",
     "board.name": "Name",
     "board.text": "Message",
@@ -1055,6 +1080,11 @@ const I18N = {
     "cur.contact": "コンタクト",
     "cur.board": "掲示板",
     "board.sub": "メッセージや、添削してほしいイラストを投稿できます。投稿は確認のうえ、承認されるとここに公開されます。",
+    "cur.fanphotos": "お迎え報告",
+    "fans.sub": "グッズをお迎えしてくださった方々の写真を、選んで載せています。シェアしてくださって、ありがとうございます！",
+    "fans.empty": "まだ写真はありません。お迎えしたグッズの写真をシェアしていただくと、ここに載るかもしれません。",
+    "fans.alt": "{n}さんのお迎え写真",
+    "fans.altAnon": "お迎え報告の写真",
     "board.write": "投稿する",
     "board.name": "ニックネーム",
     "board.text": "メッセージ",
@@ -1434,6 +1464,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
+  fans: () => fansItems(),   // the Fan Photos page (js/fanphotos.js)
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
     return { src: `/img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
@@ -4490,7 +4521,7 @@ function snsShow(on) {
 /* Page changes: routing by the address's path, the category curtain, page morphs, the nav underline */
 /* ---------- pages by path (names and paths: pagePath in js/core.js): / (the carousel), /work /fanart /original /nsfw
    (the wall), /artbook /artbook/<book> /goods /goods/<slug> /event /game /about /contact /board (/board-admin: its review
-   page), /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
+   page), /fan-photos, /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
    changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
    404.html sends a visitor back here when GitHub is reached without it ---------- */
 let view = null, lastWork = null, lastPiece = -1, lastItem = null;
@@ -4528,6 +4559,7 @@ function parse() {
   }
   if (h === 'about' || h === 'contact' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
   if (h === 'board' || h === 'board-admin') return { h, next: 'board', idx: -1 };
+  if (h === 'fanphotos') return { h, next: 'fanphotos', idx: -1 };
   if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
   if (h.startsWith('w-')) {
@@ -4635,6 +4667,7 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
   evenIntros();
   if (next === 'about') preloadAbout();
   if (next === 'board') boardShow(h === 'board-admin');
+  if (next === 'fanphotos') fansShow();
   if (next === 'home') heroPick();
   heroPlay();   // the carousel moves on only while the home page is shown
   snsShow(next === 'home');   // and the corner buttons for the latest videos and posts are there
@@ -4649,8 +4682,8 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
 
 /* category switch: the curtain covers the page, the new page is put in place underneath, the curtain lifts */
 const curtainEl = $('#curtain');
-const CUR_NAME = { home: 'HOME', works: 'WORK', artbook: 'ART BOOK', goods: 'GOODS', event: 'EVENT', game: 'GAME', about: 'ABOUT', contact: 'CONTACT', board: 'BOARD' };
-const TOP_VIEWS = new Set(['home', 'works', 'artbook', 'goods', 'event', 'game', 'about', 'contact', 'board']);
+const CUR_NAME = { home: 'HOME', works: 'WORK', artbook: 'ART BOOK', goods: 'GOODS', event: 'EVENT', game: 'GAME', about: 'ABOUT', contact: 'CONTACT', board: 'BOARD', fanphotos: 'FAN PHOTOS' };
+const TOP_VIEWS = new Set(['home', 'works', 'artbook', 'goods', 'event', 'game', 'about', 'contact', 'board', 'fanphotos']);
 let curtainBusy = false;
 function curtainTo(r) {
   curtainBusy = true;
@@ -5450,6 +5483,64 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
   } catch (e) { /* gone: the list shows it on its next load */ }
 }
 
+/* ==================== js/fanphotos.js ==================== */
+/* Fan Photos (/fan-photos): photos of my goods taken by the people who bought them, picked and added by me
+   (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, in columns that keep each photo's shape.
+   Under each, whichever are known: who took it (linked to their post when there is one), the goods in it (to their
+   pages) and the day it was shared; none known, no words.
+   A click opens it in the picture window (js/lightbox.js ZV_SETS.fans), where the arrows go through all of them. */
+const fpSrc = (p) => `/img/fans/${p.id}.webp`;
+const fpGoods = (p) => (p.goods || []).map((s) => GOODS.find((g) => g.slug === s)).filter(Boolean);
+function fansShow() {
+  const wall = $('#fp-wall');
+  $('#fp-empty').hidden = FAN_PHOTOS.length > 0;
+  wall.replaceChildren(...FAN_PHOTOS.map((p, i) => {
+    const fig = el('figure', 'fp-card'), btn = el('button', 'fp-pic'), img = el('img');
+    btn.type = 'button';
+    img.src = fpSrc(p);
+    img.width = p.pic[0]; img.height = p.pic[1];
+    img.loading = i < 6 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    btn.append(img);
+    btn.addEventListener('click', () => zvOpen('fans', i, img));
+    fig.dataset.rv = 'up';
+    fig.append(btn, el('figcaption', 'fp-cap'));
+    return fig;
+  }));
+  fansText();
+  watch(prime(wall));
+}
+/* the words under each photo, and its description, in the language shown */
+function fansText() {
+  [...$('#fp-wall').children].forEach((fig, i) => {
+    const p = FAN_PHOTOS[i], bits = [];
+    if (p.by && p.url) {
+      const a = el('a', '', p.by);
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      bits.push(a);
+    } else if (p.by) bits.push(el('span', 'fp-by', p.by));
+    for (const g of fpGoods(p)) {
+      const a = el('a', '', L(g.name));
+      a.href = pagePath('g-' + g.slug);
+      bits.push(a);
+    }
+    if (p.d) bits.push(el('time', '', dot(p.d)));
+    const cap = fig.querySelector('.fp-cap');
+    cap.replaceChildren(...bits.flatMap((b, k) => (k ? [' · ', b] : [b])));
+    cap.hidden = !bits.length;
+    fig.querySelector('img').alt = p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon');
+  });
+}
+/* the picture window's set: every photo, newest first */
+function fansItems() {
+  return FAN_PHOTOS.map((p, n) => ({
+    src: fpSrc(p), zsrc: p.pic[2] ? `/img/fans/z/${p.id}.webp` : null, w: p.pic[0], h: p.pic[1], zw: p.pic[2] || p.pic[0],
+    no: `${n + 1} / ${FAN_PHOTOS.length}`,
+    cap: [p.by, ...fpGoods(p).map((g) => L(g.name))].filter(Boolean).join(' · ') || tr('cur.fanphotos'),
+    alt: p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'),
+  }));
+}
+
 /* ==================== js/lang-switch.js ==================== */
 const subVars = (e) => (e.id === 'works-sub' ? catVars() : e.id === 'ab-sub' ? abVars() : e.id === 'tag-sub' ? tagVars() : { n: WORKS.length });
 /* a link with a logo in front (the footer's .sns) keeps the logo: only the text after it changes, so the link
@@ -5490,6 +5581,7 @@ function syncViewText(entering = false) {
     case 'home': heroText(); heroEventText(); ytText(); xText(); break;
     case 'event': eventText(); break;
     case 'about': paintAbout(); break;
+    case 'fanphotos': fansText(); break;
     case 'game': gameText(); break;
     case 'works':
       catText(); sortText(); yearText();

@@ -15,7 +15,7 @@ const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
    character's; a round picture's, bigger, as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board') };
+const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
    links: [words, address] */
@@ -70,13 +70,13 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
-     /event /game /profile /contact /board (its review page /board/admin)
+     /event /game /profile /contact /board (its review page /board/admin) /fan-photos
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
    takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
 const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
   nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
-  contact: 'contact', board: 'board', 'board-admin': 'board/admin', timeline: 'illustrations' };
+  contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
 function addresses() {

@@ -37,6 +37,7 @@ function syncViewText(entering = false) {
     case 'home': heroText(); heroEventText(); ytText(); xText(); break;
     case 'event': eventText(); break;
     case 'about': paintAbout(); break;
+    case 'fanphotos': fansText(); break;
     case 'game': gameText(); break;
     case 'works':
       catText(); sortText(); yearText();
