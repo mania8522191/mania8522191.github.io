@@ -1,10 +1,10 @@
 /* Page changes: routing by the address's path, the category curtain, page morphs, the nav underline */
 /* ---------- pages by path (names and paths: pagePath in js/core.js): / (the carousel), /work /fanart /original /nsfw
    (the wall), /artbook /artbook/<book> /goods /goods/<slug> /event /game /about /contact /board (/board-admin: its review
-   page), /fan-photos, /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
+   page), /fan-photos (/fan-photos/<no.>: a fan photo or a set, /<no.>/<n>: a set's photo), /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
    changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
    404.html sends a visitor back here when GitHub is reached without it ---------- */
-let view = null, lastWork = null, lastPiece = -1, lastItem = null;
+let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null, lastFanPiece = -1;
 /* where each page was scrolled when it was left (by its address), to come back to it there. The site places the page
    itself on every change, so the browser's own scroll restoration is off: on Back it scrolled the page being left
    first, under the picture about to go back into its list, and then the list was not where it had been */
@@ -40,6 +40,10 @@ function parse() {
   if (h === 'about' || h === 'contact' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
   if (h === 'board' || h === 'board-admin') return { h, next: 'board', idx: -1 };
   if (h === 'fanphotos') return { h, next: 'fanphotos', idx: -1 };
+  if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set; a set's photo (js/fanphotos.js)
+    const [id, pn] = h.split('/'), i = byFan.get(id), m = FAN_PHOTOS[i].pics.length, n = Number(pn);
+    return { h, next: 'fan', idx: i, piece: m > 1 && Number.isInteger(n) && n >= 1 && n <= m ? n - 1 : -1 };
+  }
   if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
   if (h.startsWith('w-')) {
@@ -61,7 +65,7 @@ function parse() {
 /* the parts of the site, as the menu has them: moving inside one (a list, its pages, and back) keeps it as it is; come
    to it from another part, or on arriving, it starts as at first: Fan Art, newest first, the first screenshot, the
    photo (the user asked for this). An address that names a category (#original) still opens on it */
-const PART = { work: 'works', tag: 'works', book: 'artbook', catalog: 'goods', item: 'goods' };
+const PART = { work: 'works', tag: 'works', book: 'artbook', catalog: 'goods', item: 'goods', fan: 'fanphotos' };
 const partOf = (v) => PART[v] || v;
 function startOver(next) {
   const p = partOf(next);
@@ -74,7 +78,7 @@ function startOver(next) {
 
 /* swap the DOM to the requested view, then start watching its reveal elements */
 function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
-  const from = view, fromPiece = lastPiece;
+  const from = view, fromPiece = lastPiece, fromFanPiece = lastFanPiece;
   if (from === 'item' && next !== 'item') itemClose(true);
   stopWorkVideo();
   zvPage(next);   // another part of the site: the picture windows close
@@ -137,6 +141,19 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
     const card = from === 'catalog' ? catalogCards.get(currentCatalog.ev) : from === 'item' && lastItem && goodsList.querySelector('#gc-' + lastItem);
     if (card) { backTo(card); els = pending(root); }
     else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
+  } else if (next === 'fanphotos') {
+    /* back from one of its pages: the wall as it was left, that cover in view (backTo) */
+    fansWall();
+    layoutFans();
+    const cover = from === 'fan' && lastFan && document.getElementById('fc-' + lastFan);
+    if (cover) { backTo(cover); els = pending(root); }
+    else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
+  } else if (next === 'fan') {
+    /* back from a set's photo to the set: its collage as it was left, that photo's tile in view (backTo) */
+    const back = from === 'fan' && lastFan === FAN_PHOTOS[idx].id && piece < 0 && fromFanPiece >= 0;
+    renderFan(idx, piece); lastFan = FAN_PHOTOS[idx].id; lastFanPiece = piece;
+    const tile = back && $(`#fn-imgs [data-n="${fromFanPiece}"]`);
+    if (tile) { backTo(tile); els = [...pending(root), ...prime($('#fn-imgs'))]; } else { scrollTo(0, 0); els = prime(root); }
   } else {
     scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root);
   }
@@ -147,7 +164,6 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
   evenIntros();
   if (next === 'about') preloadAbout();
   if (next === 'board') boardShow(h === 'board-admin');
-  if (next === 'fanphotos') fansShow();
   if (next === 'home') heroPick();
   heroPlay();   // the carousel moves on only while the home page is shown
   snsShow(next === 'home');   // and the corner buttons for the latest videos and posts are there
@@ -209,7 +225,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books). Only on the pages inside a part ---------- */
+   goods; an art book: the art books; a fan photo: Fan Photos; a set's photo: the set). Only on the pages inside a
+   part ---------- */
 const backBtn = el('button', 'back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -219,7 +236,7 @@ backBtn.innerHTML = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M8.5 2
 /* the pages inside a part have it (a work, a tag, an art book, the catalog, an item), not the parts the menu opens
    (the user asked): their title (first heading) in a box as wide as its words, and the one button moves into the shown
    page's */
-const BACK_ON = ['work', 'tag', 'book', 'catalog', 'item'];
+const BACK_ON = ['work', 'tag', 'book', 'catalog', 'item', 'fan'];
 const titleBox = new Map();
 for (const k of BACK_ON) {
   const t = VIEWS[k].querySelector('h1, h2'), box = el('div', 'ttl');
@@ -252,6 +269,7 @@ function upFrom() {
   }
   if (r.next === 'catalog') return 'goods';
   if (r.next === 'book') return 'artbook';
+  if (r.next === 'fan') return r.piece >= 0 ? FAN_PHOTOS[r.idx].id : 'fanphotos';
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
@@ -279,11 +297,12 @@ function route() {
   if (!history.state || history.state.at !== visitAt) history.replaceState({ ...(history.state || {}), at: visitAt }, '');
   shownAt = location.pathname;   // (parse may have rewritten an old address)
   const from = view;
-  if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook')) { curtainTo(r); return; }
+  if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fanphotos')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
-  const fromPiece = lastPiece;
-  if (from === null || (from === r.next && !hop) || !VT) { apply(r); return; }
+  const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
+  const fromPiece = lastPiece, fromFanPiece = lastFanPiece;
+  if (from === null || (from === r.next && !hop && !fanHop) || !VT) { apply(r); return; }
   /* a work whose cover is its characters cut out, one picture each: they morph one by one (cutMorph) */
   const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
   if (cw && cw.cut && cw.cut.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
@@ -299,6 +318,12 @@ function route() {
       const tile = $(`#wk-imgs [data-n="${r.piece < 0 ? fromPiece : r.piece}"] img`), big = $('#wk-imgs .pc-fig img');
       return r.piece >= 0 === fwd ? tile : big;   // to a piece: from its tile to its picture; back: the other way
     }
+    if (fanHop) {
+      const tile = $(`#fn-imgs [data-n="${r.piece < 0 ? fromFanPiece : r.piece}"] img`), big = $('#fn-imgs > img');
+      return r.piece >= 0 === fwd ? tile : big;
+    }
+    if (from === 'fanphotos' && r.next === 'fan') return fwd ? fanCoverPic(FAN_PHOTOS[r.idx].id) : fanPagePic(FAN_PHOTOS[r.idx].id);
+    if (from === 'fan' && r.next === 'fanphotos') return fwd ? fanPagePic(lastFan) : lastFan && fanCoverPic(lastFan);
     if (from === 'works' && r.next === 'work') return fwd ? coverPic(WORKS[r.idx].id) : pagePic(WORKS[r.idx].id);
     if ((from === 'catalog' || from === 'goods') && r.next === 'item') return fwd ? document.querySelector(`#gc-${GOODS[r.idx].slug} img`) : itemPic();
     if (from === 'work' && r.next === 'works') return fwd ? pagePic(lastWork) : lastWork && coverPic(lastWork);

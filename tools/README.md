@@ -396,20 +396,25 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
 
 ## 粉絲開箱（Fan Photos）
 
-買了周邊的人拍的照片，放在 Fans → Fan Photos（`/fan-photos`）：新的在最前面，一欄一欄排，每張保持原本的比例；
-下面寫是誰拍的（有原文就連過去）、照片裡的周邊（連到它的頁面）和分享的日子，有填的才寫；點照片會用看圖視窗打開。
-只有我自己加，訪客不能上傳。加一張：
-`python tools/fan_photos.py <照片> --by 名字 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
-（四個都可以不寫，都沒寫的照片下面就沒有字；`--goods` 有好幾個時用逗號隔開）。
+買了周邊的人拍的照片，放在 Fans → Fan Photos（`/fan-photos`），排法跟作品牆一樣：封面散在牆上，新的在最前面；
+同一台車、同一次分享的好幾張是一組，封面像作品合集那樣疊成一手牌。點封面進它的頁 `/fan-photos/<編號>`
+（編號就是 id 的數字，fp-004 是 `/fan-photos/04`）：一張的就是那張照片；一組的像合集頁，每張再有自己的頁
+`/fan-photos/<編號>/<第幾張>`。頁上寫是誰拍的（有原文就連過去）、分享的日子、照片裡的周邊（連到它的頁面），
+有填的才寫；點照片會用看圖視窗打開。只有我自己加，訪客不能上傳。
+
+- 加一個新的：`python tools/fan_photos.py <照片> --by 名字 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
+  （四個都可以不寫；`--goods` 有好幾個時用逗號隔開）
+- 加進已有的一組，當它的下一張：`python tools/fan_photos.py <照片> --to fp-004 --save`
+- 重做其中一張（例如補模糊）：`python tools/fan_photos.py <照片> --replace fp-004/3 --blur ... --save`，位置和文字都不變
+- 拿掉一個（連它所有照片）：`python tools/fan_photos.py --remove fp-003 --save`
+
 照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
-拍攝地點、時間這些相機資料都不會留著；
-頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`。
+拍攝地點、時間這些相機資料都不會留著；頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`，檔名 `<id>_<第幾張>.webp`。
 車牌、地址、臉這些要模糊的地方：加 `--blur 左,上,右,下`（照片轉正後原尺寸的像素，好幾塊用 `/` 隔開），
-模糊到看不出字，邊緣是柔的。已經在頁上的照片重做（例如補模糊）：加 `--replace fp-004`，位置和文字都不變。
-目前 fp-004、fp-005、fp-006、fp-008 的車牌是這樣模糊的，例如
-`python tools/fan_photos.py IMG_20230316_152929.jpg --replace fp-006 --blur 2905,1215,3100,1515/257,863,407,965 --save`。
-拿掉一張：`python tools/fan_photos.py --remove fp-003 --save`
-資料在 `js/data.js` 的 `FAN_PHOTOS`，程式是 `js/fanphotos.js`、`css/fanphotos.css`。
+模糊到看不出字，邊緣是柔的。目前紅色 AE86 那組（fp-004）的三張和藍色那組（fp-005）的第 2 張有模糊車牌，例如
+`python tools/fan_photos.py IMG_20230316_152929.jpg --replace fp-004/3 --blur 2905,1215,3100,1515/257,863,407,965 --save`
+（第 1 張 `225,1690,540,2065`、第 2 張 `0,1185,155,1330`；藍色第 2 張 `1320,2135,1460,2320`）。
+資料在 `js/data.js` 的 `FAN_PHOTOS`，程式是 `js/fanphotos.js`（封面和拼貼用 `js/wall.js` 的），樣式用 `css/works.css` 的。
 
 ## 頁首選單
 

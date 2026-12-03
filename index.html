@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
-<link rel="stylesheet" href="/site.css?v=c2df6959">
+<link rel="stylesheet" href="/site.css?v=6bb76446">
 <!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
      work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
 <script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -81,10 +81,10 @@
       <a href="/event" data-v="event">Event</a>
       <a href="/game" data-v="game">Game</a>
       <div class="nav-grp">
-        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-fans" data-v="board fanphotos"><span class="nav-lbl">Fans</span><span class="nav-car" aria-hidden="true"></span></button>
+        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-fans" data-v="board fanphotos fan"><span class="nav-lbl">Fans</span><span class="nav-car" aria-hidden="true"></span></button>
         <div class="nav-sub" id="nav-fans">
           <a href="/board" data-v="board">Board</a>
-          <a href="/fan-photos" data-v="fanphotos">Fan Photos</a>
+          <a href="/fan-photos" data-v="fanphotos fan">Fan Photos</a>
         </div>
       </div>
       <div class="nav-grp">
@@ -116,7 +116,7 @@
     <button class="m-top" type="button" aria-expanded="false" aria-controls="m-fans">Fans<span class="nav-car" aria-hidden="true"></span></button>
     <div class="m-sub" id="m-fans"><div>
       <a href="/board" data-v="board">Board</a>
-      <a href="/fan-photos" data-v="fanphotos">Fan Photos</a>
+      <a href="/fan-photos" data-v="fanphotos fan">Fan Photos</a>
     </div></div>
   </div>
   <div class="m-grp">
@@ -519,14 +519,39 @@
     </div>
   </section>
 
-  <!-- fan photos: photos of my goods taken by the people who bought them, picked and added by me (js/fanphotos.js;
-       FAN_PHOTOS in js/data.js, tools/fan_photos.py) -->
-  <section class="view fans in" id="v-fanphotos" hidden>
-    <h1 class="sec-title">FAN PHOTOS</h1>
-    <p class="sec-sub" data-i18n="fans.sub">買了周邊的朋友拍下的照片，我挑選後放在這裡。謝謝每一位願意分享的人！</p>
-    <div class="fp-wall" id="fp-wall"></div>
-    <p class="fp-empty" id="fp-empty" data-i18n="fans.empty" hidden>還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。</p>
-  </section>
+  <!-- fan photos: photos of my goods taken by the people who bought them, picked and added by me, shown the way the
+       works are: a collage of covers, a set dealt as a hand of cards (js/fanphotos.js; FAN_PHOTOS in js/data.js,
+       tools/fan_photos.py) -->
+  <div class="view" id="v-fanphotos" hidden>
+    <section class="works in" aria-labelledby="fans-h">
+      <h1 class="sec-title" id="fans-h">FAN PHOTOS</h1>
+      <p class="sec-sub" data-i18n="fans.sub">大家的戰利品分享牆！在任何社群@&#8288;我附上照片就有機會出現在這裡！</p>
+      <div class="wall" id="fan-wall"></div>
+      <p class="fp-empty" id="fp-empty" data-i18n="fans.empty" hidden>還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。</p>
+    </section>
+  </div>
+
+  <!-- a fan photo's page, a set's (its photos on a collage) or a set's photo's, laid out like a work's -->
+  <article class="view in" id="v-fan" hidden>
+    <div class="proj">
+      <header class="proj-head">
+        <p class="eyebrow">FAN PHOTOS</p>
+        <h1 class="proj-title" id="fn-title"></h1>
+        <ul class="proj-meta">
+          <li id="fn-by" hidden></li>
+          <li id="fn-date" hidden></li>
+          <li id="fn-pages" hidden></li>
+          <li id="fn-all-li" hidden><a id="fn-all" data-i18n="fans.all">← 全部照片</a></li>
+        </ul>
+        <p class="proj-goods" id="fn-goods" hidden></p>
+      </header>
+      <div class="proj-imgs" id="fn-imgs"></div>
+      <nav class="proj-nav" aria-label="其他照片" data-i18n-aria="fans.others">
+        <a id="fn-prev"><span class="lbl">← Previous Photo</span><span class="nm" id="fn-prev-t"></span></a>
+        <a id="fn-next" class="next"><span class="lbl">Next Photo →</span><span class="nm" id="fn-next-t"></span></a>
+      </nav>
+    </div>
+  </article>
   <!-- board: visitors' posts, each shown only once accepted on the review page (#board-admin), and the form to send
        one (js/board.js; the back end is worker/, tools/README.md: 留言板) -->
   <section class="view board in" id="v-board" hidden>
@@ -674,6 +699,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=a3c4c8f4"></script>
+<script src="/site.js?v=2de693ae"></script>
 </body>
 </html>

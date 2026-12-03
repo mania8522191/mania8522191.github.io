@@ -150,16 +150,14 @@ const EVENTS = [
 ];
 
 /* Fan Photos (/fan-photos, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
-   by me with tools/fan_photos.py, newest first. id (the picture img/fans/<id>.webp), pic [W, H, ZW, ZH] (the page
-   copy; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs of
-   the goods in it), d (the day it was shared) */
+   by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
+   share): id (its page /fan-photos/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
+   n from 1; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs
+   of the goods in it), d (the day it was shared) */
 const FAN_PHOTOS = [
-  {"id":"fp-001","pic":[1200,900,4032,3024]},
-  {"id":"fp-002","pic":[1200,669,5308,2961]},
-  {"id":"fp-003","pic":[960,720]},
-  {"id":"fp-004","pic":[1200,900,3648,2736]},
-  {"id":"fp-005","pic":[1200,900,3648,2736]},
-  {"id":"fp-006","pic":[1200,900,3648,2736]},
-  {"id":"fp-007","pic":[1200,900,4032,3024]},
-  {"id":"fp-008","pic":[1200,800,5976,3984]}
+  {"id":"fp-001","pics":[[1200,900,4032,3024]]},
+  {"id":"fp-002","pics":[[1200,669,5308,2961]]},
+  {"id":"fp-003","pics":[[960,720]]},
+  {"id":"fp-004","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736]]},
+  {"id":"fp-005","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];

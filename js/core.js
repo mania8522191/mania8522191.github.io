@@ -15,7 +15,7 @@ const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
    character's; a round picture's, bigger, as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos') };
+const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos'), fan: $('#v-fan') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
    links: [words, address] */
@@ -62,7 +62,7 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
 }
 /* the titles of the pages inside a part (a work, a book, a catalog, an item): one line, as wide as the line allows up
    to the one width they share (css/nav.css .ttl), a long one in a smaller font */
-['#wk-title', '#bk-title', '#catalog-title', '#it-title'].forEach((s) => fitWatch($(s), 9));
+['#wk-title', '#bk-title', '#catalog-title', '#it-title', '#fn-title'].forEach((s) => fitWatch($(s), 9));
 
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
      /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
@@ -70,7 +70,9 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
-     /event /game /profile /contact /board (its review page /board/admin) /fan-photos
+     /event /game /profile /contact /board (its review page /board/admin)
+     /fan-photos, a fan photo (or a set of them) /fan-photos/<no.>, the number in its id; a set's photo one folder
+       further, /fan-photos/<no.>/<n>
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
    takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
@@ -91,6 +93,7 @@ function addresses() {
   numbered(WORKS, (w) => madeOn(w).slice(0, 4), (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id),
     (w) => 'w-' + w.id, 'illustrations');
   numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
+  for (const p of FAN_PHOTOS) put(p.id, 'fan-photos/' + two(Number(p.id.slice(3))));   // a fan photo: its id's number
   /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
   const evYear = (ev) => (CATALOGS.find((c) => c.ev === ev)?.d || BOOKS.find((b) => b.ev === ev)?.ym || String(GOODS.find((g) => g.ev === ev && g.year)?.year || '0000')).slice(0, 4);
   for (const ev of new Set(GOODS.map((g) => g.ev).concat(CATALOGS.map((c) => c.ev)))) {
@@ -104,7 +107,7 @@ function pagePath(name) {
   const h = String(name).replace(/^#/, '');
   if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
   if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
-  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'
+  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'; a set's photo: 'fp-<no.>/<n>'
   const path = addresses().to.get(base);
   return path ? '/' + path + (piece ? '/' + two(piece) : '') : '/' + h;   // (an unknown page: the router shows Home)
 }
@@ -113,7 +116,7 @@ function pageName(path) {
   const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
   if (section) return section;
   if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
-  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+)\/(\d+)$/.exec(p);
+  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
   if (from.has(p)) return from.get(p);
   if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
   return p || 'home';
