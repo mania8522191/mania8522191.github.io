@@ -7,13 +7,18 @@ without its colour profile), then saved as a new picture with none of that data 
 
 and goes first (the newest) into FAN_PHOTOS in js/data.js.
 
-usage: python tools/fan_photos.py <photo> [--by NAME] [--url URL] [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--save] [--out DIR]
+usage: python tools/fan_photos.py <photo> [--by NAME] [--url URL] [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD]
+                                  [--blur L,T,R,B[/L,T,R,B ...]] [--replace ID] [--save] [--out DIR]
        python tools/fan_photos.py --remove <id> [--save]
 
   --by      who took it, shown under it (left out: no name)
   --url     their post; the name links to it
   --goods   the goods in it, by their slugs in js/data.js GOODS; each links to its page
   --date    the day it was shared (left out: no date)
+  --blur    blur boxes of it past reading (a number plate, an address, a face): left, top, right, bottom in the
+            photo's own pixels as it stands upright; several joined by /
+  --replace make the pictures of a photo already on the page anew from <photo> (to blur something, say), keeping its
+            place and its words; any of --by, --url, --goods, --date given change those
   --save    write it into js/data.js (without it: only the pictures, to look at first)
   --remove  take a photo off the page: its pictures, and with --save its entry
   --out DIR write the pictures under DIR instead of the site, to try it out
@@ -23,7 +28,7 @@ import os
 import re
 import sys
 
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C   # noqa: E402
@@ -41,12 +46,25 @@ def srgb(im, icc):
     return im.convert('RGB')
 
 
+def blur(im, boxes):
+    """Each box (left, top, right, bottom) blurred past reading, a sixth of its longer side, with a soft edge just
+    outside it."""
+    for l, t, r, b in boxes:
+        k = max(8, round(max(r - l, b - t) / 6))
+        L, T = max(0, l - 3 * k), max(0, t - 3 * k)
+        part = im.crop((L, T, min(im.width, r + 3 * k), min(im.height, b + 3 * k)))
+        mask = Image.new('L', part.size)
+        ImageDraw.Draw(mask).rectangle((l - L - k // 3, t - T - k // 3, r - L + k // 3, b - T + k // 3), fill=255)
+        im.paste(part.filter(ImageFilter.GaussianBlur(k)), (L, T), mask.filter(ImageFilter.GaussianBlur(k / 6)))
+    return im
+
+
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
-    gone = C.option(argv, '--remove')
+    gone, redo = C.option(argv, '--remove'), C.option(argv, '--replace')
     by, url, goods = C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
-    date = C.option(argv, '--date')
+    date, boxes = C.option(argv, '--date'), C.option(argv, '--blur')
     photos = C.load('FAN_PHOTOS')
     if gone:
         p = C.find(photos, 'id', gone)
@@ -65,32 +83,44 @@ def main(argv):
         C.usage(__doc__)
     if date and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
         sys.exit('--date: YYYY-MM-DD')
+    if boxes and not re.fullmatch(r'\d+,\d+,\d+,\d+(/\d+,\d+,\d+,\d+)*', boxes):
+        sys.exit('--blur: left,top,right,bottom in the photo\'s pixels, several joined by /')
+    boxes = [tuple(int(v) for v in b.split(',')) for b in boxes.split('/')] if boxes else []
     slugs = [s for s in (goods or '').split(',') if s]
     known = {g['slug'] for g in C.load('GOODS')}
     for s in slugs:
         if s not in known:
             sys.exit(f'--goods: no goods "{s}" in js/data.js')
-    pid = 'fp-%03d' % (max([int(p['id'][3:]) for p in photos] + [0]) + 1)
+    old = C.find(photos, 'id', redo) if redo else None
+    if redo and not old:
+        sys.exit(f'--replace: {redo} is not in FAN_PHOTOS')
+    pid = redo or 'fp-%03d' % (max([int(p['id'][3:]) for p in photos] + [0]) + 1)
     with Image.open(argv[0]) as src:   # upright, in sRGB; a new picture, so none of the camera's data goes with it
         im = srgb(ImageOps.exif_transpose(src), src.info.get('icc_profile'))
+    for l, t, r, b in boxes:
+        if not (l < r <= im.width and t < b <= im.height):
+            sys.exit(f'--blur: {l},{t},{r},{b} is not inside the photo ({im.width}x{im.height})')
+    im = blur(im, boxes)
     page = C.fit_long(im, C.PAGE_LONG)
     kb = C.save_webp(page, os.path.join(out, 'img', 'fans', pid + '.webp'), C.PAGE_Q) // 1024
     pic, msg = [page.width, page.height], f'{pid}: page {page.width}x{page.height} {kb} KB'
+    zoom = os.path.join(out, 'img', 'fans', 'z', pid + '.webp')
     if im.size != page.size:
-        mb = C.save_webp(im, os.path.join(out, 'img', 'fans', 'z', pid + '.webp'), C.ZOOM_Q, method=4) / 1e6
+        mb = C.save_webp(im, zoom, C.ZOOM_Q, method=4) / 1e6
         pic += [im.width, im.height]
         msg += f' | zoom {im.width}x{im.height} {mb:.1f} MB'
+    elif os.path.exists(zoom):   # made anew from a smaller photo: no full size any more
+        os.remove(zoom)
     print(msg)
-    entry = {'id': pid, 'd': date, 'pic': pic} if date else {'id': pid, 'pic': pic}
-    if by:
-        entry['by'] = by
-    if url:
-        entry['url'] = url
-    if slugs:
-        entry['goods'] = slugs
+    entry = {k: v for k, v in {'id': pid, 'd': date, 'pic': pic, 'by': by, 'url': url, 'goods': slugs}.items() if v}
+    if old:   # its place, and its words unless given anew
+        entry = {**old, **entry}
+        photos[photos.index(old)] = entry
+    else:
+        photos.insert(0, entry)
     print('entry:', entry)
     if save:
-        C.save('FAN_PHOTOS', [entry, *photos])
+        C.save('FAN_PHOTOS', photos)
 
 
 if __name__ == '__main__':

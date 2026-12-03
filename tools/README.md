@@ -404,6 +404,10 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
 照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
 拍攝地點、時間這些相機資料都不會留著；
 頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`。
+車牌、地址、臉這些要模糊的地方：加 `--blur 左,上,右,下`（照片轉正後原尺寸的像素，好幾塊用 `/` 隔開），
+模糊到看不出字，邊緣是柔的。已經在頁上的照片重做（例如補模糊）：加 `--replace fp-004`，位置和文字都不變。
+目前 fp-004、fp-005、fp-006、fp-008 的車牌是這樣模糊的，例如
+`python tools/fan_photos.py IMG_20230316_152929.jpg --replace fp-006 --blur 2905,1215,3100,1515/257,863,407,965 --save`。
 拿掉一張：`python tools/fan_photos.py --remove fp-003 --save`
 資料在 `js/data.js` 的 `FAN_PHOTOS`，程式是 `js/fanphotos.js`、`css/fanphotos.css`。
 
