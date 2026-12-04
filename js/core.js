@@ -12,7 +12,8 @@ const $ = (s) => document.querySelector(s);
 const dot = (d) => d.replaceAll('-', '.');
 const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
 /* a round light behind a see-through picture's art (--lit), as wide as this many times the art is tall: a cut-out
-   character's; a round picture's, bigger, as the picture covers the light's middle */
+   character's (a work's characters all on lights of one size, as for the tallest of them); a round picture's, bigger,
+   as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos'), fan: $('#v-fan') };

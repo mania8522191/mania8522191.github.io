@@ -33,7 +33,7 @@ function picTag([s, W, H], eager) {
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
-   lights under them all, LIT.fig times as wide as the character is tall) */
+   lights under them all, one size: LIT.fig times as wide as the tallest character is tall) */
 function handOf(pics, eager, cut, deal) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H]), deal) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const order = pics.map((p, k) => k).sort((a, b) => (fan.cards[a].z ?? a) - (fan.cards[b].z ?? b));   // the one lying at the bottom first
@@ -41,10 +41,8 @@ function handOf(pics, eager, cut, deal) {
     const p = pics[k], c = fan.cards[k];
     return `<span class="fan-c" data-k="${k}" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
-  const lights = cut ? fan.cards.map((c) => {
-    const d = LIT.fig * c.h;
-    return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
-  }).join('') : '';
+  const d = cut ? LIT.fig * Math.max(...fan.cards.map((c) => c.h)) : 0;   // the lights' size, as for the tallest
+  const lights = cut ? fan.cards.map((c) => `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`).join('') : '';
   return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };
 }
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over

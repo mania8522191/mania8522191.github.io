@@ -40,7 +40,7 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
     if (!w.cut && !w.clear) return img;
-    const l = artLight(img, w.cut ? LIT.fig : LIT.round);
+    const l = artLight(img, w.cut ? (LIT.fig * Math.max(...w.cut.map(([, h]) => h))) / w.cut[n][1] : LIT.round);   // a cut-out work's: one size, as for its tallest character
     l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
     return [img, l];
   }));

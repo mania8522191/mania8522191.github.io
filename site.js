@@ -180,7 +180,8 @@ const $ = (s) => document.querySelector(s);
 const dot = (d) => d.replaceAll('-', '.');
 const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
 /* a round light behind a see-through picture's art (--lit), as wide as this many times the art is tall: a cut-out
-   character's; a round picture's, bigger, as the picture covers the light's middle */
+   character's (a work's characters all on lights of one size, as for the tallest of them); a round picture's, bigger,
+   as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos'), fan: $('#v-fan') };
@@ -2687,7 +2688,7 @@ function picTag([s, W, H], eager) {
    --cw is cwp, a card's share of the hand's width), the hand's width / height (r) and that share as a number (cw).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
-   lights under them all, LIT.fig times as wide as the character is tall) */
+   lights under them all, one size: LIT.fig times as wide as the tallest character is tall) */
 function handOf(pics, eager, cut, deal) {
   const fan = cut ? dealFigures(pics.map(([, W, H]) => [W, H]), deal) : dealCards(pics.map(([, W, H]) => W / H)), pct = (v) => `${(v * 100).toFixed(2)}%`;
   const order = pics.map((p, k) => k).sort((a, b) => (fan.cards[a].z ?? a) - (fan.cards[b].z ?? b));   // the one lying at the bottom first
@@ -2695,10 +2696,8 @@ function handOf(pics, eager, cut, deal) {
     const p = pics[k], c = fan.cards[k];
     return `<span class="fan-c" data-k="${k}" style="left:${pct(c.l)};top:${pct(c.t)};--r:${c.r.toFixed(1)}deg;--ca:${(p[1] / p[2]).toFixed(4)}${c.w ? `;--cw:${pct(c.w)}` : ''}">${picTag(p, eager)}</span>`;
   }).join('');
-  const lights = cut ? fan.cards.map((c) => {
-    const d = LIT.fig * c.h;
-    return `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`;
-  }).join('') : '';
+  const d = cut ? LIT.fig * Math.max(...fan.cards.map((c) => c.h)) : 0;   // the lights' size, as for the tallest
+  const lights = cut ? fan.cards.map((c) => `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`).join('') : '';
   return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), cards: lights + cards };
 }
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
@@ -3194,7 +3193,7 @@ function renderWork(i, piece = -1) {
       img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     }
     if (!w.cut && !w.clear) return img;
-    const l = artLight(img, w.cut ? LIT.fig : LIT.round);
+    const l = artLight(img, w.cut ? (LIT.fig * Math.max(...w.cut.map(([, h]) => h))) / w.cut[n][1] : LIT.round);   // a cut-out work's: one size, as for its tallest character
     l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
     return [img, l];
   }));
