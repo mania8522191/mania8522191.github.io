@@ -3354,15 +3354,16 @@ function stopWorkVideo() {
 }
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
-   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over. Under them, the
-   stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while it
-   is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
-   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
-   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
-   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
-   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
-   full size (js/lightbox.js). ---------- */
+   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over, the finished
+   picture staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a
+   long picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even
+   pace, and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs
+   on after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then
+   stays a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
+   pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
+   the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
+const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
 const STEP_IN = 500;      // the gold coming under a picked stage's number, while the stage fades in
 const wkSteps = { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: false, nav: null, fill: null };
@@ -3423,7 +3424,8 @@ function stepsShow(k, picked) {
 /* the gold on the line while stage k is shown, the next turn coming when it ends:
    - on from under its number to under the next one, evenly;
    - the first: it comes out there (its spark fades in) as it sets off;
-   - the last: it stays whole a moment as its tail runs on after it (gently, quickly), then its spark goes out there;
+   - the last: it stays whole while the finished picture stays, then its tail runs on after it (gently, quickly)
+     and its spark goes out there;
    - a picked stage: it comes to its number from where it was, then goes on slowly for as long as the stage stays */
 function stepsRun() {
   const { fill, at: k, picked } = wkSteps, last = wkSteps.pics.length - 1, pc = (j) => (j / Math.max(1, last)) * 100;
@@ -3433,7 +3435,7 @@ function stepsRun() {
   wkSteps.run = null;
   Object.assign(fill.style, upTo(pc(k)));
   if (CALM || last < 1) return;
-  const ms = picked ? STEP_STAY : STEP_MS, keys = [];
+  const ms = picked ? STEP_STAY : k === last ? STEP_END : STEP_MS, keys = [];
   if (picked) keys.push({ ...now, easing: 'cubic-bezier(.16,1,.3,1)' }, { ...upTo(pc(k)), offset: STEP_IN / ms });
   if (k < last) {
     if (!picked && !k) keys.push(upTo(0, 0), { ...upTo(pc(1) * 0.25), offset: 0.25 });   // coming out at the first number
