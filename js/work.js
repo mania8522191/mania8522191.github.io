@@ -115,7 +115,7 @@ function layoutPieces() {
   const box = $('#wk-imgs');
   if (VIEWS.work.hidden || !box.classList.contains('pc-wall') || !box.clientWidth) return;
   const order = [...box.querySelectorAll('.cover')];
-  collage(box, order, buildUnits(order), PIECE_SEED, null);
+  collage(box, order, null, PIECE_SEED, null);
 }
 addEventListener('resize', () => requestAnimationFrame(layoutPieces));
 if (document.fonts) document.fonts.ready.then(layoutPieces);

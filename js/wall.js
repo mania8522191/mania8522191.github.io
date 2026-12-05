@@ -14,6 +14,7 @@ function makeCover(href, pics, pos, eager, look, deal) {
   a.dataset.rv = 'fly';
   a.dataset.d = `${(Math.random() * 0.22).toFixed(2)}s`;
   a.dataset.r = r.toFixed(4);
+  if (look) a.dataset.look = look;   // the wall sizes a see-through round picture and cut-out characters for what shows of them
   if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's share of the hand's width: the wall sizes the hand by its cards
   a.style.cssText = `--ar:${r.toFixed(4)};--pos:${pos}`;
   const ang = Math.random() * Math.PI * 2, dist = (150 + Math.random() * 150) * (innerWidth < 700 ? 0.55 : 1);
@@ -352,17 +353,29 @@ function yearsUpdate() {
   yearsProg.style.transform = `scaleX(${Math.min(1, Math.max(0, (line - wr.top) / wr.height)).toFixed(4)})`;
 }
 addEventListener('scroll', () => { if (!yearsRaf) yearsRaf = requestAnimationFrame(yearsUpdate); }, { passive: true });
-/* units in date order: a wide work alone (and a collection's hand of cards: across a whole lane its cards come out
-   about as big as the covers around them); a single-column work beside the next single-column one of the same year.
-   When that one is far taller or shorter, the closest in height among the next few takes its place, so a long work
-   is not left beside a short one; if even that is far shorter, the works after it stack under the short one */
-function buildUnits(order) {
-  const items = order.map((el) => ({ el, r: +el.dataset.r, wide: +el.dataset.r >= 1.4 || 'cw' in el.dataset, y: el.dataset.date.slice(0, 4) }));
+/* units in date order, for a wall of `lanes` lanes: a wide work alone (and a collection's hand of cards: across a
+   whole lane its cards come out about as big as the covers around them), and a square or nearly square one (SOLO).
+   With two lanes, upright works (width / height from LONG up to SOLO[0]) go three abreast across both (a row) where
+   three of a year come one after another, and one or two left over have a lane each. Otherwise (one lane, or a long
+   work) a single-column work goes beside the next single-column one of the same year. When that one is far taller or
+   shorter, the closest in height among the next few takes its place, so a long work is not left beside a short one;
+   if even that is far shorter, the works after it stack under the short one */
+function buildUnits(order, lanes) {
+  const items = order.map((el) => {
+    const r = +el.dataset.r, hand = 'cw' in el.dataset, up = lanes > 1 && !hand && r >= LONG && r < SOLO[0];
+    const solo = up || (!hand && r >= SOLO[0] && r < SOLO[1]);   // at SOLO_AREA, in a row or a lane of its own
+    return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4) };
+  });
   const units = [], used = new Set();
   const fits = (c, y) => c.y === y && !c.wide;   // single-column, same year
   for (let k = 0; k < items.length; k++) {
     if (used.has(k)) continue;
-    const a = items[k];
+    const a = items[k], row = items.slice(k, k + 3);
+    if (row.length === 3 && row.every((c) => c.up && c.y === a.y)) {   // three upright ones in a row
+      units.push({ a, row });
+      used.add(k + 1).add(k + 2);
+      continue;
+    }
     if (a.wide) { units.push({ a }); continue; }
     let pick = -1, pickQ = Infinity;
     for (let j = k + 1, n = 0; j < items.length && n < 3; j++) {
@@ -391,6 +404,7 @@ function buildUnits(order) {
     }
     units.push(u);
   }
+  units.lanes = lanes;
   return units;
 }
 function placeCover(el, x, y, tilt) {
@@ -400,13 +414,22 @@ function placeCover(el, x, y, tilt) {
 }
 function layoutWall() {
   if (VIEWS.works.hidden || !wall.clientWidth) return;
-  wallUnits = wallUnits || buildUnits(wallOrder);
-  collage(wall, wallOrder, wallUnits, WALL_SEED, yearHead);
+  wallUnits = collage(wall, wallOrder, wallUnits, WALL_SEED, yearHead);
   yearNow = '';
   yearsUpdate();
 }
-/* place the covers of `order` (grouped into `units`) on `box`, the same way everywhere: the wall (with its year
-   headers, `heads`) and a collection's pieces (no headers) */
+/* covers of about one size. A picture across a lane (a wide one) comes out at about twice a column's width squared; in
+   a column of its own (a pair's) an upright one would have two thirds of that (a 2:3 one), a square one half. So with
+   two lanes, upright and square pictures come at that area, SOLO_AREA: a square or nearly square one (width / height
+   from SOLO[0] up to SOLO[1]) with a lane to itself, upright ones three abreast across both lanes (buildUnits), one or
+   two left over each with a lane to itself. Long ones (under LONG) keep to a column: they are big enough there. On a
+   phone (one lane) upright ones still go two abreast. A see-through round picture shows only its disc, π/4 of its
+   box: that much wider again (ROUND). Cut-out characters (a hand with no cards round them) go across their lane like a
+   wide picture. */
+const SOLO = [0.8, 1.4], LONG = 0.45, SOLO_AREA = 2, ROUND = Math.sqrt(4 / Math.PI);
+/* place the covers of `order` on `box`, the same way everywhere: the wall (with its year headers, `heads`) and a
+   collection's pieces (no headers). `units`: the grouping made before (buildUnits), if made for as many lanes; returns
+   the one used */
 function collage(box, order, units, seed, heads) {
   const rand = seeded(seed);
   const W = box.clientWidth;
@@ -415,13 +438,23 @@ function collage(box, order, units, seed, heads) {
   const laneW = (W - (lanes - 1) * gap) / lanes;
   const colW = (laneW - gap) / 2;
   const touch = matchMedia('(hover: none)').matches;
+  if (!units || units.lanes !== lanes) units = buildUnits(order, lanes);
+  const big = (c) => colW * Math.sqrt(SOLO_AREA * c.r) * (c.el.dataset.look === 'clear' ? ROUND : 1) * (0.96 + rand() * 0.08);   // at SOLO_AREA
   const plan = units.map((u) => {
-    const card = u.a.el.dataset.cw;   // a hand of cards: as wide as makes each card the size of a one-column cover
-    const p = { u, wa: u.pair ? colW * (0.9 + rand() * 0.1) : card ? Math.min(laneW, colW * (0.9 + rand() * 0.1) / card) : laneW * (0.86 + rand() * 0.14) };
+    const { look, cw: card } = u.a.el.dataset;   // a hand of cards: as wide as makes each card the size of a one-column cover
+    const p = { u, wa: u.row ? 0 : u.pair ? colW * (0.9 + rand() * 0.1)
+      : u.a.solo ? Math.min(laneW, big(u.a))
+      : look === 'cut' ? laneW * (0.94 + rand() * 0.06)
+      : card ? Math.min(laneW, colW * (0.9 + rand() * 0.1) / card) : laneW * (0.86 + rand() * 0.14) };
+    if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
+      const ws = u.row.map(big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      p.wr = ws.map((w) => w * fit);
+      u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
+    }
     if (u.b) p.wb = colW * (0.9 + rand() * 0.1);
     p.ex = u.sa || u.sb || [];
     p.we = p.ex.map(() => colW * (0.9 + rand() * 0.1));
-    u.a.el.style.width = `${Math.round(p.wa)}px`;
+    if (!u.row) u.a.el.style.width = `${Math.round(p.wa)}px`;
     if (u.b) u.b.el.style.width = `${Math.round(p.wb)}px`;
     p.ex.forEach((c, i) => { c.el.style.width = `${Math.round(p.we[i])}px`; });
     return p;
@@ -442,6 +475,22 @@ function collage(box, order, units, seed, heads) {
       hd.style.top = `${Math.round(top)}px`;
       laneH.fill(top + hd.offsetHeight + gap * 1.1);
       fresh.fill(true);
+    }
+    if (p.u.row) {   // across the wall, spaced by chance: each one under what is above it in the lanes it reaches into
+      const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
+      const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
+      let x = (room * share[0]) / sum;
+      p.u.row.forEach((c, i) => {
+        const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
+        const top = Math.max(...hit.map((L) => laneH[L]));
+        const y = top === 0 ? rand() * gap : top + gap * (0.55 + rand() * 0.9);
+        placeCover(c.el, x, y, tilt());
+        c.el.style.zIndex = String(++z);
+        hit.forEach((L) => { low[L] = Math.max(low[L], y + h.get(c.el)); fresh[L] = false; });
+        x += ws[i] + gap + (room * share[i + 1]) / sum;
+      });
+      low.forEach((b, L) => { laneH[L] = b; });
+      return;
     }
     let L = 0;
     if (lanes === 2 && k > 0) {
@@ -490,6 +539,7 @@ function collage(box, order, units, seed, heads) {
     fresh[L] = false;
   });
   box.style.height = `${Math.ceil(Math.max(...laneH))}px`;
+  return units;
 }
 let wallRaf = 0;
 addEventListener('resize', () => { cancelAnimationFrame(wallRaf); wallRaf = requestAnimationFrame(layoutWall); });

@@ -69,7 +69,7 @@ function tagLinks() {
 function layoutTag() {
   if (VIEWS.tag.hidden || !tagWall.clientWidth) return;
   const order = [...tagWall.querySelectorAll('.cover')];
-  collage(tagWall, order, buildUnits(order), TAG_SEED, null);
+  collage(tagWall, order, null, TAG_SEED, null);
 }
 addEventListener('resize', () => requestAnimationFrame(layoutTag));
 if (document.fonts) document.fonts.ready.then(layoutTag);

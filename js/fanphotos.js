@@ -40,7 +40,7 @@ function fansText() {
 function layoutFans() {
   if (VIEWS.fanphotos.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
-  collage(fanWall, order, buildUnits(order), FAN_SEED, null);
+  collage(fanWall, order, null, FAN_SEED, null);
 }
 
 /* ---------- a page: a photo's, a set's (its photos on a collage, each a link to its own page) or a set's photo's
@@ -81,7 +81,7 @@ function layoutFanSet() {
   const box = $('#fn-imgs');
   if (VIEWS.fan.hidden || !box.classList.contains('pc-wall') || !box.clientWidth) return;
   const order = [...box.querySelectorAll('.cover')];
-  collage(box, order, buildUnits(order), FAN_SET_SEED, null);
+  collage(box, order, null, FAN_SET_SEED, null);
 }
 addEventListener('resize', () => requestAnimationFrame(() => { layoutFans(); layoutFanSet(); }));
 if (document.fonts) document.fonts.ready.then(() => { layoutFans(); layoutFanSet(); });
