@@ -187,6 +187,17 @@
 `python tools/clear_images.py 140064972 2 202602/12/12.psd:Layer76#3/6 --save`
 已經有去背好的圖（背景透明的 PNG）也可以直接給：`python tools/clear_images.py 137292428 0 202602/others/RE/12.png --save`
 （存進 `"clear": true`：這件作品的圖後面不墊底色，作品頁、看圖視窗、作品牆封面都是；有原尺寸的圖原尺寸也會一起做）
+畫在白色畫布上、沒有透明背景圖層的（像「全衣装」，PSD 裡每一步都是壓平的白底圖）：加 `--white`，工具先把白底拿掉再重畫。
+拿掉的是：碰到畫面邊緣的白，和作品中間透出來的白（東西之間的縫、蕾絲的洞、髮絲之間）；白色或淺色部分裡的白點（亮點、白色條紋沒塗到的邊）會留著。
+貼著背景的近白色（很淡的筆觸）和單獨的淡色痕跡（白底上看不到、黑底上才會出現）也一起拿掉；邊緣那一兩個 px 的半透明照旁邊的顏色算，黑底上不會有白邊：
+`python tools/clear_images.py 151696428 0 202302/07/07-P.psd:6 --white --save`
+製作過程也要去背：`process_steps.py` 加 `--clear`，每一步都這樣去背（存進那組過程的 `"clear": true`，頁面上跟完稿一樣不墊底色、放在柔光上）：
+`python tools/process_steps.py 151696428 202302/07/07-P.psd:1-6 --crop -36,880,5036,5952 --clear --save`
+想先看效果：`python tools/white_ground.py 202302/07/07-P.psd:6 試看.png --map 地圖.png`
+（地圖上：背景深灰、縫洋紅、近白橘、淡色痕跡青、半透明的邊綠、留下的白點黃）
+
+**兩張圖並排**（像「全衣装」：角色和她的全部衣服）：作品那一行加 `"side": true`，作品頁的圖排成一列、每張一欄，製作過程也一樣並排；
+手機（720px 以下）照舊上下排。
 
 ## 加一本畫冊
 
@@ -599,6 +610,7 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 | `cover_cutouts.py` | 封面用的去背角色：從 PSD 的一個圖層切出每個角色，或每個角色一張去背的 PNG |
 | `deal_cutouts.py` | 去背角色的封面依外輪廓排：佔的空間少、不蓋到臉和光環 |
 | `clear_images.py` | 作品頁的圖去背：從 PSD 背景透明的圖層（或去背的 PNG）重畫，構圖跟原本的圖一樣 |
+| `white_ground.py` | 白底去背：畫在白色畫布上的圖拿掉白底（`clear_images.py --white`、`process_steps.py --clear` 用它），也可以單獨跑來看效果 |
 | `book_images.py` | 畫冊圖：跨頁（寬 1400）、3D 書封面（2560）、原尺寸、R18 模糊頁 |
 | `foil_mask.py` | 燙箔遮罩，從封面 PSD 的圖層做 |
 | `nsfw_preview.py` | NSFW 區的模糊預覽 |

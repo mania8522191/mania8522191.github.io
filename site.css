@@ -528,8 +528,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    its picture's row, under it, and comes with it */
 .proj-imgs.lit{position:relative}
 .proj-imgs.lit>img{position:relative;z-index:1}
-.proj-imgs.lit>.art-lit{grid-column:1 / 2}
+.proj-imgs.lit>.art-lit{grid-area:var(--i) / 1 / span 1 / span 1}   /* (--i: its picture's place, js/work.js) */
 .proj-imgs>img.rv-pre:not(.rv-in)+.art-lit{opacity:0}
+/* pictures that go together side by side ("side", js/work.js): one row, a column each (one under the other on narrow
+   screens, css/responsive.css), each one's light in its column; their processes the same */
+.proj-imgs.side{grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center}
+.proj-imgs.side>.art-lit{grid-area:1 / var(--i) / span 1 / span 1}
 /* a collection's piece on its own page: the finished picture, its other versions and its sketch, two to a row (one
    under the other on narrow screens) */
 .pc-pair{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;align-items:start;gap:clamp(16px,3vw,44px)}
@@ -552,6 +556,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proc-box{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(16px,2vw,28px);width:100%}
 .proc-box > img{display:block;width:min(100%,560px);height:auto;background:var(--bg-2);cursor:zoom-in}
 .proc-box > img.wide{width:min(100%,1000px)}   /* landscape pieces get room to read */
+.proc-box.side{flex-wrap:nowrap;gap:clamp(16px,3vw,44px)}   /* as far apart as the pictures above */
+.proc-box.side>.steps{flex:1 1 0;min-width:0}
 /* a work's process, step by step (js/work.js): the stages on top of each other, one fading into the next; under them
    the stages' numbers in a row (sharing its width) over a fine line. The gold runs along the line, a spark at its head
    while the turns go on; the numbers it has passed are lighter, the stage shown's is gold */
@@ -559,6 +565,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps-pics{position:relative;max-width:100%;background:var(--bg-2);cursor:zoom-in}
 .steps-pics img{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s var(--ease-io)}
 .steps-pics img.on{opacity:1}
+.steps-pics.clear{background:none}   /* see-through stages: bare, on a round light under them (.art-lit) */
 .steps-nav{width:min(100%,600px);font-family:var(--f-display);font-size:var(--fs-label);line-height:1;letter-spacing:.06em}
 .steps-dots{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .steps-line{position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));bottom:6px;height:1px;background:rgba(242,239,233,.16);pointer-events:none}
@@ -1361,6 +1368,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .proj-nav{grid-template-columns:minmax(0,1fr)}
   .proj-nav .next{text-align:left;justify-items:start}
   .pc-pair{grid-template-columns:minmax(0,auto)}
+  .proj-imgs.side{grid-template-columns:minmax(0,1fr)}
+  .proj-imgs.side>.art-lit{grid-area:var(--i) / 1 / span 1 / span 1}
+  .proc-box.side{flex-wrap:wrap}
+  .proc-box.side>.steps{flex-basis:100%}
   .channels a{grid-template-columns:auto minmax(0,1fr) auto;row-gap:2px;padding-block:16px}
   .channels .sns-badge{grid-row:1 / span 2}
   .channels .hd{grid-column:2;grid-row:2}

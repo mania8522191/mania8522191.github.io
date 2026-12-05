@@ -20,6 +20,8 @@ function renderWork(i, piece = -1) {
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
   box.classList.toggle('lit', !!(w.cut || w.clear));   // each on a round light (artLight): a cut-out work's, a round one's
+  box.classList.toggle('side', !!w.side && !w.pieces);   // pictures that go together side by side, their processes too ("side")
+  if (w.side) box.style.setProperty('--n', w.dims.length);
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
@@ -31,7 +33,7 @@ function renderWork(i, piece = -1) {
     img.width = W; img.height = H;
     img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
-    if (n) img.dataset.rv = 'up';
+    if (n && !w.side) img.dataset.rv = 'up';   // (side by side: they come together)
     img.style.aspectRatio = `${W} / ${H}`;
     if (r < 0.5) {
       img.style.width = `min(100%, 760px, ${W}px)`;
@@ -41,7 +43,7 @@ function renderWork(i, piece = -1) {
     }
     if (!w.cut && !w.clear) return img;
     const l = artLight(img, w.cut ? (LIT.fig * Math.max(...w.cut.map(([, h]) => h))) / w.cut[n][1] : LIT.round);   // a cut-out work's: one size, as for its tallest character
-    l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
+    l.style.setProperty('--i', n + 1);   // in its picture's place: its row, or its column side by side (css/works.css)
     return [img, l];
   }));
 
@@ -65,6 +67,7 @@ function renderWork(i, piece = -1) {
 
   /* the process: its stages one by one (steps), and the process animations the artist made for this piece */
   $('#wk-proc').hidden = !w.proc && !w.steps;
+  $('#wk-proc-box').classList.toggle('side', !!w.side);
   $('#wk-proc-box').replaceChildren(...stepsMake(w), ...(w.proc || []).map(([f, W, H]) => {
     const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
@@ -201,14 +204,15 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py; a list of them for a work whose pictures have a process each, one player each, in the
-   pictures' order). Like the artist's process GIFs, the stages take turns and start over, the finished picture
-   staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a long
-   picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even pace,
-   and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs on
-   after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then stays
-   a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
-   pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
-   the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
+   pictures' order; see-through stages, "clear", go bare on a round light like the pictures). Like the artist's
+   process GIFs, the stages take turns and start over, the finished picture staying longer before they do. Under them,
+   the stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while
+   it is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
+   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
+   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
+   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
+   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
+   full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
@@ -230,9 +234,9 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   return stepSets(w).map((set, j) => stepsPlayer(w, set, j));
 }
-function stepsPlayer(w, { n, d: [W, H] }, j) {
+function stepsPlayer(w, { n, d: [W, H], clear }, j) {
   const r = W / H;
-  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', clear ? 'steps-pics clear' : 'steps-pics'), dots = el('div', 'steps-dots');
   const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
   const p = { j, frame, pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO, nav, fill };
   frame.style.aspectRatio = `${W} / ${H}`;
@@ -255,6 +259,7 @@ function stepsPlayer(w, { n, d: [W, H] }, j) {
     p.dots.push(dot);
   }
   frame.append(...p.pics);
+  if (clear) frame.prepend(artLight(p.pics[n - 1], LIT.round));   // see-through stages ("clear"): on a round light, as the finished picture is
   line.append(fill);
   dots.append(line, ...p.dots);
   nav.append(dots);

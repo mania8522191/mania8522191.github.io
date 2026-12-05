@@ -3,7 +3,7 @@
 the art on a see-through ground (or a see-through picture of it), found in the picture as it is on the site (its scale
 and place, by matching), so no edge is cut by hand.
 
-usage: python tools/clear_images.py <work id> <n> <source> [--save] [--out DIR]
+usage: python tools/clear_images.py <work id> <n> <source> [--white] [--save] [--out DIR]
 
   n        the picture: 0 the first (img/<id>.webp), 1 the second (img/<id>_p1.webp), ...
   source   <psd>:<layer>          the whole layer, e.g. 202508/03/3.psd:Layer28
@@ -14,6 +14,8 @@ usage: python tools/clear_images.py <work id> <n> <source> [--save] [--out DIR]
 The picture's full size (img/z/) is made too when the work has one, and the page copy from it. It is checked: drawn
 again on white it must look like the picture, or the tool stops.
 
+  --white    the source is the art on a white ground (a layer that fills the canvas, a picture on white): the white
+             is taken away first (tools/white_ground.py), e.g. 202302/07/07-P.psd:6
   --save     write "clear": true into the work in js/data.js (its pictures get no box behind them on the site)
   --out DIR  write under DIR instead of the site, to try it out
 
@@ -154,6 +156,7 @@ def source(spec):
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
+    white = C.flag(argv, '--white')
     if len(argv) != 3:
         C.usage(__doc__)
     wid, n, spec = argv[0], int(argv[1]), argv[2]
@@ -164,6 +167,9 @@ def main(argv):
     big = len(w['dims'][n]) > 2 and w['dims'][n][2]   # it has a full size: match on that
     pic = C.open_rgb(os.path.join(C.ROOT, 'img', 'z' if big else '', name))
     src = source(spec)
+    if white:
+        from white_ground import cut_white
+        src = cut_white(on_white(src))
     s, x, y = find(src, pic)
     diff = differs(src, pic, s, x, y)
     print(f'  {spec}: scale {s:.5f}, at {x:.2f},{y:.2f}; differs by {diff:.1f}')

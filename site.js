@@ -12,7 +12,7 @@ const WORKS = [
   {"id":"151727489","t":"星街すいせい「着物」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
   {"id":"151727425","t":"星街すいせい「Bomber Jacket」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
   {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
-  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","cat":"fan","steps":[{"n":6,"d":[1200,1200,5072,5072]},{"n":6,"d":[1200,1200,7000,7000]}]},
+  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","cat":"fan","steps":[{"n":6,"d":[1200,1200,5072,5072],"clear":true},{"n":6,"d":[1200,1200,7000,7000],"clear":true}],"clear":true,"side":true},
   {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[857,1200,5000,7000]}},
   {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
@@ -1436,10 +1436,10 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   steps: (key) => {   // a work's process j (key "<work id>/<j>"), stage by stage (js/work.js); the full size of each on zoom
-    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW] } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
+    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW], clear } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
     return Array.from({ length: n }, (_, k) => ({
       src: stepSrc(id, +j, k), zsrc: ZW ? stepSrc(id, +j, k).replace('/steps/', '/steps/z/') : null, eager: true,
-      w: W, h: H, zw: ZW || W,
+      w: W, h: H, zw: ZW || W, clear: !!clear, lit: clear ? 'round' : '',   // see-through stages: bare, on a round light
       no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
       alt: tr('steps.alt', { t, n: k + 1, m: n }),
     }));
@@ -3078,9 +3078,9 @@ function layoutWall() {
    two lanes, upright and square pictures come at that area, SOLO_AREA: a square or nearly square one (width / height
    from SOLO[0] up to SOLO[1]) with a lane to itself, upright ones three abreast across both lanes (buildUnits), one or
    two left over each with a lane to itself. Long ones (under LONG) keep to a column: they are big enough there. On a
-   phone (one lane) upright ones still go two abreast. A see-through round picture shows only its disc, π/4 of its
-   box: that much wider again (ROUND). Cut-out characters (a hand with no cards round them) go across their lane like a
-   wide picture. */
+   phone (one lane) upright ones still go two abreast. A see-through picture shows only its art (a round one its disc,
+   π/4 of its box): that much wider again (ROUND). Cut-out characters (a hand with no cards round them) go across their
+   lane like a wide picture. */
 const SOLO = [0.8, 1.4], LONG = 0.45, SOLO_AREA = 2, ROUND = Math.sqrt(4 / Math.PI);
 /* place the covers of `order` on `box`, the same way everywhere: the wall (with its year headers, `heads`) and a
    collection's pieces (no headers). `units`: the grouping made before (buildUnits), if made for as many lanes; returns
@@ -3223,6 +3223,8 @@ function renderWork(i, piece = -1) {
   box.className = !w.pieces ? 'proj-imgs' : one ? 'pc-pair' : 'pc-wall';
   box.classList.toggle('clear', !!w.clear);   // pictures see-through round the art: no box behind them
   box.classList.toggle('lit', !!(w.cut || w.clear));   // each on a round light (artLight): a cut-out work's, a round one's
+  box.classList.toggle('side', !!w.side && !w.pieces);   // pictures that go together side by side, their processes too ("side")
+  if (w.side) box.style.setProperty('--n', w.dims.length);
   if (one) {
     box.replaceChildren(...pieceFigs(w, piece));
     box.style.setProperty('--cols', Math.min(2, box.children.length));
@@ -3234,7 +3236,7 @@ function renderWork(i, piece = -1) {
     img.width = W; img.height = H;
     img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
-    if (n) img.dataset.rv = 'up';
+    if (n && !w.side) img.dataset.rv = 'up';   // (side by side: they come together)
     img.style.aspectRatio = `${W} / ${H}`;
     if (r < 0.5) {
       img.style.width = `min(100%, 760px, ${W}px)`;
@@ -3244,7 +3246,7 @@ function renderWork(i, piece = -1) {
     }
     if (!w.cut && !w.clear) return img;
     const l = artLight(img, w.cut ? (LIT.fig * Math.max(...w.cut.map(([, h]) => h))) / w.cut[n][1] : LIT.round);   // a cut-out work's: one size, as for its tallest character
-    l.style.gridRow = `${n + 1} / span 1`;   // in its picture's row (a bare number would stretch it to the grid's end)
+    l.style.setProperty('--i', n + 1);   // in its picture's place: its row, or its column side by side (css/works.css)
     return [img, l];
   }));
 
@@ -3268,6 +3270,7 @@ function renderWork(i, piece = -1) {
 
   /* the process: its stages one by one (steps), and the process animations the artist made for this piece */
   $('#wk-proc').hidden = !w.proc && !w.steps;
+  $('#wk-proc-box').classList.toggle('side', !!w.side);
   $('#wk-proc-box').replaceChildren(...stepsMake(w), ...(w.proc || []).map(([f, W, H]) => {
     const im = el('img'); im.src = `/img/proc/${f}`; im.width = W; im.height = H; im.loading = 'lazy'; im.decoding = 'async';
     if (W > H * 1.2) im.className = 'wide';
@@ -3404,14 +3407,15 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py; a list of them for a work whose pictures have a process each, one player each, in the
-   pictures' order). Like the artist's process GIFs, the stages take turns and start over, the finished picture
-   staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a long
-   picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even pace,
-   and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs on
-   after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then stays
-   a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
-   pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
-   the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
+   pictures' order; see-through stages, "clear", go bare on a round light like the pictures). Like the artist's
+   process GIFs, the stages take turns and start over, the finished picture staying longer before they do. Under them,
+   the stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while
+   it is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
+   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
+   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
+   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
+   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
+   full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
@@ -3433,9 +3437,9 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   return stepSets(w).map((set, j) => stepsPlayer(w, set, j));
 }
-function stepsPlayer(w, { n, d: [W, H] }, j) {
+function stepsPlayer(w, { n, d: [W, H], clear }, j) {
   const r = W / H;
-  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', clear ? 'steps-pics clear' : 'steps-pics'), dots = el('div', 'steps-dots');
   const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
   const p = { j, frame, pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO, nav, fill };
   frame.style.aspectRatio = `${W} / ${H}`;
@@ -3458,6 +3462,7 @@ function stepsPlayer(w, { n, d: [W, H] }, j) {
     p.dots.push(dot);
   }
   frame.append(...p.pics);
+  if (clear) frame.prepend(artLight(p.pics[n - 1], LIT.round));   // see-through stages ("clear"): on a round light, as the finished picture is
   line.append(fill);
   dots.append(line, ...p.dots);
   nav.append(dots);

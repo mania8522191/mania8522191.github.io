@@ -423,9 +423,9 @@ function layoutWall() {
    two lanes, upright and square pictures come at that area, SOLO_AREA: a square or nearly square one (width / height
    from SOLO[0] up to SOLO[1]) with a lane to itself, upright ones three abreast across both lanes (buildUnits), one or
    two left over each with a lane to itself. Long ones (under LONG) keep to a column: they are big enough there. On a
-   phone (one lane) upright ones still go two abreast. A see-through round picture shows only its disc, π/4 of its
-   box: that much wider again (ROUND). Cut-out characters (a hand with no cards round them) go across their lane like a
-   wide picture. */
+   phone (one lane) upright ones still go two abreast. A see-through picture shows only its art (a round one its disc,
+   π/4 of its box): that much wider again (ROUND). Cut-out characters (a hand with no cards round them) go across their
+   lane like a wide picture. */
 const SOLO = [0.8, 1.4], LONG = 0.45, SOLO_AREA = 2, ROUND = Math.sqrt(4 / Math.PI);
 /* place the covers of `order` on `box`, the same way everywhere: the wall (with its year headers, `heads`) and a
    collection's pieces (no headers). `units`: the grouping made before (buildUnits), if made for as many lanes; returns
