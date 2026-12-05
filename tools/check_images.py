@@ -63,11 +63,13 @@ def referenced():
             refs.add(f'img/proc/{p[0]}')
             if len(p) > 3 and p[3]:
                 refs.add(f'img/proc/z/{p[0]}')
-        if w.get('steps'):   # the process, stage by stage (tools/process_steps.py)
-            for k in range(1, w['steps']['n'] + 1):
-                refs.add(f'img/steps/{w["id"]}_{k}.webp')
-                if len(w['steps']['d']) > 2:
-                    refs.add(f'img/steps/z/{w["id"]}_{k}.webp')
+        steps = w.get('steps') or []   # the process, stage by stage (tools/process_steps.py); a list: one per picture
+        for j, st in enumerate(steps if isinstance(steps, list) else [steps]):
+            name = w['id'] if not j else f'{w["id"]}_p{j}'
+            for k in range(1, st['n'] + 1):
+                refs.add(f'img/steps/{name}_{k}.webp')
+                if len(st['d']) > 2:
+                    refs.add(f'img/steps/z/{name}_{k}.webp')
         for k in range(1, len(w.get('cut') or []) + 1):   # its characters cut out, for its cover (tools/cover_cutouts.py)
             refs.add(f'img/cut/{w["id"]}_{k}.webp')
         if w.get('yt'):

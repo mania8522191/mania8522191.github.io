@@ -8,12 +8,12 @@
 window.SELF_HOSTED = true;
 
 const WORKS = [
-  {"id":"151727539","t":"星街すいせい「旗袍」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","proc":[["151727539.webp",1000,2000]],"cat":"fan"},
-  {"id":"151727489","t":"星街すいせい「着物」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","proc":[["151727489.webp",1000,2000]],"cat":"fan"},
-  {"id":"151727425","t":"星街すいせい「Bomber Jacket」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","proc":[["151727425.webp",1000,2000]],"cat":"fan"},
-  {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","proc":[["151727321.webp",1000,2000]],"cat":"fan"},
-  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","proc":[["151696428.webp",1000,1000],["151696428_p1.webp",1000,1000,2100,2100]],"cat":"fan"},
-  {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","proc":[["151695370.webp",1000,1400,1500,2100]],"cat":"fan"},
+  {"id":"151727539","t":"星街すいせい「旗袍」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
+  {"id":"151727489","t":"星街すいせい「着物」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
+  {"id":"151727425","t":"星街すいせい「Bomber Jacket」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
+  {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
+  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","cat":"fan","steps":[{"n":6,"d":[1200,1200,5072,5072]},{"n":6,"d":[1200,1200,7000,7000]}]},
+  {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[857,1200,5000,7000]}},
   {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148313240","t":"チビキーホルダー","ym":"2026.08","d":"2026-08-12","lab":"hololive","tags":["バーチャルYouTuber","hololive","星街すいせい","ほしまちぎゃらりー","HololiveEN","一伊那尓栖"],"dims":[[1000,1001],[1000,1001],[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","cut":[[847,900],[810,894],[867,875]],"clear":true},
@@ -39,8 +39,7 @@ const WORKS = [
   {"id":"137292428","t":"ブルアカ ネグリジェ series","ym":"2024.02","d":"2025-11-09","lab":"ブルーアーカイブ","tags":["ブルーアーカイブ","ブルアカ","BlueArchive","仲正イチカ","天童アリス","聖園ミカ"],"dims":[[1500,1500],[1500,1500],[1500,1500],[1500,1500]],"pos":"50% 35%","cat":"fan","clear":true,"cut":[[992,786],[971,657],[895,865],[780,900]],"deal":[[3.5592,-4.3911,0,2],[4.1351,-3.8487,0,1],[3.4945,-3.9652,0,3],[4.2402,-4.2849,0,0]]},
   {"id":"110349085","t":"みちづれ","ym":"","d":"2023-07-29","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,3000,1500]],"pos":"50% 35%","cat":"fan"},
   {"id":"110144237","t":"灼熱にて純情(wii-wii-woo)","ym":"","d":"2023-07-22","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,3000,1500]],"pos":"50% 35%","cat":"fan"},
-  {"id":"104895616","t":"❤","ym":"","d":"2023-01-28","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[800,1200,1200,1800]],"pos":"50% 35%","cat":"fan"},
-  {"id":"104573608","t":"❤","ym":"","d":"2023-01-16","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[800,1200,4566,6847]],"pos":"50% 35%","proc":[["104573608.webp",1000,1500,1600,2400]],"cat":"fan"},
+  {"id":"104573608","t":"❤","ym":"","d":"2023-01-16","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[800,1200,4566,6847]],"pos":"50% 35%","cat":"fan","steps":{"n":9,"d":[800,1200,4566,6847]}},
   {"id":"99304739","t":"❤","ym":"","d":"2022-06-26","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,1600,800]],"pos":"50% 35%","cat":"fan"},
   {"id":"95387282","t":"❤","ym":"","d":"2022-01-08","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","VTuber"],"dims":[[681,1200,908,1600]],"pos":"50% 42%","cat":"fan"},
   {"id":"94713402","t":"「KING」","ym":"","d":"2021-12-11","lab":"hololive","tags":["バーチャルYouTuber","星街すいせい","ホロライブ"],"dims":[[1200,681,1600,908]],"pos":"50% 35%","cat":"fan"},
@@ -1436,10 +1435,10 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
       alt: tr('proc.alt', { t: L(w.t) }),
     }));
   },
-  steps: (id) => {   // a work's process, stage by stage (js/work.js); the full size of each on zoom
-    const w = WORKS[byId[id]], { n, d: [W, H, ZW] } = w.steps, t = L(w.t);
+  steps: (key) => {   // a work's process j (key "<work id>/<j>"), stage by stage (js/work.js); the full size of each on zoom
+    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW] } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
     return Array.from({ length: n }, (_, k) => ({
-      src: `/img/steps/${id}_${k + 1}.webp`, zsrc: ZW ? `/img/steps/z/${id}_${k + 1}.webp` : null, eager: true,
+      src: stepSrc(id, +j, k), zsrc: ZW ? stepSrc(id, +j, k).replace('/steps/', '/steps/z/') : null, eager: true,
       w: W, h: H, zw: ZW || W,
       no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
       alt: tr('steps.alt', { t, n: k + 1, m: n }),
@@ -1989,8 +1988,8 @@ function zvMake(kind, key, set, from) {
   return w;
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
-function zvOpen(kind, i, from) {
-  const key = kind === 'work' || kind === 'proc' || kind === 'steps' ? lastWork : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : '';
+function zvOpen(kind, i, from, j) {   // j: which of a work's processes (steps)
+  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; zvBack(same); return; }
@@ -2015,7 +2014,8 @@ $('#wk-imgs').addEventListener('click', (e) => {
   zvOpen(lastPiece >= 0 ? 'piece' : 'work', [...$('#wk-imgs').querySelectorAll('img')].indexOf(im), im);
 });
 $('#wk-proc-box').addEventListener('click', (e) => {
-  if (e.target.closest('.steps-pics')) return zvOpen('steps', wkSteps.at, wkSteps.pics[wkSteps.at]);   // the stage shown
+  const p = wkSteps.find((q) => q.frame === e.target.closest('.steps-pics'));
+  if (p) return zvOpen('steps', p.at, p.pics[p.at], p.j);   // the stage shown
   const im = e.target.closest('img');
   if (im) zvOpen('proc', [...$('#wk-proc-box').querySelectorAll(':scope > img')].indexOf(im), im);
 });
@@ -3353,72 +3353,82 @@ function stopWorkVideo() {
 }
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
-   tools/process_steps.py). Like the artist's process GIFs, the stages take turns and start over, the finished
-   picture staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a
-   long picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even
-   pace, and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs
-   on after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then
-   stays a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
+   tools/process_steps.py; a list of them for a work whose pictures have a process each, one player each, in the
+   pictures' order). Like the artist's process GIFs, the stages take turns and start over, the finished picture
+   staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a long
+   picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even pace,
+   and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs on
+   after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then stays
+   a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
    pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
    the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
 const STEP_IN = 500;      // the gold coming under a picked stage's number, while the stage fades in
-const wkSteps = { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: false, nav: null, fill: null };
+const wkSteps = [];       // the players on the work page: { j: which process, frame: the pictures' box, pics, dots, at, run, picked, hold, seen, nav, fill }
+const stepSets = (w) => (w.steps ? [].concat(w.steps) : []);   // a work's processes, the first picture's first
+const stepSrc = (id, j, k) => `/img/steps/${id}${j ? '_p' + j : ''}_${k + 1}.webp`;   // process j's stage k (both from 0)
+const stepsTitle = (t, j, m) => (m > 1 ? `${t} (${j + 1}/${m})` : t);   // what the words call process j of m
 const stepsIO = 'IntersectionObserver' in window
-  ? new IntersectionObserver((es) => { wkSteps.seen = es[es.length - 1].isIntersecting; stepsPlay(); })
+  ? new IntersectionObserver((es) => es.forEach((e) => {
+    const p = wkSteps.find((q) => q.frame === e.target);
+    if (p) { p.seen = e.isIntersecting; stepsPlay(p); }
+  }))
   : null;
-/* the stages' pictures on top of each other, and the line under them; nothing for a work without steps */
+/* the players for a work's processes (none without steps): each one's stages on top of each other, the line under them */
 function stepsMake(w) {
-  if (wkSteps.run) wkSteps.run.cancel();
+  wkSteps.forEach((p) => p.run && p.run.cancel());
+  wkSteps.length = 0;
   if (stepsIO) stepsIO.disconnect();
-  Object.assign(wkSteps, { pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO });
-  if (!w.steps) return [];
-  const { n, d: [W, H] } = w.steps, r = W / H;
-  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), pics = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
+  return stepSets(w).map((set, j) => stepsPlayer(w, set, j));
+}
+function stepsPlayer(w, { n, d: [W, H] }, j) {
+  const r = W / H;
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
   const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
-  pics.style.aspectRatio = `${W} / ${H}`;
-  if (r < 0.5) pics.style.width = `min(100%, 760px, ${W}px)`;   // a long picture: as wide as the finished one, scrolled through
+  const p = { j, frame, pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO, nav, fill };
+  frame.style.aspectRatio = `${W} / ${H}`;
+  if (r < 0.5) frame.style.width = `min(100%, 760px, ${W}px)`;   // a long picture: as wide as the finished one, scrolled through
   else {
-    pics.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r.toFixed(4)}))`;
-    pics.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the numbers too
+    frame.style.width = `min(100%, ${W}px, calc((100vh - 200px) * ${r.toFixed(4)}))`;
+    frame.style.width = `min(100%, ${W}px, calc((100svh - 200px) * ${r.toFixed(4)}))`;   // the whole of it on screen, the numbers too
   }
   dots.setAttribute('role', 'group');
   dots.style.setProperty('--n', n);
   for (let k = 0; k < n; k++) {
     const im = el('img'), dot = el('button', 'step-btn');
-    im.src = `/img/steps/${w.id}_${k + 1}.webp`;
+    im.src = stepSrc(w.id, j, k);
     im.width = W; im.height = H;
     im.loading = 'lazy'; im.decoding = 'async';
     dot.type = 'button';
     dot.append(el('b', '', no2(k + 1)));
-    dot.addEventListener('click', () => stepsShow(k, true));
-    wkSteps.pics.push(im);
-    wkSteps.dots.push(dot);
+    dot.addEventListener('click', () => stepsShow(p, k, true));
+    p.pics.push(im);
+    p.dots.push(dot);
   }
-  pics.append(...wkSteps.pics);
+  frame.append(...p.pics);
   line.append(fill);
-  dots.append(line, ...wkSteps.dots);
+  dots.append(line, ...p.dots);
   nav.append(dots);
-  nav.addEventListener('pointerenter', () => { wkSteps.hold = true; stepsPlay(); });
-  nav.addEventListener('pointerleave', () => { wkSteps.hold = false; stepsPlay(); });
-  nav.addEventListener('focusin', (e) => { wkSteps.hold = e.target.matches(':focus-visible'); stepsPlay(); });
-  nav.addEventListener('focusout', () => { wkSteps.hold = false; stepsPlay(); });
-  Object.assign(wkSteps, { nav, fill });
-  box.append(pics, nav);
-  stepsShow(0, false);
-  if (stepsIO) stepsIO.observe(pics);
-  return [box];
+  nav.addEventListener('pointerenter', () => { p.hold = true; stepsPlay(p); });
+  nav.addEventListener('pointerleave', () => { p.hold = false; stepsPlay(p); });
+  nav.addEventListener('focusin', (e) => { p.hold = e.target.matches(':focus-visible'); stepsPlay(p); });
+  nav.addEventListener('focusout', () => { p.hold = false; stepsPlay(p); });
+  box.append(frame, nav);
+  wkSteps.push(p);
+  stepsShow(p, 0, false);
+  if (stepsIO) stepsIO.observe(frame);
+  return box;
 }
-/* show stage k (picked: chosen with its number) */
-function stepsShow(k, picked) {
-  wkSteps.pics.forEach((im, j) => { im.classList.toggle('on', j === k); im.setAttribute('aria-hidden', String(j !== k)); });
-  wkSteps.dots.forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
-  wkSteps.at = k;
-  wkSteps.picked = picked;
-  stepsRun();
-  stepsPlay();
+/* show stage k of player p (picked: chosen with its number) */
+function stepsShow(p, k, picked) {
+  p.pics.forEach((im, j) => { im.classList.toggle('on', j === k); im.setAttribute('aria-hidden', String(j !== k)); });
+  p.dots.forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
+  p.at = k;
+  p.picked = picked;
+  stepsRun(p);
+  stepsPlay(p);
 }
 /* the gold on the line while stage k is shown, the next turn coming when it ends:
    - on from under its number to under the next one, evenly;
@@ -3426,12 +3436,12 @@ function stepsShow(k, picked) {
    - the last: it stays whole while the finished picture stays, then its tail runs on after it (gently, quickly)
      and its spark goes out there;
    - a picked stage: it comes to its number from where it was, then goes on slowly for as long as the stage stays */
-function stepsRun() {
-  const { fill, at: k, picked } = wkSteps, last = wkSteps.pics.length - 1, pc = (j) => (j / Math.max(1, last)) * 100;
+function stepsRun(p) {
+  const { fill, at: k, picked } = p, last = p.pics.length - 1, pc = (j) => (j / Math.max(1, last)) * 100;
   const upTo = (x, o = 1) => ({ left: '0%', width: `${x}%`, opacity: o });   // the gold from the first number to x% of the line
   const now = fill.offsetParent ? { left: `${fill.offsetLeft}px`, width: `${fill.offsetWidth}px`, opacity: +getComputedStyle(fill).opacity } : upTo(pc(k));
-  if (wkSteps.run) wkSteps.run.cancel();
-  wkSteps.run = null;
+  if (p.run) p.run.cancel();
+  p.run = null;
   Object.assign(fill.style, upTo(pc(k)));
   if (CALM || last < 1) return;
   const ms = picked ? STEP_STAY : k === last ? STEP_END : STEP_MS, keys = [];
@@ -3444,32 +3454,34 @@ function stepsRun() {
     const o = (t) => 1 - t * (STEP_MS / ms);   // a share of STEP_MS, counted back from the end
     keys.push({ ...upTo(100), offset: o(1), easing: 'cubic-bezier(.65,0,.35,1)' }, { left: '100%', width: '0%', opacity: 1, offset: o(0.28) }, { left: '100%', width: '0%', opacity: 0 });
   }
-  wkSteps.run = fill.animate(keys, { duration: ms, fill: 'forwards' });
-  wkSteps.run.onfinish = stepsNext;
+  p.run = fill.animate(keys, { duration: ms, fill: 'forwards' });
+  p.run.onfinish = () => stepsNext(p);
 }
 /* the gold goes on, unless something holds it: then it waits where it is (and its spark goes out) */
-function stepsPlay() {
-  const run = wkSteps.run;
+function stepsPlay(p) {
+  const run = p.run;
   if (!run) return;
-  const go = !wkSteps.hold && wkSteps.seen && !document.hidden && view === 'work';
-  wkSteps.nav.classList.toggle('run', go);
+  const go = !p.hold && p.seen && !document.hidden && view === 'work';
+  p.nav.classList.toggle('run', go);
   if (!go) { if (run.playState === 'running') run.pause(); }
   else if (run.playState === 'paused') run.play();
-  else if (run.playState === 'finished') stepsNext();   // it got there while the next picture was on its way
+  else if (run.playState === 'finished') stepsNext(p);   // it got there while the next picture was on its way
 }
 /* the next stage, once its picture is here */
-function stepsNext() {
-  const k = (wkSteps.at + 1) % wkSteps.pics.length, im = wkSteps.pics[k];
-  if (im.complete) stepsShow(k, false);
-  else for (const t of ['load', 'error']) im.addEventListener(t, stepsPlay, { once: true });
+function stepsNext(p) {
+  const k = (p.at + 1) % p.pics.length, im = p.pics[k];
+  if (im.complete) stepsShow(p, k, false);
+  else for (const t of ['load', 'error']) im.addEventListener(t, () => stepsPlay(p), { once: true });
 }
-document.addEventListener('visibilitychange', stepsPlay);
+document.addEventListener('visibilitychange', () => wkSteps.forEach(stepsPlay));
 /* the words: what each stage shows, and each dot's name; again after a language change */
 function stepsText(t) {
-  const m = wkSteps.pics.length;
-  wkSteps.pics.forEach((im, k) => { im.alt = tr('steps.alt', { t, n: k + 1, m }); });
-  wkSteps.dots.forEach((d, k) => d.setAttribute('aria-label', tr('steps.dot', { n: k + 1, m })));
-  if (m) wkSteps.dots[0].parentElement.setAttribute('aria-label', tr('steps.dots'));
+  wkSteps.forEach((p) => {
+    const m = p.pics.length, tj = stepsTitle(t, p.j, wkSteps.length);
+    p.pics.forEach((im, k) => { im.alt = tr('steps.alt', { t: tj, n: k + 1, m }); });
+    p.dots.forEach((d, k) => d.setAttribute('aria-label', tr('steps.dot', { n: k + 1, m })));
+    if (m) p.dots[0].parentElement.setAttribute('aria-label', tr('steps.dots'));
+  });
 }
 
 /* ==================== js/tag.js ==================== */
