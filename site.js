@@ -109,16 +109,17 @@ const CATALOGS = [
   {"id":"148499079","ev":"FF47","d":"2026-08-16","dims":[[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500],[1200,1200,1500,1500]],"bg":"img/goods-bg.webp","debut":{"zh":"Fancy Frontier 47・2026.08.21–22・花博爭豔館 J44","en":"Fancy Frontier 47 · Aug 21–22, 2026 · Taipei Expo Dome, booth J44","ja":"Fancy Frontier 47・2026.08.21–22・花博争艶館 J44"}}
 ];
 /* goods, the newest event first (ev: the event, its section on the goods page), each event in its catalog's
-   order (FF47: as in its お品書き) */
+   order (FF47: as in its お品書き). shine: the numbers of its pieces (img/goods-<slug>-<n>.webp) that are acrylic,
+   which catch the light once out of the page (js/goods.js); holo: their film is holographic */
 const GOODS = [
   {"ev":"FF47","slug":"set-a","pg":0,"name":{"zh":"新刊套組 A","en":"New Release Set A","ja":"新刊セットA"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":100,"meta":{"zh":"fanart book ＋ 明信片組 ＋ 紙袋","en":"Fan art book + postcard set + paper bag","ja":"ファンアートブック＋ポストカードセット＋紙袋"},"list_title":"contents","items":{"zh":["202602–202608 mania8522191 fanart book（A5 橫式、全彩、12 頁）","明信片組（冰白珠光紙）","紙袋（舊款，擇一）"],"en":["202602–202608 mania8522191 fan art book (A5 landscape, full color, 12 pages)","Postcard set (ice-white pearl paper)","Paper bag (previous design, choose one)"],"ja":["202602–202608 mania8522191 ファンアートブック（A5横・フルカラー・12P）","ポストカードセット（アイスホワイトパール紙）","紙袋（旧デザイン・1種選択）"]},"works":[],"books":["ff47"],"parts":[[-34,220,667,540],[421,298,732,544],[712,637,1042,1305]]},
-  {"ev":"FF47","slug":"set-b","pg":1,"name":{"zh":"新刊套組 B","en":"New Release Set B","ja":"新刊セットB"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":600,"was":800,"meta":{"zh":"新刊套組 A ＋ 壓克力畫板 2 款 ＋ 吊飾 ＋ 紙袋","en":"Set A + 2 acrylic boards + keychain + paper bag","ja":"新刊セットA＋アクリルパネル2種＋キーホルダー＋紙袋"},"list_title":"contents","items":{"zh":["新刊套組 A（fanart book、明信片組、紙袋）","miComet「シュガーラッシュ」「Lollipop」壓克力畫板 15 × 10 cm","星街すいせい「ビビデバ」壓克力畫板 15 × 10 cm","星街すいせい「星をみる少女」壓克力吊飾 6 cm","紙袋（新款，擇一）27 × 20 cm"],"en":["New Release Set A (fan art book, postcard set, paper bag)","miComet「シュガーラッシュ」「Lollipop」 acrylic board, 15 × 10 cm","星街すいせい「ビビデバ」 acrylic board, 15 × 10 cm","星街すいせい「星をみる少女」 acrylic keychain, 6 cm","Paper bag (new design, choose one), 27 × 20 cm"],"ja":["新刊セットA（ファンアートブック・ポストカードセット・紙袋）","miComet「シュガーラッシュ」「Lollipop」アクリルパネル 15×10cm","星街すいせい「ビビデバ」アクリルパネル 15×10cm","星街すいせい「星をみる少女」アクリルキーホルダー 6cm","紙袋（新デザイン・1種選択）27×20cm"]},"note":{"zh":"購買新刊套組 B，彩印簽繪板可再折 NT$50。","en":"With Set B, printed shikishi boards are NT$50 off.","ja":"新刊セットBと同時購入で、カラー色紙がNT$50引き。"},"works":["147595537","142549210","148313240"],"books":["ff47"],"parts":[[-145,-43,667,540],[-45,335,732,544],[441,209,514,376],[496,533,508,358],[865,222,194,308],[720,447,680,1004]]},
+  {"ev":"FF47","slug":"set-b","pg":1,"name":{"zh":"新刊套組 B","en":"New Release Set B","ja":"新刊セットB"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":600,"was":800,"meta":{"zh":"新刊套組 A ＋ 壓克力畫板 2 款 ＋ 吊飾 ＋ 紙袋","en":"Set A + 2 acrylic boards + keychain + paper bag","ja":"新刊セットA＋アクリルパネル2種＋キーホルダー＋紙袋"},"list_title":"contents","items":{"zh":["新刊套組 A（fanart book、明信片組、紙袋）","miComet「シュガーラッシュ」「Lollipop」壓克力畫板 15 × 10 cm","星街すいせい「ビビデバ」壓克力畫板 15 × 10 cm","星街すいせい「星をみる少女」壓克力吊飾 6 cm","紙袋（新款，擇一）27 × 20 cm"],"en":["New Release Set A (fan art book, postcard set, paper bag)","miComet「シュガーラッシュ」「Lollipop」 acrylic board, 15 × 10 cm","星街すいせい「ビビデバ」 acrylic board, 15 × 10 cm","星街すいせい「星をみる少女」 acrylic keychain, 6 cm","Paper bag (new design, choose one), 27 × 20 cm"],"ja":["新刊セットA（ファンアートブック・ポストカードセット・紙袋）","miComet「シュガーラッシュ」「Lollipop」アクリルパネル 15×10cm","星街すいせい「ビビデバ」アクリルパネル 15×10cm","星街すいせい「星をみる少女」アクリルキーホルダー 6cm","紙袋（新デザイン・1種選択）27×20cm"]},"note":{"zh":"購買新刊套組 B，彩印簽繪板可再折 NT$50。","en":"With Set B, printed shikishi boards are NT$50 off.","ja":"新刊セットBと同時購入で、カラー色紙がNT$50引き。"},"works":["147595537","142549210","148313240"],"books":["ff47"],"parts":[[-145,-43,667,540],[-45,335,732,544],[441,209,514,376],[496,533,508,358],[865,222,194,308],[720,447,680,1004]],"shine":[3,4,5]},
   {"ev":"FF47","slug":"sign-board","pg":2,"name":{"zh":"彩印簽繪板","en":"Printed Shikishi Board","ja":"カラー色紙"},"eyebrow":"星街すいせい・miComet・あのそよ","price":150,"unit":true,"meta":{"zh":"21 × 15 cm・4 款","en":"21 × 15 cm · 4 designs","ja":"21×15cm・全4種"},"size":"21 × 15 cm","list_title":"designs","items":["星街すいせい × 宝鐘マリン「Chatter Chatter」","miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"note":{"zh":"購買新刊套組 B，可再折 NT$50。","en":"NT$50 off with New Release Set B.","ja":"新刊セットBと同時購入でNT$50引き。"},"works":["146954644","147595537","142549210","148068024"],"parts":[[-91,210,649,466],[92,373,653,464],[349,474,682,513],[721,374,717,579]]},
-  {"ev":"FF47","slug":"acrylic-board","pg":3,"name":{"zh":"壓克力畫板","en":"Acrylic Board","ja":"アクリルパネル"},"eyebrow":"miComet・星街すいせい・あのそよ","price":300,"unit":true,"meta":{"zh":"15 × 10 cm・3 款","en":"15 × 10 cm · 3 designs","ja":"15×10cm・全3種"},"size":"15 × 10 cm","list_title":"designs","items":["miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"works":["147595537","142549210","148068024"],"parts":[[154,289,501,392],[60,535,514,376],[630,514,510,348]]},
-  {"ev":"FF47","slug":"keychain","pg":4,"name":{"zh":"壓克力吊飾","en":"Acrylic Keychain","ja":"アクリルキーホルダー"},"eyebrow":"星街すいせい・一伊那尓栖・仲町あられ","price":100,"unit":true,"meta":{"zh":"6 cm・3 款","en":"6 cm · 3 designs","ja":"6cm・全3種"},"size":"6 cm","list_title":"designs","items":["星街すいせい「星をみる少女」","厨二イナちゃん","仲町あられ"],"works":["148313240"],"parts":[[682,536,183,295],[442,294,195,307],[335,606,195,303]]},
+  {"ev":"FF47","slug":"acrylic-board","pg":3,"name":{"zh":"壓克力畫板","en":"Acrylic Board","ja":"アクリルパネル"},"eyebrow":"miComet・星街すいせい・あのそよ","price":300,"unit":true,"meta":{"zh":"15 × 10 cm・3 款","en":"15 × 10 cm · 3 designs","ja":"15×10cm・全3種"},"size":"15 × 10 cm","list_title":"designs","items":["miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"works":["147595537","142549210","148068024"],"parts":[[154,289,501,392],[60,535,514,376],[630,514,510,348]],"shine":[1,2,3]},
+  {"ev":"FF47","slug":"keychain","pg":4,"name":{"zh":"壓克力吊飾","en":"Acrylic Keychain","ja":"アクリルキーホルダー"},"eyebrow":"星街すいせい・一伊那尓栖・仲町あられ","price":100,"unit":true,"meta":{"zh":"6 cm・3 款","en":"6 cm · 3 designs","ja":"6cm・全3種"},"size":"6 cm","list_title":"designs","items":["星街すいせい「星をみる少女」","厨二イナちゃん","仲町あられ"],"works":["148313240"],"parts":[[682,536,183,295],[442,294,195,307],[335,606,195,303]],"shine":[1,2,3]},
   {"ev":"FF47","slug":"playmat","pg":5,"name":{"zh":"「Chatter Chatter」桌遊滑鼠墊","en":"「Chatter Chatter」 Playmat","ja":"「Chatter Chatter」プレイマット"},"eyebrow":"星街すいせい × 宝鐘マリン","price":600,"meta":"70 × 40 cm","size":"70 × 40 cm","note":{"zh":"比舊款長 10 cm。","en":"10 cm longer than the previous version.","ja":"旧版より10cm長くなりました。"},"works":["146954644"],"parts":[[69,292,1062,617]]},
-  {"ev":"FF47","slug":"stand","pg":6,"name":{"zh":"「起点‧終点」壓克力飯友套組","en":"「起点‧終点」 Mini Acrylic Stand Set","ja":"「起点‧終点」ミニアクリルスタンドセット"},"eyebrow":"星街すいせい","price":500,"was":600,"meta":{"zh":"高 6 cm・厚 8 mm・炫彩雙面印刷","en":"6 cm tall · 8 mm thick · holographic, double-sided print","ja":"高さ6cm・厚さ8mm・オーロラ両面印刷"},"size":{"zh":"高 6 cm、厚 8 mm","en":"6 cm tall, 8 mm thick","ja":"高さ6cm・厚さ8mm"},"spec":{"zh":"炫彩、雙面印刷","en":"Holographic, double-sided print","ja":"オーロラ・両面印刷"},"works":["140064972"],"parts":[[875,455,303,319],[734,451,176,301],[506,452,285,324],[314,447,327,337],[190,462,245,306],[7,458,276,317]]},
-  {"ev":"FF47","slug":"anosoyo","pg":7,"name":{"zh":"あのそよ套組","en":"AnoSoyo Set","ja":"あのそよセット"},"eyebrow":"BanG Dream!","price":400,"was":500,"meta":{"zh":"彩印簽繪板 ＋ 壓克力畫板 ＋ 紙袋","en":"Printed shikishi + acrylic board + paper bag","ja":"カラー色紙＋アクリルパネル＋紙袋"},"list_title":"contents","items":{"zh":["あのそよ「ブレンドの香る窓辺で」彩印簽繪板 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」壓克力畫板 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」紙袋 27 × 20 cm"],"en":["あのそよ「ブレンドの香る窓辺で」 printed shikishi, 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」 acrylic board, 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」 paper bag, 27 × 20 cm"],"ja":["あのそよ「ブレンドの香る窓辺で」カラー色紙 21×15cm","あのそよ「ブレンドの香る窓辺で」アクリルパネル 15×10cm","あのそよ「ブレンドの香る窓辺で」紙袋 27×20cm"]},"works":["148068024"],"parts":[[-109,298,717,579],[360,254,510,348],[558,393,890,981]]},
+  {"ev":"FF47","slug":"stand","pg":6,"name":{"zh":"「起点‧終点」壓克力飯友套組","en":"「起点‧終点」 Mini Acrylic Stand Set","ja":"「起点‧終点」ミニアクリルスタンドセット"},"eyebrow":"星街すいせい","price":500,"was":600,"meta":{"zh":"高 6 cm・厚 8 mm・炫彩雙面印刷","en":"6 cm tall · 8 mm thick · holographic, double-sided print","ja":"高さ6cm・厚さ8mm・オーロラ両面印刷"},"size":{"zh":"高 6 cm、厚 8 mm","en":"6 cm tall, 8 mm thick","ja":"高さ6cm・厚さ8mm"},"spec":{"zh":"炫彩、雙面印刷","en":"Holographic, double-sided print","ja":"オーロラ・両面印刷"},"works":["140064972"],"parts":[[875,455,303,319],[734,451,176,301],[506,452,285,324],[314,447,327,337],[190,462,245,306],[7,458,276,317]],"shine":[1,2,3,4,5,6],"holo":true},
+  {"ev":"FF47","slug":"anosoyo","pg":7,"name":{"zh":"あのそよ套組","en":"AnoSoyo Set","ja":"あのそよセット"},"eyebrow":"BanG Dream!","price":400,"was":500,"meta":{"zh":"彩印簽繪板 ＋ 壓克力畫板 ＋ 紙袋","en":"Printed shikishi + acrylic board + paper bag","ja":"カラー色紙＋アクリルパネル＋紙袋"},"list_title":"contents","items":{"zh":["あのそよ「ブレンドの香る窓辺で」彩印簽繪板 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」壓克力畫板 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」紙袋 27 × 20 cm"],"en":["あのそよ「ブレンドの香る窓辺で」 printed shikishi, 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」 acrylic board, 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」 paper bag, 27 × 20 cm"],"ja":["あのそよ「ブレンドの香る窓辺で」カラー色紙 21×15cm","あのそよ「ブレンドの香る窓辺で」アクリルパネル 15×10cm","あのそよ「ブレンドの香る窓辺で」紙袋 27×20cm"]},"works":["148068024"],"parts":[[-109,298,717,579],[360,254,510,348],[558,393,890,981]],"shine":[2]},
   {"ev":"FF47","slug":"kikan","pg":8,"name":{"zh":"既刊大禮包","en":"Back Catalog Bundle","ja":"既刊セット"},"eyebrow":{"zh":"既刊","en":"Back Catalog","ja":"既刊"},"price":700,"meta":{"zh":"既刊、資料夾、明信片組、吊飾等","en":"Back issues, clear files, postcards, keychains and more","ja":"既刊・クリアファイル・ポストカード・キーホルダーなど"},"list_title":"contents","items":{"zh":["既刊、資料夾、明信片組、吊飾⋯等","壓克力畫板（擇一）","紙袋（擇一）"],"en":["Back issues, clear files, postcard sets, keychains and more","Acrylic board (choose one)","Paper bag (choose one)"],"ja":["既刊・クリアファイル・ポストカードセット・キーホルダーなど","アクリルパネル（1種選択）","紙袋（1種選択）"]},"works":[],"parts":[[436,282,865,721],[151,187,587,639],[-59,78,384,384],[-61,298,344,345],[-51,603,322,316]]}
 ];
 
@@ -332,6 +333,9 @@ const I18N = {
     "wk.posted": "{d} 發表",
     "wk.pages": "{n} 張",
     "wk.pixiv": "在 pixiv 查看 ↗",
+    "share.btn": "分享",
+    "share.copied": "已複製連結",
+    "share.failed": "無法複製連結",
     "wk.tlJump": "▶ 製作過程影片",
     "wk.imgAlt": "{t}（第 {n} 張，共 {m} 張）",
     "wk.madeGoods": "這張插畫做成了周邊：",
@@ -436,7 +440,14 @@ const I18N = {
     "event.sub": "參加的同人展：時間與地點。",
     "ev.next": "即將參加",
     "ev.past": "已結束",
-    "ev.hero": "下一場參加的展場：{n}，{d}，{p}",
+    "ev.hero": "下一場參加的展場：{n}，{d}，{p}，{c}",
+    "ev.left": "還有 {n} 天",
+    "ev.left1": "明天開始",
+    "ev.now": "進行中",
+    "ev.cal": "加入行事曆",
+    "ev.calGoogle": "Google 日曆",
+    "ev.calFile": "Apple 行事曆・Outlook",
+    "ev.calTitle": "{n}｜mania8522191 參展",
     "grp.social": "社群",
     "grp.works": "作品",
     "grp.shop": "周邊",
@@ -631,6 +642,9 @@ const I18N = {
     "wk.posted": "Posted {d}",
     "wk.pages": "{n} images",
     "wk.pixiv": "View on pixiv ↗",
+    "share.btn": "Share",
+    "share.copied": "Link copied",
+    "share.failed": "Couldn’t copy the link",
     "wk.tlJump": "▶ Process timelapse",
     "wk.imgAlt": "{t} (image {n} of {m})",
     "wk.madeGoods": "Made into goods: ",
@@ -735,7 +749,14 @@ const I18N = {
     "event.sub": "The conventions I take part in: dates and venues.",
     "ev.next": "Upcoming",
     "ev.past": "Past",
-    "ev.hero": "Next convention: {n}, {d}, {p}",
+    "ev.hero": "Next convention: {n}, {d}, {p}, {c}",
+    "ev.left": "{n} days to go",
+    "ev.left1": "Starts tomorrow",
+    "ev.now": "On now",
+    "ev.cal": "Add to calendar",
+    "ev.calGoogle": "Google Calendar",
+    "ev.calFile": "Apple Calendar · Outlook",
+    "ev.calTitle": "{n} — mania8522191",
     "grp.social": "Social",
     "grp.works": "Portfolio",
     "grp.shop": "Goods",
@@ -930,6 +951,9 @@ const I18N = {
     "wk.posted": "{d} 投稿",
     "wk.pages": "{n}枚",
     "wk.pixiv": "pixivで見る ↗",
+    "share.btn": "シェア",
+    "share.copied": "リンクをコピーしました",
+    "share.failed": "コピーできませんでした",
     "wk.tlJump": "▶ メイキング動画",
     "wk.imgAlt": "{t}（{m}枚中{n}枚目）",
     "wk.madeGoods": "グッズ化：",
@@ -1034,7 +1058,14 @@ const I18N = {
     "event.sub": "参加するイベントの日程と会場です。",
     "ev.next": "参加予定",
     "ev.past": "終了したイベント",
-    "ev.hero": "次の参加イベント：{n}、{d}、{p}",
+    "ev.hero": "次の参加イベント：{n}、{d}、{p}、{c}",
+    "ev.left": "あと {n} 日",
+    "ev.left1": "明日から",
+    "ev.now": "開催中",
+    "ev.cal": "カレンダーに追加",
+    "ev.calGoogle": "Google カレンダー",
+    "ev.calFile": "Apple カレンダー・Outlook",
+    "ev.calTitle": "{n}｜mania8522191 出展",
     "grp.social": "SNS",
     "grp.works": "作品",
     "grp.shop": "グッズ",
@@ -2443,7 +2474,7 @@ async function itemOpen() {
     itemLater(CALM ? 0 : FADE, () => {
       itGd.classList.add('wide');   // the picture widens to the right over the background, the goods move to its middle
       itemCentre();
-      itemLater(CALM ? 0 : WIDEN, () => { itGoods.classList.remove('glide'); itGd.classList.add('cut'); });
+      itemLater(CALM ? 0 : WIDEN, () => { itGoods.classList.remove('glide'); itGd.classList.add('cut'); glintsOn(); });
     });
   });
 }
@@ -2489,6 +2520,7 @@ function itemCentre() {
   ps.forEach((p) => { p.style.left = `${(parseFloat(p.style.left) + d).toFixed(3)}%`; p.dataset.mid = p.style.cssText; });   // (where ✕ gathers them first)
 }
 function itemClose(now) {
+  glintsOff();
   const s = ++itStep;
   itStage.removeAttribute('aria-busy');
   if (!itGd.classList.contains('open')) return;
@@ -2534,20 +2566,69 @@ itGoods.addEventListener('pointerdown', (e) => {
   const xMax = room.width / sq.width * 100 - pw / 2, yMax = room.height / sq.height * 100 - ph / 2;
   p.style.zIndex = ++itTop;
   p.classList.add('held');
+  const s = p._glint;
+  if (s) { s.style.zIndex = p.style.zIndex; s.classList.add('held'); }
   p.setPointerCapture(e.pointerId);
   const move = (m) => {
     const x = x0 + (m.clientX - e.clientX) / sq.width * 100, y = y0 + (m.clientY - e.clientY) / sq.height * 100;
     p.style.left = `${Math.min(xMax, Math.max(-pw / 2, x)).toFixed(3)}%`;
     p.style.top = `${Math.min(yMax, Math.max(-ph / 2, y)).toFixed(3)}%`;
+    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; }
   };
   const up = () => {
     p.classList.remove('held');
+    s?.classList.remove('held');
     p.removeEventListener('pointermove', move); p.removeEventListener('pointerup', up); p.removeEventListener('pointercancel', up);
   };
   p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
 });
+/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS; holo: a holographic film), once
+   they are out of the page: a light sweeps across each as they come out (on a phone, again at a tap), and a glare
+   follows the pointer over the piece under it, as on the books' gloss covers; the holographic ones' light is a
+   rainbow on their light parts that slides as the pointer moves. Each light is masked by its piece's own picture and goes with it when it
+   is dragged (css/goods.css .gd-glint) ---------- */
+let itShine = new Set(), itHolo = false;
+function glintsOn() {
+  [...itGoods.querySelectorAll('img')].forEach((p, n) => {
+    if (!itShine.has(n + 1) || p._glint) return;
+    const s = el('i', itHolo ? 'gd-glint holo' : 'gd-glint');
+    s.style.cssText = `left:${p.style.left};top:${p.style.top};width:${p.style.width};aspect-ratio:${p.naturalWidth} / ${p.naturalHeight};z-index:${p.style.zIndex || 'auto'}`;
+    s.style.setProperty('--m', cssUrl(p.currentSrc || p.src));
+    s.style.setProperty('--d', `${((parseFloat(p.style.left) + parseFloat(p.style.width) / 2) / 100 * 0.8).toFixed(2)}s`);   // by where it lies, left to right: one light passing over them all
+    if (!CALM) s.classList.add('sweep');
+    s.addEventListener('animationend', () => s.classList.remove('sweep'));
+    p._glint = s;
+    p.after(s);   // just over its piece: a piece dragged over it covers it too
+  });
+}
+function glintsOff() {
+  itGoods.querySelectorAll('.gd-glint').forEach((s) => s.remove());
+  itGoods.querySelectorAll('img').forEach((p) => { p._glint = null; });
+}
+itStage.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch' || !itGd.classList.contains('cut')) return;
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  itGoods.querySelectorAll('.gd-glint').forEach((s) => {
+    const r = s.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    s.style.setProperty('--gx', `${(u * 100).toFixed(1)}%`);
+    s.style.setProperty('--gy', `${(v * 100).toFixed(1)}%`);
+    s.style.setProperty('--bp', `${((1.2 - u) / 1.5 * 100).toFixed(1)}%`);   // the band's middle under the pointer (css/goods.css: 250% wide)
+    s.classList.toggle('lit', s.previousElementSibling === under);
+  });
+});
+itStage.addEventListener('pointerleave', () => itGoods.querySelectorAll('.gd-glint.lit').forEach((s) => s.classList.remove('lit')));
+itGoods.addEventListener('pointerdown', (e) => {
+  const s = e.target.closest('img')?._glint;
+  if (!s || e.pointerType !== 'touch' || CALM) return;
+  s.style.setProperty('--d', '0s');
+  s.classList.remove('sweep');
+  void s.offsetWidth;
+  s.classList.add('sweep');
+});
 function renderItem(i) {
   const g = GOODS[i];
+  itShine = new Set(g.shine || []);
+  itHolo = !!g.holo;
   /* the picture: its page of the catalog, and under it the cut-out pieces (parts), in the page's pixels */
   itemClose(true);
   const catalog = catalogByEvent.get(g.ev), media = goodsImage(g);
@@ -2641,20 +2722,27 @@ const evNext = () => EVENTS.filter((e) => e.to >= evToday()).sort((a, b) => a.fr
 const evPast = () => EVENTS.filter((e) => e.to < evToday()).sort((a, b) => b.from.localeCompare(a.from));
 const evDays = (e) => (e.from === e.to ? dot(e.from) : `${dot(e.from)} – ${dot(e.from.slice(0, 4) === e.to.slice(0, 4) ? e.to.slice(5) : e.to)}`);   // 2027.02.19 – 02.21
 const evPlace = (e) => `${e.venue[LANG]} · ${e.city[LANG]}`;
-function evRows(ul, list) {
+function evRows(ul, list, coming) {
   ul.replaceChildren(...list.map((e) => {
     const li = el('li', 'ev');
     li.append(el('span', 'ev-n', e.name), el('span', 'ev-d', evDays(e)), el('span', 'ev-p'));
+    if (coming) li.append(el('span', 'ev-c'), evCal());
     li._ev = e;
     return li;
   }));
   ul.closest('section').hidden = !list.length;   // nothing to come (or nothing past yet): no heading either
 }
-evRows($('#ev-next'), evNext());
+evRows($('#ev-next'), evNext(), true);
 evRows($('#ev-past'), evPast());
-/* the words that change with the language: the places, and the next event under the name on the home page */
+/* the words that change with the language: the places, the countdowns and the calendar's, and the next event under
+   the name on the home page */
 function eventText() {
-  document.querySelectorAll('.ev').forEach((li) => { li.querySelector('.ev-p').textContent = evPlace(li._ev); });
+  document.querySelectorAll('.ev').forEach((li) => {
+    li.querySelector('.ev-p').textContent = evPlace(li._ev);
+    if (!li.querySelector('.ev-c')) return;
+    evCount(li._ev, li.querySelector('.ev-c'));
+    evCalText(li);
+  });
 }
 function heroEventText() {
   const e = evNext()[0], a = $('#hero-ev');
@@ -2663,8 +2751,117 @@ function heroEventText() {
   a.querySelector('.hero-ev-n').textContent = e.name;
   a.querySelector('.hero-ev-d').textContent = evDays(e);
   a.querySelector('.hero-ev-p').textContent = evPlace(e);
-  a.setAttribute('aria-label', tr('ev.hero', { n: e.name, d: evDays(e), p: evPlace(e) }));
+  const c = evCount(e, a.querySelector('.hero-ev-c'));
+  a.setAttribute('aria-label', tr('ev.hero', { n: e.name, d: evDays(e), p: evPlace(e), c }));
 }
+
+/* ---------- the countdown: "還有 75 天", its number on flip cards as on a station's departure board; the day before
+   "明天開始", then "進行中". Each time Home or the events page comes on screen the cards turn over from 0 again
+   (after the intro, where the pill rises at 1.3 s, or once the curtain has lifted) ---------- */
+const evLeft = (e) => Math.max(0, Math.round((new Date(e.from + 'T00:00') - new Date(evToday() + 'T00:00')) / 864e5));   // days until it begins
+function evCount(e, box) {
+  const n = evLeft(e), key = n > 1 ? 'ev.left' : n ? 'ev.left1' : 'ev.now';
+  const [pre, post] = tr(key, { n: '\u0000' }).split('\u0000');
+  const old = box.querySelector('.fl-n'), cards = old && old.dataset.n === String(n) ? old : flipCards(n);   // a new language: the same cards
+  cards.classList.toggle('lead', !pre.trim());
+  const shown = el('span', 'ev-cv');
+  shown.setAttribute('aria-hidden', 'true');
+  shown.append(...(post === undefined ? [pre] : [pre.trimEnd(), cards, post.trimStart()]));
+  box.replaceChildren(el('span', 'vh', tr(key, { n })), shown);
+  return tr(key, { n });
+}
+/* a card: its top half and bottom half, and the two flaps that turn (css/event.css .fl). Made showing its digit */
+function flipCards(n) {
+  const box = el('span', 'fl-n');
+  box.dataset.n = n;
+  for (const d of String(n)) {
+    const c = el('span', 'fl');
+    c.dataset.to = d;
+    for (const k of ['fl-u', 'fl-d', 'fl-a', 'fl-b']) { const s = el('span', k); s.append(el('i', '', d)); c.append(s); }
+    box.append(c);
+  }
+  return box;
+}
+/* from 0 up to its digit: the top flap folds down onto the next digit's top half, then the next digit's bottom flap
+   falls over the old one; each turn slower than the one before, the cards a little after one another. A newer run
+   calls off an older one */
+function flipRun(box, wait) {
+  if (CALM) return;
+  const run = (box._run = (box._run || 0) + 1), face = (c, k, v) => { c.querySelector(`.${k} i`).textContent = v; };
+  [...box.children].forEach((c, i) => {
+    const to = Number(c.dataset.to);
+    ['fl-u', 'fl-d', 'fl-a', 'fl-b'].forEach((k) => face(c, k, 0));
+    c.classList.remove('go');
+    let t = wait + i * 160;
+    for (let k = 1; k <= to; k++) {
+      const half = (60 + 240 * (k / to) ** 2.4) / 2;
+      setTimeout(() => {
+        if (box._run !== run) return;
+        face(c, 'fl-u', k); face(c, 'fl-a', k - 1); face(c, 'fl-b', k); face(c, 'fl-d', k - 1);
+        c.style.setProperty('--t', `${half}ms`);
+        c.classList.remove('go');
+        void c.offsetWidth;
+        c.classList.add('go');
+      }, t);
+      t += half * 2;
+      setTimeout(() => { if (box._run === run) face(c, 'fl-d', k); }, t);
+    }
+  });
+}
+document.addEventListener('portfolio-view', () => {
+  const box = view === 'home' ? $('#hero-ev .fl-n') : view === 'event' ? $('#ev-next .fl-n') : null;
+  if (box) flipRun(box, document.documentElement.classList.contains('intro') ? 1900 : 900);
+});
+
+/* ---------- "add to calendar": a menu of two, Google Calendar's page for a new event, or a calendar file (.ics) that
+   Apple's Calendar and Outlook open. The event's days (all day), its place, and this site's events page ---------- */
+function evCal() {
+  const box = el('div', 'ev-cal'), b = el('button', 'ev-cal-b'), m = el('div', 'ev-cal-m');
+  b.type = 'button';
+  b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4M12 12.6v5M9.5 15.1h5"/></svg>';
+  b.append('');
+  const g = el('a', 'ev-cal-g'), f = el('a', 'ev-cal-f');
+  g.target = '_blank'; g.rel = 'noopener';
+  m.hidden = true;
+  m.append(g, f);
+  box.append(b, m);
+  return box;
+}
+const evYmd = (d) => d.replaceAll('-', '');
+const evAfter = (d) => { const t = new Date(d + 'T12:00'); t.setDate(t.getDate() + 1); return `${t.getFullYear()}${two(t.getMonth() + 1)}${two(t.getDate())}`; };   // (an all-day event ends the day after)
+function evCalText(li) {
+  const e = li._ev, title = tr('ev.calTitle', { n: e.name }), place = evPlace(e), page = location.origin + '/event';
+  setText(li.querySelector('.ev-cal-b'), tr('ev.cal'));
+  const g = li.querySelector('.ev-cal-g'), f = li.querySelector('.ev-cal-f');
+  g.textContent = `${tr('ev.calGoogle')} ↗`;
+  g.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${evYmd(e.from)}/${evAfter(e.to)}`, location: place, details: page });
+  f.textContent = tr('ev.calFile');
+  const esc = (s) => s.replace(/[\\;,]/g, (c) => '\\' + c), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  f.download = `${e.name.replace(/\W+/g, '-')}.ics`;
+  f.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent([
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//mania8522191//events//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:${evYmd(e.from)}-${e.name.toLowerCase().replace(/\W+/g, '-')}@mania8522191.com`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${evYmd(e.from)}`, `DTEND;VALUE=DATE:${evAfter(e.to)}`,
+    `SUMMARY:${esc(title)}`, `LOCATION:${esc(place)}`, `DESCRIPTION:${esc(page)}`, `URL:${page}`,
+    'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'));
+}
+/* the menu opens under its button and closes on a second press, a press anywhere else (a choice too), or Escape */
+function evCalShow(b, on) {
+  const m = b.nextElementSibling;
+  b.setAttribute('aria-expanded', String(on));
+  clearTimeout(m._shut);
+  if (on) { m.hidden = false; void m.offsetWidth; m.classList.add('on'); }
+  else { m.classList.remove('on'); m._shut = setTimeout(() => { m.hidden = true; }, CALM ? 0 : 300); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.ev-cal-b');
+  document.querySelectorAll('.ev-cal-b[aria-expanded="true"]').forEach((o) => { if (o !== b) evCalShow(o, false); });
+  if (b) evCalShow(b, b.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.querySelectorAll('.ev-cal-b[aria-expanded="true"]').forEach((o) => evCalShow(o, false));
+});
 
 /* ==================== js/wall.js ==================== */
 /* Works wall: categories, year headers and bar, sort menu, the cover layout */
@@ -6297,7 +6494,7 @@ document.addEventListener('visibilitychange', bgmSync);
 })();
 
 /* ==================== js/main.js ==================== */
-/* Start-up: language buttons, routing, no saving the artwork, arrow keys */
+/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the share button */
 document.addEventListener('click', (e) => { const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang); });
 applyStatic();
 setTimeout(() => document.documentElement.classList.remove('intro'), 3400);
@@ -6328,5 +6525,105 @@ addEventListener('keydown', (e) => {
   const k = view === 'work' ? 'wk' : view === 'book' ? 'bk' : 'it';
   if (e.key === 'ArrowRight') go($(`#${k}-next`).getAttribute('href'));
   if (e.key === 'ArrowLeft') go($(`#${k}-prev`).getAttribute('href'));
+});
+/* on a phone a work's, a book's or an item's page follows a finger sideways; let go past about a quarter of the
+   screen, or flicked, it slides away and the next comes in from the other side (to the left the next one, to the right
+   the one before, as the arrow keys); not so far, it springs back. Not from the screen's edges (the phone's own back
+   gesture), nor on what scrolls sideways itself, a picture window or a catalog page that is out */
+const SWIPE = { work: 'wk', book: 'bk', item: 'it' };
+let sw = null, swUntil = 0;
+const sideways = (t, root) => {
+  for (let n = t; n && n !== root; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  return false;
+};
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch' || !e.isPrimary || sw || !SWIPE[view] || document.documentElement.classList.contains('menu-open')) return;
+  const root = VIEWS[view], t = e.target;
+  if (!root.contains(t) || e.clientX < 24 || e.clientX > innerWidth - 24 || t.closest('.zw') || sideways(t, root)) return;
+  if (view === 'item' && itGd.classList.contains('open')) return;
+  sw = { id: e.pointerId, root, x: e.clientX, y: e.clientY, px: e.clientX, pt: e.timeStamp, v: 0, on: false };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!sw || e.pointerId !== sw.id || sw.busy) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.on) {
+    if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { sw = null; return; }   // a scroll: the page's own
+    if (Math.abs(dx) < 12) return;
+    sw.on = true;
+  }
+  if (e.timeStamp > sw.pt) sw.v = (e.clientX - sw.px) / (e.timeStamp - sw.pt);   // px a ms, for a flick
+  sw.px = e.clientX; sw.pt = e.timeStamp;
+  if (CALM) return;
+  sw.root.style.transition = 'none';
+  sw.root.style.transform = `translateX(${dx * 0.9}px)`;
+  sw.root.style.opacity = 1 - Math.min(Math.abs(dx) / innerWidth, 1) * 0.45;
+});
+function swipeEnd(e) {
+  if (!sw || e.pointerId !== sw.id || sw.busy) return;
+  const s = sw, root = s.root, dx = e.clientX - s.x, fwd = dx < 0;
+  if (!s.on) { sw = null; return; }
+  swUntil = e.timeStamp + 400;   // the click a lifted finger may still send: nothing
+  const href = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`).getAttribute('href');
+  const far = Math.abs(dx) > innerWidth * 0.28 || (Math.abs(dx) > 40 && Math.abs(s.v) > 0.45 && (s.v < 0) === fwd);
+  const done = (ms) => setTimeout(() => { root.style.transition = ''; sw = null; }, ms);
+  if (e.type !== 'pointerup' || !far || !href) {   // back to its place
+    s.busy = true;
+    root.style.transition = 'transform .45s var(--ease-out), opacity .45s var(--ease-out)';
+    root.style.transform = root.style.opacity = '';
+    done(CALM ? 0 : 460);
+    return;
+  }
+  if (CALM) { sw = null; go(href); return; }
+  s.busy = true;
+  root.style.transition = 'transform .22s var(--ease-out), opacity .22s linear';
+  root.style.transform = `translateX(${fwd ? -innerWidth : innerWidth}px)`;
+  root.style.opacity = '0';
+  setTimeout(() => {
+    go(href);
+    root.style.transition = 'none';
+    root.style.transform = `translateX(${(fwd ? 0.3 : -0.3) * innerWidth}px)`;
+    void root.offsetWidth;
+    root.style.transition = 'transform .42s var(--ease-out), opacity .42s var(--ease-out)';
+    root.style.transform = root.style.opacity = '';
+    done(440);
+  }, 220);
+}
+document.addEventListener('pointerup', swipeEnd);
+document.addEventListener('pointercancel', swipeEnd);
+document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+/* the share button on a work's, a book's, a catalog's and an item's page: a phone's own share sheet (LINE, IG, X…);
+   on a computer the page's address is copied, and a gold bubble over the button says so (css/works.css .share-tip) */
+const PHONE = matchMedia('(hover: none) and (pointer: coarse)');
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* no permission, or an older browser */ }
+  const t = el('textarea');
+  t.value = s; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(t);
+  t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { /* nothing more to try */ }
+  t.remove();
+  return ok;
+}
+function shareTip(b, key) {
+  document.querySelectorAll('.share-tip').forEach((t) => t.remove());
+  const r = b.getBoundingClientRect(), t = el('span', 'share-tip', tr(key));
+  t.style.left = `${r.left + r.width / 2 + scrollX}px`;
+  t.style.top = `${r.top - 10 + scrollY}px`;
+  t.setAttribute('aria-hidden', 'true');
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2300);
+  const said = $('#said');   // for a screen reader
+  said.textContent = '';
+  setTimeout(() => { said.textContent = tr(key); }, 60);
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.share-btn');
+  if (!b) return;
+  const url = location.origin + location.pathname;
+  if (PHONE.matches && navigator.share) {
+    try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err.name === 'AbortError') return; }   // (closed: nothing)
+  }
+  shareTip(b, (await copyText(url)) ? 'share.copied' : 'share.failed');
 });
 route();

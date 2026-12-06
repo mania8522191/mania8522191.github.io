@@ -1,4 +1,4 @@
-/* Start-up: language buttons, routing, no saving the artwork, arrow keys */
+/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the share button */
 document.addEventListener('click', (e) => { const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang); });
 applyStatic();
 setTimeout(() => document.documentElement.classList.remove('intro'), 3400);
@@ -29,5 +29,105 @@ addEventListener('keydown', (e) => {
   const k = view === 'work' ? 'wk' : view === 'book' ? 'bk' : 'it';
   if (e.key === 'ArrowRight') go($(`#${k}-next`).getAttribute('href'));
   if (e.key === 'ArrowLeft') go($(`#${k}-prev`).getAttribute('href'));
+});
+/* on a phone a work's, a book's or an item's page follows a finger sideways; let go past about a quarter of the
+   screen, or flicked, it slides away and the next comes in from the other side (to the left the next one, to the right
+   the one before, as the arrow keys); not so far, it springs back. Not from the screen's edges (the phone's own back
+   gesture), nor on what scrolls sideways itself, a picture window or a catalog page that is out */
+const SWIPE = { work: 'wk', book: 'bk', item: 'it' };
+let sw = null, swUntil = 0;
+const sideways = (t, root) => {
+  for (let n = t; n && n !== root; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  return false;
+};
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch' || !e.isPrimary || sw || !SWIPE[view] || document.documentElement.classList.contains('menu-open')) return;
+  const root = VIEWS[view], t = e.target;
+  if (!root.contains(t) || e.clientX < 24 || e.clientX > innerWidth - 24 || t.closest('.zw') || sideways(t, root)) return;
+  if (view === 'item' && itGd.classList.contains('open')) return;
+  sw = { id: e.pointerId, root, x: e.clientX, y: e.clientY, px: e.clientX, pt: e.timeStamp, v: 0, on: false };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!sw || e.pointerId !== sw.id || sw.busy) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.on) {
+    if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { sw = null; return; }   // a scroll: the page's own
+    if (Math.abs(dx) < 12) return;
+    sw.on = true;
+  }
+  if (e.timeStamp > sw.pt) sw.v = (e.clientX - sw.px) / (e.timeStamp - sw.pt);   // px a ms, for a flick
+  sw.px = e.clientX; sw.pt = e.timeStamp;
+  if (CALM) return;
+  sw.root.style.transition = 'none';
+  sw.root.style.transform = `translateX(${dx * 0.9}px)`;
+  sw.root.style.opacity = 1 - Math.min(Math.abs(dx) / innerWidth, 1) * 0.45;
+});
+function swipeEnd(e) {
+  if (!sw || e.pointerId !== sw.id || sw.busy) return;
+  const s = sw, root = s.root, dx = e.clientX - s.x, fwd = dx < 0;
+  if (!s.on) { sw = null; return; }
+  swUntil = e.timeStamp + 400;   // the click a lifted finger may still send: nothing
+  const href = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`).getAttribute('href');
+  const far = Math.abs(dx) > innerWidth * 0.28 || (Math.abs(dx) > 40 && Math.abs(s.v) > 0.45 && (s.v < 0) === fwd);
+  const done = (ms) => setTimeout(() => { root.style.transition = ''; sw = null; }, ms);
+  if (e.type !== 'pointerup' || !far || !href) {   // back to its place
+    s.busy = true;
+    root.style.transition = 'transform .45s var(--ease-out), opacity .45s var(--ease-out)';
+    root.style.transform = root.style.opacity = '';
+    done(CALM ? 0 : 460);
+    return;
+  }
+  if (CALM) { sw = null; go(href); return; }
+  s.busy = true;
+  root.style.transition = 'transform .22s var(--ease-out), opacity .22s linear';
+  root.style.transform = `translateX(${fwd ? -innerWidth : innerWidth}px)`;
+  root.style.opacity = '0';
+  setTimeout(() => {
+    go(href);
+    root.style.transition = 'none';
+    root.style.transform = `translateX(${(fwd ? 0.3 : -0.3) * innerWidth}px)`;
+    void root.offsetWidth;
+    root.style.transition = 'transform .42s var(--ease-out), opacity .42s var(--ease-out)';
+    root.style.transform = root.style.opacity = '';
+    done(440);
+  }, 220);
+}
+document.addEventListener('pointerup', swipeEnd);
+document.addEventListener('pointercancel', swipeEnd);
+document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+/* the share button on a work's, a book's, a catalog's and an item's page: a phone's own share sheet (LINE, IG, X…);
+   on a computer the page's address is copied, and a gold bubble over the button says so (css/works.css .share-tip) */
+const PHONE = matchMedia('(hover: none) and (pointer: coarse)');
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* no permission, or an older browser */ }
+  const t = el('textarea');
+  t.value = s; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(t);
+  t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { /* nothing more to try */ }
+  t.remove();
+  return ok;
+}
+function shareTip(b, key) {
+  document.querySelectorAll('.share-tip').forEach((t) => t.remove());
+  const r = b.getBoundingClientRect(), t = el('span', 'share-tip', tr(key));
+  t.style.left = `${r.left + r.width / 2 + scrollX}px`;
+  t.style.top = `${r.top - 10 + scrollY}px`;
+  t.setAttribute('aria-hidden', 'true');
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2300);
+  const said = $('#said');   // for a screen reader
+  said.textContent = '';
+  setTimeout(() => { said.textContent = tr(key); }, 60);
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.share-btn');
+  if (!b) return;
+  const url = location.origin + location.pathname;
+  if (PHONE.matches && navigator.share) {
+    try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err.name === 'AbortError') return; }   // (closed: nothing)
+  }
+  shareTip(b, (await copyText(url)) ? 'share.copied' : 'share.failed');
 });
 route();

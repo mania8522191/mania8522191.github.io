@@ -342,7 +342,7 @@ async function itemOpen() {
     itemLater(CALM ? 0 : FADE, () => {
       itGd.classList.add('wide');   // the picture widens to the right over the background, the goods move to its middle
       itemCentre();
-      itemLater(CALM ? 0 : WIDEN, () => { itGoods.classList.remove('glide'); itGd.classList.add('cut'); });
+      itemLater(CALM ? 0 : WIDEN, () => { itGoods.classList.remove('glide'); itGd.classList.add('cut'); glintsOn(); });
     });
   });
 }
@@ -388,6 +388,7 @@ function itemCentre() {
   ps.forEach((p) => { p.style.left = `${(parseFloat(p.style.left) + d).toFixed(3)}%`; p.dataset.mid = p.style.cssText; });   // (where ✕ gathers them first)
 }
 function itemClose(now) {
+  glintsOff();
   const s = ++itStep;
   itStage.removeAttribute('aria-busy');
   if (!itGd.classList.contains('open')) return;
@@ -433,20 +434,69 @@ itGoods.addEventListener('pointerdown', (e) => {
   const xMax = room.width / sq.width * 100 - pw / 2, yMax = room.height / sq.height * 100 - ph / 2;
   p.style.zIndex = ++itTop;
   p.classList.add('held');
+  const s = p._glint;
+  if (s) { s.style.zIndex = p.style.zIndex; s.classList.add('held'); }
   p.setPointerCapture(e.pointerId);
   const move = (m) => {
     const x = x0 + (m.clientX - e.clientX) / sq.width * 100, y = y0 + (m.clientY - e.clientY) / sq.height * 100;
     p.style.left = `${Math.min(xMax, Math.max(-pw / 2, x)).toFixed(3)}%`;
     p.style.top = `${Math.min(yMax, Math.max(-ph / 2, y)).toFixed(3)}%`;
+    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; }
   };
   const up = () => {
     p.classList.remove('held');
+    s?.classList.remove('held');
     p.removeEventListener('pointermove', move); p.removeEventListener('pointerup', up); p.removeEventListener('pointercancel', up);
   };
   p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
 });
+/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS; holo: a holographic film), once
+   they are out of the page: a light sweeps across each as they come out (on a phone, again at a tap), and a glare
+   follows the pointer over the piece under it, as on the books' gloss covers; the holographic ones' light is a
+   rainbow on their light parts that slides as the pointer moves. Each light is masked by its piece's own picture and goes with it when it
+   is dragged (css/goods.css .gd-glint) ---------- */
+let itShine = new Set(), itHolo = false;
+function glintsOn() {
+  [...itGoods.querySelectorAll('img')].forEach((p, n) => {
+    if (!itShine.has(n + 1) || p._glint) return;
+    const s = el('i', itHolo ? 'gd-glint holo' : 'gd-glint');
+    s.style.cssText = `left:${p.style.left};top:${p.style.top};width:${p.style.width};aspect-ratio:${p.naturalWidth} / ${p.naturalHeight};z-index:${p.style.zIndex || 'auto'}`;
+    s.style.setProperty('--m', cssUrl(p.currentSrc || p.src));
+    s.style.setProperty('--d', `${((parseFloat(p.style.left) + parseFloat(p.style.width) / 2) / 100 * 0.8).toFixed(2)}s`);   // by where it lies, left to right: one light passing over them all
+    if (!CALM) s.classList.add('sweep');
+    s.addEventListener('animationend', () => s.classList.remove('sweep'));
+    p._glint = s;
+    p.after(s);   // just over its piece: a piece dragged over it covers it too
+  });
+}
+function glintsOff() {
+  itGoods.querySelectorAll('.gd-glint').forEach((s) => s.remove());
+  itGoods.querySelectorAll('img').forEach((p) => { p._glint = null; });
+}
+itStage.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch' || !itGd.classList.contains('cut')) return;
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  itGoods.querySelectorAll('.gd-glint').forEach((s) => {
+    const r = s.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    s.style.setProperty('--gx', `${(u * 100).toFixed(1)}%`);
+    s.style.setProperty('--gy', `${(v * 100).toFixed(1)}%`);
+    s.style.setProperty('--bp', `${((1.2 - u) / 1.5 * 100).toFixed(1)}%`);   // the band's middle under the pointer (css/goods.css: 250% wide)
+    s.classList.toggle('lit', s.previousElementSibling === under);
+  });
+});
+itStage.addEventListener('pointerleave', () => itGoods.querySelectorAll('.gd-glint.lit').forEach((s) => s.classList.remove('lit')));
+itGoods.addEventListener('pointerdown', (e) => {
+  const s = e.target.closest('img')?._glint;
+  if (!s || e.pointerType !== 'touch' || CALM) return;
+  s.style.setProperty('--d', '0s');
+  s.classList.remove('sweep');
+  void s.offsetWidth;
+  s.classList.add('sweep');
+});
 function renderItem(i) {
   const g = GOODS[i];
+  itShine = new Set(g.shine || []);
+  itHolo = !!g.holo;
   /* the picture: its page of the catalog, and under it the cut-out pieces (parts), in the page's pixels */
   itemClose(true);
   const catalog = catalogByEvent.get(g.ev), media = goodsImage(g);

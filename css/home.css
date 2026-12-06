@@ -110,6 +110,8 @@
 .hero-ev-k{font-size:var(--fs-label);letter-spacing:.3em;color:var(--g-gold)}
 .hero-ev-n{font-family:var(--f-display);letter-spacing:.08em}
 .hero-ev-p{color:var(--fg-2)}
+.hero-ev-c{color:var(--fg-2);white-space:nowrap}
+.hero-ev-c .fl-n{font-size:var(--fs-body)}   /* the countdown (js/event.js): "還有 75 天" on flip cards */
 @media (max-width:560px){.hero-ev{border-radius:18px;padding:10px 16px}}
 .hero-cap{position:absolute;left:0;right:0;bottom:calc(clamp(14px,3vh,32px) + 40px);width:fit-content;max-width:calc(100% - var(--pad-l) - var(--pad-r));margin-inline:auto;display:flex;align-items:baseline;gap:.7em;font-size:var(--fs-small);letter-spacing:.06em;color:var(--fg-2);text-decoration:none;text-shadow:0 1px 14px rgba(0,0,0,.8);transition:color .3s}
 .hero-cap-t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

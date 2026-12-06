@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
-<link rel="stylesheet" href="/site.css?v=08d923bf">
+<link rel="stylesheet" href="/site.css?v=7d1fbf84">
 <!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
      work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
 <script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -138,7 +138,7 @@
       <div class="hero-txt">
         <p class="hero-by">Illustrations by</p>
         <h1 class="hero-name" aria-label="MANIA8522191"><span class="hl" aria-hidden="true" style="--i:0">M</span><span class="hl" aria-hidden="true" style="--i:1">A</span><span class="hl" aria-hidden="true" style="--i:2">N</span><span class="hl" aria-hidden="true" style="--i:3">I</span><span class="hl" aria-hidden="true" style="--i:4">A</span><span class="hl" aria-hidden="true" style="--i:5">8</span><span class="hl" aria-hidden="true" style="--i:6">5</span><span class="hl" aria-hidden="true" style="--i:7">2</span><span class="hl" aria-hidden="true" style="--i:8">2</span><span class="hl" aria-hidden="true" style="--i:9">1</span><span class="hl" aria-hidden="true" style="--i:10">9</span><span class="hl" aria-hidden="true" style="--i:11">1</span></h1>
-        <a class="hero-ev" id="hero-ev" href="/event" hidden><span class="hero-ev-k">NEXT EVENT</span><span class="hero-ev-n"></span><span class="hero-ev-d"></span><span class="hero-ev-p"></span></a>
+        <a class="hero-ev" id="hero-ev" href="/event" hidden><span class="hero-ev-k">NEXT EVENT</span><span class="hero-ev-n"></span><span class="hero-ev-d"></span><span class="hero-ev-p"></span><span class="hero-ev-c"></span></a>
       </div>
       <a class="hero-cap" id="hero-cap" href="/illustrations"><span class="hero-cap-t"></span><span class="hero-cap-ar" aria-hidden="true">→</span></a>
       <div class="hero-dots" id="hero-dots" role="group" aria-label="切換作品" data-i18n-aria="home.dots"></div>
@@ -204,6 +204,7 @@
           <li id="wk-all-li" hidden><a id="wk-all" data-i18n="wk.all">← 全部完稿</a></li>
           <li id="wk-link-li"><a id="wk-link" target="_blank" rel="noopener" data-i18n="wk.pixiv">在 pixiv 查看 ↗</a></li>
           <li id="wk-tl-li" hidden><button type="button" class="meta-btn" id="wk-tl-jump" data-i18n="wk.tlJump">▶ 製作過程影片</button></li>
+          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
         <ul class="proj-tags" id="wk-tags"></ul>
         <p class="proj-goods" id="wk-goods" hidden></p>
@@ -257,6 +258,7 @@
           <li id="bk-date"></li>
           <li id="bk-ev"></li>
           <li id="bk-pages"></li>
+          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
         <dl class="bk-spec" id="bk-spec" data-i18n-aria="bk.spec">
           <div><dt data-i18n="bk.spec.size"></dt><dd></dd></div>
@@ -313,6 +315,7 @@
         <ul class="proj-meta">
           <li id="catalog-date"></li><li id="catalog-count"></li>
           <li><a id="catalog-pixiv" target="_blank" rel="noopener" data-i18n="wk.pixiv">在 pixiv 查看 ↗</a></li>
+          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
       </header>
       <div class="cat-strip" id="catalog-pages" tabindex="0" role="region" aria-label="品書：左右拖曳翻頁" data-i18n-aria="catalog.strip"></div>
@@ -347,6 +350,7 @@
           <dl class="gd-spec" id="it-spec"></dl>
           <div class="gd-actions">
             <a class="btn" href="https://www.myacg.com.tw/seller_market.php?seller=217467" target="_blank" rel="noopener" data-i18n="item.buy">到買動漫賣場購買 ↗</a>
+            <button type="button" class="btn ghost share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button>
           </div>
         </div>
       </div>
@@ -608,6 +612,7 @@
     </div>
   </section>
 </main>
+<p class="vh" id="said" role="status" aria-live="polite"></p>   <!-- what a screen reader is told: "link copied" (js/main.js) -->
 
 <div class="curtain" id="curtain" aria-hidden="true" hidden><div class="c2"><div class="curtain-label"><span class="curtain-t" id="curtain-t"></span><span class="curtain-s" id="curtain-s"></span></div></div><i class="ln ln-a"></i><i class="ln ln-b"></i></div>
 <!-- the external sites' logos, drawn in the site's gold (.sns in css/about.css). Most shapes are from
@@ -700,6 +705,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=c91569f5"></script>
+<script src="/site.js?v=0b6c4f54"></script>
 </body>
 </html>

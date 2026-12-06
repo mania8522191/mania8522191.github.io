@@ -9,8 +9,43 @@
 .ev-p{font-size:var(--fs-small);letter-spacing:.04em;color:var(--mute);text-align:right}
 .evs-next .ev-d{color:var(--g-gold)}
 .evs-past .ev-n,.evs-past .ev-d{color:var(--mute)}
+/* a coming event's countdown under its name, and "add to calendar" under its place (js/event.js) */
+.ev-c{grid-column:1;margin-top:4px;font-size:var(--fs-body);letter-spacing:.06em;color:var(--fg-2)}
+.ev-c .fl-n{font-size:var(--fs-name)}
+.ev-cal{position:relative;grid-column:2;justify-self:end;margin-top:6px}
+.ev-cal-b{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.04em;cursor:pointer;transition:border-color .35s,box-shadow .35s}
+.ev-cal-b:hover,.ev-cal-b[aria-expanded="true"]{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
+.ev-cal-b:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.ev-cal-b svg{width:1.15em;height:1.15em;fill:none;stroke:var(--g-gold);stroke-width:1.5;stroke-linecap:round}
+/* its menu drops open under it: fades in as it slides down a little */
+.ev-cal-m{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;padding:6px;border:1px solid var(--ring-line);border-radius:14px;background:var(--bg-2);box-shadow:var(--ring-shadow);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .4s var(--ease-out)}
+.ev-cal-m[hidden]{display:none}
+.ev-cal-m.on{opacity:1;transform:none}
+.ev-cal-m a{padding:9px 16px;border-radius:9px;font-size:var(--fs-small);letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s}
+.ev-cal-m a:hover,.ev-cal-m a:focus-visible{background:rgba(255,255,255,.05);color:var(--g-gold);outline:none}
 @media (max-width:640px){
   .ev{grid-template-columns:minmax(0,1fr);gap:6px}
   .ev-n{grid-row:auto}
   .ev-d,.ev-p{text-align:left}
+  .ev-c,.ev-cal{grid-column:auto;justify-self:start}
+  .ev-cal-m{right:auto;left:0}
 }
+
+/* the countdown's number on flip cards, as on a station's departure board (js/event.js flipRun): a card's top flap
+   folds down onto the next digit's top half, then the next digit's bottom flap falls over the old one */
+.fl-n{display:inline-flex;gap:3px;margin:0 .4em;vertical-align:-.32em}
+.fl-n.lead{margin-left:0}   /* the number first, as in English (js/event.js): no gap before it */
+.fl{position:relative;width:1.1em;height:1.5em;overflow:hidden;border-radius:4px;background:#1c1a17;box-shadow:inset 0 0 0 1px rgba(208,166,90,.28);color:var(--g-gold);font-family:var(--f-display);line-height:1.5em;text-align:center;perspective:4em}
+.fl > span{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#1c1a17;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fl i{display:block;height:1.5em;font-style:normal}
+.fl-u,.fl-a{top:0}
+.fl-d,.fl-b{bottom:0}
+.fl-d i,.fl-b i{margin-top:-.75em}
+.fl-a,.fl-b{z-index:1}
+.fl-a{transform-origin:50% 100%}
+.fl-b{transform-origin:50% 0;transform:rotateX(90deg)}
+.fl.go .fl-a{animation:fl-a var(--t) ease-in both}
+.fl.go .fl-b{animation:fl-b var(--t) ease-out var(--t) both}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;z-index:2;height:1px;margin-top:-.5px;background:rgba(0,0,0,.65)}
+@keyframes fl-a{from{transform:none}to{transform:rotateX(-90deg)}}
+@keyframes fl-b{from{transform:rotateX(90deg)}to{transform:none}}
