@@ -287,6 +287,30 @@ function sortText() {
   const { a, b } = catVars();
   worksSortText(wallSort, a, b);
 }
+/* the character buttons (js/tag.js), on Fan Art only. Switched to, they rise in with the covers as the year bar and
+   the wall make room; switched away, they sink and fade as the bar closes up over them (the user asked for the way
+   out too). Switched again half way, they turn back from where they are. While the row is shorter than its buttons
+   they show only down to the bar, which hides the rest (on a phone the row is three lines, taller than the bar) */
+let charsMove = null, charsOut = false;
+function charsShow(show, move) {
+  const row = $('#fan-chars');
+  if (show === (!row.hidden && !charsOut)) return;   // so already, or on the way
+  const cs = charsMove && getComputedStyle(row);
+  const now = cs && { height: cs.height, marginTop: cs.marginTop, opacity: cs.opacity, transform: cs.transform };   // (read before it stops)
+  if (charsMove) { charsMove.onfinish = null; charsMove.cancel(); charsMove = null; }
+  charsOut = false;
+  if (!move) { row.hidden = !show; return; }
+  row.hidden = false;   // (on the way out: till it has gone)
+  const clipPath = `inset(-12px -40px -${parseFloat(getComputedStyle(yearsBar).marginTop) || 0}px -40px)`;
+  const full = { height: `${row.offsetHeight}px`, marginTop: getComputedStyle(row).marginTop, opacity: 1, transform: 'none', clipPath };
+  const gone = { height: '0px', marginTop: '0px', opacity: 0, transform: 'translateY(14px)', clipPath };
+  charsMove = row.animate([now ? { ...now, clipPath } : show ? gone : full, show ? full : gone], { duration: show ? 800 : 500, easing: 'cubic-bezier(.16,1,.3,1)' });
+  charsOut = !show;
+  charsMove.onfinish = () => {
+    charsMove = null;
+    if (charsOut) { charsOut = false; row.hidden = true; }
+  };
+}
 /* the covers of the category in date order, with their year headers and year bar */
 function indexWall() {
   wallOrder = allCovers.filter((c) => c.dataset.cat === wallCat);
@@ -295,9 +319,7 @@ function indexWall() {
   const nsfw = wallCat === 'nsfw';   // no wall, year bar or sort menu: the blurred previews and the album link instead
   wall.hidden = yearsBar.hidden = nsfw;
   nsfwBox.hidden = !nsfw;
-  const chars = $('#fan-chars'), back = chars.hidden && wallCat === 'fan';
-  chars.hidden = wallCat !== 'fan';   // the character buttons (js/tag.js): fan art only; back on it, they rise in with the covers
-  if (back && !CALM && !VIEWS.works.hidden) chars.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)' });
+  charsShow(wallCat === 'fan', view === 'works' && !CALM);   // (a switch on the wall itself moves; arriving, it is just so)
   YEARS = [...new Set(wallOrder.map((c) => c.dataset.date.slice(0, 4)))];
   yearHead.forEach((hd) => hd.remove());
   yearHead.clear();

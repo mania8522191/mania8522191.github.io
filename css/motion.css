@@ -69,6 +69,15 @@
   ::view-transition-old(shared),::view-transition-new(shared){height:100%;object-fit:cover}
   ::view-transition-group(*.fig){animation-duration:.85s;animation-timing-function:var(--ease-out)}   /* a cut-out cover's characters, each with its picture (js/router.js: cutMorph) */
   ::view-transition-old(*.fig):only-child{animation-duration:.4s}   /* one with no picture to go to fades with the wall */
+  /* a year bar held under the header (js/router.js holdBars) fades in place: out with the page it leaves; in at once
+     with the header, before the page that rises in under it shows (fading in with that, it was see-through over it) */
+  ::view-transition-old(years){animation:vt-fade .4s var(--ease-io) reverse both}
+  ::view-transition-new(years){animation:vt-fade .35s var(--ease-out) both}
+  /* the snapshots one over another as in the page: the year bar over the page and its moving pictures, the header
+     (css/about.css) over the bar, the picture windows and their dock over everything */
+  ::view-transition-group(years){z-index:1}
+  ::view-transition-group(zw-layer),::view-transition-group(zv-dock){z-index:5}
 }
 @keyframes vt-out{to{opacity:0;transform:translateY(-16px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
+@keyframes vt-fade{from{opacity:0}}

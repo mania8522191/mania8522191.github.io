@@ -77,7 +77,7 @@
 | --- | --- |
 | 首頁 | `/` |
 | Illustrations 作品牆 | `/illustrations`；分類 `/illustrations/fanart`、`/originalart`、`/nsfw` |
-| 一件作品 | `/illustrations/<分類>/<年>/<編號>`，例如 `/illustrations/fanart/2023/09`（みちづれ）、`/illustrations/originalart/2023/01` |
+| 一件作品 | `/illustrations/<分類>/<年>/<編號>`，例如 `/illustrations/fanart/2023/09`（星街すいせい「みちづれ」）、`/illustrations/originalart/2023/01` |
 | 合集裡的一張 | `/illustrations/<分類>/<年>/<編號>/<第幾張>`，例如 `/illustrations/fanart/2020/04/03` |
 | tag 頁 | `/illustrations/tags/<tag>` |
 | Art Books、一本畫冊 | `/art-books`、`/art-books/<年>/<編號>`，例如 FF47 是 `/art-books/2026/02` |

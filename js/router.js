@@ -339,8 +339,10 @@ function route() {
   const named = [];
   const a = pick(true);
   if (onScreen(a)) { a.style.viewTransitionName = 'shared'; named.push(a); }
+  holdBars(true);
   const t = document.startViewTransition(async () => {
     apply(r);
+    holdBars(true);
     if (!named.length) return;
     named[0].style.viewTransitionName = '';
     const b = pick(false);
@@ -353,7 +355,18 @@ function route() {
   t.ready.catch(() => {});   // a newer page change can cut this one short; that is fine
   t.finished.catch(() => {}).finally(() => {
     named.forEach((n) => { n.style.viewTransitionName = ''; });
+    holdBars(false);
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
+  });
+}
+/* a list's year bar held under the header (sticky) as the page changes: a snapshot of its own, so it stays put and
+   fades while the page rises in or out under it (css/motion.css). In the page's snapshot it rose with the page, off
+   the header, and the covers behind the header showed between them (the user saw it). Named for the page as it is:
+   before the change for the page left, again once the new one is in place, and none after */
+function holdBars(on) {
+  document.querySelectorAll('.years').forEach((b) => {
+    const held = on && b.offsetParent && b.getBoundingClientRect().top <= parseFloat(getComputedStyle(b).top) + 1;
+    b.style.viewTransitionName = held ? 'years' : '';
   });
 }
 /* a work whose cover deals its pictures as figures (js/wall.js coverFigs): its characters cut out, its pictures those
@@ -371,8 +384,10 @@ function cutMorph(w, on, r, back) {
   const old = back ? pics() : figs();
   if (back) old.forEach((e, k) => { showNow(e); boxes[k] = boxOf(e, k); });   // the ones not come into view yet go too
   if (back || onScreen(cover())) old.forEach(name);
+  holdBars(true);
   const t = document.startViewTransition(async () => {
     apply(r);
+    holdBars(true);
     named.forEach(unname);
     if (!named.length || (back && !onScreen(cover()))) return;
     const now = back ? figs() : pics();
@@ -383,6 +398,7 @@ function cutMorph(w, on, r, back) {
   t.ready.then(() => cutKeys(pairs.map((k) => [k, boxes[k]]), back), () => {});
   t.finished.catch(() => {}).finally(() => {
     named.forEach(unname);
+    holdBars(false);
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
   });
 }
