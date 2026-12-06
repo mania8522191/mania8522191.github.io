@@ -109,14 +109,23 @@ function coverText(a, t, meta, label) {
 }
 /* a work's cover, on the wall and on a tag's page: its first picture (bare when see-through round its art, "clear");
    a collection's three pieces dealt as cards; a work with its characters cut out ("cut"), all of them dealt bare, in
-   order */
+   order, and so a work whose see-through pictures go side by side ("clear" and "side": 全衣装, the user's word) its
+   pictures */
 function workCover(w, eager) {
-  const picks = w.pieces ? coverPieces(w) : [0];
-  const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
-  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '', w.deal);
+  const picks = w.pieces ? coverPieces(w) : [0], figs = coverFigs(w);
+  const pics = figs || picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
+  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, figs ? 'cut' : w.clear ? 'clear' : '', w.deal);
   a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js; cut out, cutMorph)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
+  if (w.row) a.dataset.row = w.row;   // works that go side by side (buildUnits)
   return a;
+}
+/* the figures a cover deals bare, one for each picture in their order: a work's characters cut out ("cut", pictures of
+   their own in img/cut/), or the pictures themselves of a work whose see-through pictures go side by side, all one
+   width as on its page. [src, width, height] each, or null */
+function coverFigs(w) {
+  if (w.cut) return w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]);
+  return w.clear && w.side ? w.dims.map(([W, H], n) => [src(w.id, n), 1000, Math.round((1000 * H) / W)]) : null;
 }
 WORKS.forEach((w) => {
   const a = workCover(w, false);
@@ -355,8 +364,10 @@ function yearsUpdate() {
 addEventListener('scroll', () => { if (!yearsRaf) yearsRaf = requestAnimationFrame(yearsUpdate); }, { passive: true });
 /* units in date order, for a wall of `lanes` lanes: a wide work alone (and a collection's hand of cards: across a
    whole lane its cards come out about as big as the covers around them), and a square or nearly square one (SOLO).
-   With two lanes, upright works (width / height from LONG up to SOLO[0]) go three abreast across both (a row) where
-   three of a year come one after another, and one or two left over have a lane each. Otherwise (one lane, or a long
+   With two lanes, works that go together (the same "row" in js/data.js, one after another: the four outfits of 2023,
+   the user's word) stand side by side in one row across both lanes, each a column wide, as upright ones were in pairs
+   before; upright works (width / height from LONG up to SOLO[0]) go three abreast across both (a row) where three of
+   a year come one after another, and one or two left over have a lane each. Otherwise (one lane, or a long
    work) a single-column work goes beside the next single-column one of the same year. When that one is far taller or
    shorter, the closest in height among the next few takes its place, so a long work is not left beside a short one;
    if even that is far shorter, the works after it stack under the short one */
@@ -364,13 +375,21 @@ function buildUnits(order, lanes) {
   const items = order.map((el) => {
     const r = +el.dataset.r, hand = 'cw' in el.dataset, up = lanes > 1 && !hand && r >= LONG && r < SOLO[0];
     const solo = up || (!hand && r >= SOLO[0] && r < SOLO[1]);   // at SOLO_AREA, in a row or a lane of its own
-    return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4) };
+    return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4), set: el.dataset.row };
   });
   const units = [], used = new Set();
   const fits = (c, y) => c.y === y && !c.wide;   // single-column, same year
   for (let k = 0; k < items.length; k++) {
     if (used.has(k)) continue;
-    const a = items[k], row = items.slice(k, k + 3);
+    const a = items[k];
+    let n = 1;
+    while (lanes > 1 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
+    if (n > 1) {   // works that go together, side by side
+      units.push({ a, row: items.slice(k, k + n), set: true });
+      for (let j = 1; j < n; j++) used.add(k + j);
+      continue;
+    }
+    const row = items.slice(k, k + 3);
     if (row.length === 3 && row.every((c) => c.up && c.y === a.y)) {   // three upright ones in a row
       units.push({ a, row });
       used.add(k + 1).add(k + 2);
@@ -447,7 +466,7 @@ function collage(box, order, units, seed, heads) {
       : look === 'cut' ? laneW * (0.94 + rand() * 0.06)
       : card ? Math.min(laneW, colW * (0.9 + rand() * 0.1) / card) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
-      const ws = u.row.map(big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
     }
@@ -479,10 +498,11 @@ function collage(box, order, units, seed, heads) {
     if (p.u.row) {   // across the wall, spaced by chance: each one under what is above it in the lanes it reaches into
       const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
       const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
+      const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
       let x = (room * share[0]) / sum;
       p.u.row.forEach((c, i) => {
         const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
-        const top = Math.max(...hit.map((L) => laneH[L]));
+        const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
         const y = top === 0 ? rand() * gap : top + gap * (0.55 + rand() * 0.9);
         placeCover(c.el, x, y, tilt());
         c.el.style.zIndex = String(++z);

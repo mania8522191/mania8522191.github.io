@@ -3,7 +3,7 @@ turns like a GIF and start over, and a dot under them picks any stage (js/work.j
 full size.
 
 usage: python tools/process_steps.py <work id> <stage> [<stage> ...] [--width N] [--crop L,T,R,B] [--under STAGE] [--p N]
-                                     [--clear] [--save] [--out DIR]
+                                     [--save] [--out DIR]
 
 A stage is
   a picture file (JPG, PNG, ...)                  e.g. 11/11-2.jpg
@@ -33,11 +33,9 @@ canvas is cut to it).
                layer the stages were drawn over)
   --p N       the process of the work's picture pN, for a work whose pictures have a process each (p1 the second
                picture, as in its file names; the first is p0, the default)
-  --clear     every stage see-through round its art, the white ground taken away (tools/white_ground.py), for a work
-               whose pictures are see-through ("clear")
   --save      write the work's "steps" in js/data.js: {"n": how many, "d": [W, H, ZW, ZH]}
-               (no ZW, ZH when the full size is no bigger than the page one; "clear": true with --clear); for a work
-               whose pictures have a process each, a list of these, the first picture's first
+               (no ZW, ZH when the full size is no bigger than the page one); for a work whose pictures have a process
+               each, a list of these, the first picture's first
   --out DIR    write under DIR instead of the site, to try it out
 
 Files of an earlier, longer run (k past the new count) are removed.
@@ -134,16 +132,10 @@ def crop_white(im, box):
 
 
 def page_copy(im, width):
-    """The copy on the work page: long side 1200, or `width` px wide (never enlarged); a see-through one scaled with
-    its colours weighted by their alpha (no pale rim)."""
-    clear = im.mode == 'RGBA'
-    if clear:
-        im = im.convert('RGBa')
+    """The copy on the work page: long side 1200, or `width` px wide (never enlarged)."""
     if width:
-        out = C.fit_width(im, width) if im.width > width else im.copy()
-    else:
-        out = C.fit_long(im, C.PAGE_LONG)
-    return out.convert('RGBA') if clear else out
+        return C.fit_width(im, width) if im.width > width else im.copy()
+    return C.fit_long(im, C.PAGE_LONG)
 
 
 def main(argv):
@@ -153,7 +145,6 @@ def main(argv):
     crop = C.option(argv, '--crop')
     under = C.option(argv, '--under')
     pic = int(C.option(argv, '--p', 0))
-    clear = C.flag(argv, '--clear')
     if len(argv) < 2:
         C.usage(__doc__)
     if under:
@@ -175,17 +166,12 @@ def main(argv):
             sys.exit(f'--p {pic}: {wid} has {len(w["dims"])} pictures, and a process for the first {len(have)}; one at a time, in order')
     name = wid if not pic else f'{wid}_p{pic}'   # the files' names: <name>_<k>.webp
     W, H = stages[0][1].size
-    see = {'alpha_quality': 100} if clear else {}   # (the edge of the art kept sharp)
-    if clear:
-        from white_ground import cut_white
     for k, (label, im) in enumerate(stages, 1):
-        if clear:
-            im = cut_white(im)   # (one at a time: they are big)
         page = page_copy(im, width)
-        p = C.save_webp(page, os.path.join(out, 'img', 'steps', f'{name}_{k}.webp'), C.PAGE_Q, **see)
+        p = C.save_webp(page, os.path.join(out, 'img', 'steps', f'{name}_{k}.webp'), C.PAGE_Q)
         msg = f'{k:>2} {label}: page {page.width}x{page.height} {p / 1e3:.0f} KB'
         if W > page.width:
-            z = C.save_webp(im, os.path.join(out, 'img', 'steps', 'z', f'{name}_{k}.webp'), C.ZOOM_Q, method=4, **see)
+            z = C.save_webp(im, os.path.join(out, 'img', 'steps', 'z', f'{name}_{k}.webp'), C.ZOOM_Q, method=4)
             msg += f' | zoom {W}x{H} {z / 1e6:.1f} MB'
         print(msg)
     for folder in ('', 'z'):   # an earlier run with more stages
@@ -197,8 +183,6 @@ def main(argv):
                 print('removed', os.path.join('img', 'steps', folder, f))
     page = page_copy(stages[0][1], width).size
     entry = {'n': len(stages), 'd': [*page, W, H] if W > page[0] else [*page]}
-    if clear:
-        entry['clear'] = True   # bare on the page, on a round light (js/work.js)
     print('"steps":', entry, f'(picture p{pic})' if pic else '')
     if save:
         works = C.load('WORKS')

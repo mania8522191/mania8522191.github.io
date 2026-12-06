@@ -8,11 +8,11 @@
 window.SELF_HOSTED = true;
 
 const WORKS = [
-  {"id":"151727539","t":"星街すいせい「旗袍」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
-  {"id":"151727489","t":"星街すいせい「着物」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
-  {"id":"151727425","t":"星街すいせい「Bomber Jacket」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
-  {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]}},
-  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","cat":"fan","steps":[{"n":6,"d":[1200,1200,5072,5072],"clear":true},{"n":6,"d":[1200,1200,7000,7000],"clear":true}],"clear":true,"side":true},
+  {"id":"151727539","t":"星街すいせい「旗袍」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]},"row":"outfits"},
+  {"id":"151727489","t":"星街すいせい「着物」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]},"row":"outfits"},
+  {"id":"151727425","t":"星街すいせい「Bomber Jacket」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]},"row":"outfits"},
+  {"id":"151727321","t":"星街すいせい「poncho」","ym":"2023.02","d":"2026-11-06","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[600,1200,2508,5016]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[600,1200,2508,5016]},"row":"outfits"},
+  {"id":"151696428","t":"星街すいせい「全衣装」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,1200,2560,2560],[1500,1500,7000,7000]],"pos":"50% 35%","cat":"fan","steps":[{"n":6,"d":[1200,1200,5072,5072]},{"n":6,"d":[1200,1200,7000,7000]}],"clear":true,"side":true},
   {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[857,1200,5000,7000]}},
   {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
@@ -39,7 +39,7 @@ const WORKS = [
   {"id":"137292428","t":"ブルアカ ネグリジェ series","ym":"2024.02","d":"2025-11-09","lab":"ブルーアーカイブ","tags":["ブルーアーカイブ","ブルアカ","BlueArchive","仲正イチカ","天童アリス","聖園ミカ"],"dims":[[1500,1500],[1500,1500],[1500,1500],[1500,1500]],"pos":"50% 35%","cat":"fan","clear":true,"cut":[[992,786],[971,657],[895,865],[780,900]],"deal":[[3.5592,-4.3911,0,2],[4.1351,-3.8487,0,1],[3.4945,-3.9652,0,3],[4.2402,-4.2849,0,0]]},
   {"id":"110349085","t":"みちづれ","ym":"","d":"2023-07-29","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,3000,1500]],"pos":"50% 35%","cat":"fan"},
   {"id":"110144237","t":"灼熱にて純情(wii-wii-woo)","ym":"","d":"2023-07-22","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,3000,1500]],"pos":"50% 35%","cat":"fan"},
-  {"id":"104573608","t":"❤","ym":"","d":"2023-01-16","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[800,1200,4566,6847]],"pos":"50% 35%","cat":"fan","steps":{"n":9,"d":[800,1200,4566,6847]}},
+  {"id":"104573608","t":"星街すいせい「ようふく」","ym":"","d":"2023-01-16","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[800,1200,4566,6847]],"pos":"50% 35%","cat":"fan","steps":{"n":9,"d":[800,1200,4566,6847]}},
   {"id":"99304739","t":"❤","ym":"","d":"2022-06-26","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい"],"dims":[[1200,600,1600,800]],"pos":"50% 35%","cat":"fan"},
   {"id":"95387282","t":"❤","ym":"","d":"2022-01-08","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","VTuber"],"dims":[[681,1200,908,1600]],"pos":"50% 42%","cat":"fan"},
   {"id":"94713402","t":"「KING」","ym":"","d":"2021-12-11","lab":"hololive","tags":["バーチャルYouTuber","星街すいせい","ホロライブ"],"dims":[[1200,681,1600,908]],"pos":"50% 35%","cat":"fan"},
@@ -232,10 +232,12 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
    to the one width they share (css/nav.css .ttl), a long one in a smaller font */
 ['#wk-title', '#bk-title', '#catalog-title', '#it-title', '#fn-title'].forEach((s) => fitWatch($(s), 9));
 
-/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
-     /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
-       a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
-       wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
+/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
+   their category's folder since 2026-12-06):
+     /illustrations (its categories /illustrations/fanart, /originalart, /nsfw; a tag's page /illustrations/tags/<tag>);
+       a work in its category's folder, /illustrations/fanart/<year>/<no.> (or /originalart/…): the category's works of
+       that year numbered from the oldest, 01 up (the wall's dates); a collection's piece one folder further,
+       /illustrations/fanart/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
      /event /game /profile /contact /board (its review page /board/admin)
@@ -243,23 +245,26 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        further, /fan-photos/<no.>/<n>
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
-   takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
-const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
+   takes the new form (js/router.js), and so does one from before the categories' folders (oldName). A new work dated
+   before others of its year (in its category) moves their numbers on ---------- */
+const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fanart', original: 'illustrations/originalart',
   nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
   contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
+const CAT_DIR = { fan: 'illustrations/fanart', original: 'illustrations/originalart' };   // a work's folder, by its category
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
 function addresses() {
   if (addressBook) return addressBook;
-  const to = new Map(), from = new Map();
+  const to = new Map(), from = new Map(), old = new Map();
   const put = (name, path) => { to.set(name, path); from.set(path, name); };
-  const numbered = (list, year, order, name, section) => {   // by year, then oldest first: 01, 02…
+  const numbered = (list, year, order, name, section, keep = put) => {   // by year, then oldest first: 01, 02…
     const years = new Map();
     for (const x of list) years.set(year(x), [...(years.get(year(x)) || []), x]);
-    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => put(name(x), `${section}/${y}/${two(k + 1)}`)));
+    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => keep(name(x), `${section}/${y}/${two(k + 1)}`)));
   };
-  numbered(WORKS, (w) => madeOn(w).slice(0, 4), (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id),
-    (w) => 'w-' + w.id, 'illustrations');
+  const workYear = (w) => madeOn(w).slice(0, 4), workOrder = (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id);
+  for (const cat in CAT_DIR) numbered(WORKS.filter((w) => w.cat === cat), workYear, workOrder, (w) => 'w-' + w.id, CAT_DIR[cat]);
+  numbered(WORKS, workYear, workOrder, (w) => 'w-' + w.id, 'illustrations', (name, path) => old.set(path, name));   // as numbered before: all categories together
   numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
   for (const p of FAN_PHOTOS) put(p.id, 'fan-photos/' + two(Number(p.id.slice(3))));   // a fan photo: its id's number
   /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
@@ -269,7 +274,7 @@ function addresses() {
     if (CATALOGS.some((c) => c.ev === ev)) put(`g-${ev.toLowerCase()}-catalog`, dir);
     GOODS.filter((g) => g.ev === ev).sort((a, b) => (a.pg ?? 0) - (b.pg ?? 0)).forEach((g, k) => put('g-' + g.slug, `${dir}/${two(k + 1)}`));
   }
-  return (addressBook = { to, from });
+  return (addressBook = { to, from, old });
 }
 function pagePath(name) {
   const h = String(name).replace(/^#/, '');
@@ -284,10 +289,19 @@ function pageName(path) {
   const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
   if (section) return section;
   if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
-  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
+  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
   if (from.has(p)) return from.get(p);
   if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
-  return p || 'home';
+  return oldName(p) || p || 'home';
+}
+/* an address from before the categories had folders (until 2026-12-06): a work /illustrations/<year>/<no.> (its year's
+   works numbered with all categories together; a collection's piece one folder further), the categories
+   /illustrations/fan-art and /original-art. Its page's name, or '' (path: without its slashes at either end) */
+const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original' };
+function oldName(p) {
+  if (p in OLD_SECTIONS) return OLD_SECTIONS[p];
+  const m = /^(illustrations\/\d{4}\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
+  return m && old.has(m[1]) ? old.get(m[1]) + (m[2] ? '/' + Number(m[2]) : '') : '';
 }
 /* a picture's path from the data (img/…, as the files are named there), from the site's root */
 const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);
@@ -1436,10 +1450,10 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   steps: (key) => {   // a work's process j (key "<work id>/<j>"), stage by stage (js/work.js); the full size of each on zoom
-    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW], clear } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
+    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW] } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
     return Array.from({ length: n }, (_, k) => ({
       src: stepSrc(id, +j, k), zsrc: ZW ? stepSrc(id, +j, k).replace('/steps/', '/steps/z/') : null, eager: true,
-      w: W, h: H, zw: ZW || W, clear: !!clear, lit: clear ? 'round' : '',   // see-through stages: bare, on a round light
+      w: W, h: H, zw: ZW || W,
       no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
       alt: tr('steps.alt', { t, n: k + 1, m: n }),
     }));
@@ -2764,14 +2778,23 @@ function coverText(a, t, meta, label) {
 }
 /* a work's cover, on the wall and on a tag's page: its first picture (bare when see-through round its art, "clear");
    a collection's three pieces dealt as cards; a work with its characters cut out ("cut"), all of them dealt bare, in
-   order */
+   order, and so a work whose see-through pictures go side by side ("clear" and "side": 全衣装, the user's word) its
+   pictures */
 function workCover(w, eager) {
-  const picks = w.pieces ? coverPieces(w) : [0];
-  const pics = w.cut ? w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]) : picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
-  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, w.cut ? 'cut' : w.clear ? 'clear' : '', w.deal);
+  const picks = w.pieces ? coverPieces(w) : [0], figs = coverFigs(w);
+  const pics = figs || picks.map((n) => [src(w.id, n), w.dims[n][0], w.dims[n][1]]);
+  const a = makeCover(pagePath('w-' + w.id), pics, w.pos, eager, figs ? 'cut' : w.clear ? 'clear' : '', w.deal);
   a.dataset.n = picks[picks.length - 1];   // the picture in front: the page morph lands on its piece (js/router.js; cut out, cutMorph)
   a.dataset.date = madeOn(w);   // finished: the wall's order and its year headers
+  if (w.row) a.dataset.row = w.row;   // works that go side by side (buildUnits)
   return a;
+}
+/* the figures a cover deals bare, one for each picture in their order: a work's characters cut out ("cut", pictures of
+   their own in img/cut/), or the pictures themselves of a work whose see-through pictures go side by side, all one
+   width as on its page. [src, width, height] each, or null */
+function coverFigs(w) {
+  if (w.cut) return w.cut.map(([W, H], k) => [`/img/cut/${w.id}_${k + 1}.webp`, W, H]);
+  return w.clear && w.side ? w.dims.map(([W, H], n) => [src(w.id, n), 1000, Math.round((1000 * H) / W)]) : null;
 }
 WORKS.forEach((w) => {
   const a = workCover(w, false);
@@ -3010,8 +3033,10 @@ function yearsUpdate() {
 addEventListener('scroll', () => { if (!yearsRaf) yearsRaf = requestAnimationFrame(yearsUpdate); }, { passive: true });
 /* units in date order, for a wall of `lanes` lanes: a wide work alone (and a collection's hand of cards: across a
    whole lane its cards come out about as big as the covers around them), and a square or nearly square one (SOLO).
-   With two lanes, upright works (width / height from LONG up to SOLO[0]) go three abreast across both (a row) where
-   three of a year come one after another, and one or two left over have a lane each. Otherwise (one lane, or a long
+   With two lanes, works that go together (the same "row" in js/data.js, one after another: the four outfits of 2023,
+   the user's word) stand side by side in one row across both lanes, each a column wide, as upright ones were in pairs
+   before; upright works (width / height from LONG up to SOLO[0]) go three abreast across both (a row) where three of
+   a year come one after another, and one or two left over have a lane each. Otherwise (one lane, or a long
    work) a single-column work goes beside the next single-column one of the same year. When that one is far taller or
    shorter, the closest in height among the next few takes its place, so a long work is not left beside a short one;
    if even that is far shorter, the works after it stack under the short one */
@@ -3019,13 +3044,21 @@ function buildUnits(order, lanes) {
   const items = order.map((el) => {
     const r = +el.dataset.r, hand = 'cw' in el.dataset, up = lanes > 1 && !hand && r >= LONG && r < SOLO[0];
     const solo = up || (!hand && r >= SOLO[0] && r < SOLO[1]);   // at SOLO_AREA, in a row or a lane of its own
-    return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4) };
+    return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4), set: el.dataset.row };
   });
   const units = [], used = new Set();
   const fits = (c, y) => c.y === y && !c.wide;   // single-column, same year
   for (let k = 0; k < items.length; k++) {
     if (used.has(k)) continue;
-    const a = items[k], row = items.slice(k, k + 3);
+    const a = items[k];
+    let n = 1;
+    while (lanes > 1 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
+    if (n > 1) {   // works that go together, side by side
+      units.push({ a, row: items.slice(k, k + n), set: true });
+      for (let j = 1; j < n; j++) used.add(k + j);
+      continue;
+    }
+    const row = items.slice(k, k + 3);
     if (row.length === 3 && row.every((c) => c.up && c.y === a.y)) {   // three upright ones in a row
       units.push({ a, row });
       used.add(k + 1).add(k + 2);
@@ -3102,7 +3135,7 @@ function collage(box, order, units, seed, heads) {
       : look === 'cut' ? laneW * (0.94 + rand() * 0.06)
       : card ? Math.min(laneW, colW * (0.9 + rand() * 0.1) / card) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
-      const ws = u.row.map(big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
     }
@@ -3134,10 +3167,11 @@ function collage(box, order, units, seed, heads) {
     if (p.u.row) {   // across the wall, spaced by chance: each one under what is above it in the lanes it reaches into
       const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
       const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
+      const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
       let x = (room * share[0]) / sum;
       p.u.row.forEach((c, i) => {
         const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
-        const top = Math.max(...hit.map((L) => laneH[L]));
+        const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
         const y = top === 0 ? rand() * gap : top + gap * (0.55 + rand() * 0.9);
         placeCover(c.el, x, y, tilt());
         c.el.style.zIndex = String(++z);
@@ -3234,7 +3268,7 @@ function renderWork(i, piece = -1) {
     const r = W / H;
     img.src = src(w.id, n);
     img.width = W; img.height = H;
-    img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
+    img.loading = n < 2 || coverFigs(w) ? 'eager' : 'lazy';   // a cover's figures' pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
     if (n && !w.side) img.dataset.rv = 'up';   // (side by side: they come together)
     img.style.aspectRatio = `${W} / ${H}`;
@@ -3407,15 +3441,14 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py; a list of them for a work whose pictures have a process each, one player each, in the
-   pictures' order; see-through stages, "clear", go bare on a round light like the pictures). Like the artist's
-   process GIFs, the stages take turns and start over, the finished picture staying longer before they do. Under them,
-   the stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while
-   it is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
-   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
-   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
-   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
-   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
-   full size (js/lightbox.js). ---------- */
+   pictures' order). Like the artist's process GIFs, the stages take turns and start over, the finished picture
+   staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a long
+   picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even pace,
+   and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs on
+   after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then stays
+   a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
+   pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
+   the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
@@ -3437,9 +3470,9 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   return stepSets(w).map((set, j) => stepsPlayer(w, set, j));
 }
-function stepsPlayer(w, { n, d: [W, H], clear }, j) {
+function stepsPlayer(w, { n, d: [W, H] }, j) {
   const r = W / H;
-  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', clear ? 'steps-pics clear' : 'steps-pics'), dots = el('div', 'steps-dots');
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
   const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
   const p = { j, frame, pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO, nav, fill };
   frame.style.aspectRatio = `${W} / ${H}`;
@@ -3462,7 +3495,6 @@ function stepsPlayer(w, { n, d: [W, H], clear }, j) {
     p.dots.push(dot);
   }
   frame.append(...p.pics);
-  if (clear) frame.prepend(artLight(p.pics[n - 1], LIT.round));   // see-through stages ("clear"): on a round light, as the finished picture is
   line.append(fill);
   dots.append(line, ...p.dots);
   nav.append(dots);
@@ -4621,6 +4653,7 @@ function backTo(e) {
 }
 function parse() {
   let h = pageName(location.pathname);
+  if (oldName(location.pathname.replace(/^\/+|\/+$/g, ''))) history.replaceState(history.state, '', pagePath(h) + location.search);   // from before the categories' folders
   /* an address from before (#w-<id>), or the page 404.html sent here (?p=<path>): that page, under its path */
   const q = new URLSearchParams(location.search), sent = q.get('p'), old = location.hash.slice(1);
   if (sent || old) {
@@ -4904,9 +4937,10 @@ function route() {
   const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
   const fromPiece = lastPiece, fromFanPiece = lastFanPiece;
   if (from === null || (from === r.next && !hop && !fanHop) || !VT) { apply(r); return; }
-  /* a work whose cover is its characters cut out, one picture each: they morph one by one (cutMorph) */
+  /* a work whose cover deals its pictures as figures (its characters cut out, one picture each, or the pictures
+     themselves): they morph one by one (cutMorph) */
   const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
-  if (cw && cw.cut && cw.cut.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
+  if (cw && coverFigs(cw)?.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
     cutMorph(cw, from === 'tag' || r.next === 'tag' ? 'tc' : 'c', r, from === 'work');
     return;
   }
@@ -4955,18 +4989,20 @@ function route() {
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
   });
 }
-/* a work whose cover is its characters cut out, its pictures those characters one each in the same order (js/wall.js
-   workCover). Going back from its page, every picture goes into its own place in the cover, wherever it is on the
-   page (from off the screen too); going to the page, the first character becomes the first picture (and any other
-   then on the screen), the rest fade with the wall. on: the cover's prefix (c on the wall, tc on a tag's page) */
+/* a work whose cover deals its pictures as figures (js/wall.js coverFigs): its characters cut out, its pictures those
+   characters one each in the same order, or its pictures themselves. Going back from its page, every picture goes into
+   its own place in the cover, wherever it is on the page (from off the screen too); going to the page, the first
+   figure becomes the first picture (and any other then on the screen), the rest fade with the wall. on: the cover's
+   prefix (c on the wall, tc on a tag's page) */
 function cutMorph(w, on, r, back) {
   const cover = () => $(`#${on}-${w.id}`), pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const boxOf = (e, k) => (w.cut ? artBox(e, w.dims[k], w.cut[k]) : { x: 0, y: 0, w: 1, h: 1 });   // (a picture itself: all of it)
   const figs = () => [...cover().querySelectorAll('.fan-c')].sort((a, b) => a.dataset.k - b.dataset.k).map((c) => c.querySelector('img'));   // in their pictures' order, whichever lies on which
   const named = [], pairs = [], boxes = [];
   const name = (e, k) => { e.style.viewTransitionName = `fig-${k}`; e.style.viewTransitionClass = 'fig'; named.push(e); };
   const unname = (e) => { e.style.viewTransitionName = e.style.viewTransitionClass = ''; };
   const old = back ? pics() : figs();
-  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = artBox(e, w.dims[k], w.cut[k]); });   // the ones not come into view yet go too
+  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = boxOf(e, k); });   // the ones not come into view yet go too
   if (back || onScreen(cover())) old.forEach(name);
   const t = document.startViewTransition(async () => {
     apply(r);
@@ -4975,7 +5011,7 @@ function cutMorph(w, on, r, back) {
     const now = back ? figs() : pics();
     now.forEach((e, k) => { if (back || onScreen(e)) { name(e, k); pairs.push(k); showNow(e); } });
     try { await Promise.race([Promise.all(pairs.map((k) => now[k].decode())), sleep(450)]); } catch (_) { /* show them as they are */ }
-    if (!back) pairs.forEach((k) => { boxes[k] = artBox(now[k], w.dims[k], w.cut[k]); });
+    if (!back) pairs.forEach((k) => { boxes[k] = boxOf(now[k], k); });
   });
   t.ready.then(() => cutKeys(pairs.map((k) => [k, boxes[k]]), back), () => {});
   t.finished.catch(() => {}).finally(() => {

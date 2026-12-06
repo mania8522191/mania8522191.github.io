@@ -65,10 +65,12 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
    to the one width they share (css/nav.css .ttl), a long one in a smaller font */
 ['#wk-title', '#bk-title', '#catalog-title', '#it-title', '#fn-title'].forEach((s) => fitWatch($(s), 9));
 
-/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28):
-     /illustrations (its categories /illustrations/fan-art, /original-art, /nsfw; a tag's page /illustrations/tags/<tag>);
-       a work /illustrations/<year>/<no.>: its year's works numbered from the oldest, 01 up, all categories together (the
-       wall's dates); a collection's piece one folder further, /illustrations/<year>/<no.>/<piece>
+/* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
+   their category's folder since 2026-12-06):
+     /illustrations (its categories /illustrations/fanart, /originalart, /nsfw; a tag's page /illustrations/tags/<tag>);
+       a work in its category's folder, /illustrations/fanart/<year>/<no.> (or /originalart/…): the category's works of
+       that year numbered from the oldest, 01 up (the wall's dates); a collection's piece one folder further,
+       /illustrations/fanart/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
      /event /game /profile /contact /board (its review page /board/admin)
@@ -76,23 +78,26 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        further, /fan-photos/<no.>/<n>
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
-   takes the new form (js/router.js). A new work dated before others of its year moves their numbers on ---------- */
-const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fan-art', original: 'illustrations/original-art',
+   takes the new form (js/router.js), and so does one from before the categories' folders (oldName). A new work dated
+   before others of its year (in its category) moves their numbers on ---------- */
+const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fanart', original: 'illustrations/originalart',
   nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
   contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
+const CAT_DIR = { fan: 'illustrations/fanart', original: 'illustrations/originalart' };   // a work's folder, by its category
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
 function addresses() {
   if (addressBook) return addressBook;
-  const to = new Map(), from = new Map();
+  const to = new Map(), from = new Map(), old = new Map();
   const put = (name, path) => { to.set(name, path); from.set(path, name); };
-  const numbered = (list, year, order, name, section) => {   // by year, then oldest first: 01, 02…
+  const numbered = (list, year, order, name, section, keep = put) => {   // by year, then oldest first: 01, 02…
     const years = new Map();
     for (const x of list) years.set(year(x), [...(years.get(year(x)) || []), x]);
-    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => put(name(x), `${section}/${y}/${two(k + 1)}`)));
+    years.forEach((xs, y) => xs.sort(order).forEach((x, k) => keep(name(x), `${section}/${y}/${two(k + 1)}`)));
   };
-  numbered(WORKS, (w) => madeOn(w).slice(0, 4), (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id),
-    (w) => 'w-' + w.id, 'illustrations');
+  const workYear = (w) => madeOn(w).slice(0, 4), workOrder = (a, b) => madeOn(a).localeCompare(madeOn(b)) || a.d.localeCompare(b.d) || a.id.localeCompare(b.id);
+  for (const cat in CAT_DIR) numbered(WORKS.filter((w) => w.cat === cat), workYear, workOrder, (w) => 'w-' + w.id, CAT_DIR[cat]);
+  numbered(WORKS, workYear, workOrder, (w) => 'w-' + w.id, 'illustrations', (name, path) => old.set(path, name));   // as numbered before: all categories together
   numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
   for (const p of FAN_PHOTOS) put(p.id, 'fan-photos/' + two(Number(p.id.slice(3))));   // a fan photo: its id's number
   /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
@@ -102,7 +107,7 @@ function addresses() {
     if (CATALOGS.some((c) => c.ev === ev)) put(`g-${ev.toLowerCase()}-catalog`, dir);
     GOODS.filter((g) => g.ev === ev).sort((a, b) => (a.pg ?? 0) - (b.pg ?? 0)).forEach((g, k) => put('g-' + g.slug, `${dir}/${two(k + 1)}`));
   }
-  return (addressBook = { to, from });
+  return (addressBook = { to, from, old });
 }
 function pagePath(name) {
   const h = String(name).replace(/^#/, '');
@@ -117,10 +122,19 @@ function pageName(path) {
   const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
   if (section) return section;
   if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
-  const { from } = addresses(), piece = /^(illustrations\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
+  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
   if (from.has(p)) return from.get(p);
   if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
-  return p || 'home';
+  return oldName(p) || p || 'home';
+}
+/* an address from before the categories had folders (until 2026-12-06): a work /illustrations/<year>/<no.> (its year's
+   works numbered with all categories together; a collection's piece one folder further), the categories
+   /illustrations/fan-art and /original-art. Its page's name, or '' (path: without its slashes at either end) */
+const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original' };
+function oldName(p) {
+  if (p in OLD_SECTIONS) return OLD_SECTIONS[p];
+  const m = /^(illustrations\/\d{4}\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
+  return m && old.has(m[1]) ? old.get(m[1]) + (m[2] ? '/' + Number(m[2]) : '') : '';
 }
 /* a picture's path from the data (img/…, as the files are named there), from the site's root */
 const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);

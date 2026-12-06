@@ -87,14 +87,14 @@
 .cover{position:absolute;left:0;top:0;display:block;text-decoration:none;scroll-margin-top:calc(var(--head) + 24px)}
 .cover .frame{box-shadow:0 14px 36px rgba(0,0,0,.55);transform:rotate(var(--tilt,0deg));transition:clip-path 1.3s var(--ease-out) var(--d,0s),transform .6s var(--ease-out)}
 .cover:hover,.cover:focus-visible{z-index:90!important}
-.cover:hover .frame,.cover:focus-visible .frame{transform:none}
+.cover:hover .frame,.cover:focus-visible .frame{transform:none;will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
 .frame{position:relative;display:block;aspect-ratio:var(--ar);max-width:100%;overflow:hidden;background:var(--bg-2)}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
 /* a collection on the wall: three of its pieces dealt loosely as a hand of cards, from top left to bottom right, the
    last on top (each card's place and turn come from dealCards() in js/wall.js); on hover each turns a little further */
 .frame.fan{overflow:visible;background:none;box-shadow:none}
 .fan-c{position:absolute;width:var(--cw);aspect-ratio:var(--ca);overflow:hidden;background:var(--bg-2);box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .6s var(--ease-out)}
-.cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)))}
+.cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)));will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
 /* a work whose cover is its characters cut out ("cut", js/wall.js dealFigures): dealt like the cards, all of them, but
    bare: no card and no shadow, each on a round light under them all (.fan-l, js/wall.js handOf) that shows its black
    outline; on hover the lights dim with the characters */
@@ -118,7 +118,7 @@
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--veil);opacity:0}
 .ov-t{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.06em;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .ov-m{font-size:var(--fs-label);letter-spacing:.16em;color:var(--fg);opacity:.8}
-.cover:hover .ov,.cover:focus-visible .ov{opacity:1}
+.cover:hover .ov,.cover:focus-visible .ov{opacity:1;will-change:opacity}
 .cover:focus-visible{outline:1px solid var(--fg);outline-offset:6px}
 .cap{display:none}
 @media (hover:none){
@@ -190,7 +190,6 @@
 .steps-pics{position:relative;max-width:100%;background:var(--bg-2);cursor:zoom-in}
 .steps-pics img{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s var(--ease-io)}
 .steps-pics img.on{opacity:1}
-.steps-pics.clear{background:none}   /* see-through stages: bare, on a round light under them (.art-lit) */
 .steps-nav{width:min(100%,600px);font-family:var(--f-display);font-size:var(--fs-label);line-height:1;letter-spacing:.06em}
 .steps-dots{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .steps-line{position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));bottom:6px;height:1px;background:rgba(242,239,233,.16);pointer-events:none}

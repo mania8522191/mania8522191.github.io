@@ -1,5 +1,6 @@
-"""The site on this computer, answering as the live one does: a page's path (/illustrations/2026/09, /goods…) gets
-index.html, as Cloudflare's rewrite rule does on the live site (tools/README.md: 網址); files are served as they are.
+"""The site on this computer, answering as the live one does: a page's path (/illustrations/fanart/2026/09, /goods…)
+gets index.html, as Cloudflare's rewrite rule does on the live site (tools/README.md: 網址); files are served as they
+are.
 
 usage: python tools/serve.py [port] [folder]     (defaults: 8765, the site's folder)
 """

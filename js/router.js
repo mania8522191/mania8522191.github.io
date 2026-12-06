@@ -20,6 +20,7 @@ function backTo(e) {
 }
 function parse() {
   let h = pageName(location.pathname);
+  if (oldName(location.pathname.replace(/^\/+|\/+$/g, ''))) history.replaceState(history.state, '', pagePath(h) + location.search);   // from before the categories' folders
   /* an address from before (#w-<id>), or the page 404.html sent here (?p=<path>): that page, under its path */
   const q = new URLSearchParams(location.search), sent = q.get('p'), old = location.hash.slice(1);
   if (sent || old) {
@@ -303,9 +304,10 @@ function route() {
   const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
   const fromPiece = lastPiece, fromFanPiece = lastFanPiece;
   if (from === null || (from === r.next && !hop && !fanHop) || !VT) { apply(r); return; }
-  /* a work whose cover is its characters cut out, one picture each: they morph one by one (cutMorph) */
+  /* a work whose cover deals its pictures as figures (its characters cut out, one picture each, or the pictures
+     themselves): they morph one by one (cutMorph) */
   const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
-  if (cw && cw.cut && cw.cut.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
+  if (cw && coverFigs(cw)?.length === cw.dims.length && (((from === 'works' || from === 'tag') && r.next === 'work') || (from === 'work' && (r.next === 'works' || r.next === 'tag')))) {
     cutMorph(cw, from === 'tag' || r.next === 'tag' ? 'tc' : 'c', r, from === 'work');
     return;
   }
@@ -354,18 +356,20 @@ function route() {
     document.querySelectorAll('.rv-now').forEach((n) => n.classList.remove('rv-now'));
   });
 }
-/* a work whose cover is its characters cut out, its pictures those characters one each in the same order (js/wall.js
-   workCover). Going back from its page, every picture goes into its own place in the cover, wherever it is on the
-   page (from off the screen too); going to the page, the first character becomes the first picture (and any other
-   then on the screen), the rest fade with the wall. on: the cover's prefix (c on the wall, tc on a tag's page) */
+/* a work whose cover deals its pictures as figures (js/wall.js coverFigs): its characters cut out, its pictures those
+   characters one each in the same order, or its pictures themselves. Going back from its page, every picture goes into
+   its own place in the cover, wherever it is on the page (from off the screen too); going to the page, the first
+   figure becomes the first picture (and any other then on the screen), the rest fade with the wall. on: the cover's
+   prefix (c on the wall, tc on a tag's page) */
 function cutMorph(w, on, r, back) {
   const cover = () => $(`#${on}-${w.id}`), pics = () => [...document.querySelectorAll('#wk-imgs > img')];
+  const boxOf = (e, k) => (w.cut ? artBox(e, w.dims[k], w.cut[k]) : { x: 0, y: 0, w: 1, h: 1 });   // (a picture itself: all of it)
   const figs = () => [...cover().querySelectorAll('.fan-c')].sort((a, b) => a.dataset.k - b.dataset.k).map((c) => c.querySelector('img'));   // in their pictures' order, whichever lies on which
   const named = [], pairs = [], boxes = [];
   const name = (e, k) => { e.style.viewTransitionName = `fig-${k}`; e.style.viewTransitionClass = 'fig'; named.push(e); };
   const unname = (e) => { e.style.viewTransitionName = e.style.viewTransitionClass = ''; };
   const old = back ? pics() : figs();
-  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = artBox(e, w.dims[k], w.cut[k]); });   // the ones not come into view yet go too
+  if (back) old.forEach((e, k) => { showNow(e); boxes[k] = boxOf(e, k); });   // the ones not come into view yet go too
   if (back || onScreen(cover())) old.forEach(name);
   const t = document.startViewTransition(async () => {
     apply(r);
@@ -374,7 +378,7 @@ function cutMorph(w, on, r, back) {
     const now = back ? figs() : pics();
     now.forEach((e, k) => { if (back || onScreen(e)) { name(e, k); pairs.push(k); showNow(e); } });
     try { await Promise.race([Promise.all(pairs.map((k) => now[k].decode())), sleep(450)]); } catch (_) { /* show them as they are */ }
-    if (!back) pairs.forEach((k) => { boxes[k] = artBox(now[k], w.dims[k], w.cut[k]); });
+    if (!back) pairs.forEach((k) => { boxes[k] = boxOf(now[k], k); });
   });
   t.ready.then(() => cutKeys(pairs.map((k) => [k, boxes[k]]), back), () => {});
   t.finished.catch(() => {}).finally(() => {

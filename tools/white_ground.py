@@ -1,6 +1,6 @@
 """Take the white ground away round a picture's art: the art as it was drawn on a white canvas (a flattened PSD layer,
 a picture on white) made see-through round it. For a work whose pictures go bare on the site ("clear") when its art
-was never on a layer of its own, e.g. 星街すいせい「全衣装」: tools/clear_images.py --white, tools/process_steps.py --clear.
+was never on a layer of its own, e.g. 星街すいせい「全衣装」: tools/clear_images.py --white.
 
 What goes:
   - the canvas's white (exact white) that reaches the picture's edge;

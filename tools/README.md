@@ -71,23 +71,25 @@
 - 網站裡寫著網址的地方：`index.html` 的分享預覽和語言連結、`tools/check_deploy.py`、留言板後台 `worker/wrangler.toml` 的
   `SITE`（通知信裡的連結）和 `ORIGINS`（哪些網址可以用留言板；改了要 `npx wrangler deploy`）。
 
-### 網頁的網址（2026-11-28 起，照選單分資料夾）
+### 網頁的網址（2026-11-28 起，照選單分資料夾；2026-12-06 起作品放在分類的資料夾）
 
 | 頁面 | 網址 |
 | --- | --- |
 | 首頁 | `/` |
-| Illustrations 作品牆 | `/illustrations`；分類 `/illustrations/fan-art`、`/original-art`、`/nsfw` |
-| 一件作品 | `/illustrations/<年>/<編號>`，例如 `/illustrations/2026/09` |
-| 合集裡的一張 | `/illustrations/<年>/<編號>/<第幾張>`，例如 `/illustrations/2020/04/03` |
+| Illustrations 作品牆 | `/illustrations`；分類 `/illustrations/fanart`、`/originalart`、`/nsfw` |
+| 一件作品 | `/illustrations/<分類>/<年>/<編號>`，例如 `/illustrations/fanart/2023/09`（みちづれ）、`/illustrations/originalart/2023/01` |
+| 合集裡的一張 | `/illustrations/<分類>/<年>/<編號>/<第幾張>`，例如 `/illustrations/fanart/2020/04/03` |
 | tag 頁 | `/illustrations/tags/<tag>` |
 | Art Books、一本畫冊 | `/art-books`、`/art-books/<年>/<編號>`，例如 FF47 是 `/art-books/2026/02` |
 | Goods、一場的品書、一件周邊 | `/goods`、`/goods/<年>/<場次>`（`/goods/2026/ff47`）、`/goods/<年>/<場次>/<編號>`（`/goods/2026/ff47/01`） |
 | 其他 | `/event`、`/game`、`/profile`、`/contact`、`/board`（審核 `/board/admin`）、`/fan-photos` |
 
-- 編號是自動算的：作品、畫冊照完成日期（作品牆上的日期）在那一年由舊到新排 01、02…；周邊照品書的頁序。
-  加一件比同年其他作品還早的作品，同年後面作品的編號會往後推一號（分享出去的舊連結就會指到別件），所以新作品照常放最新的就好。
-- 舊網址（`#w-<pixiv 編號>`、`#about`、`#g-set-a`…）都還能打開，會自動換成新網址。
-- 網址是這樣來的：Cloudflare 有一條「Rewrite URL」規則，把沒有副檔名的網址（`/illustrations/2026/09`）都回傳 `index.html`，
+- 編號是自動算的：作品照完成日期（作品牆上的日期）在同一個分類的那一年由舊到新排 01、02…（Fan Art、Original Art 各自編號），
+  畫冊也照日期；周邊照品書的頁序。
+  加一件比同年同分類其他作品還早的作品，後面作品的編號會往後推一號（分享出去的舊連結就會指到別件），所以新作品照常放最新的就好。
+- 舊網址（`#w-<pixiv 編號>`、`#about`、`#g-set-a`…）都還能打開，會自動換成新網址；
+  分類還沒分資料夾時的作品網址（`/illustrations/2023/13`：那一年全部分類一起編號）和 `/illustrations/fan-art`、`/original-art` 也是。
+- 網址是這樣來的：Cloudflare 有一條「Rewrite URL」規則，把沒有副檔名的網址（`/illustrations/fanart/2026/09`）都回傳 `index.html`，
   網址列不變，網站的程式再照網址打開那一頁（`js/core.js` 的 `pagePath`／`pageName`、`js/router.js`）。
   沒經過 Cloudflare 時（DNS only），GitHub 會給 `404.html`，它把訪客轉回首頁再打開那一頁。
 - 本機預覽要用 `python tools/serve.py`（跟線上一樣會回傳 index.html），不能用 `python -m http.server`。
@@ -119,6 +121,8 @@
    - `ym` 完成年月 `"2023.02"`：作品牆照它排序、分年份，作品頁也會顯示；空白的話用 `d` 的年月代替
    - `d` 日期 `"2026-11-06"`：放上 pixiv 的日期（原創作品是完成日），顯示在作品頁
    - `pos` 作品牆裁切的位置，例如 `"50% 35%"`
+   - 選填 `row`：幾件作品要在作品牆上並排成一列時（像 2023 的四件衣裝 poncho、Bomber Jacket、着物、旗袍），每件都加同一個名字，
+     例如 `"row": "outfits"`。日期相連、名字一樣的作品排成一列、橫跨兩邊，每件一欄寬；手機上兩件一排
    - `dims` 先寫 `[]`，下一步的工具會填
    - 有縮時影片才加 `yt`：`{"id": "YouTube 影片 ID", "dur": "22:20", "t": "影片標題"}`
 2. 做圖並填入尺寸（一頁一張原圖，照頁序）：
@@ -153,7 +157,7 @@
 5. 本機預覽，再上線（見下方）。
 
 **合集**（好幾張各自獨立的圖，例如塗鴉合集）：作品頁先把全部完稿排成跟作品牆一樣的拼貼（共用 `js/wall.js` 的
-`makeCover`、`collage`），點一張進到那張自己的頁面（`/illustrations/<年>/<編號>/<第幾張>`），完稿旁邊放差分和草稿；
+`makeCover`、`collage`），點一張進到那張自己的頁面（`/illustrations/<分類>/<年>/<編號>/<第幾張>`），完稿旁邊放差分和草稿；
 左右鍵和頁尾的 Previous / Next 會換到上一張、下一張。
 1. `WORKS` 那一行多加 `"pieces": true`。標題 `t` 可以寫成三種語言：`{"zh": "…", "en": "…", "ja": "…"}`（其他作品也可以）
 2. 完稿照順序當成每一頁：`python tools/work_images.py <id> <完稿1> <完稿2> ... --save`
@@ -191,13 +195,12 @@
 拿掉的是：碰到畫面邊緣的白，和作品中間透出來的白（東西之間的縫、蕾絲的洞、髮絲之間）；白色或淺色部分裡的白點（亮點、白色條紋沒塗到的邊）會留著。
 貼著背景的近白色（很淡的筆觸）和單獨的淡色痕跡（白底上看不到、黑底上才會出現）也一起拿掉；邊緣那一兩個 px 的半透明照旁邊的顏色算，黑底上不會有白邊：
 `python tools/clear_images.py 151696428 0 202302/07/07-P.psd:6 --white --save`
-製作過程也要去背：`process_steps.py` 加 `--clear`，每一步都這樣去背（存進那組過程的 `"clear": true`，頁面上跟完稿一樣不墊底色、放在柔光上）：
-`python tools/process_steps.py 151696428 202302/07/07-P.psd:1-6 --crop -36,880,5036,5952 --clear --save`
 想先看效果：`python tools/white_ground.py 202302/07/07-P.psd:6 試看.png --map 地圖.png`
 （地圖上：背景深灰、縫洋紅、近白橘、淡色痕跡青、半透明的邊綠、留下的白點黃）
 
 **兩張圖並排**（像「全衣装」：角色和她的全部衣服）：作品那一行加 `"side": true`，作品頁的圖排成一列、每張一欄，製作過程也一樣並排；
-手機（720px 以下）照舊上下排。
+手機（720px 以下）照舊上下排。圖也去背了（`"clear": true`）的話，作品牆（和標籤頁）的封面兩張都放上，跟去背角色的封面一樣發牌，
+從封面點進作品頁、再回到牆上時，每張圖各自移到自己的位置。
 
 ## 加一本畫冊
 
@@ -284,7 +287,7 @@
   例如 Super Nova 是直的圖，順時針轉成橫的放；這時 `pos` 指的是轉過之後畫面上的位置
 
 改完跑 `python tools/build.py`。
-作品牆在 `/illustrations`（分類 `/illustrations/fan-art`、`/original-art`、`/nsfw`）；舊的 `#work`、`#fanart`、`#original`、`#nsfw`、`#timeline` 網址也會到這裡。
+作品牆在 `/illustrations`（分類 `/illustrations/fanart`、`/originalart`、`/nsfw`）；舊的 `#work`、`#fanart`、`#original`、`#nsfw`、`#timeline` 網址也會到這裡。
 
 ## 音樂和音效
 
@@ -460,7 +463,7 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
     商品回到品書（沒有品書的回到周邊頁），品書回到周邊頁，畫冊回到畫冊列表。往上一層不會多一筆上一頁紀錄
 - 大分類（選單裡的每一頁：Illustrations、Art Books、Goods……）：在同一個大分類裡換頁（作品牆 → 作品 → 上一頁）會保持原樣，
   圖片回到原本的位置；從別的大分類點回來，就回到初始狀態：Illustrations 是 Fan Art、由新到舊，Art Books 和 Goods 是由新到舊，
-  Game 的截圖回到第 1 張，About 回到照片，都從頁面最上面開始。網址有寫分類的（例如 `/illustrations/original-art`）照網址
+  Game 的截圖回到第 1 張，About 回到照片，都從頁面最上面開始。網址有寫分類的（例如 `/illustrations/originalart`）照網址
 - 作品牆和 tag 頁的拼貼（`js/wall.js` 的 `collage`）：某一年只有一件作品時，只有在作品牆（有年份標題）才會置中；
   tag 頁沒有年份標題，置中會疊到另一欄的作品上
 
@@ -610,7 +613,7 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 | `cover_cutouts.py` | 封面用的去背角色：從 PSD 的一個圖層切出每個角色，或每個角色一張去背的 PNG |
 | `deal_cutouts.py` | 去背角色的封面依外輪廓排：佔的空間少、不蓋到臉和光環 |
 | `clear_images.py` | 作品頁的圖去背：從 PSD 背景透明的圖層（或去背的 PNG）重畫，構圖跟原本的圖一樣 |
-| `white_ground.py` | 白底去背：畫在白色畫布上的圖拿掉白底（`clear_images.py --white`、`process_steps.py --clear` 用它），也可以單獨跑來看效果 |
+| `white_ground.py` | 白底去背：畫在白色畫布上的圖拿掉白底（`clear_images.py --white` 用它），也可以單獨跑來看效果 |
 | `book_images.py` | 畫冊圖：跨頁（寬 1400）、3D 書封面（2560）、原尺寸、R18 模糊頁 |
 | `foil_mask.py` | 燙箔遮罩，從封面 PSD 的圖層做 |
 | `nsfw_preview.py` | NSFW 區的模糊預覽 |

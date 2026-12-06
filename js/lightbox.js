@@ -31,10 +31,10 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   steps: (key) => {   // a work's process j (key "<work id>/<j>"), stage by stage (js/work.js); the full size of each on zoom
-    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW], clear } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
+    const [id, j] = key.split('/'), w = WORKS[byId[id]], sets = stepSets(w), { n, d: [W, H, ZW] } = sets[j], t = stepsTitle(L(w.t), +j, sets.length);
     return Array.from({ length: n }, (_, k) => ({
       src: stepSrc(id, +j, k), zsrc: ZW ? stepSrc(id, +j, k).replace('/steps/', '/steps/z/') : null, eager: true,
-      w: W, h: H, zw: ZW || W, clear: !!clear, lit: clear ? 'round' : '',   // see-through stages: bare, on a round light
+      w: W, h: H, zw: ZW || W,
       no: `${k + 1} / ${n}`, cap: `${t} · ${tr('proc.h')}`,
       alt: tr('steps.alt', { t, n: k + 1, m: n }),
     }));

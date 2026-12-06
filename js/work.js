@@ -31,7 +31,7 @@ function renderWork(i, piece = -1) {
     const r = W / H;
     img.src = src(w.id, n);
     img.width = W; img.height = H;
-    img.loading = n < 2 || w.cut ? 'eager' : 'lazy';   // a cut-out cover's pictures: all, to go back into it (js/router.js cutMorph)
+    img.loading = n < 2 || coverFigs(w) ? 'eager' : 'lazy';   // a cover's figures' pictures: all, to go back into it (js/router.js cutMorph)
     img.decoding = 'async';
     if (n && !w.side) img.dataset.rv = 'up';   // (side by side: they come together)
     img.style.aspectRatio = `${W} / ${H}`;
@@ -204,15 +204,14 @@ function stopWorkVideo() {
 
 /* ---------- a work's process, step by step ("steps" in js/data.js: the stages of the picture, made by
    tools/process_steps.py; a list of them for a work whose pictures have a process each, one player each, in the
-   pictures' order; see-through stages, "clear", go bare on a round light like the pictures). Like the artist's
-   process GIFs, the stages take turns and start over, the finished picture staying longer before they do. Under them,
-   the stages' numbers in a row (01, 02, ...) over a fine line (a long picture's stay at the foot of the screen while
-   it is scrolled through). Gold runs along the line at an even pace, and each turn comes as it gets under the next
-   number. From the last one it does not run back: its tail runs on after it, its spark goes out there, and it comes
-   out again at the first. A number shows its stage, which then stays a while before the turns go on. They hold still
-   while the visitor is on the numbers, and turn only while the pictures are on screen in a visible tab, never for
-   visitors who prefer less motion. A click on the picture opens the stage shown in a window, where zooming gets the
-   full size (js/lightbox.js). ---------- */
+   pictures' order). Like the artist's process GIFs, the stages take turns and start over, the finished picture
+   staying longer before they do. Under them, the stages' numbers in a row (01, 02, ...) over a fine line (a long
+   picture's stay at the foot of the screen while it is scrolled through). Gold runs along the line at an even pace,
+   and each turn comes as it gets under the next number. From the last one it does not run back: its tail runs on
+   after it, its spark goes out there, and it comes out again at the first. A number shows its stage, which then stays
+   a while before the turns go on. They hold still while the visitor is on the numbers, and turn only while the
+   pictures are on screen in a visible tab, never for visitors who prefer less motion. A click on the picture opens
+   the stage shown in a window, where zooming gets the full size (js/lightbox.js). ---------- */
 const STEP_MS = 1500;     // each stage, as long as a frame of the artist's process GIFs
 const STEP_END = 4500;    // the last (the finished picture), three stages' time, before they start over
 const STEP_STAY = 6500;   // a stage picked with its number, before the turns go on (the home carousel's time for a work)
@@ -234,9 +233,9 @@ function stepsMake(w) {
   if (stepsIO) stepsIO.disconnect();
   return stepSets(w).map((set, j) => stepsPlayer(w, set, j));
 }
-function stepsPlayer(w, { n, d: [W, H], clear }, j) {
+function stepsPlayer(w, { n, d: [W, H] }, j) {
   const r = W / H;
-  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', clear ? 'steps-pics clear' : 'steps-pics'), dots = el('div', 'steps-dots');
+  const box = el('div', r < 0.5 ? 'steps tall' : 'steps'), frame = el('div', 'steps-pics'), dots = el('div', 'steps-dots');
   const nav = el('div', 'steps-nav'), line = el('span', 'steps-line'), fill = el('span', 'steps-fill');
   const p = { j, frame, pics: [], dots: [], at: 0, run: null, picked: false, hold: false, seen: !stepsIO, nav, fill };
   frame.style.aspectRatio = `${W} / ${H}`;
@@ -259,7 +258,6 @@ function stepsPlayer(w, { n, d: [W, H], clear }, j) {
     p.dots.push(dot);
   }
   frame.append(...p.pics);
-  if (clear) frame.prepend(artLight(p.pics[n - 1], LIT.round));   // see-through stages ("clear"): on a round light, as the finished picture is
   line.append(fill);
   dots.append(line, ...p.dots);
   nav.append(dots);

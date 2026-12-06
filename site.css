@@ -462,14 +462,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cover{position:absolute;left:0;top:0;display:block;text-decoration:none;scroll-margin-top:calc(var(--head) + 24px)}
 .cover .frame{box-shadow:0 14px 36px rgba(0,0,0,.55);transform:rotate(var(--tilt,0deg));transition:clip-path 1.3s var(--ease-out) var(--d,0s),transform .6s var(--ease-out)}
 .cover:hover,.cover:focus-visible{z-index:90!important}
-.cover:hover .frame,.cover:focus-visible .frame{transform:none}
+.cover:hover .frame,.cover:focus-visible .frame{transform:none;will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
 .frame{position:relative;display:block;aspect-ratio:var(--ar);max-width:100%;overflow:hidden;background:var(--bg-2)}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
 /* a collection on the wall: three of its pieces dealt loosely as a hand of cards, from top left to bottom right, the
    last on top (each card's place and turn come from dealCards() in js/wall.js); on hover each turns a little further */
 .frame.fan{overflow:visible;background:none;box-shadow:none}
 .fan-c{position:absolute;width:var(--cw);aspect-ratio:var(--ca);overflow:hidden;background:var(--bg-2);box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .6s var(--ease-out)}
-.cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)))}
+.cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)));will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
 /* a work whose cover is its characters cut out ("cut", js/wall.js dealFigures): dealt like the cards, all of them, but
    bare: no card and no shadow, each on a round light under them all (.fan-l, js/wall.js handOf) that shows its black
    outline; on hover the lights dim with the characters */
@@ -493,7 +493,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--veil);opacity:0}
 .ov-t{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.06em;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .ov-m{font-size:var(--fs-label);letter-spacing:.16em;color:var(--fg);opacity:.8}
-.cover:hover .ov,.cover:focus-visible .ov{opacity:1}
+.cover:hover .ov,.cover:focus-visible .ov{opacity:1;will-change:opacity}
 .cover:focus-visible{outline:1px solid var(--fg);outline-offset:6px}
 .cap{display:none}
 @media (hover:none){
@@ -565,7 +565,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps-pics{position:relative;max-width:100%;background:var(--bg-2);cursor:zoom-in}
 .steps-pics img{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s var(--ease-io)}
 .steps-pics img.on{opacity:1}
-.steps-pics.clear{background:none}   /* see-through stages: bare, on a round light under them (.art-lit) */
 .steps-nav{width:min(100%,600px);font-family:var(--f-display);font-size:var(--fs-label);line-height:1;letter-spacing:.06em}
 .steps-dots{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .steps-line{position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));bottom:6px;height:1px;background:rgba(242,239,233,.16);pointer-events:none}
@@ -655,10 +654,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .g-card{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;text-decoration:none;min-width:0;scroll-margin-top:calc(var(--head) + 24px)}
 /* cards in one row share their rows, so names, descriptions and prices line up even when one name wraps */
 @supports (grid-template-rows:subgrid){.g-grid{row-gap:0;margin-bottom:calc(-1 * clamp(44px,5vw,72px))}.g-card{grid-row:span 4;grid-template-rows:subgrid;row-gap:6px;padding-bottom:clamp(44px,5vw,72px)}.g-card .g-name{align-self:end}.g-card .g-meta,.g-card .price{align-self:start}}
-/* a card's picture: the goods' page of the catalog, in a square frame with round corners. The frame is the event
-   pill's and the corner buttons' line (--ring-*): on hover it lights up with their halo, and the page comes a little
-   closer. The reveal's clip reaches past the frame, so it never cuts the halo off */
-.g-img{position:relative;display:block;width:100%;aspect-ratio:1;margin-bottom:14px;overflow:hidden;border:1px solid var(--ring-line);border-radius:14px;background:var(--bg-2)}
+/* a card's picture: the goods' page of the catalog, a square with round corners and no frame (the user's word,
+   2026-12-06). On hover a frame of the event pill's and the corner buttons' gold (--ring-*) lights up round it with
+   their halo, and the page comes a little closer. The reveal's clip reaches past it, so it never cuts the halo off */
+.g-img{position:relative;display:block;width:100%;aspect-ratio:1;margin-bottom:14px;overflow:hidden;border:1px solid transparent;border-radius:14px;background:var(--bg-2) padding-box}
 .g-img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;border-radius:13px}   /* (inside the 1 px frame) its own round corners: the page morph moves it without the frame */
 [data-rv="clip"].g-card .mask{clip-path:inset(-12% -12% -18% -12%);transition:clip-path 1.3s var(--ease-out) var(--d,0s),border-color .35s,box-shadow .35s}
 [data-rv="clip"].g-card.rv-pre:not(.rv-in) .mask{clip-path:inset(100% -12% -18% -12%)}
@@ -1282,11 +1281,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .about-bg{animation:bg-in 2.6s var(--ease-out) both}
 @keyframes bg-in{from{opacity:0;transform:scale(1.12)}}
 
-/* hover tweens */
+/* hover tweens. While a cover is hovered, its frame, words (and the veil they are on), cards and pictures keep layers
+   of their own (will-change, here and in css/works.css): drawn on such a layer all the while they moved, they were
+   drawn again on the page once they stopped, finer and a pixel off, a jolt at the end (the user's word, 2026-12-06) */
 .ov{transition:opacity .5s var(--ease-out)}
 .ov-t,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
-.cover:hover .ov-t,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-m{transform:none}
-.cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out)}   /* goods lift instead (css/goods.css) */
+.cover:hover .ov-t,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-m{transform:none;will-change:transform}
+.cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}   /* goods lift instead (css/goods.css) */
 .proj-nav .lbl{display:inline-block;transition:color .3s,transform .5s var(--ease-out)}
 .proj-nav a:not(.next):hover .lbl{transform:translateX(-8px)}
 .proj-nav a.next:hover .lbl{transform:translateX(8px)}
