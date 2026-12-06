@@ -63,8 +63,6 @@
   - 遮 Email：Security → Settings 的 Email Address Obfuscation，網頁原始碼裡的 Gmail 會被藏起來，訪客照常看得到。
   - 流量統計：帳號的 Web analytics（自動加在網頁上，不用 cookie）。
   - DNSSEC：DNS → Settings。
-  - 短網址：帳號的 Bulk redirects，清單 `short_links`（302）：`/event` 場次頁、`/goods` 周邊頁。要加或改，就改這份清單。
-    外部網站（賣場、社群）不做短網址，直接用原本的網址。
   - 想回到直接連 GitHub：把那 9 筆改回 DNS only，上面這些功能就一起停用。
 - GitHub 的 repo 設定 → Pages → Custom domain 填 `mania8522191.com`，勾 Enforce HTTPS；repo 裡的 `CNAME` 檔就是這個設定，不要刪。
 - `tools/check_deploy.py` 直接向 GitHub 拿檔案比對，因為 Cloudflare 會改寫首頁（遮 Email、加統計）。
@@ -599,7 +597,7 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
 - 兩樣都由 `tools/share_pages.py` 從 `js/data.js` 做，`python tools/build.py` 每次都會順便更新：新作品、改名、編號變了
   都會自動跟上，刪掉的作品它的檔案也會刪掉。換了作品的圖（同一個編號）要重做那張：
   `python tools/share_pages.py --redo w-<作品編號>`（畫冊 `ab-<slug>`、周邊 `g-<slug>`；全部重做：`--all`）。
-- 網站本身只有一個 `index.html`，所以靠 Cloudflare 的第二條 Rewrite URL 規則（Rules → Overview，
+- 網站本身只有一個 `index.html`，所以靠 Cloudflare 的第二條 Rewrite URL 規則「Link previews: crawlers get a page's own」（Rules → Overview，
   排在「Site pages: every page path gets index.html」後面）：社群的預覽爬蟲（Facebook、X、Discord、LINE、Telegram…，
   看 user agent）來抓作品、畫冊、周邊、品書的網址時，改給它 `share/` 裡那一頁；一般訪客照樣拿到 `index.html`。
   - 條件（Custom filter expression）：`python tools/share_pages.py --rule` 印出來的那一串
