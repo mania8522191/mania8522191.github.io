@@ -91,6 +91,7 @@
   分類還沒分資料夾時的作品網址（`/illustrations/2023/13`：那一年全部分類一起編號）和 `/illustrations/fan-art`、`/original-art` 也是。
 - 網址是這樣來的：Cloudflare 有一條「Rewrite URL」規則，把沒有副檔名的網址（`/illustrations/fanart/2026/09`）都回傳 `index.html`，
   網址列不變，網站的程式再照網址打開那一頁（`js/core.js` 的 `pagePath`／`pageName`、`js/router.js`）。
+  它後面還有第二條，只給社群的預覽爬蟲：作品、畫冊、周邊的網址改回傳 `share/` 裡那一頁的預覽（見「分享預覽圖」）。
   沒經過 Cloudflare 時（DNS only），GitHub 會給 `404.html`，它把訪客轉回首頁再打開那一頁。
 - 本機預覽要用 `python tools/serve.py`（跟線上一樣會回傳 index.html），不能用 `python -m http.server`。
 - 網頁裡的圖片和檔案路徑都從根目錄寫（`/img/…`、`/site.js`），因為網址有好幾層。
@@ -575,7 +576,10 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
 
 ## 分享預覽圖
 
-網址貼到其他社群時顯示的標題、說明和圖，寫在 `index.html` 最上面的 `og:`、`twitter:` 設定：
+網址貼到其他社群時顯示的標題、說明和圖。首頁、作品牆、tag 頁這些列表頁用整個網站的，寫在 `index.html` 最上面的
+`og:`、`twitter:` 設定；每件作品、每本畫冊、每件周邊和品書有自己的（見下面「每一頁自己的」）。
+
+整個網站的：
 - Facebook、Threads、LINE、Discord、Messenger、IG 私訊讀 `og:`，圖是 `img/share-og.jpg`（1200×630）：
   圖下面平台會自己寫網站名稱和說明，有的還會把圖中間裁成正方形，所以作品放中間（三張疊成一手牌），名字小小放在下面
 - X 讀 `twitter:`，圖是 `img/share-x.jpg`（1200×600）：X 只顯示圖，左下角會蓋上網址，所以名字大大放在左上，作品在右邊
@@ -585,9 +589,30 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
   `python tools/share_images.py`（要有 Chrome 和網路）
 - 換了圖之後，各社群可能還會顯示舊的圖一陣子；Facebook 可以用 Sharing Debugger 重新抓
 
+每一頁自己的（2026-12-06 起）：
+- 圖在 `img/share/`（1200×630，A 深色底：整件作品放中間，網站的深色底加柔光，跟上面那張同一風格；圖上不放字，
+  平台會把標題寫在圖下面，X 只顯示圖）。合集是前三張疊成一手牌，去背的角色站在圓形柔光上，跟作品牆的封面一樣；
+  畫冊用封面（3D 書正面那一半），周邊用品書上它那一頁，品書用前三頁。
+- 標題和說明在 `share/` 裡跟網址同名的小網頁，例如 `share/illustrations/fanart/2023/09.html`：標題是作品名
+  （畫冊名、周邊名），說明是「2023 Fan Art｜mania8522191 的插畫作品集」這類的一行。合集的每一張用合集的圖；
+  分類分資料夾以前的舊網址也有，指到新網址。
+- 兩樣都由 `tools/share_pages.py` 從 `js/data.js` 做，`python tools/build.py` 每次都會順便更新：新作品、改名、編號變了
+  都會自動跟上，刪掉的作品它的檔案也會刪掉。換了作品的圖（同一個編號）要重做那張：
+  `python tools/share_pages.py --redo w-<作品編號>`（畫冊 `ab-<slug>`、周邊 `g-<slug>`；全部重做：`--all`）。
+- 網站本身只有一個 `index.html`，所以靠 Cloudflare 的第二條 Rewrite URL 規則（Rules → Overview，
+  排在「Site pages: every page path gets index.html」後面）：社群的預覽爬蟲（Facebook、X、Discord、LINE、Telegram…，
+  看 user agent）來抓作品、畫冊、周邊、品書的網址時，改給它 `share/` 裡那一頁；一般訪客照樣拿到 `index.html`。
+  - 條件（Custom filter expression）：`python tools/share_pages.py --rule` 印出來的那一串
+  - 動作：Path → Rewrite to → Dynamic：`concat("/share", http.request.uri.path, ".html")`；Query → Preserve
+  - 要多認一種爬蟲：改 `tools/share_pages.py` 的 `CRAWLERS`，再把 `--rule` 印出的新條件貼到這條規則
+- 本機的 `tools/serve.py` 也照這樣回應：`curl -A "facebookexternalhit/1.1" http://localhost:8765/illustrations/fanart/2023/09`
+  會拿到那件作品的預覽頁。
+- 瀏覽器分頁上的標題由網站自己改（`js/router.js` 的 `tabTitle`）：「頁面名稱｜mania8522191」，首頁維持「mania8522191 Gallery」。
+
 ## 本機預覽
 
-在網站資料夾執行 `python -m http.server 8765`，用瀏覽器打開 http://localhost:8765 。改了 `css/`、`js/` 先跑 `python tools/build.py`。
+在網站資料夾執行 `python tools/serve.py`（跟線上一樣，頁面的網址都回傳 `index.html`），用瀏覽器打開 http://localhost:8765 。
+改了 `css/`、`js/` 先跑 `python tools/build.py`。
 
 ## 上線
 
@@ -619,8 +644,9 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 | `nsfw_preview.py` | NSFW 區的模糊預覽 |
 | `goods_pieces.py` | 周邊去背：從廣告 PSD 做每一件商品，放在品書那一頁上的位置（商品頁拿出來拖曳用） |
 | `catalog_bg.py` | 品書換背景：品書每一頁的背景換成一張新圖，同時做出商品頁往右展開用的同一張背景 |
-| `share_images.py` | 分享預覽圖（Facebook 等用的 1200×630、X 用的 1200×600），用 `share_image.html` 在 Chrome 裡畫 |
-| `build.py` | 把 `css/`、`js/` 合併成 `site.css`、`site.js`，更新版本戳記，再檢查殘留 |
+| `share_images.py` | 整個網站的分享預覽圖（Facebook 等用的 1200×630、X 用的 1200×600），用 `share_image.html` 在 Chrome 裡畫 |
+| `share_pages.py` | 作品、畫冊、周邊各自的分享預覽：`img/share/` 的圖和 `share/` 的小網頁（`build.py` 每次都會跑；`--redo`、`--all` 重做圖，`--rule` 印出 Cloudflare 規則的條件） |
+| `build.py` | 把 `css/`、`js/` 合併成 `site.css`、`site.js`，更新版本戳記和每一頁的分享預覽，再檢查殘留 |
 | `check_code.py` | 列出沒在用的程式、樣式、文字、資料欄位，不會生效的樣式，和不在 9 級裡的字的大小（`build.py` 每次都會跑） |
 | `check_images.py` | 列出沒用到的、缺少的圖片和音檔（`build.py` 每次都會跑） |
 | `check_deploy.py` | 等部署完成，比對線上檔案 |
@@ -630,4 +656,4 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 | `common.py` | 共用的設定和函式（尺寸、品質、讀寫 `js/data.js`） |
 
 做圖的工具都可以加 `--out <資料夾>`，先把圖做到別的地方看看，不動到網站。
-需要 Python 3 和 Pillow；`foil_mask.py`、`goods_pieces.py`、`catalog_bg.py` 另外需要 psd-tools（`goods_pieces.py`、`catalog_bg.py` 還要 numpy）；`share_images.py` 要有 Google Chrome。
+需要 Python 3 和 Pillow；`foil_mask.py`、`goods_pieces.py`、`catalog_bg.py` 另外需要 psd-tools（`goods_pieces.py`、`catalog_bg.py` 還要 numpy）；`share_images.py` 要有 Google Chrome；`share_pages.py` 做圖要 numpy。

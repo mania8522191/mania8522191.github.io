@@ -8,6 +8,9 @@ Loaded as separate files, those could run between two files, before the page has
     python tools/build.py           build site.css and site.js, then update their version stamps in index.html
     python tools/build.py --check   only check that both are up to date (exit code 1 if not)
 
+It also keeps the link previews of the works, art books and goods up to date (share/ and img/share/, made by
+tools/share_pages.py from js/data.js): a new, renamed or renumbered page gets its own, a removed one loses it.
+
 Both then list leftovers: code, styles, texts, data fields and pictures that nothing uses, styles that never
 apply, and text sizes outside the nine (tools/check_code.py and tools/check_images.py). With --check, leftovers
 also give exit code 1.
@@ -71,6 +74,10 @@ def build(check=False):
         stale.append('index.html (stamps)')
         if not check:
             open(page, 'w', encoding='utf-8', newline='').write(t)
+    import share_pages   # (here: it reads js/data.js, which a tool may have just written)
+    previews = share_pages.update(check)
+    if previews:
+        stale.append(f'link previews ({len(previews)} files in share/ and img/share/)')
     return stale
 
 

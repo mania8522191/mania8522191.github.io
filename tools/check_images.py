@@ -4,7 +4,8 @@ files that are missing.
 usage: python tools/check_images.py
 
 It works out every picture the pages can ask for: the paths written in index.html and js/, plus the ones the
-scripts build from the data (works, process animations and steps, cut-out covers, art books, goods, the game page) and the Instagram and X posts
+scripts build from the data (works, process animations and steps, cut-out covers, art books, goods, the game page), the
+link previews' pictures (img/share/, tools/share_pages.py) and the Instagram and X posts
 in ig-latest.json and x-latest.json (img/ig/ and img/x/, kept up to date by tools/ig_latest.py and tools/x_latest.py
 on GitHub). Sounds are named in full
 in js/ (js/sound.js). tools/build.py runs it every time it builds. It only reports; delete files yourself (they stay
@@ -93,6 +94,8 @@ def referenced():
             refs.add(f'img/fans/{p["id"]}_{n}.webp')
             if len(pic) > 2:
                 refs.add(f'img/fans/z/{p["id"]}_{n}.webp')
+    import share_pages   # the link previews of the works, art books and goods (share/, tools/share_pages.py)
+    refs |= {f'img/share/{key}.jpg' for key, *_ in share_pages.pages().values()}
     game = js('game.js')
     art, cards, pairs = const(game, 'CHAR_ART'), const(game, 'CHAR_CARD'), const(game, 'PAIR_W')
     refs |= {f'img/char{n}.webp' for n in art} | {'img/char0.webp'}

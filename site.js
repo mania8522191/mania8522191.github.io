@@ -4832,6 +4832,18 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
   backFit();
 }
 
+/* the browser tab's title, which bookmarks and the history keep too: the page's own name (its title, or the menu's word
+   for it), then the site's; Home keeps the site's own. Other sites' link previews of a work, a book or goods get the
+   same names (tools/share_pages.py) */
+const SITE_TITLE = document.title, TAB_HEADS = { work: '#wk-title', tag: '#tag-h', book: '#bk-title', catalog: '#catalog-title', item: '#it-title' };
+const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'Profile', contact: 'Contact', board: 'Board', fanphotos: 'Fan Photos' };
+function tabTitle() {
+  const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? `Fan Photos ${$('#fn-title').textContent}` : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
+  document.title = name ? `${name}｜mania8522191` : SITE_TITLE;
+}
+document.addEventListener('portfolio-view', tabTitle);
+document.addEventListener('portfolio-language', tabTitle);
+
 /* category switch: the curtain covers the page, the new page is put in place underneath, the curtain lifts */
 const curtainEl = $('#curtain');
 const CUR_NAME = { home: 'HOME', works: 'WORK', artbook: 'ART BOOK', goods: 'GOODS', event: 'EVENT', game: 'GAME', about: 'ABOUT', contact: 'CONTACT', board: 'BOARD', fanphotos: 'FAN PHOTOS' };
