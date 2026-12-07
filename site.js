@@ -110,7 +110,7 @@ const CATALOGS = [
 ];
 /* goods, the newest event first (ev: the event, its section on the goods page), each event in its catalog's
    order (FF47: as in its お品書き). shine: the numbers of its pieces (img/goods-<slug>-<n>.webp) that are acrylic,
-   which catch the light once out of the page (js/goods.js); holo: their film is holographic */
+   which catch the light once out of the page (js/goods.js) */
 const GOODS = [
   {"ev":"FF47","slug":"set-a","pg":0,"name":{"zh":"新刊套組 A","en":"New Release Set A","ja":"新刊セットA"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":100,"meta":{"zh":"fanart book ＋ 明信片組 ＋ 紙袋","en":"Fan art book + postcard set + paper bag","ja":"ファンアートブック＋ポストカードセット＋紙袋"},"list_title":"contents","items":{"zh":["202602–202608 mania8522191 fanart book（A5 橫式、全彩、12 頁）","明信片組（冰白珠光紙）","紙袋（舊款，擇一）"],"en":["202602–202608 mania8522191 fan art book (A5 landscape, full color, 12 pages)","Postcard set (ice-white pearl paper)","Paper bag (previous design, choose one)"],"ja":["202602–202608 mania8522191 ファンアートブック（A5横・フルカラー・12P）","ポストカードセット（アイスホワイトパール紙）","紙袋（旧デザイン・1種選択）"]},"works":[],"books":["ff47"],"parts":[[-34,220,667,540],[421,298,732,544],[712,637,1042,1305]]},
   {"ev":"FF47","slug":"set-b","pg":1,"name":{"zh":"新刊套組 B","en":"New Release Set B","ja":"新刊セットB"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":600,"was":800,"meta":{"zh":"新刊套組 A ＋ 壓克力畫板 2 款 ＋ 吊飾 ＋ 紙袋","en":"Set A + 2 acrylic boards + keychain + paper bag","ja":"新刊セットA＋アクリルパネル2種＋キーホルダー＋紙袋"},"list_title":"contents","items":{"zh":["新刊套組 A（fanart book、明信片組、紙袋）","miComet「シュガーラッシュ」「Lollipop」壓克力畫板 15 × 10 cm","星街すいせい「ビビデバ」壓克力畫板 15 × 10 cm","星街すいせい「星をみる少女」壓克力吊飾 6 cm","紙袋（新款，擇一）27 × 20 cm"],"en":["New Release Set A (fan art book, postcard set, paper bag)","miComet「シュガーラッシュ」「Lollipop」 acrylic board, 15 × 10 cm","星街すいせい「ビビデバ」 acrylic board, 15 × 10 cm","星街すいせい「星をみる少女」 acrylic keychain, 6 cm","Paper bag (new design, choose one), 27 × 20 cm"],"ja":["新刊セットA（ファンアートブック・ポストカードセット・紙袋）","miComet「シュガーラッシュ」「Lollipop」アクリルパネル 15×10cm","星街すいせい「ビビデバ」アクリルパネル 15×10cm","星街すいせい「星をみる少女」アクリルキーホルダー 6cm","紙袋（新デザイン・1種選択）27×20cm"]},"note":{"zh":"購買新刊套組 B，彩印簽繪板可再折 NT$50。","en":"With Set B, printed shikishi boards are NT$50 off.","ja":"新刊セットBと同時購入で、カラー色紙がNT$50引き。"},"works":["147595537","142549210","148313240"],"books":["ff47"],"parts":[[-145,-43,667,540],[-45,335,732,544],[441,209,514,376],[496,533,508,358],[865,222,194,308],[720,447,680,1004]],"shine":[3,4,5]},
@@ -118,7 +118,7 @@ const GOODS = [
   {"ev":"FF47","slug":"acrylic-board","pg":3,"name":{"zh":"壓克力畫板","en":"Acrylic Board","ja":"アクリルパネル"},"eyebrow":"miComet・星街すいせい・あのそよ","price":300,"unit":true,"meta":{"zh":"15 × 10 cm・3 款","en":"15 × 10 cm · 3 designs","ja":"15×10cm・全3種"},"size":"15 × 10 cm","list_title":"designs","items":["miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"works":["147595537","142549210","148068024"],"parts":[[154,289,501,392],[60,535,514,376],[630,514,510,348]],"shine":[1,2,3]},
   {"ev":"FF47","slug":"keychain","pg":4,"name":{"zh":"壓克力吊飾","en":"Acrylic Keychain","ja":"アクリルキーホルダー"},"eyebrow":"星街すいせい・一伊那尓栖・仲町あられ","price":100,"unit":true,"meta":{"zh":"6 cm・3 款","en":"6 cm · 3 designs","ja":"6cm・全3種"},"size":"6 cm","list_title":"designs","items":["星街すいせい「星をみる少女」","厨二イナちゃん","仲町あられ"],"works":["148313240"],"parts":[[682,536,183,295],[442,294,195,307],[335,606,195,303]],"shine":[1,2,3]},
   {"ev":"FF47","slug":"playmat","pg":5,"name":{"zh":"「Chatter Chatter」桌遊滑鼠墊","en":"「Chatter Chatter」 Playmat","ja":"「Chatter Chatter」プレイマット"},"eyebrow":"星街すいせい × 宝鐘マリン","price":600,"meta":"70 × 40 cm","size":"70 × 40 cm","note":{"zh":"比舊款長 10 cm。","en":"10 cm longer than the previous version.","ja":"旧版より10cm長くなりました。"},"works":["146954644"],"parts":[[69,292,1062,617]]},
-  {"ev":"FF47","slug":"stand","pg":6,"name":{"zh":"「起点‧終点」壓克力飯友套組","en":"「起点‧終点」 Mini Acrylic Stand Set","ja":"「起点‧終点」ミニアクリルスタンドセット"},"eyebrow":"星街すいせい","price":500,"was":600,"meta":{"zh":"高 6 cm・厚 8 mm・炫彩雙面印刷","en":"6 cm tall · 8 mm thick · holographic, double-sided print","ja":"高さ6cm・厚さ8mm・オーロラ両面印刷"},"size":{"zh":"高 6 cm、厚 8 mm","en":"6 cm tall, 8 mm thick","ja":"高さ6cm・厚さ8mm"},"spec":{"zh":"炫彩、雙面印刷","en":"Holographic, double-sided print","ja":"オーロラ・両面印刷"},"works":["140064972"],"parts":[[875,455,303,319],[734,451,176,301],[506,452,285,324],[314,447,327,337],[190,462,245,306],[7,458,276,317]],"shine":[1,2,3,4,5,6],"holo":true},
+  {"ev":"FF47","slug":"stand","pg":6,"name":{"zh":"「起点‧終点」壓克力飯友套組","en":"「起点‧終点」 Mini Acrylic Stand Set","ja":"「起点‧終点」ミニアクリルスタンドセット"},"eyebrow":"星街すいせい","price":500,"was":600,"meta":{"zh":"高 6 cm・厚 8 mm・炫彩雙面印刷","en":"6 cm tall · 8 mm thick · holographic, double-sided print","ja":"高さ6cm・厚さ8mm・オーロラ両面印刷"},"size":{"zh":"高 6 cm、厚 8 mm","en":"6 cm tall, 8 mm thick","ja":"高さ6cm・厚さ8mm"},"spec":{"zh":"炫彩、雙面印刷","en":"Holographic, double-sided print","ja":"オーロラ・両面印刷"},"works":["140064972"],"parts":[[875,455,303,319],[734,451,176,301],[506,452,285,324],[314,447,327,337],[190,462,245,306],[7,458,276,317]],"shine":[1,2,3,4,5,6]},
   {"ev":"FF47","slug":"anosoyo","pg":7,"name":{"zh":"あのそよ套組","en":"AnoSoyo Set","ja":"あのそよセット"},"eyebrow":"BanG Dream!","price":400,"was":500,"meta":{"zh":"彩印簽繪板 ＋ 壓克力畫板 ＋ 紙袋","en":"Printed shikishi + acrylic board + paper bag","ja":"カラー色紙＋アクリルパネル＋紙袋"},"list_title":"contents","items":{"zh":["あのそよ「ブレンドの香る窓辺で」彩印簽繪板 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」壓克力畫板 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」紙袋 27 × 20 cm"],"en":["あのそよ「ブレンドの香る窓辺で」 printed shikishi, 21 × 15 cm","あのそよ「ブレンドの香る窓辺で」 acrylic board, 15 × 10 cm","あのそよ「ブレンドの香る窓辺で」 paper bag, 27 × 20 cm"],"ja":["あのそよ「ブレンドの香る窓辺で」カラー色紙 21×15cm","あのそよ「ブレンドの香る窓辺で」アクリルパネル 15×10cm","あのそよ「ブレンドの香る窓辺で」紙袋 27×20cm"]},"works":["148068024"],"parts":[[-109,298,717,579],[360,254,510,348],[558,393,890,981]],"shine":[2]},
   {"ev":"FF47","slug":"kikan","pg":8,"name":{"zh":"既刊大禮包","en":"Back Catalog Bundle","ja":"既刊セット"},"eyebrow":{"zh":"既刊","en":"Back Catalog","ja":"既刊"},"price":700,"meta":{"zh":"既刊、資料夾、明信片組、吊飾等","en":"Back issues, clear files, postcards, keychains and more","ja":"既刊・クリアファイル・ポストカード・キーホルダーなど"},"list_title":"contents","items":{"zh":["既刊、資料夾、明信片組、吊飾⋯等","壓克力畫板（擇一）","紙袋（擇一）"],"en":["Back issues, clear files, postcard sets, keychains and more","Acrylic board (choose one)","Paper bag (choose one)"],"ja":["既刊・クリアファイル・ポストカードセット・キーホルダーなど","アクリルパネル（1種選択）","紙袋（1種選択）"]},"works":[],"parts":[[436,282,865,721],[151,187,587,639],[-59,78,384,384],[-61,298,344,345],[-51,603,322,316]]}
 ];
@@ -2573,7 +2573,7 @@ itGoods.addEventListener('pointerdown', (e) => {
     const x = x0 + (m.clientX - e.clientX) / sq.width * 100, y = y0 + (m.clientY - e.clientY) / sq.height * 100;
     p.style.left = `${Math.min(xMax, Math.max(-pw / 2, x)).toFixed(3)}%`;
     p.style.top = `${Math.min(yMax, Math.max(-ph / 2, y)).toFixed(3)}%`;
-    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; }
+    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; glintAt(s, sq, room); }
   };
   const up = () => {
     p.classList.remove('held');
@@ -2582,53 +2582,42 @@ itGoods.addEventListener('pointerdown', (e) => {
   };
   p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
 });
-/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS; holo: a holographic film), once
-   they are out of the page: a light sweeps across each as they come out (on a phone, again at a tap), and a glare
-   follows the pointer over the piece under it, as on the books' gloss covers; the holographic ones' light is a
-   rainbow on their light parts that slides as the pointer moves. Each light is masked by its piece's own picture and goes with it when it
-   is dragged (css/goods.css .gd-glint) ---------- */
-let itShine = new Set(), itHolo = false;
+/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS), once they are out of the page:
+   one light, fixed in the room's upper left, which a piece shows only on what of it lies under the light, so it
+   catches the light as it is dragged there; not the pointer's. Each light is masked by its piece's own picture and
+   goes with it (css/goods.css .gd-glint) ---------- */
+const LIGHT = [0.2, 0.18];   // where the light is, across and down the room
+let itShine = new Set();
 function glintsOn() {
   [...itGoods.querySelectorAll('img')].forEach((p, n) => {
     if (!itShine.has(n + 1) || p._glint) return;
-    const s = el('i', itHolo ? 'gd-glint holo' : 'gd-glint');
+    const s = el('i', 'gd-glint');
     s.style.cssText = `left:${p.style.left};top:${p.style.top};width:${p.style.width};aspect-ratio:${p.naturalWidth} / ${p.naturalHeight};z-index:${p.style.zIndex || 'auto'}`;
     s.style.setProperty('--m', cssUrl(p.currentSrc || p.src));
-    s.style.setProperty('--d', `${((parseFloat(p.style.left) + parseFloat(p.style.width) / 2) / 100 * 0.8).toFixed(2)}s`);   // by where it lies, left to right: one light passing over them all
-    if (!CALM) s.classList.add('sweep');
-    s.addEventListener('animationend', () => s.classList.remove('sweep'));
     p._glint = s;
     p.after(s);   // just over its piece: a piece dragged over it covers it too
   });
+  glintsLight();
 }
 function glintsOff() {
   itGoods.querySelectorAll('.gd-glint').forEach((s) => s.remove());
   itGoods.querySelectorAll('img').forEach((p) => { p._glint = null; });
 }
-itStage.addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'touch' || !itGd.classList.contains('cut')) return;
-  const under = document.elementFromPoint(e.clientX, e.clientY);
-  itGoods.querySelectorAll('.gd-glint').forEach((s) => {
-    const r = s.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
-    s.style.setProperty('--gx', `${(u * 100).toFixed(1)}%`);
-    s.style.setProperty('--gy', `${(v * 100).toFixed(1)}%`);
-    s.style.setProperty('--bp', `${((1.2 - u) / 1.5 * 100).toFixed(1)}%`);   // the band's middle under the pointer (css/goods.css: 250% wide)
-    s.classList.toggle('lit', s.previousElementSibling === under);
-  });
-});
-itStage.addEventListener('pointerleave', () => itGoods.querySelectorAll('.gd-glint.lit').forEach((s) => s.classList.remove('lit')));
-itGoods.addEventListener('pointerdown', (e) => {
-  const s = e.target.closest('img')?._glint;
-  if (!s || e.pointerType !== 'touch' || CALM) return;
-  s.style.setProperty('--d', '0s');
-  s.classList.remove('sweep');
-  void s.offsetWidth;
-  s.classList.add('sweep');
-});
+/* the light from a piece's corner (sq: the page's square, room: the whole picture, as on the screen) */
+function glintAt(s, sq, room) {
+  s.style.setProperty('--lx', `${(room.left - sq.left + room.width * LIGHT[0] - parseFloat(s.style.left) / 100 * sq.width).toFixed(1)}px`);
+  s.style.setProperty('--ly', `${(room.top - sq.top + room.height * LIGHT[1] - parseFloat(s.style.top) / 100 * sq.height).toFixed(1)}px`);
+}
+/* all of them, and the light's size, by the room's (again when the window's size changes it) */
+function glintsLight() {
+  const sq = itGoods.getBoundingClientRect(), room = itStage.getBoundingClientRect();
+  itGoods.style.setProperty('--lr', `${(room.height * 0.22).toFixed(1)}px`);
+  itGoods.querySelectorAll('.gd-glint').forEach((s) => glintAt(s, sq, room));
+}
+addEventListener('resize', () => { if (itGd.classList.contains('cut')) glintsLight(); });
 function renderItem(i) {
   const g = GOODS[i];
   itShine = new Set(g.shine || []);
-  itHolo = !!g.holo;
   /* the picture: its page of the catalog, and under it the cut-out pieces (parts), in the page's pixels */
   itemClose(true);
   const catalog = catalogByEvent.get(g.ev), media = goodsImage(g);

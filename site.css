@@ -739,21 +739,17 @@ button.btn{font-family:inherit;line-height:inherit;cursor:pointer}
 .gd-goods.glide img{transition:left .7s var(--ease-io),transform .3s var(--ease-out),filter .3s var(--ease-out)}   /* together to the middle */
 .gd-goods.home img{transition:left .6s var(--ease-out),top .6s var(--ease-out),transform .3s var(--ease-out),filter .3s var(--ease-out)}   /* going back to their places */
 .gd.cut .gd-goods img.held{cursor:grabbing;transform:scale(1.04);filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
-/* the shine of acrylic pieces (js/goods.js glintsOn): a light masked by the piece's own picture and laid over it with
-   screen, so it only brightens. A slanted band sweeps across each as they come out; a glare follows the pointer over
-   the piece under it (.lit); a holographic film's light is a rainbow laid on with multiply instead, its band following the pointer too */
-.gd-glint{position:absolute;display:block;pointer-events:none;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;mix-blend-mode:screen;transition:transform .3s var(--ease-out)}
+/* the shine of acrylic pieces (js/goods.js glintsOn): one light, fixed in the room's upper left (--lx, --ly: its place
+   from each piece's corner; --lr: its size). A piece shows it only on what of it lies under the light, so it catches
+   the light as it is dragged there. Masked by the piece's own picture and laid over it with screen, so it only
+   brightens: a soft glare and, across its middle, a bright line and a faint one just after it, the acrylic's front
+   and back. It comes in as the background fades */
+.gd-glint{position:absolute;display:block;pointer-events:none;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;mix-blend-mode:screen;transition:transform .3s var(--ease-out);animation:gd-glint .8s var(--ease-io) backwards}
 .gd-glint.held{transform:scale(1.04)}
-.gd-glint::before,.gd-glint::after{content:"";position:absolute;inset:0}
-.gd-glint::before{background:radial-gradient(ellipse 32% 42% at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.5),rgba(255,255,255,.16) 45%,rgba(255,255,255,0));opacity:0;transition:opacity .35s}
-.gd-glint.lit::before{opacity:1}
-.gd-glint::after{background:linear-gradient(112deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.72) 47.5%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.3) 51.5%,rgba(255,255,255,0) 54%) 100% 0/250% 100% no-repeat;opacity:0}   /* a bright line and a faint one just after it: the acrylic's front and back */
-.gd-glint.sweep::after{animation:gd-sweep 1.2s var(--ease-io) var(--d,0s) both}
-@keyframes gd-sweep{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:1}}
-.gd-glint.holo{mix-blend-mode:multiply}   /* the film tints the light parts: white goes rainbow, the dark lines stay */
-.gd-glint.holo::before{background:radial-gradient(ellipse 44% 34% at var(--gx,50%) var(--gy,50%),rgba(255,130,205,.42),rgba(255,225,120,.38) 30%,rgba(120,240,195,.34) 55%,rgba(120,175,255,.26) 78%,rgba(185,130,255,0))}
-.gd-glint.holo::after{background-image:linear-gradient(112deg,rgba(255,130,205,0) 40%,rgba(255,130,205,.5) 44%,rgba(255,225,120,.5) 47%,rgba(120,240,195,.5) 50%,rgba(120,175,255,.5) 53%,rgba(185,130,255,0) 57%)}
-.gd-glint.holo.lit::after{opacity:1;background-position:var(--bp,100%) 0;transition:background-position .25s var(--ease-out)}
+.gd-glint::before,.gd-glint::after{content:"";position:absolute}
+.gd-glint::before{inset:0;background:radial-gradient(var(--lr) calc(var(--lr) * 1.2) at var(--lx) var(--ly),rgba(255,255,255,.22),rgba(255,255,255,.07) 45%,rgba(255,255,255,0))}
+.gd-glint::after{left:calc(var(--lx) - var(--lr));top:calc(var(--ly) - var(--lr) * 1.2);width:calc(var(--lr) * 2);height:calc(var(--lr) * 2.4);background:linear-gradient(112deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.45) 46.5%,rgba(255,255,255,.05) 49.5%,rgba(255,255,255,.2) 51%,rgba(255,255,255,0) 53.5%);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+@keyframes gd-glint{from{opacity:0}}
 @media (hover:none){.gd.cut .gd-goods img{cursor:auto}}
 .gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);color:var(--g-gold);font-size:var(--fs-body);cursor:pointer;opacity:0;pointer-events:none;transition:border-color .35s,box-shadow .35s,opacity .4s}
 .gd.cut .gd-out{opacity:1;pointer-events:auto}
