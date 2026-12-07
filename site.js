@@ -53,7 +53,7 @@ const WORKS = [
   {"id":"86771770","t":"星街すいせい「着物」","ym":"","d":"2021-01-02","lab":"hololive","tags":["ホロライブ","バーチャルYouTuber","星街すいせい","私服","VTuber","着物"],"dims":[[1200,750,2400,1500]],"pos":"50% 35%","cat":"fan"},
   {"id":"86560442","t":"星街すいせい「Christmas」","ym":"","d":"2020-12-26","lab":"hololive","tags":["ホロライブ","バーチャルYouTuber","星街すいせい","VTuber","黒スト","私服","hololive"],"dims":[[1200,750,2400,1500]],"pos":"50% 35%","cat":"fan"},
   {"id":"86397683","t":"星街すいせい「British」","ym":"","d":"2020-12-19","lab":"hololive","tags":["ホロライブ","バーチャルYouTuber","星街すいせい","ほしまちぎゃらりー","VTuber","黒スト","hololive"],"dims":[[1200,750,2400,1500]],"pos":"50% 35%","cat":"fan"},
-  {"id":"f-suisei","t":{"zh":"星街すいせい 塗鴉合集","en":"星街すいせい Doodle Log","ja":"星街すいせい らくがきまとめ"},"ym":"2020.10","d":"2020-10","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","らくがき"],"dims":[[1200,1200,2500,2500],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,1500,2400],[750,1200,1500,2400],[900,1200,1800,2400],[900,1200,1500,2000]],"pos":"50% 35%","cat":"fan","pieces":true,"px":{"3":"85812772","4":"86259443","5":"87418759","6":"88261414"}},
+  {"id":"f-suisei","t":{"zh":"星街すいせい 塗鴉合集","en":"星街すいせい Doodle Log","ja":"星街すいせい らくがきまとめ"},"ym":"2020.10","d":"2020-10","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","らくがき"],"dims":[[1200,1200,2500,2500],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,1500,2400],[750,1200,1500,2400],[900,1200,1800,2400],[900,1200,1500,2000]],"pos":"50% 35%","cat":"fan","pieces":true},
   {"id":"f-pw-mtm","t":{"zh":"VTuber 塗鴉合集","en":"VTuber Doodle Log","ja":"VTuber らくがきまとめ"},"ym":"2020.10","d":"2020-10","lab":"VTuber","tags":["バーチャルYouTuber","らくがき"],"dims":[[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000]],"pos":"50% 35%","cat":"fan","pieces":true,"sk":[[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],0,[750,1200,2500,4000],[750,1200,2500,4000],[750,1200,2500,4000],0,[750,1200,2500,4000],0,0],"alt":{"1":[[750,1200,2500,4000],[750,1200,2500,4000]]}},
   {"id":"79077513","t":"台湾FF35新刊(中国語注意)","ym":"","d":"2020-01-24","lab":"アズールレーン","tags":["アズールレーン","私服","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","ドイッチュラント(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)"],"dims":[[800,1130],[800,1130],[1200,1200,2000,2000],[1200,960],[1200,960]],"pos":"50% 35%","cat":"fan"},
   {"id":"78848192","t":"プリンツ・オイゲン","ym":"","d":"2020-01-12","lab":"アズールレーン","tags":["アズールレーン","プリンツ・オイゲン(アズールレーン)","私服"],"dims":[[900,1200],[900,1200]],"pos":"50% 35%","cat":"fan"},
@@ -3436,12 +3436,10 @@ if (document.fonts) document.fonts.ready.then(layoutWall);
    as covers on a collage like the works wall's; each piece has a page of its own (#w-<id>/<n>) with its other
    versions ("alt") and its sketch ("sk") beside it, where it has them ---------- */
 function renderWork(i, piece = -1) {
-  const w = WORKS[i], one = w.pieces && piece >= 0, px = one && w.px && w.px[piece];   // px: a piece posted on pixiv by itself
+  const w = WORKS[i], one = w.pieces && piece >= 0;
   $('#wk-lab').textContent = w.lab;
   $('#wk-ym').textContent = w.ym;
   $('#wk-ym').hidden = !w.ym;
-  $('#wk-link').href = 'https://www.pixiv.net/artworks/' + (px || w.id);
-  $('#wk-link-li').hidden = !px && (w.cat !== 'fan' || !/^\d+$/.test(w.id));   // the original pieces, and fan pieces not posted there (f-…), are not on pixiv
   $('#wk-all-li').hidden = !one;   // a piece's page: back to the whole collection
   $('#wk-all').href = pagePath('w-' + w.id);
 

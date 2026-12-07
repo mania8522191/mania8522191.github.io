@@ -111,7 +111,7 @@
 ## 加一件作品
 
 1. 在 `js/data.js` 的 `WORKS` 加一行，放在同分類作品裡日期對應的位置。欄位：
-   - `id`：pixiv 作品編號；原創作品用 `o-<編號>`；沒有放上 pixiv 的同人作品用 `f-<資料夾>`（例如 `f-202408-01`），作品頁不顯示 pixiv 連結
+   - `id`：pixiv 作品編號；原創作品用 `o-<編號>`；沒有放上 pixiv 的同人作品用 `f-<資料夾>`（例如 `f-202408-01`）
    - `t` 標題，`cat` 分類：`"fan"` 或 `"original"`，`lab` 標籤（例如 `"hololive"`、`"Original Art"`），`tags` pixiv 標籤。
      作品頁上的每個 tag 都可以點，打開那個 tag 的標籤頁（`/illustrations/tags/<tag>`）：有這個 tag 的全部作品，排成跟作品牆一樣的拼貼，
      標題下面列出這些作品的相關周邊和收錄畫冊（周邊的 `works`、`books`，畫冊的 `works`）。
@@ -164,8 +164,7 @@
    （存進 `sk`，圖是 `img/<id>_s<n>.webp`，n 從 0 數）
 4. 有差分的話，一張完稿跑一次，編號用網站上的 No.：`python tools/work_images.py <id> --alts <No.> <差分1> [<差分2> ...] --save`
    （存進 `alt`，圖是 `img/<id>_a<n>_<k>.webp`，n 從 0 數、k 從 1 數）
-5. 其中有單獨發在 pixiv 的圖：加 `"px": {"<n>": "<pixiv 作品 ID>"}`（n 從 0 數），那張的頁面就會有「在 pixiv 查看」。
-6. 把網站上已有的作品併進合集：圖直接改名，不用重做（`git mv img/<舊 id>.webp img/<合集 id>_p<n>.webp`，`img/z/` 也一樣），
+5. 把網站上已有的作品併進合集：圖直接改名，不用重做（`git mv img/<舊 id>.webp img/<合集 id>_p<n>.webp`，`img/z/` 也一樣），
    刪掉舊作品那一行，再在 `js/data.js` 的 `MOVED` 加 `"<舊 id>": "<合集 id>/<No.>"`，舊網址就會轉到合集裡的那一張。
 
 牆上的合集封面每次重新整理隨機發三張，什麼形狀的圖都可能發到；每張牌保持圖的比例，寬度一樣。
