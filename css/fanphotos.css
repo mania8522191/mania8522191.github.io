@@ -1,3 +1,8 @@
 /* Fan Photos (/fans, above the board; js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall,
-   .cover, .proj); here only the words shown while there are no photos yet */
+   .cover, .proj); here only the words shown while there are no photos yet, and the post on X a set's photos come from */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
+/* the post: a cover like the home page's X posts (.x-wall in css/home.css: no words over it, its day and counts under
+   it), in the middle, its cards as tall as --ph (--pw: the cover's width over a card's height, js/fanphotos.js) */
+.fn-posts{--ph:260px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.fn-posts .cover{position:relative;width:min(100%,calc(var(--pw) * var(--ph)))}
+@media (max-width:600px){.fn-posts{--ph:170px}}

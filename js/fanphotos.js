@@ -7,6 +7,7 @@
    on a photo on its page opens it in a picture window (js/lightbox.js ZV_SETS.fan). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
 const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
+const fanTitle = (p) => p.t || `No.${fanNo(p)}`;   // its name when it has one (whose photos they are: fp-004 @icchy_hsym), else its number
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
@@ -29,12 +30,12 @@ function fansWall() {
   fanWall.append(...FAN_PHOTOS.map(fanCover));
   fansText();
 }
-/* under a cover's number: who, the day, how many photos (whichever are known) */
-const fanMeta = (p) => [p.by, p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
+/* under a cover's name: who (unless that is its name), the day, how many photos (whichever are known) */
+const fanMeta = (p) => [p.by !== p.t && p.by, p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
 function fansText() {
   fanWall.querySelectorAll('.cover').forEach((a) => {
     const p = FAN_PHOTOS[byFan.get(a.id.slice(3))];
-    coverText(a, `No.${fanNo(p)}`, fanMeta(p), fanAlt(p));
+    coverText(a, fanTitle(p), fanMeta(p), `${fanTitle(p)} · ${fanAlt(p)}`);
   });
 }
 function layoutFans() {
@@ -64,11 +65,29 @@ function renderFan(i, piece = -1) {
   }
   /* previous / next: on a set's photo, the set's other photos; otherwise the wall's order */
   const m = one ? p.pics.length : FAN_PHOTOS.length, at = one ? piece : i;
+  /* the post on X the photos come from (on a set's photo's page, the one it is in), as the home page shows its latest */
+  const posts = (p.posts || []).filter((x) => !one || x.pics.includes(piece + 1));
+  $('#fn-post').hidden = !posts.length;
+  $('#fn-posts').replaceChildren(...posts.map((x) => fanPost(p, x)));
   [['prev', (at - 1 + m) % m], ['next', (at + 1) % m]].forEach(([k, j]) => {
     $(`#fn-${k}`).href = pagePath(one ? `${p.id}/${j + 1}` : FAN_PHOTOS[j].id);
-    $(`#fn-${k}-t`).textContent = `No.${one ? no2(j + 1) : fanNo(FAN_PHOTOS[j])}`;
+    $(`#fn-${k}-t`).textContent = one ? `No.${no2(j + 1)}` : fanTitle(FAN_PHOTOS[j]);
   });
   fanText(i, piece);
+}
+/* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post), laid out as
+   the home page lays out its latest X posts (js/home.js, the user's word): its pictures as a cover, up to three of them
+   dealt as cards (xPicks), under it its day, then its reposts and likes, as they were when it was added. Its cards
+   are about as tall as the posts' there (--pw, the cover's width over a card's height: css/fanphotos.css). A click
+   opens it on X. */
+function fanPost(p, x) {
+  const a = makeCover(x.url, xPicks(x.pics.map((n) => [fanSrc(p, n - 1), p.pics[n - 1][0], p.pics[n - 1][1]])), '50% 50%', false);
+  a.target = '_blank'; a.rel = 'noopener';
+  delete a.dataset.rv;   // it comes in with its part of the page
+  a.dataset.d = x.d || ''; a.dataset.rt = x.rt || 0; a.dataset.like = x.like || 0;
+  a.style.setProperty('--pw', ('cw' in a.dataset ? 1 / (a.dataset.cw * a.dataset.ch) : +a.dataset.r).toFixed(4));
+  a.querySelector('.cap-m').replaceWith(dateLine('cap-m', x.d || '', [['rt', x.rt], ['heart', x.like]]));
+  return a;
 }
 /* a set's photo on its collage: a cover like the wall's, linking to the photo's page */
 function fanSetCover(p, n) {
@@ -88,10 +107,10 @@ if (document.fonts) document.fonts.ready.then(() => { layoutFans(); layoutFanSet
 /* the words on a page; again on a language change */
 function fanText(i, piece = -1) {
   const p = FAN_PHOTOS[i], one = p.pics.length > 1 && piece >= 0;
-  $('#fn-title').textContent = `No.${fanNo(p)}`;
+  $('#fn-title').textContent = fanTitle(p);
   fitLine($('#fn-title'));
-  const by = $('#fn-by');   // who took it: their post, when there is one
-  by.hidden = !p.by;
+  const by = $('#fn-by');   // who took it (unless that is its name): their post, when there is one
+  by.hidden = !p.by || p.by === p.t;
   if (p.by && p.url) {
     const a = el('a', '', p.by);
     a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
@@ -111,6 +130,7 @@ function fanText(i, piece = -1) {
     });
     layoutFanSet();   // after the words: on touch screens they sit under the photos and add to the covers' height
   } else box.querySelector('img').alt = one ? `${fanAlt(p)} (${piece + 1} / ${p.pics.length})` : fanAlt(p);
+  xText($('#fn-posts'));   // the post's counts and words, as on the home page
 }
 /* the picture a page shares with its wall cover, for the page morph (js/router.js): the cover's photo in front, and on
    the page that photo (its tile on a set's collage) */
@@ -121,7 +141,7 @@ function fanZv(key) {
   const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], n = k == null ? 0 : +k, [W, H, ZW] = p.pics[n];
   return [{
     src: fanSrc(p, n), zsrc: ZW ? fanSrc(p, n).replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
-    no: `${n + 1} / ${p.pics.length}`, cap: [`No.${fanNo(p)}`, p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
+    no: `${n + 1} / ${p.pics.length}`, cap: [fanTitle(p), p.by !== p.t && p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
   }];
 }
 $('#fn-imgs').addEventListener('click', (e) => {

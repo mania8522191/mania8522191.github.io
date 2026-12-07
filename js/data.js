@@ -152,12 +152,12 @@ const EVENTS = [
 /* Fan Photos (/fans, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
    share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
-   n from 1; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs
-   of the goods in it), d (the day it was shared) */
+   n from 1; the full size in img/fans/z/ when bigger), and when known: t (its name, shown instead of its number: whose
+   photos they are), by (who), url (their post), goods (the slugs of the goods in it), d (the day it was shared) */
 const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736]]},
+  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","d":"2023-03-19","rt":220,"like":598,"pics":[4,5,6,7]}]},
   {"id":"fp-005","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];
