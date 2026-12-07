@@ -590,6 +590,8 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
 分享按鈕（2026-12-06 起）：作品、畫冊、品書、商品頁的資訊列有「分享」。手機叫出手機自己的分享選單（LINE、IG、X…）；
 電腦複製這一頁的網址，按鈕上方冒出金色泡泡「已複製連結」（`js/main.js`、`css/works.css` 的 `.share-tip`）。
 分享出去的是這一頁的網址，預覽就是下面「每一頁自己的」。
+作品、畫冊、品書頁的按鈕（分享、製作過程影片）是細金框的膠囊按鈕，自己排一行在日期和張數下面，滑鼠移上去框和字變金色
+（`css/works.css` 的 `.meta-btn`，2026-12-07 起）。
 
 整個網站的：
 - Facebook、Threads、LINE、Discord、Messenger、IG 私訊讀 `og:`，圖是 `img/share-og.jpg`（1200×630）：
