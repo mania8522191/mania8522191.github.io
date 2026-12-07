@@ -1,8 +1,9 @@
-/* Board (#board): visitors' posts, and the form to send one; the review page (#board-admin), where the site's owner
-   accepts, answers or deletes them. The back end is worker/ (a Cloudflare Worker; tools/README.md: 留言板): a post
-   waits there unseen until it is accepted. A visitor's picture is drawn again in their browser before it is sent, at
-   most 4096 px on its long side (so a photo's hidden details, such as where it was taken, never leave it), with a small
-   copy for the board; the owner's own pictures in a reply go as they are, with a small copy */
+/* Board (/fans, under the fan photos): visitors' posts, and the form to send one; the review page (/board/admin, the
+   board alone), where the site's owner accepts, answers or deletes them. The back end is worker/ (a Cloudflare Worker;
+   tools/README.md: 留言板): a post waits there unseen until it is accepted. A visitor's picture is drawn again in their
+   browser before it is sent, at most 4096 px on its long side (so a photo's hidden details, such as where it was taken,
+   never leave it), with a small copy for the board; the owner's own pictures in a reply go as they are, with a small
+   copy */
 const BD_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // the local preview: the back end of `npm run dev`
 const BD_API = BD_LOCAL ? 'http://127.0.0.1:8787' : 'https://board.mania8522191.workers.dev';
 /* the spam check (Cloudflare Turnstile) is off while this is empty: no box, and a post goes without it. To turn it on
@@ -196,7 +197,8 @@ async function bdLoad(more) {
   note.textContent = tr(note.dataset.i18n);
 }
 $('#bd-more').addEventListener('click', () => bdLoad(true));
-function boardShow(admin) {   // js/router.js: apply (#board-admin: the review page)
+function boardShow(admin) {   // js/router.js: apply (/board/admin: the review page, without the fan photos above)
+  $('#fan-photos').hidden = admin;
   $('#bd-grid').hidden = admin;
   $('#bd-admin').hidden = !admin;
   if (admin) { bdAdminView(); return; }
@@ -301,13 +303,14 @@ bdForm.addEventListener('paste', (e) => {
   if (files.length) { e.preventDefault(); bdPick(files); }
 });
 /* a file dragged anywhere over the board: the picture box lights up, and dropped, it is added (never opened in place of the page) */
-VIEWS.board.addEventListener('dragover', (e) => {
+const bdPart = $('#board');
+bdPart.addEventListener('dragover', (e) => {
   if (!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();
   bdDrop.classList.toggle('over', !$('#bd-grid').hidden);
 });
-VIEWS.board.addEventListener('dragleave', (e) => { if (!VIEWS.board.contains(e.relatedTarget)) bdDrop.classList.remove('over'); });
-VIEWS.board.addEventListener('drop', (e) => {
+bdPart.addEventListener('dragleave', (e) => { if (!bdPart.contains(e.relatedTarget)) bdDrop.classList.remove('over'); });
+bdPart.addEventListener('drop', (e) => {
   if (!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();
   bdDrop.classList.remove('over');

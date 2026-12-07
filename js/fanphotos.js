@@ -1,12 +1,12 @@
-/* Fan Photos (/fan-photos): photos of my goods taken by the people who bought them, picked and added by me
+/* Fan Photos (/fans, above the board): photos of my goods taken by the people who bought them, picked and added by me
    (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
-   collection. A cover opens its page, /fan-photos/<no.> (the number in its id): the photo, or a set's photos as covers
-   on a collage like a collection's, each with a page of its own, /fan-photos/<no.>/<n>. The words, whichever are
+   collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
+   on a collage like a collection's, each with a page of its own, /fans/<no.>/<n>. The words, whichever are
    known: who took it (linked to their post), the day it was shared, the goods in it (linked to their pages). A click
    on a photo on its page opens it in a picture window (js/lightbox.js ZV_SETS.fan). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
-const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fan-photos/04
+const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
@@ -38,7 +38,7 @@ function fansText() {
   });
 }
 function layoutFans() {
-  if (VIEWS.fanphotos.hidden || !fanWall.clientWidth) return;
+  if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
   collage(fanWall, order, null, FAN_SEED, null);
 }

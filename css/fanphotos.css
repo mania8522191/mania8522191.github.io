@@ -1,3 +1,3 @@
-/* Fan Photos (/fan-photos, js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall, .cover,
-   .proj); here only the words shown while there are no photos yet */
+/* Fan Photos (/fans, above the board; js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall,
+   .cover, .proj); here only the words shown while there are no photos yet */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}

@@ -86,13 +86,16 @@
 | tag 頁 | `/illustrations/tags/<tag>` |
 | Art Books、一本畫冊 | `/art-books`、`/art-books/<年>/<編號>`，例如 FF47 是 `/art-books/2026/02` |
 | Goods、一場的品書、一件周邊 | `/goods`、`/goods/<年>/<場次>`（`/goods/2026/ff47`）、`/goods/<年>/<場次>/<編號>`（`/goods/2026/ff47/01`） |
-| 其他 | `/event`、`/game`、`/profile`、`/contact`、`/board`（審核 `/board/admin`）、`/fan-photos` |
+| Fans：粉絲開箱、一張（一組）照片 | `/fans`（下半是留言板；留言板的審核 `/board/admin`）、`/fans/<編號>`、一組裡的一張 `/fans/<編號>/<第幾張>` |
+| 其他 | `/event`、`/game`、`/about`（個人簡介，下半是聯絡方式） |
 
 - 編號是自動算的：作品照完成日期（作品牆上的日期）在同一個分類的那一年由舊到新排 01、02…（Fan Art、Original Art 各自編號），
   畫冊也照日期；周邊照品書的頁序。
   加一件比同年同分類其他作品還早的作品，後面作品的編號會往後推一號（分享出去的舊連結就會指到別件），所以新作品照常放最新的就好。
 - 舊網址（`#w-<pixiv 編號>`、`#about`、`#g-set-a`…）都還能打開，會自動換成新網址；
-  分類還沒分資料夾時的作品網址（`/illustrations/2023/13`：那一年全部分類一起編號）和 `/illustrations/fan-art`、`/original-art` 也是。
+  分類還沒分資料夾時的作品網址（`/illustrations/2023/13`：那一年全部分類一起編號）和 `/illustrations/fan-art`、`/original-art` 也是；
+  選單合併前的 `/profile`、`/contact`、`/board`、`/fan-photos`（`/fan-photos/<編號>`）也是，`/contact` 和 `/board` 會直接捲到頁面裡的那一段
+  （`js/core.js` 的 `OLD_SECTIONS`、`PAGE_PARTS`）。
 - 網址是這樣來的：Cloudflare 有一條「Rewrite URL」規則，把沒有副檔名的網址（`/illustrations/fanart/2026/09`）都回傳 `index.html`，
   網址列不變，網站的程式再照網址打開那一頁（`js/core.js` 的 `pagePath`／`pageName`、`js/router.js`）。
   它後面還有第二條，只給社群的預覽爬蟲：作品、畫冊、周邊的網址改回傳 `share/` 裡那一頁的預覽（見「分享預覽圖」）。
@@ -413,25 +416,25 @@ X API 用多少付多少（要先在 X 那邊儲值），所以每次只問「�
 
 ## 外部連結的標誌
 
-Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小圖示，都用 `index.html` 頁尾前面那組 `sns-*` 圖形
+About 頁聯絡方式（CONTACT）每個平台前面的金色圓圈，和頁尾每個連結前面的小圖示，都用 `index.html` 頁尾前面那組 `sns-*` 圖形
 （`<symbol id="sns-x">` 等）；顏色和大小在 `css/about.css` 的 `.sns`、`.sns-badge`、`.foot-links`。
 - 大部分圖形來自 Simple Icons（CC0），只把顏色改成網站的金色。巴哈姆特用它網址圖示裡的龍和彎月，
   買動漫是照它 16px 的網址圖示（購物袋加 M）重畫的，Melonbooks 是照它的 App 圖示（小寫 m、上方一道弧線、帶三道光芒的點）重畫的
 - 每個圖形的 viewBox 大小不一樣，是為了讓它們在同一個框裡看起來一樣大；新增時也照這個比例調
 - 加一個平台：在那組圖形裡加一個 `<symbol>`，再在連結前面放 `<svg class="sns" aria-hidden="true"><use href="#sns-名稱"/></svg>`；
-  Contact 頁的圓圈和標誌要畫在同一個 svg 裡（照其他列複製 `<svg class="sns-badge" …>` 那段，改 `href`），
+  聯絡方式的圓圈和標誌要畫在同一個 svg 裡（照其他列複製 `<svg class="sns-badge" …>` 那段，改 `href`），
   不要用外框包住圖示：兩個分開的框在滑鼠移上去、整列往右滑的時候會各自對齊像素，標誌會在圈裡晃一下
 - 連結文字要翻譯時，`data-i18n` 照樣放在 `<a>` 上，標誌放在文字前面：換語言時只換標誌後面的文字
   （`js/lang-switch.js` 的 `setText`），切換語言的淡出淡入也會連標誌一起動。
   不要把文字另外包一層 `<span data-i18n>`，那樣淡入淡出只有字在動，標誌不動
-- Contact 頁的圓圈沒有文字，靠 `js/lang-switch.js` 的 `TX_ALSO` 才會跟名稱一起淡出淡入（網站上的圖片則不動）
+- 聯絡方式的圓圈沒有文字，靠 `js/lang-switch.js` 的 `TX_ALSO` 才會跟名稱一起淡出淡入（網站上的圖片則不動）
 
 ## 粉絲開箱（Fan Photos）
 
-買了周邊的人拍的照片，放在 Fans → Fan Photos（`/fan-photos`），排法跟作品牆一樣：封面散在牆上，新的在最前面；
-同一台車、同一次分享的好幾張是一組，封面像作品合集那樣疊成一手牌。點封面進它的頁 `/fan-photos/<編號>`
-（編號就是 id 的數字，fp-004 是 `/fan-photos/04`）：一張的就是那張照片；一組的像合集頁，每張再有自己的頁
-`/fan-photos/<編號>/<第幾張>`。頁上寫是誰拍的（有原文就連過去）、分享的日子、照片裡的周邊（連到它的頁面），
+買了周邊的人拍的照片，放在 Fans 頁的上半（`/fans`，下半是留言板），排法跟作品牆一樣：封面散在牆上，新的在最前面；
+同一台車、同一次分享的好幾張是一組，封面像作品合集那樣疊成一手牌。點封面進它的頁 `/fans/<編號>`
+（編號就是 id 的數字，fp-004 是 `/fans/04`）：一張的就是那張照片；一組的像合集頁，每張再有自己的頁
+`/fans/<編號>/<第幾張>`。頁上寫是誰拍的（有原文就連過去）、分享的日子、照片裡的周邊（連到它的頁面），
 有填的才寫；點照片會用看圖視窗打開。只有我自己加，訪客不能上傳。
 
 - 加一個新的：`python tools/fan_photos.py <照片> --by 名字 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
@@ -450,18 +453,18 @@ Contact 頁每個平台前面的金色圓圈，和頁尾每個連結前面的小
 
 ## 頁首選單
 
-- 頁首：Home、Work、Event、Game、Fans、About。Work、Fans 和 About 旁邊有小箭頭，打開是它管的頁：
-  Work → Illustrations（作品牆 `/illustrations`）、Art Books（畫冊 `/art-books`）、Goods（周邊 `/goods`）；
-  Fans → Board（留言板 `/board`）、Fan Photos（粉絲開箱 `/fan-photos`）；
-  About → Profile（`/profile`）、Contact（`/contact`）
-- 電腦：滑鼠移到 Work、Fans 或 About 上，頁首往下延伸出一條（沒有框），三頁橫排在名字正下方；點一下、
-  或用鍵盤（Enter 打開、Esc 關閉）也可以。正在看其中一頁時，底線停在那一組的名字下面，
+- 頁首：Home、Work、Event、Fans、About。Work 旁邊有小箭頭，打開是它管的頁：
+  Illustrations（作品牆 `/illustrations`）、Art Books（畫冊 `/art-books`）、Goods（周邊 `/goods`）、Game（遊戲 `/game`）
+- Fans 和 About 各是一頁（2026-12-08 起，原本下拉的兩頁合在一起，上下排）：
+  Fans（`/fans`）上面是粉絲開箱 FAN PHOTOS、下面是留言板 BOARD；About（`/about`）上面是個人簡介 ABOUT、下面是聯絡方式 CONTACT
+- 電腦：滑鼠移到 Work 上，頁首往下延伸出一條（沒有框），四頁橫排在名字正下方；點一下、
+  或用鍵盤（Enter 打開、Esc 關閉）也可以。正在看其中一頁時，底線停在 Work 下面，
   延伸出來的那一條裡，那一頁是灰色加底線
-- 960px 以下（手機，直拿橫拿都是；直立的平板）是全螢幕的手機選單：Work、Fans 和 About 點一下，在名字下面展開；
-  打開選單時，正在看的那一頁所在的那組會先展開
+- 960px 以下（手機，直拿橫拿都是；直立的平板）是全螢幕的手機選單：Work 點一下，在名字下面展開；
+  打開選單時，正在看的是 Work 的其中一頁，就會先展開
 - 程式在 `index.html` 的 `.nav`（頁首）和 `.m-nav`（手機選單）、`css/base.css`（頁首往下延伸的那一條）、
   `css/responsive.css`（手機選單）、`js/menu.js`（打開、關閉）、`js/router.js`（哪個名字亮、底線）
-- 頁面上的大標題沒有跟著改名：Art Books 的頁面標題還是 ART BOOK，Illustrations 是 WORKS，Profile 是 ABOUT
+- 頁面上的大標題沒有跟著改名：Art Books 的頁面標題還是 ART BOOK，Illustrations 是 WORKS
 
 ## 換頁：上一頁按鈕、回到初始狀態
 
@@ -499,13 +502,13 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
 
 ## 留言板（Board）
 
-訪客在 Board 頁可以寫留言、附上最多 4 張圖（例如請你改圖）。留言先送到後台等你審核，你按「接受並公開」之後才會出現在網站上。
-- 網站這邊：`js/board.js`、`css/board.css`，以及 `index.html` 的 `#v-board`
+訪客在 Fans 頁下半的留言板（BOARD）可以寫留言、附上最多 4 張圖（例如請你改圖）。留言先送到後台等你審核，你按「接受並公開」之後才會出現在網站上。
+- 網站這邊：`js/board.js`、`css/board.css`，以及 `index.html` 的 `#board`（在 Fans 頁 `#v-fans` 裡）
 - 後台：`worker/` 是放在 Cloudflare 上的小程式（Worker）。留言存在 Cloudflare 的 D1 資料庫，圖片存在 KV。
   它有哪些網址、各做什麼，寫在 `worker/src/index.js` 的開頭
 - 網站連到後台的網址（`BD_API`）和驗證框的 Site Key（`BD_TS_KEY`，空的就是不驗證）寫在 `js/board.js` 開頭，兩個都可以公開
 
-**審核**：打開 `https://mania8522191.com/board/admin`（網站上沒有連結過去），輸入審核密碼。登入會記住 30 天；換了審核密碼，舊的登入就失效。
+**審核**：打開 `https://mania8522191.com/board/admin`（網站上沒有連結過去；只有留言板，沒有上面的粉絲開箱），輸入審核密碼。登入會記住 30 天；換了審核密碼，舊的登入就失效。
 - 待審核：每則可以「接受並公開」或「刪除」。刪除會先問一次，刪了就救不回來，圖片也一起刪掉。
   圖片下面的「下載原檔」可以存下訪客傳的圖，拿去改
 - 回覆／改圖：寫回覆、加圖，按「儲存回覆」。第一張改圖跟訪客第一張圖的長寬比例一樣時，網站上兩張會疊在一起，可以左右拖曳比對

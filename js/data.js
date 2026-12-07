@@ -149,9 +149,9 @@ const EVENTS = [
   {"name":"Fancy Frontier 47","from":"2026-08-21","to":"2026-08-23","venue":{"zh":"花博爭豔館","en":"Expo Dome","ja":"花博争艶館"},"city":{"zh":"台北","en":"Taipei","ja":"台北"}}
 ];
 
-/* Fan Photos (/fan-photos, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
+/* Fan Photos (/fans, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
-   share): id (its page /fan-photos/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
+   share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
    n from 1; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs
    of the goods in it), d (the day it was shared) */
 const FAN_PHOTOS = [

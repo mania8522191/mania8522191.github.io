@@ -1,13 +1,14 @@
-"""Fan Photos (/fan-photos): photos of my goods taken by the people who bought them, shown the way the works are. Each
-one on the wall is a photo, or a set of them (one car, one share) dealt on its cover like a collection. A photo is
-turned upright by its camera data and put in sRGB colours (phones often take photos in Display P3, which looks dull on
-a page without its colour profile), then saved as a new picture with none of that data (where and when it was taken):
+"""Fan Photos (/fans, above the board): photos of my goods taken by the people who bought them, shown the way the
+works are. Each one on the wall is a photo, or a set of them (one car, one share) dealt on its cover like a
+collection. A photo is turned upright by its camera data and put in sRGB colours (phones often take photos in
+Display P3, which looks dull on a page without its colour profile), then saved as a new picture with none of that data
+(where and when it was taken):
 
   img/fans/<id>_<n>.webp     photo n (from 1) on its page: long side 1200
   img/fans/z/<id>_<n>.webp   full size for the picture window, when bigger (never shrunk)
 
 A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the next number>; its page is
-/fan-photos/<that number>.
+/fans/<that number>.
 
 usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--by NAME] [--url URL] [--goods SLUG[,SLUG ...]]
                                   [--date YYYY-MM-DD] [--blur L,T,R,B[/L,T,R,B ...]] [--save] [--out DIR]

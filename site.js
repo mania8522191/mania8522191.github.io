@@ -152,9 +152,9 @@ const EVENTS = [
   {"name":"Fancy Frontier 47","from":"2026-08-21","to":"2026-08-23","venue":{"zh":"花博爭豔館","en":"Expo Dome","ja":"花博争艶館"},"city":{"zh":"台北","en":"Taipei","ja":"台北"}}
 ];
 
-/* Fan Photos (/fan-photos, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
+/* Fan Photos (/fans, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
-   share): id (its page /fan-photos/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
+   share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
    n from 1; the full size in img/fans/z/ when bigger), and when known: by (who), url (their post), goods (the slugs
    of the goods in it), d (the day it was shared) */
 const FAN_PHOTOS = [
@@ -184,7 +184,7 @@ const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
    as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos'), fan: $('#v-fan') };
+const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
    links: [words, address] */
@@ -241,16 +241,19 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        /illustrations/fanart/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
-     /event /game /profile /contact /board (its review page /board/admin)
-     /fan-photos, a fan photo (or a set of them) /fan-photos/<no.>, the number in its id; a set's photo one folder
-       further, /fan-photos/<no.>/<n>
+     /event /game /about (the profile, then the contacts)
+     /fans (the fan photos, then the board; the board's review page /board/admin), a fan photo (or a set of them)
+       /fans/<no.>, the number in its id; a set's photo one folder further, /fans/<no.>/<n>
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
-   takes the new form (js/router.js), and so does one from before the categories' folders (oldName). A new work dated
-   before others of its year (in its category) moves their numbers on ---------- */
+   takes the new form (js/router.js), and so does one from before the categories' folders or the merged pages
+   (oldName). A new work dated before others of its year (in its category) moves their numbers on ---------- */
 const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fanart', original: 'illustrations/originalart',
-  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
-  contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
+  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'about',
+  fans: 'fans', 'board-admin': 'board/admin', timeline: 'illustrations' };
+/* the parts of a page that were pages of their own till the user merged them into it (2026-12-08): the name opens the
+   page there (js/router.js), under the page's address */
+const PAGE_PARTS = { contact: 'about', board: 'fans' };
 const CAT_DIR = { fan: 'illustrations/fanart', original: 'illustrations/originalart' };   // a work's folder, by its category
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
@@ -267,7 +270,10 @@ function addresses() {
   for (const cat in CAT_DIR) numbered(WORKS.filter((w) => w.cat === cat), workYear, workOrder, (w) => 'w-' + w.id, CAT_DIR[cat]);
   numbered(WORKS, workYear, workOrder, (w) => 'w-' + w.id, 'illustrations', (name, path) => old.set(path, name));   // as numbered before: all categories together
   numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
-  for (const p of FAN_PHOTOS) put(p.id, 'fan-photos/' + two(Number(p.id.slice(3))));   // a fan photo: its id's number
+  for (const p of FAN_PHOTOS) {   // a fan photo: its id's number (under /fan-photos till 2026-12-08)
+    put(p.id, 'fans/' + two(Number(p.id.slice(3))));
+    old.set('fan-photos/' + two(Number(p.id.slice(3))), p.id);
+  }
   /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
   const evYear = (ev) => (CATALOGS.find((c) => c.ev === ev)?.d || BOOKS.find((b) => b.ev === ev)?.ym || String(GOODS.find((g) => g.ev === ev && g.year)?.year || '0000')).slice(0, 4);
   for (const ev of new Set(GOODS.map((g) => g.ev).concat(CATALOGS.map((c) => c.ev)))) {
@@ -280,6 +286,7 @@ function addresses() {
 function pagePath(name) {
   const h = String(name).replace(/^#/, '');
   if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
+  if (h in PAGE_PARTS) return pagePath(PAGE_PARTS[h]);
   if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
   const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'; a set's photo: 'fp-<no.>/<n>'
   const path = addresses().to.get(base);
@@ -290,18 +297,21 @@ function pageName(path) {
   const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
   if (section) return section;
   if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
-  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
+  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fans\/\d+)\/(\d+)$/.exec(p);
   if (from.has(p)) return from.get(p);
   if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
   return oldName(p) || p || 'home';
 }
 /* an address from before the categories had folders (until 2026-12-06): a work /illustrations/<year>/<no.> (its year's
    works numbered with all categories together; a collection's piece one folder further), the categories
-   /illustrations/fan-art and /original-art. Its page's name, or '' (path: without its slashes at either end) */
-const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original' };
+   /illustrations/fan-art and /original-art; from before the menu's pages were merged (until 2026-12-08): /profile,
+   /contact, /board, /fan-photos and a fan photo /fan-photos/<no.> (a set's photo one folder further). Its page's name,
+   or '' (path: without its slashes at either end) */
+const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original', profile: 'about',
+  contact: 'contact', board: 'board', 'fan-photos': 'fans' };
 function oldName(p) {
   if (p in OLD_SECTIONS) return OLD_SECTIONS[p];
-  const m = /^(illustrations\/\d{4}\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
+  const m = /^(illustrations\/\d{4}\/\d+|fan-photos\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
   return m && old.has(m[1]) ? old.get(m[1]) + (m[2] ? '/' + Number(m[2]) : '') : '';
 }
 /* a picture's path from the data (img/…, as the files are named there), from the site's root */
@@ -512,11 +522,9 @@ const I18N = {
     "cur.works": "插畫作品",
     "cur.goods": "周邊商品",
     "cur.game": "獨立遊戲",
-    "cur.about": "關於我",
-    "cur.contact": "聯絡方式",
-    "cur.board": "留言板",
+    "cur.about": "關於我・聯絡方式",
+    "cur.fans": "粉絲開箱・留言板",
     "board.sub": "留下想說的話，或貼上你畫的圖讓我幫你改圖。每則留言都會先經過我審核，通過後才會公開在這裡。",
-    "cur.fanphotos": "粉絲開箱",
     "fans.sub": "大家的戰利品分享牆！在任何社群@\u2060我附上照片就有機會出現在這裡！",
     "fans.all": "← 全部照片",
     "fans.others": "其他照片",
@@ -821,11 +829,9 @@ const I18N = {
     "cur.works": "Illustrations",
     "cur.goods": "Merchandise",
     "cur.game": "Indie card game",
-    "cur.about": "About the artist",
-    "cur.contact": "Get in touch",
-    "cur.board": "Message board",
+    "cur.about": "About & contact",
+    "cur.fans": "Fan photos & message board",
     "board.sub": "Leave a message, or post a drawing of yours for me to paint over and give feedback on. Every post is reviewed first and shows up here once approved.",
-    "cur.fanphotos": "Fan photos",
     "fans.sub": "Everyone's haul wall! Tag me with a photo on any social media, and it might show up here!",
     "fans.all": "← All photos",
     "fans.others": "Other photos",
@@ -1130,11 +1136,9 @@ const I18N = {
     "cur.works": "イラスト作品",
     "cur.goods": "グッズ",
     "cur.game": "インディーゲーム",
-    "cur.about": "プロフィール",
-    "cur.contact": "コンタクト",
-    "cur.board": "掲示板",
+    "cur.about": "プロフィール・コンタクト",
+    "cur.fans": "お迎え報告・掲示板",
     "board.sub": "メッセージや、添削してほしいイラストを投稿できます。投稿は確認のうえ、承認されるとここに公開されます。",
-    "cur.fanphotos": "お迎え報告",
     "fans.sub": "みんなの戦利品シェアウォール！どのSNSでも、写真を添えてメンションしてくれたら、ここに載るかもしれません！",
     "fans.all": "← 写真一覧",
     "fans.others": "ほかの写真",
@@ -4826,9 +4830,9 @@ function snsShow(on) {
 
 /* ==================== js/router.js ==================== */
 /* Page changes: routing by the address's path, the category curtain, page morphs, the nav underline */
-/* ---------- pages by path (names and paths: pagePath in js/core.js): / (the carousel), /work /fanart /original /nsfw
-   (the wall), /artbook /artbook/<book> /goods /goods/<slug> /event /game /about /contact /board (/board-admin: its review
-   page), /fan-photos (/fan-photos/<no.>: a fan photo or a set, /<no.>/<n>: a set's photo), /work/<id> (/work/<id>/<n>: piece n of a collection), /tag/<tag> (every work with it). A link inside the site
+/* ---------- pages by path (their names and paths: pagePath in js/core.js, which lists them): / (the carousel), the
+   wall and its works, a tag's works, the art books, the goods, /event, /game, /about (the profile and the contacts),
+   /fans (the fan photos and the board; /board/admin: the board's review page) and a fan photo's. A link inside the site
    changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
    404.html sends a visitor back here when GitHub is reached without it ---------- */
 let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null, lastFanPiece = -1;
@@ -4865,9 +4869,9 @@ function parse() {
     }
     return { h, next: 'catalog', catalog };
   }
-  if (h === 'about' || h === 'contact' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
-  if (h === 'board' || h === 'board-admin') return { h, next: 'board', idx: -1 };
-  if (h === 'fanphotos') return { h, next: 'fanphotos', idx: -1 };
+  if (h === 'about' || h === 'fans' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
+  if (h in PAGE_PARTS) return { h, next: PAGE_PARTS[h], idx: -1, part: h };   // an old page, now a part of one: there
+  if (h === 'board-admin') return { h, next: 'fans', idx: -1 };
   if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set; a set's photo (js/fanphotos.js)
     const [id, pn] = h.split('/'), i = byFan.get(id), m = FAN_PHOTOS[i].pics.length, n = Number(pn);
     return { h, next: 'fan', idx: i, piece: m > 1 && Number.isInteger(n) && n >= 1 && n <= m ? n - 1 : -1 };
@@ -4893,7 +4897,7 @@ function parse() {
 /* the parts of the site, as the menu has them: moving inside one (a list, its pages, and back) keeps it as it is; come
    to it from another part, or on arriving, it starts as at first: Fan Art, newest first, the first screenshot, the
    photo (the user asked for this). An address that names a category (#original) still opens on it */
-const PART = { work: 'works', tag: 'works', book: 'artbook', catalog: 'goods', item: 'goods', fan: 'fanphotos' };
+const PART = { work: 'works', tag: 'works', book: 'artbook', catalog: 'goods', item: 'goods', fan: 'fans' };
 const partOf = (v) => PART[v] || v;
 function startOver(next) {
   const p = partOf(next);
@@ -4905,7 +4909,7 @@ function startOver(next) {
 }
 
 /* swap the DOM to the requested view, then start watching its reveal elements */
-function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
+function apply({ h, next, idx, cat, piece = -1, tag, catalog, part }) {
   const from = view, fromPiece = lastPiece, fromFanPiece = lastFanPiece;
   if (from === 'item' && next !== 'item') itemClose(true);
   stopWorkVideo();
@@ -4969,10 +4973,11 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
     const card = from === 'catalog' ? catalogCards.get(currentCatalog.ev) : from === 'item' && lastItem && goodsList.querySelector('#gc-' + lastItem);
     if (card) { backTo(card); els = pending(root); }
     else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
-  } else if (next === 'fanphotos') {
-    /* back from one of its pages: the wall as it was left, that cover in view (backTo) */
+  } else if (next === 'fans') {
+    boardShow(h === 'board-admin');   // (the board's review page: the board alone)
     fansWall();
     layoutFans();
+    /* back from one of its pages: the wall as it was left, that cover in view (backTo) */
     const cover = from === 'fan' && lastFan && document.getElementById('fc-' + lastFan);
     if (cover) { backTo(cover); els = pending(root); }
     else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
@@ -4990,8 +4995,8 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
   syncViewText(true);
   document.dispatchEvent(new Event('portfolio-view'));
   evenIntros();
+  if (part) toPart(part);   // (once the intros have their height)
   if (next === 'about') preloadAbout();
-  if (next === 'board') boardShow(h === 'board-admin');
   if (next === 'home') heroPick();
   heroPlay();   // the carousel moves on only while the home page is shown
   snsShow(next === 'home');   // and the corner buttons for the latest videos and posts are there
@@ -5003,12 +5008,20 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog }) {
   backBtn.setAttribute('aria-label', backBtn.title);
   backFit();
 }
+/* the part of a page its address named (an old page merged into it: PAGE_PARTS in js/core.js): its title under the
+   header (scroll-margin-top). Again once the words are in their own fonts, if that moved it and it was not scrolled */
+function toPart(part) {
+  const go = () => $('#' + part).scrollIntoView({ block: 'start' });
+  go();
+  const y = scrollY;
+  document.fonts.ready.then(() => { if (scrollY === y) go(); });
+}
 
 /* the browser tab's title, which bookmarks and the history keep too: the page's own name (its title, or the menu's word
    for it), then the site's; Home keeps the site's own. Other sites' link previews of a work, a book or goods get the
    same names (tools/share_pages.py) */
 const SITE_TITLE = document.title, TAB_HEADS = { work: '#wk-title', tag: '#tag-h', book: '#bk-title', catalog: '#catalog-title', item: '#it-title' };
-const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'Profile', contact: 'Contact', board: 'Board', fanphotos: 'Fan Photos' };
+const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'About', fans: 'Fans' };
 function tabTitle() {
   const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? `Fan Photos ${$('#fn-title').textContent}` : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
   document.title = name ? `${name}｜mania8522191` : SITE_TITLE;
@@ -5018,8 +5031,8 @@ document.addEventListener('portfolio-language', tabTitle);
 
 /* category switch: the curtain covers the page, the new page is put in place underneath, the curtain lifts */
 const curtainEl = $('#curtain');
-const CUR_NAME = { home: 'HOME', works: 'WORK', artbook: 'ART BOOK', goods: 'GOODS', event: 'EVENT', game: 'GAME', about: 'ABOUT', contact: 'CONTACT', board: 'BOARD', fanphotos: 'FAN PHOTOS' };
-const TOP_VIEWS = new Set(['home', 'works', 'artbook', 'goods', 'event', 'game', 'about', 'contact', 'board', 'fanphotos']);
+const CUR_NAME = { home: 'HOME', works: 'WORK', artbook: 'ART BOOK', goods: 'GOODS', event: 'EVENT', game: 'GAME', about: 'ABOUT', fans: 'FANS' };
+const TOP_VIEWS = new Set(['home', 'works', 'artbook', 'goods', 'event', 'game', 'about', 'fans']);
 let curtainBusy = false;
 function curtainTo(r) {
   curtainBusy = true;
@@ -5109,7 +5122,7 @@ function upFrom() {
   }
   if (r.next === 'catalog') return 'goods';
   if (r.next === 'book') return 'artbook';
-  if (r.next === 'fan') return r.piece >= 0 ? FAN_PHOTOS[r.idx].id : 'fanphotos';
+  if (r.next === 'fan') return r.piece >= 0 ? FAN_PHOTOS[r.idx].id : 'fans';
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
@@ -5137,7 +5150,7 @@ function route() {
   if (!history.state || history.state.at !== visitAt) history.replaceState({ ...(history.state || {}), at: visitAt }, '');
   shownAt = location.pathname;   // (parse may have rewritten an old address)
   const from = view;
-  if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fanphotos')) { curtainTo(r); return; }
+  if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fans')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
   const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
@@ -5163,8 +5176,8 @@ function route() {
       const tile = $(`#fn-imgs [data-n="${r.piece < 0 ? fromFanPiece : r.piece}"] img`), big = $('#fn-imgs > img');
       return r.piece >= 0 === fwd ? tile : big;
     }
-    if (from === 'fanphotos' && r.next === 'fan') return fwd ? fanCoverPic(FAN_PHOTOS[r.idx].id) : fanPagePic(FAN_PHOTOS[r.idx].id);
-    if (from === 'fan' && r.next === 'fanphotos') return fwd ? fanPagePic(lastFan) : lastFan && fanCoverPic(lastFan);
+    if (from === 'fans' && r.next === 'fan') return fwd ? fanCoverPic(FAN_PHOTOS[r.idx].id) : fanPagePic(FAN_PHOTOS[r.idx].id);
+    if (from === 'fan' && r.next === 'fans') return fwd ? fanPagePic(lastFan) : lastFan && fanCoverPic(lastFan);
     if (from === 'works' && r.next === 'work') return fwd ? coverPic(WORKS[r.idx].id) : pagePic(WORKS[r.idx].id);
     if ((from === 'catalog' || from === 'goods') && r.next === 'item') return fwd ? document.querySelector(`#gc-${GOODS[r.idx].slug} img`) : itemPic();
     if (from === 'work' && r.next === 'works') return fwd ? pagePic(lastWork) : lastWork && coverPic(lastWork);
@@ -5341,11 +5354,12 @@ aboutSwap.addEventListener('click', () => {
 });
 
 /* ==================== js/board.js ==================== */
-/* Board (#board): visitors' posts, and the form to send one; the review page (#board-admin), where the site's owner
-   accepts, answers or deletes them. The back end is worker/ (a Cloudflare Worker; tools/README.md: 留言板): a post
-   waits there unseen until it is accepted. A visitor's picture is drawn again in their browser before it is sent, at
-   most 4096 px on its long side (so a photo's hidden details, such as where it was taken, never leave it), with a small
-   copy for the board; the owner's own pictures in a reply go as they are, with a small copy */
+/* Board (/fans, under the fan photos): visitors' posts, and the form to send one; the review page (/board/admin, the
+   board alone), where the site's owner accepts, answers or deletes them. The back end is worker/ (a Cloudflare Worker;
+   tools/README.md: 留言板): a post waits there unseen until it is accepted. A visitor's picture is drawn again in their
+   browser before it is sent, at most 4096 px on its long side (so a photo's hidden details, such as where it was taken,
+   never leave it), with a small copy for the board; the owner's own pictures in a reply go as they are, with a small
+   copy */
 const BD_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // the local preview: the back end of `npm run dev`
 const BD_API = BD_LOCAL ? 'http://127.0.0.1:8787' : 'https://board.mania8522191.workers.dev';
 /* the spam check (Cloudflare Turnstile) is off while this is empty: no box, and a post goes without it. To turn it on
@@ -5539,7 +5553,8 @@ async function bdLoad(more) {
   note.textContent = tr(note.dataset.i18n);
 }
 $('#bd-more').addEventListener('click', () => bdLoad(true));
-function boardShow(admin) {   // js/router.js: apply (#board-admin: the review page)
+function boardShow(admin) {   // js/router.js: apply (/board/admin: the review page, without the fan photos above)
+  $('#fan-photos').hidden = admin;
   $('#bd-grid').hidden = admin;
   $('#bd-admin').hidden = !admin;
   if (admin) { bdAdminView(); return; }
@@ -5644,13 +5659,14 @@ bdForm.addEventListener('paste', (e) => {
   if (files.length) { e.preventDefault(); bdPick(files); }
 });
 /* a file dragged anywhere over the board: the picture box lights up, and dropped, it is added (never opened in place of the page) */
-VIEWS.board.addEventListener('dragover', (e) => {
+const bdPart = $('#board');
+bdPart.addEventListener('dragover', (e) => {
   if (!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();
   bdDrop.classList.toggle('over', !$('#bd-grid').hidden);
 });
-VIEWS.board.addEventListener('dragleave', (e) => { if (!VIEWS.board.contains(e.relatedTarget)) bdDrop.classList.remove('over'); });
-VIEWS.board.addEventListener('drop', (e) => {
+bdPart.addEventListener('dragleave', (e) => { if (!bdPart.contains(e.relatedTarget)) bdDrop.classList.remove('over'); });
+bdPart.addEventListener('drop', (e) => {
   if (!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();
   bdDrop.classList.remove('over');
@@ -5849,15 +5865,15 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
 }
 
 /* ==================== js/fanphotos.js ==================== */
-/* Fan Photos (/fan-photos): photos of my goods taken by the people who bought them, picked and added by me
+/* Fan Photos (/fans, above the board): photos of my goods taken by the people who bought them, picked and added by me
    (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
-   collection. A cover opens its page, /fan-photos/<no.> (the number in its id): the photo, or a set's photos as covers
-   on a collage like a collection's, each with a page of its own, /fan-photos/<no.>/<n>. The words, whichever are
+   collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
+   on a collage like a collection's, each with a page of its own, /fans/<no.>/<n>. The words, whichever are
    known: who took it (linked to their post), the day it was shared, the goods in it (linked to their pages). A click
    on a photo on its page opens it in a picture window (js/lightbox.js ZV_SETS.fan). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
-const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fan-photos/04
+const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
@@ -5889,7 +5905,7 @@ function fansText() {
   });
 }
 function layoutFans() {
-  if (VIEWS.fanphotos.hidden || !fanWall.clientWidth) return;
+  if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
   collage(fanWall, order, null, FAN_SEED, null);
 }
@@ -6020,7 +6036,7 @@ function syncViewText(entering = false) {
     case 'home': heroText(); heroEventText(); ytText(); xText(); break;
     case 'event': eventText(); break;
     case 'about': paintAbout(); break;
-    case 'fanphotos': fansText(); layoutFans(); break;
+    case 'fans': fansText(); layoutFans(); break;
     case 'fan': if (!entering) fanText(byFan.get(lastFan), lastFanPiece); break;
     case 'game': gameText(); break;
     case 'works':

@@ -1,6 +1,9 @@
-/* Board (#board): visitors' posts, each shown once the owner accepts it on the review page (#board-admin), and the
-   form to send one beside them (above them on a narrow screen). js/board.js; the back end is worker/ */
-.board{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px)}
+/* Board (/fans, under the fan photos; the user merged the two pages, 2026-12-08): visitors' posts, each shown once the
+   owner accepts it on the review page (/board/admin, the board alone), and the form to send one beside them (above them
+   on a narrow screen). js/board.js; the back end is worker/. The fan photos' room below is the gap between them; from
+   the old /board, its title comes under the header */
+.board{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px);scroll-margin-top:calc(var(--head) + 24px)}
+.works:not([hidden]) + .board{padding-top:0}
 .bd-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:start;max-width:1180px;margin:clamp(40px,6vw,72px) auto 0}
 .bd-form{display:grid;gap:18px}
 .bd-form .group-t,.bd-feed .group-t,.bd-login .group-t{margin:0}

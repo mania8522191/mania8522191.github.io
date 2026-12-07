@@ -12,8 +12,8 @@
   .shot-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feats{grid-template-columns:minmax(0,1fr)}
 }
-/* the phone menu below 960px: on phones, upright or turned, and upright tablets (the header's six names, the languages
-   and the music button would fit down to about 820px) */
+/* the phone menu below 960px: on phones, upright or turned, and upright tablets (the header's five names, the languages
+   and the music button would fit down to about 740px) */
 @media (max-width:959px){
   .nav,.site-head .lang,.site-head .snd{display:none}
   .menu-btn{display:inline-flex}
@@ -30,7 +30,6 @@
   .menu-open .m-nav > :nth-child(3){transition-delay:.12s}
   .menu-open .m-nav > :nth-child(4){transition-delay:.18s}
   .menu-open .m-nav > :nth-child(5){transition-delay:.24s}
-  .menu-open .m-nav > :nth-child(6){transition-delay:.3s}
   .m-grp{display:flex;flex-direction:column;align-items:center}
   .m-top{display:inline-flex;align-items:baseline;gap:.32em;padding:0;border:0;background:none;color:var(--fg);cursor:pointer}
   .m-top:focus-visible{outline:1px solid var(--fg);outline-offset:6px}

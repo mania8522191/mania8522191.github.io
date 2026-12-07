@@ -1108,8 +1108,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .facts dt{order:2;font-size:var(--fs-small);color:var(--mute)}
 .facts dd{order:1;margin:0;font-family:var(--f-display);font-size:var(--fs-head);line-height:1.3;font-variant-numeric:tabular-nums}
 
-/* contact */
-.contact{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px)}
+/* contact: on the About page, under the profile (the user merged the two pages, 2026-12-08). The profile's room below
+   is the gap between them; from the old /contact, its title comes under the header */
+.contact{padding-block:0 clamp(80px,10vw,150px);scroll-margin-top:calc(var(--head) + 24px)}
 .groups{max-width:820px;margin:clamp(40px,6vw,72px) auto 0;display:grid;gap:clamp(40px,5vw,60px)}
 .group-t{margin:0 0 10px;font-weight:400;font-size:var(--fs-label);letter-spacing:.32em;color:var(--g-gold)}
 .channels{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -1198,9 +1199,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes fl-b{from{transform:rotateX(90deg)}to{transform:none}}
 
 /* ==================== css/board.css ==================== */
-/* Board (#board): visitors' posts, each shown once the owner accepts it on the review page (#board-admin), and the
-   form to send one beside them (above them on a narrow screen). js/board.js; the back end is worker/ */
-.board{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px)}
+/* Board (/fans, under the fan photos; the user merged the two pages, 2026-12-08): visitors' posts, each shown once the
+   owner accepts it on the review page (/board/admin, the board alone), and the form to send one beside them (above them
+   on a narrow screen). js/board.js; the back end is worker/. The fan photos' room below is the gap between them; from
+   the old /board, its title comes under the header */
+.board{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px);scroll-margin-top:calc(var(--head) + 24px)}
+.works:not([hidden]) + .board{padding-top:0}
 .bd-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:start;max-width:1180px;margin:clamp(40px,6vw,72px) auto 0}
 .bd-form{display:grid;gap:18px}
 .bd-form .group-t,.bd-feed .group-t,.bd-login .group-t{margin:0}
@@ -1284,8 +1288,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* ==================== css/fanphotos.css ==================== */
-/* Fan Photos (/fan-photos, js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall, .cover,
-   .proj); here only the words shown while there are no photos yet */
+/* Fan Photos (/fans, above the board; js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall,
+   .cover, .proj); here only the words shown while there are no photos yet */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
 
 /* ==================== css/motion.css ==================== */
@@ -1388,8 +1392,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .shot-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feats{grid-template-columns:minmax(0,1fr)}
 }
-/* the phone menu below 960px: on phones, upright or turned, and upright tablets (the header's six names, the languages
-   and the music button would fit down to about 820px) */
+/* the phone menu below 960px: on phones, upright or turned, and upright tablets (the header's five names, the languages
+   and the music button would fit down to about 740px) */
 @media (max-width:959px){
   .nav,.site-head .lang,.site-head .snd{display:none}
   .menu-btn{display:inline-flex}
@@ -1406,7 +1410,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .menu-open .m-nav > :nth-child(3){transition-delay:.12s}
   .menu-open .m-nav > :nth-child(4){transition-delay:.18s}
   .menu-open .m-nav > :nth-child(5){transition-delay:.24s}
-  .menu-open .m-nav > :nth-child(6){transition-delay:.3s}
   .m-grp{display:flex;flex-direction:column;align-items:center}
   .m-top{display:inline-flex;align-items:baseline;gap:.32em;padding:0;border:0;background:none;color:var(--fg);cursor:pointer}
   .m-top:focus-visible{outline:1px solid var(--fg);outline-offset:6px}

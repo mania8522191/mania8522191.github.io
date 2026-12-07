@@ -16,7 +16,7 @@ const src = (id, n) => `/img/${id}${n ? '_p' + n : ''}.webp`;
    as the picture covers the light's middle */
 const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), contact: $('#v-contact'), board: $('#v-board'), fanphotos: $('#v-fanphotos'), fan: $('#v-fan') };
+const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
    links: [words, address] */
@@ -73,16 +73,19 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
        /illustrations/fanart/<year>/<no.>/<piece>
      /art-books, a book /art-books/<year>/<no.> (numbered the same way)
      /goods, an event's catalog /goods/<year>/<event>, its goods /goods/<year>/<event>/<no.> in the catalog's order
-     /event /game /profile /contact /board (its review page /board/admin)
-     /fan-photos, a fan photo (or a set of them) /fan-photos/<no.>, the number in its id; a set's photo one folder
-       further, /fan-photos/<no.>/<n>
+     /event /game /about (the profile, then the contacts)
+     /fans (the fan photos, then the board; the board's review page /board/admin), a fan photo (or a set of them)
+       /fans/<no.>, the number in its id; a set's photo one folder further, /fans/<no.>/<n>
    The code names a page the short way, as the old addresses with # did ('w-<id>', 't-<tag>', 'ab-<slug>', 'g-<slug>',
    'goods', 'about'…): pagePath gives its path, pageName the other way. An old address with # still opens its page and
-   takes the new form (js/router.js), and so does one from before the categories' folders (oldName). A new work dated
-   before others of its year (in its category) moves their numbers on ---------- */
+   takes the new form (js/router.js), and so does one from before the categories' folders or the merged pages
+   (oldName). A new work dated before others of its year (in its category) moves their numbers on ---------- */
 const PAGE_SECTIONS = { home: '', work: 'illustrations', fanart: 'illustrations/fanart', original: 'illustrations/originalart',
-  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'profile',
-  contact: 'contact', board: 'board', 'board-admin': 'board/admin', fanphotos: 'fan-photos', timeline: 'illustrations' };
+  nsfw: 'illustrations/nsfw', artbook: 'art-books', goods: 'goods', event: 'event', game: 'game', about: 'about',
+  fans: 'fans', 'board-admin': 'board/admin', timeline: 'illustrations' };
+/* the parts of a page that were pages of their own till the user merged them into it (2026-12-08): the name opens the
+   page there (js/router.js), under the page's address */
+const PAGE_PARTS = { contact: 'about', board: 'fans' };
 const CAT_DIR = { fan: 'illustrations/fanart', original: 'illustrations/originalart' };   // a work's folder, by its category
 const two = (n) => String(n).padStart(2, '0');
 let addressBook = null;   // every work's, book's, catalog's and goods' folder and number (made on first use, from the data)
@@ -99,7 +102,10 @@ function addresses() {
   for (const cat in CAT_DIR) numbered(WORKS.filter((w) => w.cat === cat), workYear, workOrder, (w) => 'w-' + w.id, CAT_DIR[cat]);
   numbered(WORKS, workYear, workOrder, (w) => 'w-' + w.id, 'illustrations', (name, path) => old.set(path, name));   // as numbered before: all categories together
   numbered(BOOKS, (b) => b.ym.slice(0, 4), (a, b) => a.ym.localeCompare(b.ym), (b) => 'ab-' + b.slug, 'art-books');
-  for (const p of FAN_PHOTOS) put(p.id, 'fan-photos/' + two(Number(p.id.slice(3))));   // a fan photo: its id's number
+  for (const p of FAN_PHOTOS) {   // a fan photo: its id's number (under /fan-photos till 2026-12-08)
+    put(p.id, 'fans/' + two(Number(p.id.slice(3))));
+    old.set('fan-photos/' + two(Number(p.id.slice(3))), p.id);
+  }
   /* goods: their event's folder (its catalog's date, else its art book's), numbered in the catalog's order */
   const evYear = (ev) => (CATALOGS.find((c) => c.ev === ev)?.d || BOOKS.find((b) => b.ev === ev)?.ym || String(GOODS.find((g) => g.ev === ev && g.year)?.year || '0000')).slice(0, 4);
   for (const ev of new Set(GOODS.map((g) => g.ev).concat(CATALOGS.map((c) => c.ev)))) {
@@ -112,6 +118,7 @@ function addresses() {
 function pagePath(name) {
   const h = String(name).replace(/^#/, '');
   if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
+  if (h in PAGE_PARTS) return pagePath(PAGE_PARTS[h]);
   if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
   const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'; a set's photo: 'fp-<no.>/<n>'
   const path = addresses().to.get(base);
@@ -122,18 +129,21 @@ function pageName(path) {
   const section = Object.keys(PAGE_SECTIONS).find((k) => PAGE_SECTIONS[k] === p);
   if (section) return section;
   if (p.startsWith('illustrations/tags/')) return 't-' + p.slice('illustrations/tags/'.length);
-  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fan-photos\/\d+)\/(\d+)$/.exec(p);
+  const { from } = addresses(), piece = /^(illustrations\/[a-z]+\/\d{4}\/\d+|fans\/\d+)\/(\d+)$/.exec(p);
   if (from.has(p)) return from.get(p);
   if (piece && from.has(piece[1])) return from.get(piece[1]) + '/' + Number(piece[2]);
   return oldName(p) || p || 'home';
 }
 /* an address from before the categories had folders (until 2026-12-06): a work /illustrations/<year>/<no.> (its year's
    works numbered with all categories together; a collection's piece one folder further), the categories
-   /illustrations/fan-art and /original-art. Its page's name, or '' (path: without its slashes at either end) */
-const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original' };
+   /illustrations/fan-art and /original-art; from before the menu's pages were merged (until 2026-12-08): /profile,
+   /contact, /board, /fan-photos and a fan photo /fan-photos/<no.> (a set's photo one folder further). Its page's name,
+   or '' (path: without its slashes at either end) */
+const OLD_SECTIONS = { 'illustrations/fan-art': 'fanart', 'illustrations/original-art': 'original', profile: 'about',
+  contact: 'contact', board: 'board', 'fan-photos': 'fans' };
 function oldName(p) {
   if (p in OLD_SECTIONS) return OLD_SECTIONS[p];
-  const m = /^(illustrations\/\d{4}\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
+  const m = /^(illustrations\/\d{4}\/\d+|fan-photos\/\d+)(?:\/(\d+))?$/.exec(p), { old } = addresses();
   return m && old.has(m[1]) ? old.get(m[1]) + (m[2] ? '/' + Number(m[2]) : '') : '';
 }
 /* a picture's path from the data (img/…, as the files are named there), from the site's root */
