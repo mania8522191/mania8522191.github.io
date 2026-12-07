@@ -441,7 +441,7 @@ itGoods.addEventListener('pointerdown', (e) => {
     const x = x0 + (m.clientX - e.clientX) / sq.width * 100, y = y0 + (m.clientY - e.clientY) / sq.height * 100;
     p.style.left = `${Math.min(xMax, Math.max(-pw / 2, x)).toFixed(3)}%`;
     p.style.top = `${Math.min(yMax, Math.max(-ph / 2, y)).toFixed(3)}%`;
-    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; glintAt(s, sq, room); }
+    if (s) { s.style.left = p.style.left; s.style.top = p.style.top; }
   };
   const up = () => {
     p.classList.remove('held');
@@ -450,43 +450,27 @@ itGoods.addEventListener('pointerdown', (e) => {
   };
   p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
 });
-/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS), once they are out of the page:
-   a light sweeps across each as they come out, left to right over them all; and one round light, fixed up and left
-   of the room's middle, which a piece shows only on what of it lies under it, so it catches the light as it is
-   dragged there (not the pointer's). Each light is masked by its piece's own picture and goes with it
-   (css/goods.css .gd-glint) ---------- */
-const LIGHT = [0.28, 0.26];   // where the round light is, across and down the room
+/* ---------- the shine of acrylic goods (shine: the numbers of their pieces in GOODS): as they come out of the page a
+   light sweeps across each, left to right over them all. It is masked by its piece's own picture, goes with it if
+   it is dragged meanwhile, and is gone once it has passed (css/goods.css .gd-glint) ---------- */
 let itShine = new Set();
 function glintsOn() {
+  if (CALM) return;
   [...itGoods.querySelectorAll('img')].forEach((p, n) => {
     if (!itShine.has(n + 1) || p._glint) return;
     const s = el('i', 'gd-glint');
     s.style.cssText = `left:${p.style.left};top:${p.style.top};width:${p.style.width};aspect-ratio:${p.naturalWidth} / ${p.naturalHeight};z-index:${p.style.zIndex || 'auto'}`;
     s.style.setProperty('--m', cssUrl(p.currentSrc || p.src));
     s.style.setProperty('--d', `${((parseFloat(p.style.left) + parseFloat(p.style.width) / 2) / 100 * 0.8).toFixed(2)}s`);   // by where it lies, left to right: one light passing over them all
-    if (!CALM) s.classList.add('sweep');
-    s.addEventListener('animationend', (e) => { if (e.animationName === 'gd-sweep') s.classList.remove('sweep'); });   // (not the round light's fade)
+    s.addEventListener('animationend', () => { s.remove(); p._glint = null; });
     p._glint = s;
     p.after(s);   // just over its piece: a piece dragged over it covers it too
   });
-  glintsLight();
 }
 function glintsOff() {
   itGoods.querySelectorAll('.gd-glint').forEach((s) => s.remove());
   itGoods.querySelectorAll('img').forEach((p) => { p._glint = null; });
 }
-/* the light from a piece's corner (sq: the page's square, room: the whole picture, as on the screen) */
-function glintAt(s, sq, room) {
-  s.style.setProperty('--lx', `${(room.left - sq.left + room.width * LIGHT[0] - parseFloat(s.style.left) / 100 * sq.width).toFixed(1)}px`);
-  s.style.setProperty('--ly', `${(room.top - sq.top + room.height * LIGHT[1] - parseFloat(s.style.top) / 100 * sq.height).toFixed(1)}px`);
-}
-/* all of them, and the light's size, by the room's (again when the window's size changes it) */
-function glintsLight() {
-  const sq = itGoods.getBoundingClientRect(), room = itStage.getBoundingClientRect();
-  itGoods.style.setProperty('--lr', `${(room.height * 0.15).toFixed(1)}px`);
-  itGoods.querySelectorAll('.gd-glint').forEach((s) => glintAt(s, sq, room));
-}
-addEventListener('resize', () => { if (itGd.classList.contains('cut')) glintsLight(); });
 function renderItem(i) {
   const g = GOODS[i];
   itShine = new Set(g.shine || []);
