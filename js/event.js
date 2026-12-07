@@ -100,7 +100,7 @@ document.addEventListener('portfolio-view', () => {
 /* ---------- "add to calendar": a menu of two, Google Calendar's page for a new event, or a calendar file (.ics) that
    Apple's Calendar and Outlook open. The event's days (all day), its place, and this site's events page ---------- */
 function evCal() {
-  const box = el('div', 'ev-cal'), b = el('button', 'ev-cal-b'), m = el('div', 'ev-cal-m');
+  const box = el('div', 'ev-cal'), b = el('button', 'pill ev-cal-b'), m = el('div', 'ev-cal-m');
   b.type = 'button';
   b.setAttribute('aria-expanded', 'false');
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4M12 12.6v5M9.5 15.1h5"/></svg>';

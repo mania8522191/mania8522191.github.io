@@ -8,7 +8,7 @@
    with a thin arrow inside whose tail turns down at a right angle (↰). Where there is no room at the words' left (a
    long title on a phone), it goes above the first letter */
 .ttl{position:relative;width:fit-content;max-width:100%;margin-inline:auto}
-.back{position:absolute;left:calc(var(--back-x,0px) - 58px);bottom:calc(100% + 2px);width:36px;height:36px}
+.back{position:absolute;left:calc(var(--back-x,0px) - 58px);bottom:calc(100% + 2px)}
 .back svg{width:18px;height:15px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ttl.tight .back{left:var(--back-x,0px);bottom:calc(100% + 10px)}
 .ttl:has(> .fit){width:min(100%,1000px);min-width:0}   /* a title that shrinks to fit (js/core.js): its line, as wide as the page allows up to the one width all titles share */

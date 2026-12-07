@@ -2793,7 +2793,7 @@ document.addEventListener('portfolio-view', () => {
 /* ---------- "add to calendar": a menu of two, Google Calendar's page for a new event, or a calendar file (.ics) that
    Apple's Calendar and Outlook open. The event's days (all day), its place, and this site's events page ---------- */
 function evCal() {
-  const box = el('div', 'ev-cal'), b = el('button', 'ev-cal-b'), m = el('div', 'ev-cal-m');
+  const box = el('div', 'ev-cal'), b = el('button', 'pill ev-cal-b'), m = el('div', 'ev-cal-m');
   b.type = 'button';
   b.setAttribute('aria-expanded', 'false');
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4M12 12.6v5M9.5 15.1h5"/></svg>';
@@ -3780,7 +3780,7 @@ const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
 const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => {
-  const a = el('a', '', t);
+  const a = el('a', 'pill', t);
   a.href = tagHref(t);
   return a;
 });
@@ -5774,7 +5774,7 @@ function bdTools(p, li) {   // accept, delete, and the reply
 function bdEditor(p) {
   const box = el('details', 'bd-edit'), sum = el('summary', '', tr('board.replyEdit')), inside = el('div', 'bd-edit-in');
   sum.dataset.i18n = 'board.replyEdit';
-  const ta = el('textarea'), thumbs = el('ul', 'bd-thumbs'), file = el('input'), add = el('button', 'bd-add'), st = el('p', 'bd-status');
+  const ta = el('textarea'), thumbs = el('ul', 'bd-thumbs'), file = el('input'), add = el('button', 'pill bd-add'), st = el('p', 'bd-status');
   ta.rows = 4;
   ta.maxLength = 4000;
   ta.value = p.reply || '';
@@ -5784,7 +5784,8 @@ function bdEditor(p) {
   add.type = 'button';
   const addT = el('span', '', tr('board.addPic'));
   addT.dataset.i18n = 'board.addPic';
-  add.append(el('span', '', '＋'), addT);
+  add.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';   // its +, as on the visitor's form
+  add.append(addT);
   const drop = new Set(), fresh = [], mine = p.pics.filter((q) => q.who === 'reply');
   const draw = () => {
     thumbs.replaceChildren(

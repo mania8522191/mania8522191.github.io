@@ -431,7 +431,7 @@ function bdTools(p, li) {   // accept, delete, and the reply
 function bdEditor(p) {
   const box = el('details', 'bd-edit'), sum = el('summary', '', tr('board.replyEdit')), inside = el('div', 'bd-edit-in');
   sum.dataset.i18n = 'board.replyEdit';
-  const ta = el('textarea'), thumbs = el('ul', 'bd-thumbs'), file = el('input'), add = el('button', 'bd-add'), st = el('p', 'bd-status');
+  const ta = el('textarea'), thumbs = el('ul', 'bd-thumbs'), file = el('input'), add = el('button', 'pill bd-add'), st = el('p', 'bd-status');
   ta.rows = 4;
   ta.maxLength = 4000;
   ta.value = p.reply || '';
@@ -441,7 +441,8 @@ function bdEditor(p) {
   add.type = 'button';
   const addT = el('span', '', tr('board.addPic'));
   addT.dataset.i18n = 'board.addPic';
-  add.append(el('span', '', '＋'), addT);
+  add.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';   // its +, as on the visitor's form
+  add.append(addT);
   const drop = new Set(), fresh = [], mine = p.pics.filter((q) => q.who === 'reply');
   const draw = () => {
     thumbs.replaceChildren(

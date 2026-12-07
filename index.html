@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
-<link rel="stylesheet" href="/site.css?v=c7151ad9">
+<link rel="stylesheet" href="/site.css?v=837a377a">
 <!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
      work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
 <script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -152,12 +152,12 @@
       <nav class="cats" id="cats" aria-label="作品分類" data-i18n-aria="works.cats"><a href="/illustrations/fanart" data-cat="fan">Fan Art<span class="cats-n"></span></a><a href="/illustrations/originalart" data-cat="original">Original Art<span class="cats-n"></span></a><a href="/illustrations/nsfw" data-cat="nsfw">NSFW<span class="cats-n">18+</span></a></nav>
       <p class="sec-sub" id="works-sub" data-i18n="works.sub">2019 — 2026 · 53 件作品 · 點選封面看完整作品</p>
       <!-- fan art only: shortcuts to the characters' tag pages (js/tag.js) -->
-      <nav class="fan-chars" id="fan-chars" aria-label="依角色或組合瀏覽" data-i18n-aria="works.chars"><span class="fan-chars-k" data-i18n="works.chars">依角色或組合瀏覽</span><span class="fan-chars-in" id="fan-chars-in"></span><button class="fan-chars-tg" id="fan-chars-tg" type="button" aria-expanded="false" aria-controls="fan-chars-more" data-i18n="works.moreChars">更多角色</button><div class="fan-chars-more" id="fan-chars-more"><div><div class="fan-chars-rest" id="fan-chars-rest"></div></div></div></nav>
+      <nav class="fan-chars" id="fan-chars" aria-label="依角色或組合瀏覽" data-i18n-aria="works.chars"><span class="fan-chars-k" data-i18n="works.chars">依角色或組合瀏覽</span><span class="fan-chars-in" id="fan-chars-in"></span><button class="pill fan-chars-tg" id="fan-chars-tg" type="button" aria-expanded="false" aria-controls="fan-chars-more" data-i18n="works.moreChars">更多角色</button><div class="fan-chars-more" id="fan-chars-more"><div><div class="fan-chars-rest" id="fan-chars-rest"></div></div></div></nav>
       <div class="years" id="years">
         <div class="years-row">
           <nav class="years-in" id="years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
           <div class="sortx" id="sort" data-dir="new">
-            <button type="button" class="sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+            <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
             <div class="sortx-menu" id="sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
               <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
               <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
@@ -202,8 +202,8 @@
           <li id="wk-date"></li>
           <li id="wk-pages"></li>
           <li id="wk-all-li" hidden><a id="wk-all" data-i18n="wk.all">← 全部完稿</a></li>
-          <li id="wk-tl-li" hidden><button type="button" class="meta-btn" id="wk-tl-jump" data-i18n="wk.tlJump"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>製作過程影片</button></li>
-          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+          <li id="wk-tl-li" hidden><button type="button" class="pill meta-btn" id="wk-tl-jump" data-i18n="wk.tlJump"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>製作過程影片</button></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
         <ul class="proj-tags" id="wk-tags"></ul>
         <p class="proj-goods" id="wk-goods" hidden></p>
@@ -235,7 +235,7 @@
       <div class="years-row">
         <nav class="years-in" id="ab-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
         <div class="sortx" id="ab-sort" data-dir="new">
-          <button type="button" class="sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ab-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ab-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
           <div class="sortx-menu" id="ab-sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
             <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
             <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
@@ -257,7 +257,7 @@
           <li id="bk-date"></li>
           <li id="bk-ev"></li>
           <li id="bk-pages"></li>
-          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
         <dl class="bk-spec" id="bk-spec" data-i18n-aria="bk.spec">
           <div><dt data-i18n="bk.spec.size"></dt><dd></dd></div>
@@ -286,7 +286,7 @@
       <div class="years-row">
         <nav class="years-in" id="g-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
         <div class="sortx" id="g-sort" data-dir="new">
-          <button type="button" class="sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="g-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="g-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
           <div class="sortx-menu" id="g-sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
             <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
             <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
@@ -314,7 +314,7 @@
         <ul class="proj-meta">
           <li id="catalog-date"></li><li id="catalog-count"></li>
           <li><a id="catalog-pixiv" target="_blank" rel="noopener" data-i18n="wk.pixiv">在 pixiv 查看 ↗</a></li>
-          <li><button type="button" class="meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
         </ul>
       </header>
       <div class="cat-strip" id="catalog-pages" tabindex="0" role="region" aria-label="品書：左右拖曳翻頁" data-i18n-aria="catalog.strip"></div>
@@ -568,7 +568,7 @@
         <label class="bd-field"><span data-i18n="board.text">留言</span><textarea id="bd-text" rows="5" maxlength="2000"></textarea></label>
         <div class="bd-drop" id="bd-drop">
           <input type="file" id="bd-file" accept="image/*" multiple hidden>
-          <button class="bd-add" id="bd-add" type="button"><span aria-hidden="true">＋</span><span data-i18n="board.addPic">加入圖片</span></button>
+          <button class="pill bd-add" id="bd-add" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span data-i18n="board.addPic">加入圖片</span></button>
           <span class="bd-hint" data-i18n="board.picHint">最多 4 張，也可以直接拖進來或貼上</span>
           <ul class="bd-thumbs" id="bd-thumbs"></ul>
         </div>
@@ -599,8 +599,8 @@
       </form>
       <div class="bd-review" id="bd-review" hidden>
         <div class="bd-tabs" role="tablist">
-          <button type="button" role="tab" data-state="wait" aria-selected="true"><span data-i18n="board.waiting">待審核</span><b id="bd-wait-n">0</b></button>
-          <button type="button" role="tab" data-state="shown" aria-selected="false" data-i18n="board.shown">已公開</button>
+          <button type="button" class="pill" role="tab" data-state="wait" aria-selected="true"><span data-i18n="board.waiting">待審核</span><b id="bd-wait-n">0</b></button>
+          <button type="button" class="pill" role="tab" data-state="shown" aria-selected="false" data-i18n="board.shown">已公開</button>
           <button class="bd-out" id="bd-logout" type="button" data-i18n="board.logout">登出</button>
         </div>
         <p class="bd-status" id="bd-rv-st" role="status" aria-live="polite"></p>
@@ -680,23 +680,23 @@
   <div class="zw" role="dialog" tabindex="-1">
     <div class="zv-bar">
       <p class="zv-cap"></p>
-      <button type="button" class="zv-btn zv-ico zv-min" aria-label="縮到最小" title="縮到最小" data-i18n-aria="zv.min" data-i18n-title="zv.min"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3.5 4.5 11.5M4.5 6.5v5h5"/></svg></button>
-      <button type="button" class="zv-btn zv-ico zv-max"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><rect class="zv-ic-max" x="3.5" y="3.5" width="9" height="9" rx="1"/><path class="zv-ic-unmax" d="M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"/></svg></button>
-      <button type="button" class="zv-btn zv-ico zv-close" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      <button type="button" class="pill zv-btn zv-ico zv-min" aria-label="縮到最小" title="縮到最小" data-i18n-aria="zv.min" data-i18n-title="zv.min"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3.5 4.5 11.5M4.5 6.5v5h5"/></svg></button>
+      <button type="button" class="pill zv-btn zv-ico zv-max"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><rect class="zv-ic-max" x="3.5" y="3.5" width="9" height="9" rx="1"/><path class="zv-ic-unmax" d="M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"/></svg></button>
+      <button type="button" class="pill zv-btn zv-ico zv-close" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
     </div>
     <i class="zv-rs" data-d="n"></i><i class="zv-rs" data-d="e"></i><i class="zv-rs" data-d="s"></i><i class="zv-rs" data-d="w"></i><i class="zv-rs" data-d="ne"></i><i class="zv-rs" data-d="se"></i><i class="zv-rs" data-d="sw"></i><i class="zv-rs" data-d="nw"></i>
   </div>
 </template>
 <template id="zv-pic-tpl">
-  <button type="button" class="zv-btn zv-zoom" aria-pressed="false"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14M5 7h4"/><path class="zv-plus" d="M7 5v4"/></svg><span class="zv-t"></span></button>
+  <button type="button" class="pill zv-btn zv-zoom" aria-pressed="false"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14M5 7h4"/><path class="zv-plus" d="M7 5v4"/></svg><span class="zv-t"></span></button>
   <div class="zv-stage"><div class="zv-canvas"><img class="zv-img" alt="" draggable="false"><div class="zv-tags" hidden><span></span><span></span></div></div></div>
-  <button type="button" class="zv-btn zv-ico zv-prev" aria-label="上一張" data-i18n-aria="zv.prev"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
-  <button type="button" class="zv-btn zv-ico zv-next" aria-label="下一張" data-i18n-aria="zv.next"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  <button type="button" class="pill zv-btn zv-ico zv-prev" aria-label="上一張" data-i18n-aria="zv.prev"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+  <button type="button" class="pill zv-btn zv-ico zv-next" aria-label="下一張" data-i18n-aria="zv.next"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
   <p class="zv-hint" data-i18n="zv.hint">滾輪縮放 · 拖曳移動 · 點一下放大或縮回</p>
   <p class="zv-load" hidden data-i18n="zv.load">載入高解析度⋯</p>
 </template>
 <template id="b3v-tpl">
-  <button type="button" class="zv-btn b3v-reset"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.4 3.2v3.6H5M2.9 9.8a5.4 5.4 0 1 0 1.28-5.62L1.4 6.8"/></svg><span class="zv-t" data-i18n="b3.reset">還原角度</span></button>
+  <button type="button" class="pill zv-btn b3v-reset"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.4 3.2v3.6H5M2.9 9.8a5.4 5.4 0 1 0 1.28-5.62L1.4 6.8"/></svg><span class="zv-t" data-i18n="b3.reset">還原角度</span></button>
   <div class="b3v-stage"><div class="b3v-fly"><div class="b3v-zoom"></div></div></div>
   <p class="zv-hint" data-i18n="b3.hint">左鍵拖曳移動 · 右鍵拖曳旋轉 · 滾輪縮放 · 點兩下還原</p>
 </template>
@@ -704,6 +704,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=240a2a57"></script>
+<script src="/site.js?v=7e24adb7"></script>
 </body>
 </html>

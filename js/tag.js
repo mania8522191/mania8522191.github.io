@@ -12,7 +12,7 @@ const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
 const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => {
-  const a = el('a', '', t);
+  const a = el('a', 'pill', t);
   a.href = tagHref(t);
   return a;
 });

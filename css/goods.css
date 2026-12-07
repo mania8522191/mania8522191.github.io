@@ -1,10 +1,4 @@
-/* Buttons and prices (used across the site), the goods list, goods item pages */
-/* buttons: the event pill's ring (the --ring-* look in base.css), a pill of dim gold line, lit gold with its faint
-   halo on hover; a main button's words are gold, a ghost's white */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);text-decoration:none;font-size:var(--fs-small);letter-spacing:.06em;transition:border-color .35s,box-shadow .35s}
-.btn:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.btn.ghost{color:var(--fg)}
-button.btn{font-family:inherit;line-height:inherit;cursor:pointer}
+/* Prices (used across the site), the goods list, goods item pages (the buttons, .btn and .pill: css/base.css) */
 .price{font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .price s{color:var(--mute);margin-right:10px;font-size:var(--fs-small)}
 .price small{color:var(--mute);font-size:var(--fs-label);margin-left:6px;letter-spacing:.08em}
@@ -43,8 +37,8 @@ button.btn{font-family:inherit;line-height:inherit;cursor:pointer}
 @media (hover:none){.cat-strip{cursor:auto}}
 .cat-turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .cat-at{margin:0;min-width:4.5em;text-align:center;font-size:var(--fs-small);letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
-.cat-btn,.back{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);color:var(--g-gold);font-size:var(--fs-body);cursor:pointer;transition:border-color .35s,box-shadow .35s,opacity .3s}
-.cat-btn:hover:not(:disabled),.back:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
+.cat-btn,.back{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-size:var(--fs-body);cursor:pointer;transition:border-color .35s,box-shadow .35s,opacity .3s}
+.cat-btn:hover:not(:disabled),.back:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .cat-btn:disabled{opacity:.3;cursor:default}
 .cat-goods{margin-top:clamp(56px,7vw,96px)}
 .g-card{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;text-decoration:none;min-width:0;scroll-margin-top:calc(var(--head) + 24px)}
@@ -131,9 +125,9 @@ button.btn{font-family:inherit;line-height:inherit;cursor:pointer}
 .gd-glint::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.55) 47.5%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.24) 51.5%,rgba(255,255,255,0) 54%) 100% 0/250% 100% no-repeat;opacity:0;animation:gd-sweep 1.2s var(--ease-io) var(--d,0s) both}
 @keyframes gd-sweep{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:1}}
 @media (hover:none){.gd.cut .gd-goods img{cursor:auto}}
-.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);color:var(--g-gold);font-size:var(--fs-body);cursor:pointer;opacity:0;pointer-events:none;transition:border-color .35s,box-shadow .35s,opacity .4s}
+.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-size:var(--fs-body);cursor:pointer;opacity:0;pointer-events:none;transition:border-color .35s,box-shadow .35s,opacity .4s}
 .gd.cut .gd-out{opacity:1;pointer-events:auto}
-.gd-out:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
+.gd-out:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .gd:not(.open) .gd-out{display:none}   /* (right: the frame's corner, which is narrower than the figure when the screen is low) */
 /* the morph as the picture opens or closes: the page moves into its new place, the rest changes in a short fade */
 .gd-swap::view-transition-group(gd-page){animation-duration:.7s;animation-timing-function:var(--ease-out)}

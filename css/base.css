@@ -28,7 +28,8 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --fg-2:#c9c5be;
   /* game page accents, taken from the game's own design document */
   --g-gold:#d0a65a;
-  /* the look the home page's event pill, corner buttons and their windows share (css/home.css): a see-through dark
+  /* the look the home page's event pill, corner buttons and their windows share (css/home.css), and every button
+     (.pill, .btn below): a see-through dark
      ground, a dim gold line that lights up on hover with a faint halo round it, and a soft shadow */
   --ring-bg:rgba(8,8,8,.42);
   --ring-line:rgba(208,166,90,.42);
@@ -46,6 +47,21 @@ a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* read out, not shown */
 a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .in{max-width:1400px;margin:0 auto;padding-left:var(--pad-l);padding-right:var(--pad-r)}
+
+/* buttons: one look for the whole site (the user's pick A for the work pages' buttons, then every button made the
+   same, 2026-12-07): the ring (--ring-*), a dim gold line round a see-through dark ground with a soft shadow; the word
+   white, the mark before it gold; on hover, while its menu is open or when its tab is chosen, the line and the word
+   light gold with a faint halo round it. Two sizes: .pill, 36px high, for a page's small buttons (share, the
+   timelapse, SORT, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
+   main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.cat-btn,
+   .back, .gd-out, .bd-zoom) are 36px circles of the same ring with a gold mark. A new button takes one of the two
+   classes, not a look of its own */
+.pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
+.btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
+.btn.ghost{color:var(--fg)}
+.pill:hover,.pill[aria-expanded="true"],.pill[aria-selected="true"],.btn:hover{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.pill:focus-visible,.btn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+.pill>svg:first-child,.btn>svg:first-child{flex:none;width:1.15em;height:1.15em;color:var(--g-gold)}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
