@@ -5,10 +5,10 @@
 /* a set's subtitle under its title (its kind, 痛車): the account whose photos they are, smaller than the title and
    bigger than the day and count under it (the user's word), in sizes the site has: on its page a work's month's
    (.proj-sub, css/works.css), on a cover a step under its title (hovered: --fs-name, --fs-body, --fs-label; touch
-   screens: --fs-lead, --fs-small, --fs-label). In capitals: Cinzel's small letters are small capitals, half as tall,
-   which stood no taller than the day's figures. None, no room for it */
-.ov-s,.cap-s,#fn-sub{text-transform:uppercase}
-.ov-s,.cap-s{font-family:var(--f-display);letter-spacing:.1em;overflow-wrap:anywhere}
+   screens: --fs-lead, --fs-small, --fs-label). In the body font's capitals, not the titles' Cinzel: its small letters
+   are small capitals, half as tall, no taller than the day's figures, and its 1 is an I (@benzbird1 read @BENZBIRDI).
+   None, no room for it */
+.ov-s,.cap-s,#fn-sub{font-family:var(--f-body);text-transform:uppercase;letter-spacing:.12em;overflow-wrap:anywhere}
 .ov-s{font-size:var(--fs-body)}
 .cap-s{font-size:var(--fs-small);color:var(--fg-2)}
 .ov-s:empty,.cap-s:empty{display:none}

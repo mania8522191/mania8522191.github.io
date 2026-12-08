@@ -446,7 +446,8 @@ About 頁聯絡方式（CONTACT）每個平台前面的金色圓圈，和頁尾�
 
 副標題的字比標題小、比下面的日期、張數大，都用現有的字級：頁面上跟作品頁標題下的年月一樣（`--fs-lead`，class `proj-sub`），
 日期、張數是 `--fs-small`；封面上滑鼠移上去時是 `--fs-body`（標題 `--fs-name`、日期、張數 `--fs-label`），手機上是
-`--fs-small`（標題 `--fs-lead`）。帳號用大寫顯示：標題字型 Cinzel 的小寫是小型大寫字，只有一半高，看起來不會比日期大。
+`--fs-small`（標題 `--fs-lead`）。帳號用內文字型 Figtree 的大寫：標題字型 Cinzel 的小寫是小型大寫字，只有一半高，看起來不會比日期大；
+Cinzel 的數字 1 也長得跟 I 一樣（@benzbird1 會看成 @BENZBIRDI）。
 
 - 加一個新的：`python tools/fan_photos.py <照片> --type itasha --by @帳號 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
   （都可以不寫；`--goods` 有好幾個時用逗號隔開）。`--type` 是類型，當標題：`itasha` 是痛車（英文 Itasha，日文 痛車）；
