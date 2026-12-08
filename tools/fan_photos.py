@@ -11,8 +11,8 @@ Display P3, which looks dull on a page without its colour profile), then saved a
 A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the next number>; its page is
 /fans/<that number>.
 
-usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NAME] [--by NAME] [--url URL]
-                                  [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--type KIND]
+usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--type KIND] [--by NAME] [--url URL]
+                                  [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD]
                                   [--blur L,T,R,B[/L,T,R,B ...]]
                                   [--post URL [--posted YYYY-MM-DD] [--name NAME] [--avatar PICTURE]] [--save]
                                   [--out DIR]
@@ -21,14 +21,14 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NA
 
   --to ID         the photo joins that one as its next photo: a set
   --replace ID/N  make that one's photo N (from 1) anew from <photo> (to blur something, say)
-  --title         its name, shown instead of its number (No.04): whose photos they are, say @icchy_hsym
-  --by            who took it, shown on its page (left out: no name; the same as its name: shown once)
-  --url           their post; the name links to it
+  --type          what it is, its title on its cover and page (left out: its number, No.04): a kind with words in
+                  js/i18n.js, "fans.type.<kind>" in all three languages (itasha: 痛車, a car wrapped in the art); a
+                  new kind's words go there first
+  --by            who took it, their account (@icchy_hsym): the subtitle under its title (left out: none)
+  --url           their post; the account links to it
   --goods         the goods in it, by their slugs in js/data.js GOODS; each links to its page
   --date          the day it was shared (left out: no date)
-  --type          what it is, shown by the day: a kind with words in js/i18n.js, "fans.type.<kind>" in all three
-                  languages (itasha: 痛車, a car wrapped in the art); a new kind's words go there first
-                  (with --to or --replace, any of these six given change that one's)
+                  (with --to or --replace, any of these five given change that one's)
   --blur          blur boxes of the photo past reading (a number plate, an address, a face): left, top, right,
                   bottom in its own pixels as it stands upright; several joined by /. Each is blurred inside a round
                   patch over it that fades out far past it, with no edge (blur)
@@ -69,7 +69,7 @@ def srgb(im, icc):
     return im.convert('RGB')
 
 
-KEYS = ['id', 't', 'd', 'type', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
+KEYS = ['id', 'd', 'type', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
 POST_KEYS = ['url', 'name', 'av', 'd', 'pics', 'text']   # and a post's
 AV = 168   # an X account's picture, px square: shown 56 px wide, sharp at three pixels to a point
 CORE, FADE, STEPS = 0.9, 1.3, 8   # the full blur's ellipse, in the box's width and height; its fade, in that; steps
@@ -126,7 +126,7 @@ def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
     gone, redo, to = C.option(argv, '--remove'), C.option(argv, '--replace'), C.option(argv, '--to')
-    title, by, url, goods = C.option(argv, '--title'), C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
+    by, url, goods = C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
     date, kind, boxes = C.option(argv, '--date'), C.option(argv, '--type'), C.option(argv, '--blur')
     post, posted = C.option(argv, '--post'), C.option(argv, '--posted')
     name, av = C.option(argv, '--name'), C.option(argv, '--avatar')
@@ -215,7 +215,7 @@ def main(argv):
     elif os.path.exists(picture(out, pid, n, True)):   # made anew from a smaller photo: no full size any more
         os.remove(picture(out, pid, n, True))
     print(msg)
-    words = {k: v for k, v in {'t': title, 'd': date, 'type': kind, 'by': by, 'url': url, 'goods': slugs}.items() if v}
+    words = {k: v for k, v in {'d': date, 'type': kind, 'by': by, 'url': url, 'goods': slugs}.items() if v}
     if item:   # its place, and its words unless given anew
         pics = list(item['pics'])
         if redo:

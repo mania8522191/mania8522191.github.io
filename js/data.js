@@ -152,13 +152,14 @@ const EVENTS = [
 /* Fan Photos (/fans, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
    share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
-   n from 1; the full size in img/fans/z/ when bigger), and when known: t (its name, shown instead of its number: whose
-   photos they are), by (who), url (their post), goods (the slugs of the goods in it), d (the day it was shared),
-   type (what it is: a kind with words in js/i18n.js, fans.type.<kind>; itasha, a car wrapped in the art) */
+   n from 1; the full size in img/fans/z/ when bigger), and when known: type (what it is, its title instead of its
+   number: a kind with words in js/i18n.js, fans.type.<kind>; itasha, a car wrapped in the art), by (who took it, their
+   account: the subtitle under its title), url (their post), goods (the slugs of the goods in it), d (the day it was
+   shared) */
 const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","t":"@icchy_hsym","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
+  {"id":"fp-004","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
   {"id":"fp-005","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];

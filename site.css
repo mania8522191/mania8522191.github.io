@@ -529,7 +529,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bk-spec dt{font-size:var(--fs-label);letter-spacing:.2em;color:var(--g-gold)}
 .bk-spec dd{margin:0;font-size:var(--fs-small);color:var(--fg-2);letter-spacing:.04em}
 @media (max-width:640px){.bk-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.bk-spec div:nth-child(odd){border-left:0}}
-.proj-ym{margin:0;font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.24em;color:var(--mute)}
+/* the line under a page's title, a step bigger than the details under it: a work's month, a fan photo set's account */
+.proj-sub{margin:0;font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.24em;color:var(--mute)}
 .proj-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-small);color:var(--mute)}
 .proj-meta a{color:var(--fg);text-underline-offset:5px;text-decoration-thickness:1px}
 .proj-meta a:hover{color:var(--mute)}
@@ -1295,6 +1296,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    .cover, .proj); here only the words shown while there are no photos yet, a set's photos opening in a picture
    window, and the post on X a set's photos come from */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
+/* a set's subtitle under its title (its kind, 痛車): the account whose photos they are, smaller than the title and
+   bigger than the day and count under it (the user's word), in sizes the site has: on its page a work's month's
+   (.proj-sub, css/works.css), on a cover a step under its title (hovered: --fs-name, --fs-body, --fs-label; touch
+   screens: --fs-lead, --fs-small, --fs-label). In capitals: Cinzel's small letters are small capitals, half as tall,
+   which stood no taller than the day's figures. None, no room for it */
+.ov-s,.cap-s,#fn-sub{text-transform:uppercase}
+.ov-s,.cap-s{font-family:var(--f-display);letter-spacing:.1em;overflow-wrap:anywhere}
+.ov-s{font-size:var(--fs-body)}
+.cap-s{font-size:var(--fs-small);color:var(--fg-2)}
+.ov-s:empty,.cap-s:empty{display:none}
 #fn-imgs .cover{cursor:zoom-in}
 /* the post (js/fanphotos.js fanPost), laid out as a post, the user's words: at its head its author as X shows them,
    their picture, name and handle, its day by the handle; its words, plain text with no links; its photos as a
@@ -1367,8 +1378,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    of their own (will-change, here and in css/works.css): drawn on such a layer all the while they moved, they were
    drawn again on the page once they stopped, finer and a pixel off, a jolt at the end (the user's word, 2026-12-06) */
 .ov{transition:opacity .5s var(--ease-out)}
-.ov-t,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
-.cover:hover .ov-t,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-m{transform:none;will-change:transform}
+.ov-t,.ov-s,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
+.cover:hover .ov-t,.cover:hover .ov-s,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-s,.cover:focus-visible .ov-m{transform:none;will-change:transform}
 .cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}   /* goods lift instead (css/goods.css) */
 .proj-nav .lbl{display:inline-block;transition:color .3s,transform .5s var(--ease-out)}
 .proj-nav a:not(.next):hover .lbl{transform:translateX(-8px)}

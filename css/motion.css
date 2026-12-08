@@ -48,8 +48,8 @@
    of their own (will-change, here and in css/works.css): drawn on such a layer all the while they moved, they were
    drawn again on the page once they stopped, finer and a pixel off, a jolt at the end (the user's word, 2026-12-06) */
 .ov{transition:opacity .5s var(--ease-out)}
-.ov-t,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
-.cover:hover .ov-t,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-m{transform:none;will-change:transform}
+.ov-t,.ov-s,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
+.cover:hover .ov-t,.cover:hover .ov-s,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-s,.cover:focus-visible .ov-m{transform:none;will-change:transform}
 .cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}   /* goods lift instead (css/goods.css) */
 .proj-nav .lbl{display:inline-block;transition:color .3s,transform .5s var(--ease-out)}
 .proj-nav a:not(.next):hover .lbl{transform:translateX(-8px)}

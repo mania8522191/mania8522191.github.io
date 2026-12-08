@@ -155,14 +155,15 @@ const EVENTS = [
 /* Fan Photos (/fans, js/fanphotos.js): photos of my goods taken by the people who bought them, picked and added
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
    share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
-   n from 1; the full size in img/fans/z/ when bigger), and when known: t (its name, shown instead of its number: whose
-   photos they are), by (who), url (their post), goods (the slugs of the goods in it), d (the day it was shared),
-   type (what it is: a kind with words in js/i18n.js, fans.type.<kind>; itasha, a car wrapped in the art) */
+   n from 1; the full size in img/fans/z/ when bigger), and when known: type (what it is, its title instead of its
+   number: a kind with words in js/i18n.js, fans.type.<kind>; itasha, a car wrapped in the art), by (who took it, their
+   account: the subtitle under its title), url (their post), goods (the slugs of the goods in it), d (the day it was
+   shared) */
 const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","t":"@icchy_hsym","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
+  {"id":"fp-004","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
   {"id":"fp-005","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];
 
@@ -603,7 +604,7 @@ const I18N = {
     "cur.goods": "周邊商品",
     "cur.game": "獨立遊戲",
     "cur.about": "關於我・聯絡方式",
-    "cur.fans": "粉絲開箱・留言板",
+    "cur.fans": "粉絲照片・留言板",
     "board.sub": "留下想說的話，或貼上你畫的圖讓我幫你改圖。每則留言都會先經過我審核，通過後才會公開在這裡。",
     "fans.sub": "大家的戰利品分享牆！在任何社群@\u2060我附上照片就有機會出現在這裡！",
     "fans.others": "其他照片",
@@ -5069,7 +5070,8 @@ function toPart(part) {
 const SITE_TITLE = document.title, TAB_HEADS = { work: '#wk-title', tag: '#tag-h', book: '#bk-title', catalog: '#catalog-title', item: '#it-title' };
 const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'About', fans: 'Fans' };
 function tabTitle() {
-  const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? `Fan Photos ${$('#fn-title').textContent}` : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
+  const fan = () => ['Fan Photos', $('#fn-title').textContent, !$('#fn-sub').hidden && $('#fn-sub').textContent].filter(Boolean).join(' ');   // its kind, then whose they are
+  const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? fan() : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
   document.title = name ? `${name}｜mania8522191` : SITE_TITLE;
 }
 document.addEventListener('portfolio-view', tabTitle);
@@ -5909,24 +5911,29 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
    (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
-   on a collage like a collection's, with no words on them (no numbers: the user's word). The words, whichever are
-   known: who took it (linked to their post), the day it was shared, what it is (type: 痛車), the goods in it (linked
-   to their pages); under them the post on X they come from, when they are its pictures (fanPost). A click on a photo
+   on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is what it is
+   (type: 痛車; else its number), under it as a subtitle the account whose photos they are (by: @icchy_hsym, the
+   user's word), then whichever else is known: the day it was shared, how many photos, the goods in it (linked to their
+   pages); under them the post on X they come from, when they are its pictures (fanPost). A click on a photo
    opens it in a picture window with the set's others (js/lightbox.js ZV_SETS.fan, .fanpost); a set's photo has no
    page of its own (till 2026-12-08 it had, /fans/<no.>/<n>: the user wanted the window straight away). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
 const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
-const fanTitle = (p) => p.t || `No.${fanNo(p)}`;   // its name when it has one (whose photos they are: fp-004 @icchy_hsym), else its number
+const fanType = (p) => p.type && tr('fans.type.' + p.type);   // what it is, in the language shown: 痛車
+const fanTitle = (p) => fanType(p) || `No.${fanNo(p)}`;   // its kind when known, else its number
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
 const FAN_SEED = (WALL_SEED ^ 0xc2b2ae35) >>> 0, FAN_SET_SEED = (WALL_SEED ^ 0x27d4eb2f) >>> 0;   // arrangements of their own, kept while browsing like the wall's
 
-/* a cover like a work's: the photo, or a set's photos dealt as cards (a pair both, more three of them: coverPieces).
-   No year on it: the collage keeps them in the order they were added */
+/* a cover like a work's: the photo, or a set's photos dealt as cards (a pair both, more three of them: coverPieces),
+   its words with a subtitle under its title (.ov-s, .cap-s: css/fanphotos.css). No year on it: the collage keeps them
+   in the order they were added */
 function fanCover(p, i) {
   const picks = p.pics.length === 2 ? [0, 1] : coverPieces({ dims: p.pics });
   const a = makeCover(pagePath(p.id), picks.map((n) => [fanSrc(p, n), p.pics[n][0], p.pics[n][1]]), 'center', i < 4);
+  a.querySelector('.ov-t').after(el('span', 'ov-s'));
+  a.querySelector('.cap-t').after(el('span', 'cap-s'));
   a.id = 'fc-' + p.id;
   a.dataset.n = picks[picks.length - 1];   // the photo in front: the page morph lands on it (js/router.js)
   a.dataset.date = '';
@@ -5939,13 +5946,13 @@ function fansWall() {
   fanWall.append(...FAN_PHOTOS.map(fanCover));
   fansText();
 }
-/* under a cover's name: who (unless that is its name), the day, what it is, how many photos (whichever are known) */
-const fanType = (p) => p.type && tr('fans.type.' + p.type);
-const fanMeta = (p) => [p.by !== p.t && p.by, p.d && dot(p.d), fanType(p), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
+/* under a cover's title its subtitle, who (their account), then the day and how many photos (whichever are known) */
+const fanMeta = (p) => [p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
 function fansText() {
   fanWall.querySelectorAll('.cover').forEach((a) => {
     const p = FAN_PHOTOS[byFan.get(a.id.slice(3))];
     coverText(a, fanTitle(p), fanMeta(p), `${fanTitle(p)} · ${fanAlt(p)}`);
+    a.querySelector('.ov-s').textContent = a.querySelector('.cap-s').textContent = p.by || '';
   });
 }
 function layoutFans() {
@@ -5971,13 +5978,10 @@ function renderFan(i) {
     box.replaceChildren(img);
   }
   /* the posts on X the photos come from */
-  const posts = p.posts || [], m = FAN_PHOTOS.length;
+  const posts = p.posts || [];
   $('#fn-post').hidden = !posts.length;
   $('#fn-posts').replaceChildren(...posts.map((x, k) => fanPost(p, x, k)));
-  [['prev', (i - 1 + m) % m], ['next', (i + 1) % m]].forEach(([k, j]) => {   // previous / next: the wall's order
-    $(`#fn-${k}`).href = pagePath(FAN_PHOTOS[j].id);
-    $(`#fn-${k}-t`).textContent = fanTitle(FAN_PHOTOS[j]);
-  });
+  fanNear(i).forEach(([k, j]) => { $(`#fn-${k}`).href = pagePath(FAN_PHOTOS[j].id); });
   fanText(i);
   layoutFanSet();
 }
@@ -6054,22 +6058,23 @@ function layoutFanSet() {
 }
 addEventListener('resize', () => requestAnimationFrame(() => { layoutFans(); layoutFanSet(); }));
 if (document.fonts) document.fonts.ready.then(() => { layoutFans(); layoutFanSet(); });
+/* previous / next of the page shown: the wall's order */
+const fanNear = (i) => [['prev', (i - 1 + FAN_PHOTOS.length) % FAN_PHOTOS.length], ['next', (i + 1) % FAN_PHOTOS.length]];
 /* the words on a page; again on a language change */
 function fanText(i) {
   const p = FAN_PHOTOS[i];
   $('#fn-title').textContent = fanTitle(p);
   fitLine($('#fn-title'));
-  const by = $('#fn-by');   // who took it (unless that is its name): their post, when there is one
-  by.hidden = !p.by || p.by === p.t;
+  const sub = $('#fn-sub');   // its subtitle: who took it (their account), linked to their post when there is one
+  sub.hidden = !p.by;
   if (p.by && p.url) {
     const a = el('a', '', p.by);
     a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-    by.replaceChildren(a);
-  } else by.textContent = p.by || '';
+    sub.replaceChildren(a);
+  } else sub.textContent = p.by || '';
   $('#fn-date').hidden = !p.d;
   $('#fn-date').textContent = p.d ? tr('fans.shared', { d: dot(p.d) }) : '';
-  $('#fn-type').hidden = !p.type;
-  $('#fn-type').textContent = fanType(p) || '';
+  fanNear(i).forEach(([k, j]) => { $(`#fn-${k}-t`).textContent = fanTitle(FAN_PHOTOS[j]); });
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
@@ -6094,7 +6099,7 @@ function fanZvPic(p, n, no) {
   const [W, H, ZW] = p.pics[n];
   return {
     src: fanSrc(p, n), zsrc: ZW ? fanSrc(p, n).replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
-    no, cap: [fanTitle(p), p.by !== p.t && p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
+    no, cap: [fanTitle(p), p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
   };
 }
 function fanZv(id) {
