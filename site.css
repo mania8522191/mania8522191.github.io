@@ -72,7 +72,11 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+/* the header on a layer of its own at all times, so its words are drawn one way: they were drawn with coloured edges
+   while it slid in (the home page's intro), while pages changed and while the Work band was open, and gray otherwise,
+   moving a fraction of a pixel at each switch. Not will-change:transform: that makes the header the box its band
+   (fixed) is placed in, and the words were still drawn one way on some pages and the other way on the rest */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);will-change:opacity}
 .site-head .in{height:var(--head);display:flex;align-items:center;gap:16px}
 .logo{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:clamp(16px,4.2vw - 24px,32px)}   /* closer together on a narrow screen, so the menu stays on one line by the wordmark */
@@ -144,7 +148,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-slide.turned{container-type:size}
 .hero-turn{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(var(--turn))}
 .hero-txt{will-change:transform}   /* not opacity: that would cut the event pill's blur off from the pictures behind it */
-.hero-name .hl{display:inline-block}
+/* the name's letters keep the layers of their own they rise on (css/motion.css, char-in): when the intro ends,
+   letters drawn back onto the page moved, each a different fraction of a pixel (the user: 大字動畫跑完後 位置會稍微移動) */
+.hero-name .hl{display:inline-block;will-change:transform}
 /* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn) */
 /* the latest videos and X posts (js/home.js): a round button for each, with its logo, in the bottom right
    corner of the home page. A button's ring opens into its window: it stretches toward the top left from where the

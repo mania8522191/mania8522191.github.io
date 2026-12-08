@@ -69,7 +69,11 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+/* the header on a layer of its own at all times, so its words are drawn one way: they were drawn with coloured edges
+   while it slid in (the home page's intro), while pages changed and while the Work band was open, and gray otherwise,
+   moving a fraction of a pixel at each switch. Not will-change:transform: that makes the header the box its band
+   (fixed) is placed in, and the words were still drawn one way on some pages and the other way on the rest */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);will-change:opacity}
 .site-head .in{height:var(--head);display:flex;align-items:center;gap:16px}
 .logo{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:clamp(16px,4.2vw - 24px,32px)}   /* closer together on a narrow screen, so the menu stays on one line by the wordmark */

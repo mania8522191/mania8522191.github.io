@@ -11,7 +11,9 @@
 .hero-slide.turned{container-type:size}
 .hero-turn{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(var(--turn))}
 .hero-txt{will-change:transform}   /* not opacity: that would cut the event pill's blur off from the pictures behind it */
-.hero-name .hl{display:inline-block}
+/* the name's letters keep the layers of their own they rise on (css/motion.css, char-in): when the intro ends,
+   letters drawn back onto the page moved, each a different fraction of a pixel (the user: 大字動畫跑完後 位置會稍微移動) */
+.hero-name .hl{display:inline-block;will-change:transform}
 /* at the foot of the carousel: the title of the work shown (a link to it), and a dot for each work (.dot-btn) */
 /* the latest videos and X posts (js/home.js): a round button for each, with its logo, in the bottom right
    corner of the home page. A button's ring opens into its window: it stretches toward the top left from where the
