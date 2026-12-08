@@ -42,7 +42,11 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scrollbar-gutter:stable;-webkit-tap-highlight-color:transparent}   /* the scrollbar's room stays when a viewer locks the page, so the page behind does not shift; and no box flashes over what a finger taps on a phone (the site has its own feedback; keyboard focus rings stay) */
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:var(--fs-body);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* one text weight everywhere, regular (400), set here once: titles, menus, buttons, dates and words alike, none bold
+   and none light (the user's word, 2026-12-08: 全部一般); headings and b/strong take it instead of the browser's bold.
+   tools/check_code.py flags a weight set anywhere else */
+h1,h2,h3,h4,h5,h6,b,strong{font-weight:inherit}
 a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* read out, not shown */
 a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}

@@ -5,11 +5,12 @@
 /* a set's subtitle under its title (its kind, 痛車): the account whose photos they are, smaller than the title and
    bigger than the day and count under it (the user's word), in sizes the site has: on its page a work's month's
    (.proj-sub, css/works.css), on a cover a step under its title (hovered: --fs-name, --fs-body, --fs-label; touch
-   screens: --fs-lead, --fs-small, --fs-label). Written as it is, in the body font's light weight, spaced as a work
-   page's "← Previous Project" (.proj-nav .lbl): the user's pick, B. Not the titles' Cinzel, whose 1 is an I (@benzbird1
-   read @BENZBIRDI); not in capitals: wide-spaced Figtree capitals are the 12px gold labels' look, and the account in
-   them looked like a label blown up. A set with no account: no line, no room kept for it */
-.ov-s,.cap-s,#fn-sub{font-family:var(--f-body);font-weight:300;letter-spacing:.08em;overflow-wrap:anywhere}
+   screens: --fs-lead, --fs-small, --fs-label). Written as it is, in the body font, spaced as the home page's
+   "Illustrations by" (.hero-by): the user's pick A once the whole site went one weight (it was B, light, before).
+   Not the titles' Cinzel, whose 1 is an I (@benzbird1 read @BENZBIRDI); not in capitals: wide-spaced Figtree
+   capitals are the 12px gold labels' look, and the account in them looked like a label blown up. A set with no
+   account: no line, no room kept for it */
+.ov-s,.cap-s,#fn-sub{font-family:var(--f-body);letter-spacing:.03em;overflow-wrap:anywhere}
 .ov-s{font-size:var(--fs-body)}
 .cap-s{font-size:var(--fs-small);color:var(--fg-2)}
 .ov-s:empty,.cap-s:empty{display:none}

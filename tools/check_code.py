@@ -13,6 +13,7 @@ change instead of piling up. It reports:
   - fields in js/data.js (WORKS, GOODS, BOOKS, EVENTS) that no script reads, and HOME_SLIDES entries that are not works
   - text sizes outside the nine (SIZES, set in css/base.css :root): a font size in css/ that is not var(--fs-...),
     a fixed font size in js/ or index.html, and a --fs-* size set anywhere else or not one of the nine
+  - text weights other than the one (regular, set in css/base.css): a font-weight set anywhere else
 A name put together while the page runs, such as 'bk.size.' + b.size or `b3-${face}`, counts as used when its
 prefix is put together that way somewhere. The tool only reports. If it lists something that is in fact used
 (a way of using it that the tool does not know), teach the tool instead of leaving the warning.
@@ -174,6 +175,23 @@ def sizes(css, js, html):
     return out
 
 
+def weights(css, js, html):
+    """Text weights set outside css/base.css, one line each: the site has one, regular (400), set there on body, with
+    headings and b/strong taking it (the site owner's word, 2026-12-08: 全部一般; tools/README.md, 字重)."""
+    out = []
+    for n, s in css.items():
+        for ctx, sel, body, at in rules(s):
+            where, sel = f'css/{n}.css:{line(s, at)}', ' '.join(sel.split())
+            for prop, value, _ in declarations(body):
+                if (prop == 'font-weight' and n != 'base' or prop == 'font'
+                        and re.search(r'(?<![\w.-])(?:bold|bolder|lighter|[1-9]00)(?![\w%.-])', value)):
+                    out.append(f'{where}: {sel} {{{prop}:{value}}}: the site has one text weight, set in css/base.css')
+    for f, s in [(f'js/{n}.js', t) for n, t in js.items()] + [('index.html', html)]:
+        for m in re.finditer(r'fontWeight|font-weight', s):
+            out.append(f'{f}:{line(s, m.start())}: sets a text weight: the site has one, set in css/base.css')
+    return out
+
+
 def findings():
     """One line per leftover found."""
     out = []
@@ -244,6 +262,7 @@ def findings():
             if len(re.findall(r'(?<![\w-])' + re.escape(m.group(1)) + r'(?![\w-])', every)) < 2:
                 out.append(f'css/{n}.css:{line(css[n], m.start())}: @keyframes {m.group(1)} is never played')
     out += sizes(css, js, html)
+    out += weights(css, js, html)
 
     # texts: I18N = { "zh": { "key": "text", ... }, "en": {...}, ... }, one key per line
     src = js['i18n']

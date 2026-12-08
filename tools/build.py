@@ -12,8 +12,8 @@ It also keeps the link previews of the works, art books and goods up to date (sh
 tools/share_pages.py from js/data.js): a new, renamed or renumbered page gets its own, a removed one loses it.
 
 Both then list leftovers: code, styles, texts, data fields and pictures that nothing uses, styles that never
-apply, and text sizes outside the nine (tools/check_code.py and tools/check_images.py). With --check, leftovers
-also give exit code 1.
+apply, text sizes outside the nine and text weights other than the one (tools/check_code.py and tools/check_images.py).
+With --check, leftovers also give exit code 1.
 Run it after changing anything in css/ or js/; the tools that write js/data.js (with --save) run it themselves.
 Never edit site.css or site.js by hand: they are rebuilt from the sources. The version stamp (?v=) makes a returning
 visitor's browser fetch the new copy instead of a cached old one.
@@ -87,7 +87,7 @@ def report():
     import check_images
     found = check_code.findings() + check_images.findings()
     if not found:
-        print('no unused code or assets detected; text sizes pass')
+        print('no unused code or assets detected; text sizes and weight pass')
         return 0
     print(f'leftovers ({len(found)}): clean them up before going live (if one is in fact used, improve tools/check_code.py)')
     for f in found:
