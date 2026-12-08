@@ -220,15 +220,13 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
    its date, and its reposts and likes (read again once a day). A click opens the post on X. ---------- */
 const xWall = $('#x-wall');
 const X_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while the page is open
-/* the posts' words that change with the language: each post's link (its cover here; the day under a fan photo's post,
-   js/fanphotos.js) is named by its day and counts */
-function xText(box = xWall) {
-  box.querySelectorAll('[data-like]').forEach((a) => {
+function xText() {
+  xWall.querySelectorAll('.cover').forEach((a) => {
     const d = dot(a.dataset.d), s = tr('x.stats', { rt: a.dataset.rt, like: a.dataset.like });
     a.querySelector('.st-row').title = s;
     a.setAttribute('aria-label', `${tr('x.post', { d })} ${s}`);
   });
-  statText(box);
+  statText(xWall);
 }
 /* up to three of a post's pictures, a new pick on every page load, in their order */
 function xPicks(imgs) {

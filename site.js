@@ -161,7 +161,7 @@ const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","rt":220,"like":598,"pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
+  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
   {"id":"fp-005","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];
 
@@ -4696,15 +4696,13 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
    its date, and its reposts and likes (read again once a day). A click opens the post on X. ---------- */
 const xWall = $('#x-wall');
 const X_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while the page is open
-/* the posts' words that change with the language: each post's link (its cover here; the day under a fan photo's post,
-   js/fanphotos.js) is named by its day and counts */
-function xText(box = xWall) {
-  box.querySelectorAll('[data-like]').forEach((a) => {
+function xText() {
+  xWall.querySelectorAll('.cover').forEach((a) => {
     const d = dot(a.dataset.d), s = tr('x.stats', { rt: a.dataset.rt, like: a.dataset.like });
     a.querySelector('.st-row').title = s;
     a.setAttribute('aria-label', `${tr('x.post', { d })} ${s}`);
   });
-  statText(box);
+  statText(xWall);
 }
 /* up to three of a post's pictures, a new pick on every page load, in their order */
 function xPicks(imgs) {
@@ -5990,29 +5988,41 @@ function renderFan(i, piece = -1) {
   fanText(i, piece);
 }
 /* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post; k: its number
-   there). The user's words: its author as its title, their name and handle and their picture, as X shows them (linked
-   to their page on X); its words, plain text; its photos as a catalog's pages are shown (strip, js/core.js), all of one area, a
-   click opening them in a picture window; under them its day, reposts and likes as they were when it was added,
-   linked to the post */
+   there), laid out as a post (the user's words): at its head its author as X shows them, their picture, name and handle
+   (linked to their page on X), and its day by the handle (linked to the post; no reposts or likes); its words, plain
+   text; its photos as a catalog's pages are shown (strip, js/core.js), all of one height, a click opening them in a
+   picture window, the arrows right under them. The head and the words take the widest photo's width (--col) */
 function fanPost(p, x, k) {
-  const who = x.url.split('/')[3], box = el('article', 'fn-x'), h = el('h2', 'tl-h fn-who'), a = el('a');
-  a.href = `https://x.com/${who}`; a.target = '_blank'; a.rel = 'noopener';
-  if (x.av) {   // their picture on X (tools/fan_photos.py --avatar)
+  const who = x.url.split('/')[3], box = el('article', 'fn-x'), head = el('header', 'fn-head'), id = el('div', 'fn-id');
+  const link = (cls, href, ...kids) => { const a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.append(...kids); return a; };
+  if (x.av) {   // their picture on X (tools/fan_photos.py --avatar): their page, as their name is (once, for a reader)
     const im = el('img', 'fn-av');
     im.src = `/img/fans/av/${who}.webp`; im.width = im.height = 96; im.alt = ''; im.decoding = 'async';
-    a.append(im);
+    const a = link('fn-av-a', `https://x.com/${who}`, im);
+    a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');
+    head.append(a);
   }
-  const nm = el('span', 'fn-nm', x.name || `@${who}`);
-  if (x.name) nm.append(el('small', '', `@${who}`));
-  a.append(nm);
-  h.append(a);
-  box.append(h);
+  const h = el('h2', 'tl-h fn-nm'), meta = el('p', 'fn-meta');
+  h.append(link('', `https://x.com/${who}`, x.name || `@${who}`));
+  if (x.name) meta.append(link('', `https://x.com/${who}`, `@${who}`));
+  if (x.d) {   // (its words: fanText)
+    const t = el('time', '', dot(x.d));
+    t.dateTime = x.d;
+    if (x.name) { const s = el('span', 'fn-sep', '·'); s.setAttribute('aria-hidden', 'true'); meta.append(s); }
+    meta.append(link('fn-when', x.url, t));
+  }
+  id.append(h);
+  if (meta.childNodes.length) id.append(meta);
+  head.append(id);
+  box.append(head);
   if (x.text) box.append(el('p', 'fn-words', x.text));   // its words in their lines, all plain text: no links (the user's word)
-  const ks = x.pics.map((n) => Math.sqrt(p.pics[n - 1][0] / p.pics[n - 1][1]));   // each as wide as makes them one area
+  const as = x.pics.map((n) => p.pics[n - 1][0] / p.pics[n - 1][1]), km = Math.sqrt(Math.max(...as));
+  const ks = as.map((a) => a / km);   // one height (the user's word): the widest as wide as at one area, upright ones narrower
+  box.style.setProperty('--km', km.toFixed(4));
   const row = el('div', 'cat-strip fn-strip');
   row.tabIndex = 0; row.setAttribute('role', 'region');
   row.dataset.i18nAria = 'fans.strip'; row.setAttribute('aria-label', tr('fans.strip'));
-  row.style.cssText = `--k0:${ks[0].toFixed(4)};--kn:${ks[ks.length - 1].toFixed(4)};--km:${Math.max(...ks).toFixed(4)}`;
+  row.style.cssText = `--k0:${ks[0].toFixed(4)};--kn:${ks[ks.length - 1].toFixed(4)};--km:${km.toFixed(4)}`;
   row.append(...x.pics.map((n, j) => {
     const im = el('img'), [W, H] = p.pics[n - 1];
     im.src = fanSrc(p, n - 1); im.width = W; im.height = H; im.alt = ''; im.decoding = 'async'; im.draggable = false;
@@ -6026,11 +6036,7 @@ function fanPost(p, x, k) {
     return b;
   });
   turn.append(back, at, on);
-  const when = el('a', 'fn-when');   // (its counts' words: xText, js/home.js)
-  when.href = x.url; when.target = '_blank'; when.rel = 'noopener';
-  when.dataset.d = x.d || ''; when.dataset.rt = x.rt || 0; when.dataset.like = x.like || 0;
-  when.append(el('span', '', dot(x.d || '')), stats([['rt', x.rt], ['heart', x.like]]));
-  box.append(row, turn, when);
+  box.append(row, turn);
   strip(row, at, back, on, (i, img) => zvOpen('fanpost', i, img, k)).at();
   return box;
 }
@@ -6079,7 +6085,7 @@ function fanText(i, piece = -1) {
     const ims = s.querySelectorAll('img');
     ims.forEach((im, j) => { im.alt = `${fanAlt(p)} (${j + 1} / ${ims.length})`; });
   });
-  xText($('#fn-posts'));   // its counts under it, as on the home page
+  $('#fn-posts').querySelectorAll('.fn-when').forEach((a) => a.setAttribute('aria-label', tr('x.post', { d: a.textContent })));   // its day: the post on X
 }
 /* the picture a page shares with its wall cover, for the page morph (js/router.js): the cover's photo in front, and on
    the page that photo (its tile on a set's collage) */

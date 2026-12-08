@@ -450,19 +450,21 @@ About 頁聯絡方式（CONTACT）每個平台前面的金色圓圈，和頁尾�
 - 只改文字（名稱、拍的人、日期）：直接改 `js/data.js` 那一行。不要用 `--replace`，沒有再給一樣的 `--blur`，車牌會露出來
 - 拿掉一個（連它所有照片）：`python tools/fan_photos.py --remove fp-003 --save`
 
-照片是 X 上某一則貼文的圖時，加 `--post 貼文網址`：照片下面多一塊那則貼文（金色的 X 下面）：
-- 標題是發文的人，像 X 上那樣：頭貼、暱稱，下面是帳號（點了在新分頁開他的 X）
+照片是 X 上某一則貼文的圖時，加 `--post 貼文網址`：照片下面多一塊那則貼文（金色的 X 下面），排得像一篇貼文：
+- 開頭是發文的人，像 X 上那樣：頭貼、暱稱，下面是帳號和發文日期（頭貼、暱稱、帳號點了開他的 X，日期點了開那則貼文，
+  都在新分頁）。不顯示轉推數和喜歡數
 - 貼文的文字（有填才有），照原文分行，全部是一般文字：@帳號 和 #標籤 也不加連結
-- 貼文裡的照片排得跟品書頁一樣：一張在中間，左右淡出，拖曳或按箭頭翻頁，點一張開看圖的視窗；每張面積一樣
-- 最下面是日期、轉貼數、喜歡數，點了在新分頁開 X 的原文
+- 貼文裡的照片排得跟品書頁一樣：一張在中間，左右淡出，拖曳或按箭頭翻頁，點一張開看圖的視窗；
+  每張高度一樣（直的比較窄），箭頭緊接在照片下面
+- 開頭、文字和中間那張照片對齊成一欄，寬度是最寬那張照片的寬
 
-日期、數字、暱稱是加的時候抄下來的，不會自己更新：貼文的第一張照片加
-`--posted 2023-03-19 --reposts 220 --likes 598 --name 暱稱 --avatar 頭貼.jpg`，其他張只要 `--post`。
+日期、暱稱是加的時候抄下來的，不會自己更新：貼文的第一張照片加
+`--posted 2023-03-19 --name 暱稱 --avatar 頭貼.jpg`，其他張只要 `--post`。
 之後再補也可以，不用照片：`python tools/fan_photos.py --post 貼文網址 --name 暱稱 --avatar 頭貼.jpg --save`
 （頭貼裁成正方形 168px，存在 `img/fans/av/<帳號>.webp`；頭貼裡有車牌時一起加 `--blur`，用頭貼的像素）。
 貼文的文字直接寫進 `js/data.js` 那則貼文的 `"text"`（換行寫 `\n`）。
 一組的總頁顯示它全部的原貼文；每張照片自己的頁，只顯示那張所在的貼文（沒有就不顯示）。例如 fp-004 的第 4～7 張：
-`python tools/fan_photos.py FriiqgEakAAWpHt.jpg --to fp-004 --post https://x.com/icchy_hsym/status/1637237428602945536 --posted 2023-03-19 --reposts 220 --likes 598 --blur ... --save`，
+`python tools/fan_photos.py FriiqgEakAAWpHt.jpg --to fp-004 --post https://x.com/icchy_hsym/status/1637237428602945536 --posted 2023-03-19 --blur ... --save`，
 いっちー 的頭貼（車牌模糊 `278,260,342,302`）：
 `python tools/fan_photos.py --post https://x.com/icchy_hsym/status/1637237428602945536 --name いっちー --avatar 頭貼.jpg --blur 278,260,342,302 --save`
 
@@ -475,7 +477,7 @@ About 頁聯絡方式（CONTACT）每個平台前面的金色圓圈，和頁尾�
 （第 1 張 `225,1690,540,2065`、第 2 張 `0,1185,155,1330`、第 4 張 `210,574,322,652/1005,328,1080,370`；
 藍色第 2 張 `1320,2135,1460,2320`）。fp-004 的第 5 張模糊的是背景路人的臉：`968,0,1040,84`。
 資料在 `js/data.js` 的 `FAN_PHOTOS`，程式是 `js/fanphotos.js`（封面和拼貼用 `js/wall.js` 的，原貼文的翻頁用 `js/core.js` 的
-`strip`，數字用 `js/home.js` 的），樣式用 `css/works.css` 的，原貼文那塊在 `css/fanphotos.css`（翻頁的樣式在 `css/goods.css`）。
+`strip`），樣式用 `css/works.css` 的，原貼文那塊在 `css/fanphotos.css`（翻頁的樣式在 `css/goods.css`）。
 
 ## 頁首選單
 

@@ -13,9 +13,9 @@ A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the 
 
 usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NAME] [--by NAME] [--url URL]
                                   [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--blur L,T,R,B[/L,T,R,B ...]]
-                                  [--post URL [--posted YYYY-MM-DD] [--reposts N] [--likes N] [--name NAME]
-                                  [--avatar PICTURE]] [--save] [--out DIR]
-       python tools/fan_photos.py --post URL [--posted …] [--reposts …] [--likes …] [--name …] [--avatar …] [--save]
+                                  [--post URL [--posted YYYY-MM-DD] [--name NAME] [--avatar PICTURE]] [--save]
+                                  [--out DIR]
+       python tools/fan_photos.py --post URL [--posted …] [--name …] [--avatar …] [--save]
        python tools/fan_photos.py --remove ID [--save]
 
   --to ID         the photo joins that one as its next photo: a set
@@ -30,11 +30,11 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NA
                   bottom in its own pixels as it stands upright; several joined by /. Each is blurred inside a round
                   patch over it that fades out far past it, with no edge (blur)
   --post URL      the post on X the photo is one of the pictures of: its page shows the post under the photos, its
-                  author as its title (their name and handle, their picture), its words, its photos side by side as
-                  a catalog's pages are shown, its day, its reposts and likes as they were when it was added (they are
-                  not read again). Give these once, with the post's first photo, or later with no photo (the second
-                  form: on every set with that post): --posted (its day), --reposts, --likes, --name (its author's
-                  name on X), --avatar (their picture on X, square, made 168 px; in the second form --blur blurs it,
+                  author as its title (their picture, name and handle, its day by the handle, linked to the post), its
+                  words, its photos side by side as a catalog's pages are shown, all of one height; the day and name
+                  as they were when it was added (they are not read again). Give these once, with the post's first
+                  photo, or later with no photo (the second form: on every set with that post): --posted (its day),
+                  --name (its author's name on X), --avatar (their picture on X, square, made 168 px; in the second form --blur blurs it,
                   as a photo's plates are). Its words go straight into js/data.js, the post's "text" (lines joined by
                   \\n)
   --save          write it into js/data.js (without it: only the pictures, to look at first)
@@ -67,7 +67,7 @@ def srgb(im, icc):
 
 
 KEYS = ['id', 't', 'd', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
-POST_KEYS = ['url', 'name', 'av', 'd', 'rt', 'like', 'pics', 'text']   # and a post's
+POST_KEYS = ['url', 'name', 'av', 'd', 'pics', 'text']   # and a post's
 AV = 168   # an X account's picture, px square: shown 56 px wide, sharp at three pixels to a point
 CORE, FADE, STEPS = 0.9, 1.3, 8   # the full blur's ellipse, in the box's width and height; its fade, in that; steps
 
@@ -126,7 +126,6 @@ def main(argv):
     title, by, url, goods = C.option(argv, '--title'), C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
     date, boxes = C.option(argv, '--date'), C.option(argv, '--blur')
     post, posted = C.option(argv, '--post'), C.option(argv, '--posted')
-    reposts, likes = C.option(argv, '--reposts'), C.option(argv, '--likes')
     name, av = C.option(argv, '--name'), C.option(argv, '--avatar')
     photos = C.load('FAN_PHOTOS')
     if gone:
@@ -146,17 +145,13 @@ def main(argv):
     who = post and re.fullmatch(r'https://(?:x|twitter)\.com/(\w+)/status/\d+', post)
     if post and not who:
         sys.exit("--post: the post's address on X, https://x.com/<name>/status/<number>")
-    if not post and any(v is not None for v in (posted, reposts, likes, name, av)):
-        sys.exit('--posted, --reposts, --likes, --name and --avatar go with --post')
+    if not post and any(v is not None for v in (posted, name, av)):
+        sys.exit('--posted, --name and --avatar go with --post')
     if posted and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', posted):
         sys.exit('--posted: YYYY-MM-DD')
-    for opt, v in (('--reposts', reposts), ('--likes', likes)):
-        if v is not None and not v.isdigit():
-            sys.exit(f'{opt}: a number')
     if av and not os.path.isfile(av):
         sys.exit(f'--avatar: no picture {av}')
-    info = {k: v for k, v in {'name': name, 'av': True if av else None, 'd': posted, 'rt': reposts and int(reposts),
-                              'like': likes and int(likes)}.items() if v is not None}   # the post's words given
+    info = {k: v for k, v in {'name': name, 'av': True if av else None, 'd': posted}.items() if v is not None}   # the post's words given
     if boxes and not re.fullmatch(r'\d+,\d+,\d+,\d+(/\d+,\d+,\d+,\d+)*', boxes):
         sys.exit('--blur: left,top,right,bottom in the photo\'s pixels, several joined by /')
     boxes = [tuple(int(v) for v in b.split(',')) for b in boxes.split('/')] if boxes else []
