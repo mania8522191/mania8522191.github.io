@@ -1,6 +1,8 @@
 /* Fan Photos (/fans, above the board; js/fanphotos.js): laid out with the works' styles (css/works.css: .works, .wall,
-   .cover, .proj); here only the words shown while there are no photos yet, and the post on X a set's photos come from */
+   .cover, .proj); here only the words shown while there are no photos yet, a set's photos opening in a picture
+   window, and the post on X a set's photos come from */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
+#fn-imgs .cover{cursor:zoom-in}
 /* the post (js/fanphotos.js fanPost), laid out as a post, the user's words: at its head its author as X shows them,
    their picture, name and handle, its day by the handle; its words, plain text with no links; its photos as a
    catalog's pages are shown (.cat-strip, css/goods.css), all of one height (--p: the side of a square of the widest's

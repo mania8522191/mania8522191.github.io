@@ -72,7 +72,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
-  fan: (key) => fanZv(key),   // a fan photo's page, or a set's photo's (js/fanphotos.js)
+  fan: (key) => fanZv(key),   // a fan photo's page: its photo, or a set's photos (js/fanphotos.js)
   fanpost: (key) => fanPostZv(key),   // the photos of a post on X a set's photos come from
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
@@ -585,7 +585,7 @@ function zvMake(kind, key, set, from) {
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
 function zvOpen(kind, i, from, j) {   // j: which of a work's processes (steps), of a fan photo's posts (fanpost)
-  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : kind === 'fanpost' ? `${lastFan}/${j}` : '';
+  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? lastFan : kind === 'fanpost' ? `${lastFan}/${j}` : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; zvBack(same); return; }

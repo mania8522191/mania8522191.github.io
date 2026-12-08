@@ -156,12 +156,13 @@ const EVENTS = [
    by me with tools/fan_photos.py, newest first, shown like the works. Each is one photo or a set of them (one car, one
    share): id (its page /fans/<the number in it>), pics [W, H, ZW, ZH] of each photo (img/fans/<id>_<n>.webp,
    n from 1; the full size in img/fans/z/ when bigger), and when known: t (its name, shown instead of its number: whose
-   photos they are), by (who), url (their post), goods (the slugs of the goods in it), d (the day it was shared) */
+   photos they are), by (who), url (their post), goods (the slugs of the goods in it), d (the day it was shared),
+   type (what it is: a kind with words in js/i18n.js, fans.type.<kind>; itasha, a car wrapped in the art) */
 const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
+  {"id":"fp-004","t":"@icchy_hsym","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
   {"id":"fp-005","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];
 
@@ -367,7 +368,7 @@ function pagePath(name) {
   if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
   if (h in PAGE_PARTS) return pagePath(PAGE_PARTS[h]);
   if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
-  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'; a set's photo: 'fp-<no.>/<n>'
+  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>' (a set's photo, 'fp-<no.>/<n>', had a page till 2026-12-08: the router opens its set)
   const path = addresses().to.get(base);
   return path ? '/' + path + (piece ? '/' + two(piece) : '') : '/' + h;   // (an unknown page: the router shows Home)
 }
@@ -605,10 +606,10 @@ const I18N = {
     "cur.fans": "粉絲開箱・留言板",
     "board.sub": "留下想說的話，或貼上你畫的圖讓我幫你改圖。每則留言都會先經過我審核，通過後才會公開在這裡。",
     "fans.sub": "大家的戰利品分享牆！在任何社群@\u2060我附上照片就有機會出現在這裡！",
-    "fans.all": "← 全部照片",
     "fans.others": "其他照片",
     "fans.shared": "{d} 分享",
     "fans.goods": "照片裡的周邊：",
+    "fans.type.itasha": "痛車",
     "fans.strip": "貼文的照片：左右拖曳翻頁",
     "fans.prev": "上一張",
     "fans.next": "下一張",
@@ -915,10 +916,10 @@ const I18N = {
     "cur.fans": "Fan photos & message board",
     "board.sub": "Leave a message, or post a drawing of yours for me to paint over and give feedback on. Every post is reviewed first and shows up here once approved.",
     "fans.sub": "Everyone's haul wall! Tag me with a photo on any social media, and it might show up here!",
-    "fans.all": "← All photos",
     "fans.others": "Other photos",
     "fans.shared": "Shared {d}",
     "fans.goods": "Goods in it: ",
+    "fans.type.itasha": "Itasha",
     "fans.strip": "The post's photos: drag sideways to turn them",
     "fans.prev": "Previous photo",
     "fans.next": "Next photo",
@@ -1225,10 +1226,10 @@ const I18N = {
     "cur.fans": "お迎え報告・掲示板",
     "board.sub": "メッセージや、添削してほしいイラストを投稿できます。投稿は確認のうえ、承認されるとここに公開されます。",
     "fans.sub": "みんなの戦利品シェアウォール！どのSNSでも、写真を添えてメンションしてくれたら、ここに載るかもしれません！",
-    "fans.all": "← 写真一覧",
     "fans.others": "ほかの写真",
     "fans.shared": "{d} シェア",
     "fans.goods": "写っているグッズ：",
+    "fans.type.itasha": "痛車",
     "fans.strip": "ポストの写真：左右にドラッグしてめくる",
     "fans.prev": "前の写真",
     "fans.next": "次の写真",
@@ -1614,7 +1615,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
     }));
   },
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
-  fan: (key) => fanZv(key),   // a fan photo's page, or a set's photo's (js/fanphotos.js)
+  fan: (key) => fanZv(key),   // a fan photo's page: its photo, or a set's photos (js/fanphotos.js)
   fanpost: (key) => fanPostZv(key),   // the photos of a post on X a set's photos come from
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
@@ -2127,7 +2128,7 @@ function zvMake(kind, key, set, from) {
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
 function zvOpen(kind, i, from, j) {   // j: which of a work's processes (steps), of a fan photo's posts (fanpost)
-  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : kind === 'fanpost' ? `${lastFan}/${j}` : '';
+  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? lastFan : kind === 'fanpost' ? `${lastFan}/${j}` : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; zvBack(same); return; }
@@ -4879,7 +4880,7 @@ function snsShow(on) {
    /fans (the fan photos and the board; /board/admin: the board's review page) and a fan photo's. A link inside the site
    changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
    404.html sends a visitor back here when GitHub is reached without it ---------- */
-let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null, lastFanPiece = -1;
+let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null;
 /* where each page was scrolled when it was left (by its address), to come back to it there. The site places the page
    itself on every change, so the browser's own scroll restoration is off: on Back it scrolled the page being left
    first, under the picture about to go back into its list, and then the list was not where it had been */
@@ -4916,9 +4917,13 @@ function parse() {
   if (h === 'about' || h === 'fans' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
   if (h in PAGE_PARTS) return { h, next: PAGE_PARTS[h], idx: -1, part: h };   // an old page, now a part of one: there
   if (h === 'board-admin') return { h, next: 'fans', idx: -1 };
-  if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set; a set's photo (js/fanphotos.js)
-    const [id, pn] = h.split('/'), i = byFan.get(id), m = FAN_PHOTOS[i].pics.length, n = Number(pn);
-    return { h, next: 'fan', idx: i, piece: m > 1 && Number.isInteger(n) && n >= 1 && n <= m ? n - 1 : -1 };
+  if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set (js/fanphotos.js)
+    const id = h.split('/')[0];
+    if (h !== id) {   // a set's photo, which had a page of its own till 2026-12-08: its set's now
+      h = id;
+      history.replaceState(history.state, '', pagePath(h) + location.search);
+    }
+    return { h, next: 'fan', idx: byFan.get(id) };
   }
   if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
@@ -4954,7 +4959,7 @@ function startOver(next) {
 
 /* swap the DOM to the requested view, then start watching its reveal elements */
 function apply({ h, next, idx, cat, piece = -1, tag, catalog, part }) {
-  const from = view, fromPiece = lastPiece, fromFanPiece = lastFanPiece;
+  const from = view, fromPiece = lastPiece;
   if (from === 'item' && next !== 'item') itemClose(true);
   stopWorkVideo();
   zvPage(next);   // another part of the site: the picture windows close
@@ -5026,11 +5031,8 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog, part }) {
     if (cover) { backTo(cover); els = pending(root); }
     else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
   } else if (next === 'fan') {
-    /* back from a set's photo to the set: its collage as it was left, that photo's tile in view (backTo) */
-    const back = from === 'fan' && lastFan === FAN_PHOTOS[idx].id && piece < 0 && fromFanPiece >= 0;
-    renderFan(idx, piece); lastFan = FAN_PHOTOS[idx].id; lastFanPiece = piece;
-    const tile = back && $(`#fn-imgs [data-n="${fromFanPiece}"]`);
-    if (tile) { backTo(tile); els = [...pending(root), ...prime($('#fn-imgs'))]; } else { scrollTo(0, 0); els = prime(root); }
+    renderFan(idx); lastFan = FAN_PHOTOS[idx].id;
+    scrollTo(0, 0); els = prime(root);
   } else {
     scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root);
   }
@@ -5122,8 +5124,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books; a fan photo: Fan Photos; a set's photo: the set). Only on the pages inside a
-   part ---------- */
+   goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
 const backBtn = el('button', 'back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -5166,7 +5167,7 @@ function upFrom() {
   }
   if (r.next === 'catalog') return 'goods';
   if (r.next === 'book') return 'artbook';
-  if (r.next === 'fan') return r.piece >= 0 ? FAN_PHOTOS[r.idx].id : 'fans';
+  if (r.next === 'fan') return 'fans';
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
@@ -5197,9 +5198,8 @@ function route() {
   if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fans')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
-  const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
-  const fromPiece = lastPiece, fromFanPiece = lastFanPiece;
-  if (from === null || (from === r.next && !hop && !fanHop) || !VT) { apply(r); return; }
+  const fromPiece = lastPiece;
+  if (from === null || (from === r.next && !hop) || !VT) { apply(r); return; }
   /* a work whose cover deals its pictures as figures (its characters cut out, one picture each, or the pictures
      themselves): they morph one by one (cutMorph) */
   const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
@@ -5215,10 +5215,6 @@ function route() {
     if (hop) {
       const tile = $(`#wk-imgs [data-n="${r.piece < 0 ? fromPiece : r.piece}"] img`), big = $('#wk-imgs .pc-fig img');
       return r.piece >= 0 === fwd ? tile : big;   // to a piece: from its tile to its picture; back: the other way
-    }
-    if (fanHop) {
-      const tile = $(`#fn-imgs [data-n="${r.piece < 0 ? fromFanPiece : r.piece}"] img`), big = $('#fn-imgs > img');
-      return r.piece >= 0 === fwd ? tile : big;
     }
     if (from === 'fans' && r.next === 'fan') return fwd ? fanCoverPic(FAN_PHOTOS[r.idx].id) : fanPagePic(FAN_PHOTOS[r.idx].id);
     if (from === 'fan' && r.next === 'fans') return fwd ? fanPagePic(lastFan) : lastFan && fanCoverPic(lastFan);
@@ -5913,10 +5909,11 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
    (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
-   on a collage like a collection's, each with a page of its own, /fans/<no.>/<n>. The words, whichever are
-   known: who took it (linked to their post), the day it was shared, the goods in it (linked to their pages); under
-   them the post on X they come from, when they are its pictures (fanPost). A click on a photo on its page opens it in a
-   picture window (js/lightbox.js ZV_SETS.fan, .fanpost). */
+   on a collage like a collection's, with no words on them (no numbers: the user's word). The words, whichever are
+   known: who took it (linked to their post), the day it was shared, what it is (type: 痛車), the goods in it (linked
+   to their pages); under them the post on X they come from, when they are its pictures (fanPost). A click on a photo
+   opens it in a picture window with the set's others (js/lightbox.js ZV_SETS.fan, .fanpost); a set's photo has no
+   page of its own (till 2026-12-08 it had, /fans/<no.>/<n>: the user wanted the window straight away). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
 const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
 const fanTitle = (p) => p.t || `No.${fanNo(p)}`;   // its name when it has one (whose photos they are: fp-004 @icchy_hsym), else its number
@@ -5942,8 +5939,9 @@ function fansWall() {
   fanWall.append(...FAN_PHOTOS.map(fanCover));
   fansText();
 }
-/* under a cover's name: who (unless that is its name), the day, how many photos (whichever are known) */
-const fanMeta = (p) => [p.by !== p.t && p.by, p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
+/* under a cover's name: who (unless that is its name), the day, what it is, how many photos (whichever are known) */
+const fanType = (p) => p.type && tr('fans.type.' + p.type);
+const fanMeta = (p) => [p.by !== p.t && p.by, p.d && dot(p.d), fanType(p), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
 function fansText() {
   fanWall.querySelectorAll('.cover').forEach((a) => {
     const p = FAN_PHOTOS[byFan.get(a.id.slice(3))];
@@ -5956,18 +5954,15 @@ function layoutFans() {
   collage(fanWall, order, null, FAN_SEED, null);
 }
 
-/* ---------- a page: a photo's, a set's (its photos on a collage, each a link to its own page) or a set's photo's
-   (piece), as a work's, a collection's and a piece's are ---------- */
-function renderFan(i, piece = -1) {
-  const p = FAN_PHOTOS[i], set = p.pics.length > 1, one = set && piece >= 0, box = $('#fn-imgs');
-  $('#fn-all-li').hidden = !one;   // a set's photo: back to the whole set
-  $('#fn-all').href = pagePath(p.id);
+/* ---------- a page: a photo's, or a set's (its photos on a collage, as a collection's pieces are on its page) ---------- */
+function renderFan(i) {
+  const p = FAN_PHOTOS[i], set = p.pics.length > 1, box = $('#fn-imgs');
   box.removeAttribute('style');   // a collage's height
-  box.className = set && !one ? 'pc-wall' : 'proj-imgs';
-  if (set && !one) box.replaceChildren(...p.pics.map((d, n) => fanSetCover(p, n)));
+  box.className = set ? 'pc-wall' : 'proj-imgs';
+  if (set) box.replaceChildren(...p.pics.map((d, n) => fanSetCover(p, n)));
   else {
-    const n = one ? piece : 0, [W, H] = p.pics[n], r = W / H, img = el('img');
-    img.src = fanSrc(p, n);
+    const [W, H] = p.pics[0], r = W / H, img = el('img');
+    img.src = fanSrc(p, 0);
     img.width = W; img.height = H;
     img.decoding = 'async';
     img.style.aspectRatio = `${W} / ${H}`;
@@ -5975,17 +5970,16 @@ function renderFan(i, piece = -1) {
     img.style.width = `min(100%, ${W}px, calc((100svh - 150px) * ${r.toFixed(4)}))`;
     box.replaceChildren(img);
   }
-  /* previous / next: on a set's photo, the set's other photos; otherwise the wall's order */
-  const m = one ? p.pics.length : FAN_PHOTOS.length, at = one ? piece : i;
-  /* the post on X the photos come from (on a set's photo's page, the one it is in) */
-  const posts = (p.posts || []).map((x, k) => [x, k]).filter(([x]) => !one || x.pics.includes(piece + 1));
+  /* the posts on X the photos come from */
+  const posts = p.posts || [], m = FAN_PHOTOS.length;
   $('#fn-post').hidden = !posts.length;
-  $('#fn-posts').replaceChildren(...posts.map(([x, k]) => fanPost(p, x, k)));
-  [['prev', (at - 1 + m) % m], ['next', (at + 1) % m]].forEach(([k, j]) => {
-    $(`#fn-${k}`).href = pagePath(one ? `${p.id}/${j + 1}` : FAN_PHOTOS[j].id);
-    $(`#fn-${k}-t`).textContent = one ? `No.${no2(j + 1)}` : fanTitle(FAN_PHOTOS[j]);
+  $('#fn-posts').replaceChildren(...posts.map((x, k) => fanPost(p, x, k)));
+  [['prev', (i - 1 + m) % m], ['next', (i + 1) % m]].forEach(([k, j]) => {   // previous / next: the wall's order
+    $(`#fn-${k}`).href = pagePath(FAN_PHOTOS[j].id);
+    $(`#fn-${k}-t`).textContent = fanTitle(FAN_PHOTOS[j]);
   });
-  fanText(i, piece);
+  fanText(i);
+  layoutFanSet();
 }
 /* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post; k: its number
    there), laid out as a post (the user's words): at its head its author as X shows them, their picture, name and handle
@@ -6040,9 +6034,14 @@ function fanPost(p, x, k) {
   strip(row, at, back, on, (i, img) => zvOpen('fanpost', i, img, k)).at();
   return box;
 }
-/* a set's photo on its collage: a cover like the wall's, linking to the photo's page */
+/* a set's photo on its collage: a cover like the wall's with no words (no numbers: the user's word), a button opening
+   the photo in a picture window (fanOpen) */
 function fanSetCover(p, n) {
-  const [W, H] = p.pics[n], a = makeCover(pagePath(`${p.id}/${n + 1}`), [[fanSrc(p, n), W, H]], 'center', n < 4);
+  const [W, H] = p.pics[n], a = makeCover('', [[fanSrc(p, n), W, H]], 'center', n < 4);
+  a.removeAttribute('href');
+  a.querySelectorAll('.ov, .cap').forEach((s) => s.remove());
+  a.setAttribute('role', 'button');
+  a.tabIndex = 0;
   a.dataset.n = n;
   a.dataset.date = '';
   return a;
@@ -6056,8 +6055,8 @@ function layoutFanSet() {
 addEventListener('resize', () => requestAnimationFrame(() => { layoutFans(); layoutFanSet(); }));
 if (document.fonts) document.fonts.ready.then(() => { layoutFans(); layoutFanSet(); });
 /* the words on a page; again on a language change */
-function fanText(i, piece = -1) {
-  const p = FAN_PHOTOS[i], one = p.pics.length > 1 && piece >= 0;
+function fanText(i) {
+  const p = FAN_PHOTOS[i];
   $('#fn-title').textContent = fanTitle(p);
   fitLine($('#fn-title'));
   const by = $('#fn-by');   // who took it (unless that is its name): their post, when there is one
@@ -6069,18 +6068,16 @@ function fanText(i, piece = -1) {
   } else by.textContent = p.by || '';
   $('#fn-date').hidden = !p.d;
   $('#fn-date').textContent = p.d ? tr('fans.shared', { d: dot(p.d) }) : '';
+  $('#fn-type').hidden = !p.type;
+  $('#fn-type').textContent = fanType(p) || '';
   const pages = $('#fn-pages');
-  pages.textContent = one ? `No.${no2(piece + 1)} / ${no2(p.pics.length)}` : p.pics.length > 1 ? pagesText(p.pics.length) : '';
+  pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
   linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => GOODS[bySlug[s]]).filter(Boolean).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   const box = $('#fn-imgs');
-  if (box.classList.contains('pc-wall')) {   // a set's covers: each photo's number
-    box.querySelectorAll('.cover').forEach((a) => {
-      const n = +a.dataset.n;
-      coverText(a, `No.${no2(n + 1)}`, p.d ? dot(p.d) : '', `${fanAlt(p)} (${n + 1} / ${p.pics.length})`);
-    });
-    layoutFanSet();   // after the words: on touch screens they sit under the photos and add to the covers' height
-  } else box.querySelector('img').alt = one ? `${fanAlt(p)} (${piece + 1} / ${p.pics.length})` : fanAlt(p);
+  if (box.classList.contains('pc-wall')) {   // a set's covers: words only for a reader, which photo it is
+    box.querySelectorAll('.cover').forEach((a) => a.setAttribute('aria-label', `${fanAlt(p)} (${+a.dataset.n + 1} / ${p.pics.length})`));
+  } else box.querySelector('img').alt = fanAlt(p);
   $('#fn-posts').querySelectorAll('.fn-strip').forEach((s) => {   // the post's photos
     const ims = s.querySelectorAll('img');
     ims.forEach((im, j) => { im.alt = `${fanAlt(p)} (${j + 1} / ${ims.length})`; });
@@ -6091,8 +6088,8 @@ function fanText(i, piece = -1) {
    the page that photo (its tile on a set's collage) */
 const fanCoverPic = (id) => [...document.querySelectorAll(`#fc-${id} img`)].pop();
 const fanPagePic = (id) => { const c = $('#fc-' + id); return (c && $(`#fn-imgs [data-n="${c.dataset.n}"] img`)) || $('#fn-imgs img'); };
-/* the picture window: the photo on the page shown (key: its id, or "<id>/<n from 0>" for a set's photo); a post's
-   photos (fanPostZv, key "<id>/<the post's number in its posts>") */
+/* the picture window: the page's photos (key: its id); a post's photos (fanPostZv, key "<id>/<the post's number in its
+   posts>") */
 function fanZvPic(p, n, no) {
   const [W, H, ZW] = p.pics[n];
   return {
@@ -6100,17 +6097,22 @@ function fanZvPic(p, n, no) {
     no, cap: [fanTitle(p), p.by !== p.t && p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
   };
 }
-function fanZv(key) {
-  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], n = k == null ? 0 : +k;
-  return [fanZvPic(p, n, `${n + 1} / ${p.pics.length}`)];
+function fanZv(id) {
+  const p = FAN_PHOTOS[byFan.get(id)];
+  return p.pics.map((d, n) => fanZvPic(p, n, `${n + 1} / ${p.pics.length}`));
 }
 function fanPostZv(key) {
   const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], { pics } = p.posts[+k];
   return pics.map((n, j) => fanZvPic(p, n - 1, `${j + 1} / ${pics.length}`));
 }
-$('#fn-imgs').addEventListener('click', (e) => {
-  const im = e.target.closest('img');
-  if (im && !im.closest('a')) zvOpen('fan', 0, im);   // a set's collage: each photo is a link to its own page
+/* the photo, or a set's photo on its collage (a click, Enter or Space): in a picture window, the set's others a step away */
+function fanOpen(e) {
+  const c = e.target.closest('.cover'), im = c ? c.querySelector('img') : e.target.closest('img');
+  if (im) zvOpen('fan', c ? +c.dataset.n : 0, im);
+}
+$('#fn-imgs').addEventListener('click', fanOpen);
+$('#fn-imgs').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.cover')) { e.preventDefault(); fanOpen(e); }
 });
 
 /* ==================== js/lang-switch.js ==================== */
@@ -6154,7 +6156,7 @@ function syncViewText(entering = false) {
     case 'event': eventText(); break;
     case 'about': paintAbout(); break;
     case 'fans': fansText(); layoutFans(); break;
-    case 'fan': if (!entering) fanText(byFan.get(lastFan), lastFanPiece); break;
+    case 'fan': if (!entering) fanText(byFan.get(lastFan)); break;
     case 'game': gameText(); break;
     case 'works':
       catText(); sortText(); yearText();

@@ -38,7 +38,7 @@ function syncViewText(entering = false) {
     case 'event': eventText(); break;
     case 'about': paintAbout(); break;
     case 'fans': fansText(); layoutFans(); break;
-    case 'fan': if (!entering) fanText(byFan.get(lastFan), lastFanPiece); break;
+    case 'fan': if (!entering) fanText(byFan.get(lastFan)); break;
     case 'game': gameText(); break;
     case 'works':
       catText(); sortText(); yearText();

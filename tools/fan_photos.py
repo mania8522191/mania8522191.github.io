@@ -12,7 +12,8 @@ A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the 
 /fans/<that number>.
 
 usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NAME] [--by NAME] [--url URL]
-                                  [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--blur L,T,R,B[/L,T,R,B ...]]
+                                  [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--type KIND]
+                                  [--blur L,T,R,B[/L,T,R,B ...]]
                                   [--post URL [--posted YYYY-MM-DD] [--name NAME] [--avatar PICTURE]] [--save]
                                   [--out DIR]
        python tools/fan_photos.py --post URL [--posted …] [--name …] [--avatar …] [--save]
@@ -25,7 +26,9 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NA
   --url           their post; the name links to it
   --goods         the goods in it, by their slugs in js/data.js GOODS; each links to its page
   --date          the day it was shared (left out: no date)
-                  (with --to or --replace, any of these five given change that one's)
+  --type          what it is, shown by the day: a kind with words in js/i18n.js, "fans.type.<kind>" in all three
+                  languages (itasha: 痛車, a car wrapped in the art); a new kind's words go there first
+                  (with --to or --replace, any of these six given change that one's)
   --blur          blur boxes of the photo past reading (a number plate, an address, a face): left, top, right,
                   bottom in its own pixels as it stands upright; several joined by /. Each is blurred inside a round
                   patch over it that fades out far past it, with no edge (blur)
@@ -66,7 +69,7 @@ def srgb(im, icc):
     return im.convert('RGB')
 
 
-KEYS = ['id', 't', 'd', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
+KEYS = ['id', 't', 'd', 'type', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
 POST_KEYS = ['url', 'name', 'av', 'd', 'pics', 'text']   # and a post's
 AV = 168   # an X account's picture, px square: shown 56 px wide, sharp at three pixels to a point
 CORE, FADE, STEPS = 0.9, 1.3, 8   # the full blur's ellipse, in the box's width and height; its fade, in that; steps
@@ -124,7 +127,7 @@ def main(argv):
     save = C.flag(argv, '--save')
     gone, redo, to = C.option(argv, '--remove'), C.option(argv, '--replace'), C.option(argv, '--to')
     title, by, url, goods = C.option(argv, '--title'), C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
-    date, boxes = C.option(argv, '--date'), C.option(argv, '--blur')
+    date, kind, boxes = C.option(argv, '--date'), C.option(argv, '--type'), C.option(argv, '--blur')
     post, posted = C.option(argv, '--post'), C.option(argv, '--posted')
     name, av = C.option(argv, '--name'), C.option(argv, '--avatar')
     photos = C.load('FAN_PHOTOS')
@@ -173,6 +176,10 @@ def main(argv):
         C.usage(__doc__)
     if date and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
         sys.exit('--date: YYYY-MM-DD')
+    with open(os.path.join(C.ROOT, 'js', 'i18n.js'), encoding='utf-8') as f:
+        kinds = set(re.findall(r'"fans\.type\.(\w+)"', f.read()))
+    if kind and kind not in kinds:
+        sys.exit(f'--type: no kind "{kind}" in js/i18n.js (there: {", ".join(sorted(kinds))}); give it words there first')
     slugs = [s for s in (goods or '').split(',') if s]
     known = {g['slug'] for g in C.load('GOODS')}
     for s in slugs:
@@ -208,7 +215,7 @@ def main(argv):
     elif os.path.exists(picture(out, pid, n, True)):   # made anew from a smaller photo: no full size any more
         os.remove(picture(out, pid, n, True))
     print(msg)
-    words = {k: v for k, v in {'t': title, 'd': date, 'by': by, 'url': url, 'goods': slugs}.items() if v}
+    words = {k: v for k, v in {'t': title, 'd': date, 'type': kind, 'by': by, 'url': url, 'goods': slugs}.items() if v}
     if item:   # its place, and its words unless given anew
         pics = list(item['pics'])
         if redo:

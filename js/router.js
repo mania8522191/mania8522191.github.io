@@ -4,7 +4,7 @@
    /fans (the fan photos and the board; /board/admin: the board's review page) and a fan photo's. A link inside the site
    changes the page without loading it again (go, js/main.js); Cloudflare answers every such path with index.html, and
    404.html sends a visitor back here when GitHub is reached without it ---------- */
-let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null, lastFanPiece = -1;
+let view = null, lastWork = null, lastPiece = -1, lastItem = null, lastFan = null;
 /* where each page was scrolled when it was left (by its address), to come back to it there. The site places the page
    itself on every change, so the browser's own scroll restoration is off: on Back it scrolled the page being left
    first, under the picture about to go back into its list, and then the list was not where it had been */
@@ -41,9 +41,13 @@ function parse() {
   if (h === 'about' || h === 'fans' || h === 'goods' || h === 'game' || h === 'event') return { h, next: h, idx: -1 };
   if (h in PAGE_PARTS) return { h, next: PAGE_PARTS[h], idx: -1, part: h };   // an old page, now a part of one: there
   if (h === 'board-admin') return { h, next: 'fans', idx: -1 };
-  if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set; a set's photo (js/fanphotos.js)
-    const [id, pn] = h.split('/'), i = byFan.get(id), m = FAN_PHOTOS[i].pics.length, n = Number(pn);
-    return { h, next: 'fan', idx: i, piece: m > 1 && Number.isInteger(n) && n >= 1 && n <= m ? n - 1 : -1 };
+  if (h.startsWith('fp-') && byFan.has(h.split('/')[0])) {   // a fan photo or a set (js/fanphotos.js)
+    const id = h.split('/')[0];
+    if (h !== id) {   // a set's photo, which had a page of its own till 2026-12-08: its set's now
+      h = id;
+      history.replaceState(history.state, '', pagePath(h) + location.search);
+    }
+    return { h, next: 'fan', idx: byFan.get(id) };
   }
   if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
@@ -79,7 +83,7 @@ function startOver(next) {
 
 /* swap the DOM to the requested view, then start watching its reveal elements */
 function apply({ h, next, idx, cat, piece = -1, tag, catalog, part }) {
-  const from = view, fromPiece = lastPiece, fromFanPiece = lastFanPiece;
+  const from = view, fromPiece = lastPiece;
   if (from === 'item' && next !== 'item') itemClose(true);
   stopWorkVideo();
   zvPage(next);   // another part of the site: the picture windows close
@@ -151,11 +155,8 @@ function apply({ h, next, idx, cat, piece = -1, tag, catalog, part }) {
     if (cover) { backTo(cover); els = pending(root); }
     else { scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root); }
   } else if (next === 'fan') {
-    /* back from a set's photo to the set: its collage as it was left, that photo's tile in view (backTo) */
-    const back = from === 'fan' && lastFan === FAN_PHOTOS[idx].id && piece < 0 && fromFanPiece >= 0;
-    renderFan(idx, piece); lastFan = FAN_PHOTOS[idx].id; lastFanPiece = piece;
-    const tile = back && $(`#fn-imgs [data-n="${fromFanPiece}"]`);
-    if (tile) { backTo(tile); els = [...pending(root), ...prime($('#fn-imgs'))]; } else { scrollTo(0, 0); els = prime(root); }
+    renderFan(idx); lastFan = FAN_PHOTOS[idx].id;
+    scrollTo(0, 0); els = prime(root);
   } else {
     scrollTo({ top: 0, behavior }); els = same ? pending(root) : prime(root);
   }
@@ -247,8 +248,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books; a fan photo: Fan Photos; a set's photo: the set). Only on the pages inside a
-   part ---------- */
+   goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
 const backBtn = el('button', 'back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -291,7 +291,7 @@ function upFrom() {
   }
   if (r.next === 'catalog') return 'goods';
   if (r.next === 'book') return 'artbook';
-  if (r.next === 'fan') return r.piece >= 0 ? FAN_PHOTOS[r.idx].id : 'fans';
+  if (r.next === 'fan') return 'fans';
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
@@ -322,9 +322,8 @@ function route() {
   if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fans')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
   const hop = from === 'work' && r.next === 'work' && WORKS[r.idx].id === lastWork && (r.piece < 0) !== (lastPiece < 0);
-  const fanHop = from === 'fan' && r.next === 'fan' && FAN_PHOTOS[r.idx].id === lastFan && (r.piece < 0) !== (lastFanPiece < 0);   // a set's too
-  const fromPiece = lastPiece, fromFanPiece = lastFanPiece;
-  if (from === null || (from === r.next && !hop && !fanHop) || !VT) { apply(r); return; }
+  const fromPiece = lastPiece;
+  if (from === null || (from === r.next && !hop) || !VT) { apply(r); return; }
   /* a work whose cover deals its pictures as figures (its characters cut out, one picture each, or the pictures
      themselves): they morph one by one (cutMorph) */
   const cw = from === 'work' ? WORKS[byId[lastWork]] : r.next === 'work' ? WORKS[r.idx] : null;
@@ -340,10 +339,6 @@ function route() {
     if (hop) {
       const tile = $(`#wk-imgs [data-n="${r.piece < 0 ? fromPiece : r.piece}"] img`), big = $('#wk-imgs .pc-fig img');
       return r.piece >= 0 === fwd ? tile : big;   // to a piece: from its tile to its picture; back: the other way
-    }
-    if (fanHop) {
-      const tile = $(`#fn-imgs [data-n="${r.piece < 0 ? fromFanPiece : r.piece}"] img`), big = $('#fn-imgs > img');
-      return r.piece >= 0 === fwd ? tile : big;
     }
     if (from === 'fans' && r.next === 'fan') return fwd ? fanCoverPic(FAN_PHOTOS[r.idx].id) : fanPagePic(FAN_PHOTOS[r.idx].id);
     if (from === 'fan' && r.next === 'fans') return fwd ? fanPagePic(lastFan) : lastFan && fanCoverPic(lastFan);

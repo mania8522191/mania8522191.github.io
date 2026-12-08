@@ -199,7 +199,7 @@ function pagePath(name) {
   if (h in PAGE_SECTIONS) return '/' + PAGE_SECTIONS[h];
   if (h in PAGE_PARTS) return pagePath(PAGE_PARTS[h]);
   if (h.startsWith('t-')) return '/illustrations/tags/' + h.slice(2);   // (the tag already encoded)
-  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>'; a set's photo: 'fp-<no.>/<n>'
+  const [base, piece] = h.split('/');   // a collection's piece: 'w-<id>/<n>' (a set's photo, 'fp-<no.>/<n>', had a page till 2026-12-08: the router opens its set)
   const path = addresses().to.get(base);
   return path ? '/' + path + (piece ? '/' + two(piece) : '') : '/' + h;   // (an unknown page: the router shows Home)
 }
