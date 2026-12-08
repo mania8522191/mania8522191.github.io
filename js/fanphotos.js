@@ -78,7 +78,7 @@ function renderFan(i, piece = -1) {
 }
 /* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post; k: its number
    there). The user's words: its author as its title, their name and handle and their picture, as X shows them (linked
-   to their page on X); its words; its photos as a catalog's pages are shown (strip, js/core.js), all of one area, a
+   to their page on X); its words, plain text; its photos as a catalog's pages are shown (strip, js/core.js), all of one area, a
    click opening them in a picture window; under them its day, reposts and likes as they were when it was added,
    linked to the post */
 function fanPost(p, x, k) {
@@ -94,7 +94,7 @@ function fanPost(p, x, k) {
   a.append(nm);
   h.append(a);
   box.append(h);
-  if (x.text) box.append(postWords(x.text));
+  if (x.text) box.append(el('p', 'fn-words', x.text));   // its words in their lines, all plain text: no links (the user's word)
   const ks = x.pics.map((n) => Math.sqrt(p.pics[n - 1][0] / p.pics[n - 1][1]));   // each as wide as makes them one area
   const row = el('div', 'cat-strip fn-strip');
   row.tabIndex = 0; row.setAttribute('role', 'region');
@@ -120,18 +120,6 @@ function fanPost(p, x, k) {
   box.append(row, turn, when);
   strip(row, at, back, on, (i, img) => zvOpen('fanpost', i, img, k)).at();
   return box;
-}
-/* a post's words, in its lines, its @names and #tags linked to X as X links them */
-function postWords(text) {
-  const p = el('p', 'fn-words');
-  text.split(/(@\w+|#[^\s#@]+)/).forEach((t, k) => {
-    if (!(k % 2)) { if (t) p.append(t); return; }
-    const a = el('a', '', t);
-    a.href = t[0] === '@' ? `https://x.com/${t.slice(1)}` : `https://x.com/hashtag/${encodeURIComponent(t.slice(1))}`;
-    a.target = '_blank'; a.rel = 'noopener';
-    p.append(a);
-  });
-  return p;
 }
 /* a set's photo on its collage: a cover like the wall's, linking to the photo's page */
 function fanSetCover(p, n) {
