@@ -15,8 +15,8 @@ function makeCover(href, pics, pos, eager, look, deal) {
   a.dataset.d = `${(Math.random() * 0.22).toFixed(2)}s`;
   a.dataset.r = r.toFixed(4);
   if (look) a.dataset.look = look;   // the wall sizes a see-through round picture and cut-out characters for what shows of them
-  if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's share of the hand's width: the wall sizes the hand by its cards
-  if (fan && fan.ch) a.dataset.ch = fan.ch.toFixed(4);   // and a card's height in card widths (their mean): by their area
+  if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's (mean) share of the hand's width: the wall sizes the hand by its cards
+  if (fan && fan.ch) a.dataset.ch = fan.ch.toFixed(4);   // and a card's area in that width squared: by their area
   a.style.cssText = `--ar:${r.toFixed(4)};--pos:${pos}`;
   const ang = Math.random() * Math.PI * 2, dist = (150 + Math.random() * 150) * (innerWidth < 700 ? 0.55 : 1);
   a.style.setProperty('--fx', `${Math.round(Math.cos(ang) * dist)}px`);
@@ -31,9 +31,9 @@ function makeCover(href, pics, pos, eager, look, deal) {
 function picTag([s, W, H], eager) {
   return `<img src="${s}" width="${W}" height="${H}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 }
-/* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (for a .frame.fan whose
-   --cw is cwp, a card's share of the hand's width), the hand's width / height (r), that share as a number (cw) and,
-   for cards, their mean height in card widths (ch).
+/* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (each with its width as a
+   share of the hand's, --cw; a .frame.fan's --cw is cwp, their mean share), the hand's width / height (r), that mean
+   share as a number (cw) and, for cards, a card's area in that mean width squared (ch).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
    lights under them all, one size: LIT.fig times as wide as the tallest character is tall) */
@@ -51,23 +51,29 @@ function handOf(pics, eager, cut, deal) {
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
    it (the last in front), each at a slight turn of its own that grows from left to right, with a little chance in
    every step and turn so they never lie quite even (new on every page load, like the wall). Every card keeps its
-   picture's shape at one width, so a squarer picture is a shorter card; the steps go between the cards' middles.
-   Returns the box around them (width / height), a card's width (cw), the cards' mean height in card widths (ch), and
-   each card's top left corner before it turns (l, t) and its turn in degrees (r): fractions of that box. as: each
-   card's width / height. */
+   picture's shape and all are one size, one area (the user's word: at one width an upright card stood far bigger than
+   wide ones), so an upright picture is a narrower, taller card; the steps go between the cards' middles, a third of
+   their widths. Returns the box around them (width / height), the cards' mean width (cw), a card's area in that width
+   squared (ch: the wall sizes the hand by it), and each card's width (w), top left corner before it turns (l, t) and
+   its turn in degrees (r): fractions of that box. as: each card's width / height. */
 function dealCards(as) {
-  const hs = as.map((a) => 1 / a), hm = hs.reduce((s, h) => s + h, 0) / hs.length, wobble = (m) => (Math.random() * 2 - 1) * m;
-  const cards = hs.map((h, k) => ({ h, mx: 0.5 + k * (0.34 + wobble(0.07)), my: hm / 2 + k * hm * (0.09 + wobble(0.04)), r: -8 + k * 7 + wobble(3) }));
+  const rs = as.map(Math.sqrt), rm = rs.reduce((s, v) => s + v, 0) / rs.length, wobble = (m) => (Math.random() * 2 - 1) * m;
+  const ws = rs.map((v) => v / rm), hs = ws.map((w, k) => w / as[k]), hm = hs.reduce((s, h) => s + h, 0) / hs.length;   // one area, the mean width 1
+  let mx = ws[0] / 2;
+  const cards = ws.map((w, k) => {
+    if (k) mx += ((ws[k - 1] + w) / 2) * (0.34 + wobble(0.07));
+    return { w, h: hs[k], mx, my: hm / 2 + k * hm * (0.09 + wobble(0.04)), r: -8 + k * 7 + wobble(3) };
+  });
   const xs = [], ys = [];
   for (const c of cards) {   // each card's corners, turned about its middle
     const t = c.r * Math.PI / 180, s = Math.sin(t), co = Math.cos(t);
-    for (const [px, py] of [[-0.5, -c.h / 2], [0.5, -c.h / 2], [-0.5, c.h / 2], [0.5, c.h / 2]]) {
+    for (const [px, py] of [[-c.w / 2, -c.h / 2], [c.w / 2, -c.h / 2], [-c.w / 2, c.h / 2], [c.w / 2, c.h / 2]]) {
       xs.push(c.mx + px * co - py * s);
       ys.push(c.my + px * s + py * co);
     }
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
-  return { r: W / H, cw: 1 / W, ch: hm, cards: cards.map((c) => ({ l: (c.mx - 0.5 - x0) / W, t: (c.my - c.h / 2 - y0) / H, r: c.r })) };
+  return { r: W / H, cw: 1 / W, ch: 1 / (rm * rm), cards: cards.map((c) => ({ w: c.w / W, l: (c.mx - c.w / 2 - x0) / W, t: (c.my - c.h / 2 - y0) / H, r: c.r })) };
 }
 /* characters cut out (a work's "cut", tools/cover_cutouts.py), dealt like the cards: all of them in order from left to
    right, each a little lower than the one before and over it (the last in front), overlapping it by about a third,

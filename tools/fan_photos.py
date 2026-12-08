@@ -6,14 +6,16 @@ Display P3, which looks dull on a page without its colour profile), then saved a
 
   img/fans/<id>_<n>.webp     photo n (from 1) on its page: long side 1200
   img/fans/z/<id>_<n>.webp   full size for the picture window, when bigger (never shrunk)
+  img/fans/av/<handle>.webp  the picture of the X account whose post the photos come from (--avatar)
 
 A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the next number>; its page is
 /fans/<that number>.
 
 usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NAME] [--by NAME] [--url URL]
                                   [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD] [--blur L,T,R,B[/L,T,R,B ...]]
-                                  [--post URL [--posted YYYY-MM-DD] [--reposts N] [--likes N]]
-                                  [--save] [--out DIR]
+                                  [--post URL [--posted YYYY-MM-DD] [--reposts N] [--likes N] [--name NAME]
+                                  [--avatar PICTURE]] [--save] [--out DIR]
+       python tools/fan_photos.py --post URL [--posted …] [--reposts …] [--likes …] [--name …] [--avatar …] [--save]
        python tools/fan_photos.py --remove ID [--save]
 
   --to ID         the photo joins that one as its next photo: a set
@@ -27,10 +29,14 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--title NA
   --blur          blur boxes of the photo past reading (a number plate, an address, a face): left, top, right,
                   bottom in its own pixels as it stands upright; several joined by /. Each is blurred inside a round
                   patch over it that fades out far past it, with no edge (blur)
-  --post URL      the post on X the photo is one of the pictures of: its page shows the post the way the home page
-                  shows the latest X posts (its photos dealt as cards, its day, its reposts and likes as they were
-                  when it was added: they are not read again). Give these once, with the post's first photo:
-                  --posted (its day), --reposts, --likes
+  --post URL      the post on X the photo is one of the pictures of: its page shows the post under the photos, its
+                  author as its title (their name and handle, their picture), its words, its photos side by side as
+                  a catalog's pages are shown, its day, its reposts and likes as they were when it was added (they are
+                  not read again). Give these once, with the post's first photo, or later with no photo (the second
+                  form: on every set with that post): --posted (its day), --reposts, --likes, --name (its author's
+                  name on X), --avatar (their picture on X, square, made 168 px; in the second form --blur blurs it,
+                  as a photo's plates are). Its words go straight into js/data.js, the post's "text" (lines joined by
+                  \\n)
   --save          write it into js/data.js (without it: only the pictures, to look at first)
   --remove ID     take one off the wall, all its photos; with --save its entry too
   --out DIR       write the pictures under DIR instead of the site, to try it out
@@ -61,6 +67,8 @@ def srgb(im, icc):
 
 
 KEYS = ['id', 't', 'd', 'pics', 'by', 'url', 'goods', 'posts']   # an entry's words in js/data.js, in this order
+POST_KEYS = ['url', 'name', 'av', 'd', 'rt', 'like', 'pics', 'text']   # and a post's
+AV = 168   # an X account's picture, px square: shown 56 px wide, sharp at three pixels to a point
 CORE, FADE, STEPS = 0.9, 1.3, 8   # the full blur's ellipse, in the box's width and height; its fade, in that; steps
 
 
@@ -96,6 +104,21 @@ def picture(out, pid, n, zoom=False):
     return os.path.join(out, 'img', 'fans', 'z' if zoom else '', f'{pid}_{n}.webp')
 
 
+def avatar(path, out, who, boxes=()):
+    """An X account's picture (who: the handle in its posts' address), its middle square at AV px, in sRGB; boxes of
+    it blurred (a number plate: blur)."""
+    with Image.open(path) as src:
+        im = blur(srgb(ImageOps.exif_transpose(src), src.info.get('icc_profile')), boxes)
+    s = min(im.size)
+    l, t = (im.width - s) // 2, (im.height - s) // 2
+    kb = C.save_webp(im.crop((l, t, l + s, t + s)).resize((AV, AV), Image.LANCZOS), os.path.join(out, 'img', 'fans', 'av', f'{who}.webp'), C.PAGE_Q) / 1024
+    print(f'img/fans/av/{who}.webp: {AV}x{AV} {kb:.1f} KB')
+
+
+def ordered(d, keys):
+    return {k: d[k] for k in sorted(d, key=lambda k: keys.index(k) if k in keys else len(keys))}
+
+
 def main(argv):
     out = C.out_root(argv)
     save = C.flag(argv, '--save')
@@ -104,6 +127,7 @@ def main(argv):
     date, boxes = C.option(argv, '--date'), C.option(argv, '--blur')
     post, posted = C.option(argv, '--post'), C.option(argv, '--posted')
     reposts, likes = C.option(argv, '--reposts'), C.option(argv, '--likes')
+    name, av = C.option(argv, '--name'), C.option(argv, '--avatar')
     photos = C.load('FAN_PHOTOS')
     if gone:
         p = C.find(photos, 'id', gone)
@@ -119,22 +143,41 @@ def main(argv):
             photos.remove(p)
             C.save('FAN_PHOTOS', photos)
         return
+    who = post and re.fullmatch(r'https://(?:x|twitter)\.com/(\w+)/status/\d+', post)
+    if post and not who:
+        sys.exit("--post: the post's address on X, https://x.com/<name>/status/<number>")
+    if not post and any(v is not None for v in (posted, reposts, likes, name, av)):
+        sys.exit('--posted, --reposts, --likes, --name and --avatar go with --post')
+    if posted and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', posted):
+        sys.exit('--posted: YYYY-MM-DD')
+    for opt, v in (('--reposts', reposts), ('--likes', likes)):
+        if v is not None and not v.isdigit():
+            sys.exit(f'{opt}: a number')
+    if av and not os.path.isfile(av):
+        sys.exit(f'--avatar: no picture {av}')
+    info = {k: v for k, v in {'name': name, 'av': True if av else None, 'd': posted, 'rt': reposts and int(reposts),
+                              'like': likes and int(likes)}.items() if v is not None}   # the post's words given
+    if boxes and not re.fullmatch(r'\d+,\d+,\d+,\d+(/\d+,\d+,\d+,\d+)*', boxes):
+        sys.exit('--blur: left,top,right,bottom in the photo\'s pixels, several joined by /')
+    boxes = [tuple(int(v) for v in b.split(',')) for b in boxes.split('/')] if boxes else []
+    if post and not argv and not (redo or to):   # no photo: only the post's words, on every set with it
+        sets = [p for p in photos if any(x['url'] == post for x in p.get('posts', []))]
+        if not sets:
+            sys.exit(f'--post: no photos are of {post} yet (give it with the first of them)')
+        if boxes and not av:
+            sys.exit('--blur: with no photo, it blurs the --avatar picture')
+        if av:
+            avatar(av, out, who[1], boxes)
+        for p in sets:
+            p['posts'] = [ordered({**x, **info}, POST_KEYS) if x['url'] == post else x for x in p['posts']]
+            print('entry:', p)
+        if save:
+            C.save('FAN_PHOTOS', photos)
+        return
     if len(argv) != 1 or (redo and to):
         C.usage(__doc__)
     if date and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
         sys.exit('--date: YYYY-MM-DD')
-    if post and not re.fullmatch(r'https://(x|twitter)\.com/\w+/status/\d+', post):
-        sys.exit("--post: the post's address on X, https://x.com/<name>/status/<number>")
-    if not post and any(v is not None for v in (posted, reposts, likes)):
-        sys.exit('--posted, --reposts and --likes go with --post')
-    if posted and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', posted):
-        sys.exit('--posted: YYYY-MM-DD')
-    for name, v in (('--reposts', reposts), ('--likes', likes)):
-        if v is not None and not v.isdigit():
-            sys.exit(f'{name}: a number')
-    if boxes and not re.fullmatch(r'\d+,\d+,\d+,\d+(/\d+,\d+,\d+,\d+)*', boxes):
-        sys.exit('--blur: left,top,right,bottom in the photo\'s pixels, several joined by /')
-    boxes = [tuple(int(v) for v in b.split(',')) for b in boxes.split('/')] if boxes else []
     slugs = [s for s in (goods or '').split(',') if s]
     known = {g['slug'] for g in C.load('GOODS')}
     for s in slugs:
@@ -180,17 +223,18 @@ def main(argv):
         entry = {**item, 'pics': pics, **words}
     else:
         entry = {'id': pid, 'pics': [size], **words}
-    if post:   # the post it is a picture of: its photos (numbers from 1), and its day and counts when given
+    if post:   # the post it is a picture of: its photos (numbers from 1), and its words when given
+        if av:
+            avatar(av, out, who[1])
         posts = list(entry.get('posts', []))
         old = next((x for x in posts if x['url'] == post), {})
-        info = {k: v for k, v in {'d': posted, 'rt': reposts and int(reposts), 'like': likes and int(likes)}.items() if v is not None}
-        new = {**{k: v for k, v in old.items() if k != 'pics'}, 'url': post, **info, 'pics': sorted(set(old.get('pics', [])) | {n})}
+        new = ordered({**{k: v for k, v in old.items() if k != 'pics'}, 'url': post, **info, 'pics': sorted(set(old.get('pics', [])) | {n})}, POST_KEYS)
         if old:
             posts[posts.index(old)] = new
         else:
             posts.append(new)
         entry['posts'] = posts
-    entry = {k: entry[k] for k in sorted(entry, key=lambda k: KEYS.index(k) if k in KEYS else len(KEYS))}
+    entry = ordered(entry, KEYS)
     if item:
         photos[photos.index(item)] = entry
     else:
@@ -201,4 +245,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(errors='backslashreplace')   # a name the console's code page lacks (いっちー's ー) still prints
     main(sys.argv[1:])

@@ -26,14 +26,17 @@
 .catalog-cover:hover .catalog-arrow{transform:translateX(4px)}
 /* the catalog's own page: its pages side by side, each a square as big as the screen allows (at most 680 px), the one
    in the middle snapped into place and the next ones peeking in at the sides (the spacers let the first and the last
-   come to the middle). The mouse drags them (js/goods.js; no snapping while held), a finger swipes them. Under them
-   the arrows, in the corner buttons' look (--ring-*), and the count; then the event's goods */
-.cat-strip{--p:min(68svh,680px,84vw);display:flex;gap:clamp(14px,2vw,28px);padding:6px 0 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;outline-offset:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 calc((100% - var(--p)) / 2),#000 calc((100% + var(--p)) / 2),transparent);mask-image:linear-gradient(90deg,transparent,#000 calc((100% - var(--p)) / 2),#000 calc((100% + var(--p)) / 2),transparent)}   /* the pages beside the middle one fade towards the sides */
+   come to the middle). The mouse drags them (js/core.js strip; no snapping while held), a finger swipes them. Under
+   them the arrows, in the corner buttons' look (--ring-*), and the count; then the event's goods. The same strip
+   shows a fan photo's post (css/fanphotos.css): pictures of other shapes, each --p times its --k wide (--k0 and --kn:
+   the first's and the last's, for the spacers; --km: the widest's, which the clear middle is as wide as) */
+.cat-strip{--p:min(68svh,680px,84vw);--k0:1;--kn:1;--km:1;display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:6px 0 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;outline-offset:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 calc((100% - var(--p) * var(--km)) / 2),#000 calc((100% + var(--p) * var(--km)) / 2),transparent);mask-image:linear-gradient(90deg,transparent,#000 calc((100% - var(--p) * var(--km)) / 2),#000 calc((100% + var(--p) * var(--km)) / 2),transparent)}   /* the pages beside the middle one fade towards the sides */
 .cat-strip::-webkit-scrollbar{display:none}
 .cat-strip img:not([src]){visibility:hidden}
-.cat-strip::before,.cat-strip::after{content:"";flex:none;width:calc((100% - var(--p)) / 2 - clamp(14px,2vw,28px))}
+.cat-strip::before,.cat-strip::after{content:"";flex:none;width:calc((100% - var(--p) * var(--k0)) / 2 - clamp(14px,2vw,28px))}
+.cat-strip::after{width:calc((100% - var(--p) * var(--kn)) / 2 - clamp(14px,2vw,28px))}
 .cat-strip.held{scroll-snap-type:none;cursor:grabbing}
-.cat-strip img{flex:none;width:var(--p);height:auto;scroll-snap-align:center;box-shadow:0 14px 36px rgba(0,0,0,.55);-webkit-user-select:none;user-select:none}
+.cat-strip img{flex:none;width:calc(var(--p) * var(--k,1));height:auto;scroll-snap-align:center;box-shadow:0 14px 36px rgba(0,0,0,.55);-webkit-user-select:none;user-select:none}
 @media (hover:none){.cat-strip{cursor:auto}}
 .cat-turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .cat-at{margin:0;min-width:4.5em;text-align:center;font-size:var(--fs-small);letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}

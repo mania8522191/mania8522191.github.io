@@ -220,9 +220,10 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
    its date, and its reposts and likes (read again once a day). A click opens the post on X. ---------- */
 const xWall = $('#x-wall');
 const X_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while the page is open
-/* the posts' words that change with the language: here, or in another box of them (a fan photo's post, js/fanphotos.js) */
+/* the posts' words that change with the language: each post's link (its cover here; the day under a fan photo's post,
+   js/fanphotos.js) is named by its day and counts */
 function xText(box = xWall) {
-  box.querySelectorAll('.cover').forEach((a) => {
+  box.querySelectorAll('[data-like]').forEach((a) => {
     const d = dot(a.dataset.d), s = tr('x.stats', { rt: a.dataset.rt, like: a.dataset.like });
     a.querySelector('.st-row').title = s;
     a.setAttribute('aria-label', `${tr('x.post', { d })} ${s}`);
@@ -250,9 +251,9 @@ function xLayout() {
   if (!n) return;
   const wide = W >= 600, gap = wide ? 18 : 12, most = wide ? 4 : 2, target = wide ? 230 : 160;
   const rb = items.map((el) => +el.dataset.r || 1);   // each cover's width / height
-  const r = items.map((el, i) => {   // its width beside pictures 1 tall: a hand's, its width over a card's height
+  const r = items.map((el, i) => {   // its width beside pictures 1 tall: a hand's, its width over its cards' mean height
     if (!('cw' in el.dataset)) return rb[i];
-    const hs = [...el.querySelectorAll('.fan-c')].map((c) => 1 / parseFloat(c.style.getPropertyValue('--ca')));
+    const hs = [...el.querySelectorAll('.fan-c')].map((c) => parseFloat(c.style.getPropertyValue('--cw')) / 100 / +el.dataset.cw / parseFloat(c.style.getPropertyValue('--ca')));   // in mean card widths
     return 1 / +el.dataset.cw / (hs.reduce((s, v) => s + v, 0) / hs.length);
   });
   const t = r.map((v, i) => v / rb[i]);   // and its height there: 1, or more for a hand

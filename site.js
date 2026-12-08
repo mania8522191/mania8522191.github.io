@@ -161,7 +161,7 @@ const FAN_PHOTOS = [
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
-  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","d":"2023-03-19","rt":220,"like":598,"pics":[4,5,6,7]}]},
+  {"id":"fp-004","t":"@icchy_hsym","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","rt":220,"like":598,"pics":[4,5,6,7]}]},
   {"id":"fp-005","pics":[[1200,900,4032,3024],[1200,800,5976,3984]]}
 ];
 
@@ -232,6 +232,85 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
 /* the titles of the pages inside a part (a work, a book, a catalog, an item): one line, as wide as the line allows up
    to the one width they share (css/nav.css .ttl), a long one in a smaller font */
 ['#wk-title', '#bk-title', '#catalog-title', '#it-title', '#fn-title'].forEach((s) => fitWatch($(s), 9));
+
+/* ---------- pictures side by side, one in the middle at a time (.cat-strip, css/goods.css): an event's catalog
+   (js/goods.js), a fan photo's post on X (js/fanphotos.js). The mouse drags them left and right (a finger swipes them,
+   a trackpad scrolls them), and each comes to rest in the middle (scroll snap); a drag of a fifth of a picture or more
+   goes on to the next one. The arrows under them turn, and the count between shows the one in the middle. A picture
+   clicked without being dragged opens (open: its number from 0, the picture); seen: the one in the middle, each time.
+   Returns at() (the one in the middle, its count and arrows brought up to date), go(n) and stop() (a drag or a glide
+   under way forgotten, for new pictures) ---------- */
+function strip(box, count, prev, next, open, seen) {
+  let drag = null, to = null;   // a drag of the mouse under way; where the pictures glide to after it (scrollLeft)
+  const kids = () => box.children;
+  const mid = (k) => { const r = k.getBoundingClientRect(), b = box.getBoundingClientRect(); return box.scrollLeft + r.left + r.width / 2 - b.left - b.width / 2; };   // the scrollLeft that puts it in the middle
+  function at() {
+    const ks = kids(), n = ks.length;
+    let i = 0, best = Infinity;
+    for (let k = 0; k < n; k++) { const d = Math.abs(mid(ks[k]) - box.scrollLeft); if (d < best) { best = d; i = k; } }
+    if (n) seen?.(ks[i]);
+    count.textContent = `${i + 1} / ${n}`;
+    prev.disabled = i === 0;
+    next.disabled = i >= n - 1;
+    return i;
+  }
+  function go(i) {
+    const ks = kids(), k = ks[Math.min(ks.length - 1, Math.max(0, i))];
+    if (!k) return;
+    seen?.(k);
+    box.scrollTo({ left: mid(k), behavior: CALM ? 'auto' : 'smooth' });
+  }
+  box.addEventListener('pointerdown', (e) => {
+    if (box.childElementCount > 1 && e.pointerType !== 'touch' && e.button === 0) drag = { x: e.clientX, left: box.scrollLeft, from: at(), id: e.pointerId, moved: false };
+  });
+  box.addEventListener('pointermove', (e) => {
+    const d = drag;
+    if (!d || e.pointerId !== d.id || (!d.moved && Math.abs(e.clientX - d.x) < 6)) return;
+    if (!d.moved) {   // a drag, not a click: the pictures follow the mouse, unsnapped
+      d.moved = true;
+      to = null;   // (taken again while still gliding)
+      box.setPointerCapture(d.id);
+      box.classList.add('held');
+    }
+    box.scrollLeft = d.left - (e.clientX - d.x);
+  });
+  /* let go, the pictures glide to the one in the middle with snapping off, and it comes back once they are there: not
+     at the first scrollend, which can be the drag's own last move, so that snapping came back as the glide began and
+     the pictures jumped instead (it depended on how the mouse was let go) */
+  function rest() {
+    if (to === null || (drag && drag.moved) || Math.abs(box.scrollLeft - to) > 1) return;
+    to = null;
+    box.classList.remove('held');
+  }
+  box.addEventListener('scrollend', rest);
+  const letGo = (e) => {
+    const d = drag;
+    if (!d || e.pointerId !== d.id) return;
+    drag = null;
+    if (!d.moved) return;
+    const ks = kids(), went = box.scrollLeft - d.left;
+    let i = at();
+    if (i === d.from && Math.abs(went) >= ks[i].offsetWidth / 5) i += Math.sign(went);
+    i = Math.min(ks.length - 1, Math.max(0, i));
+    const target = to = mid(ks[i]);
+    go(i);
+    rest();   // already there: no glide, no scrollend
+    setTimeout(() => {   // a glide cut short by another scroll: snapping comes back all the same
+      if (to !== target || (drag && drag.moved)) return;
+      to = null;
+      box.classList.remove('held');
+    }, 1500);
+  };
+  box.addEventListener('pointerup', letGo);
+  box.addEventListener('pointercancel', letGo);
+  box.addEventListener('scroll', at, { passive: true });
+  prev.addEventListener('click', () => go(at() - 1));
+  next.addEventListener('click', () => go(at() + 1));
+  box.addEventListener('click', (e) => {
+    if (e.target.matches('img')) open([...kids()].indexOf(e.target), e.target);
+  });
+  return { at, go, stop() { drag = to = null; box.classList.remove('held'); } };
+}
 
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
    their category's folder since 2026-12-06):
@@ -530,7 +609,9 @@ const I18N = {
     "fans.others": "其他照片",
     "fans.shared": "{d} 分享",
     "fans.goods": "照片裡的周邊：",
-    "fans.post": "原貼文",
+    "fans.strip": "貼文的照片：左右拖曳翻頁",
+    "fans.prev": "上一張",
+    "fans.next": "下一張",
     "fans.empty": "還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。",
     "fans.alt": "{n} 分享的照片",
     "fans.altAnon": "粉絲分享的照片",
@@ -838,7 +919,9 @@ const I18N = {
     "fans.others": "Other photos",
     "fans.shared": "Shared {d}",
     "fans.goods": "Goods in it: ",
-    "fans.post": "Original post",
+    "fans.strip": "The post's photos: drag sideways to turn them",
+    "fans.prev": "Previous photo",
+    "fans.next": "Next photo",
     "fans.empty": "No photos yet. Share a photo of the goods you bought with me, and it may show up here.",
     "fans.alt": "A photo shared by {n}",
     "fans.altAnon": "A photo shared by a fan",
@@ -1146,7 +1229,9 @@ const I18N = {
     "fans.others": "ほかの写真",
     "fans.shared": "{d} シェア",
     "fans.goods": "写っているグッズ：",
-    "fans.post": "元の投稿",
+    "fans.strip": "ポストの写真：左右にドラッグしてめくる",
+    "fans.prev": "前の写真",
+    "fans.next": "次の写真",
     "fans.empty": "まだ写真はありません。お迎えしたグッズの写真をシェアしていただくと、ここに載るかもしれません。",
     "fans.alt": "{n}さんのお迎え写真",
     "fans.altAnon": "お迎え報告の写真",
@@ -1530,6 +1615,7 @@ const ZV_SETS = {   // what a window steps through; made again in another langua
   },
   board: (id) => bdItems(id),   // a post's pictures on the board (js/board.js)
   fan: (key) => fanZv(key),   // a fan photo's page, or a set's photo's (js/fanphotos.js)
+  fanpost: (key) => fanPostZv(key),   // the photos of a post on X a set's photos come from
   cards: () => DECK.map((f, i) => {
     const c = tr('cat.' + CAT(f)), name = CARD_NAMES[f] || c;
     return { src: `/img/cards/${f}.webp`, w: 336, h: 960, zw: 420, no: `${no2(i + 1)} / ${no2(DECK.length)}`, cap: `${c} · ${name}`, alt: tr('cards.alt', { c, name }) };
@@ -2040,8 +2126,8 @@ function zvMake(kind, key, set, from) {
   return w;
 }
 /* open a picture: in a new window, or the one it is open in already (in the dock too) comes to the front */
-function zvOpen(kind, i, from, j) {   // j: which of a work's processes (steps)
-  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : '';
+function zvOpen(kind, i, from, j) {   // j: which of a work's processes (steps), of a fan photo's posts (fanpost)
+  const key = kind === 'work' || kind === 'proc' ? lastWork : kind === 'steps' ? `${lastWork}/${j}` : kind === 'piece' ? `${lastWork}/${lastPiece}` : kind === 'book' ? lastBook : kind === 'catalog' ? currentCatalog.ev : kind === 'board' ? bdKeyNow : kind === 'fan' ? (lastFanPiece >= 0 ? `${lastFan}/${lastFanPiece}` : lastFan) : kind === 'fanpost' ? `${lastFan}/${j}` : '';
   const set = ZV_SETS[kind](key), at = (i + set.length) % set.length;
   const same = zvWins.find((o) => !o.shut && o.kind === kind && o.key === key && o.at === at);
   if (same) { same.from = from; zvBack(same); return; }
@@ -2284,8 +2370,8 @@ const goodsSortText = sortControl($('#g-sort'), (dir) => {
   if (scrollY > top) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
   goodsYearsUpdate();
 });
-/* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right;
-   then the event's goods, the cards that open their item pages ---------- */
+/* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right
+   (strip); then the event's goods, the cards that open their item pages ---------- */
 const catalogPages = $('#catalog-pages');
 function loadCatalogImage(img) {
   if (!img?.dataset.src) return;
@@ -2308,8 +2394,7 @@ function renderCatalog(catalog, fresh) {
   if (currentCatalog !== catalog) {
     catalogObserver?.disconnect();
     currentCatalog = catalog;
-    catalogDrag = catalogTo = null;
-    catalogPages.classList.remove('held');
+    catalogStrip.stop();
     $('#catalog-event').textContent = evName(catalog.ev);
     $('#catalog-pixiv').href = 'https://www.pixiv.net/artworks/' + catalog.id;
     catalogPages.replaceChildren(...catalog.dims.map(([width, height], i) => {
@@ -2327,7 +2412,7 @@ function renderCatalog(catalog, fresh) {
   }
   if (fresh) catalogPages.scrollLeft = 0;
   catalogText();
-  catalogAt();
+  catalogStrip.at();
 }
 // Load the other visible pages once the cover is ready. Scrolling and the arrows can request a page sooner.
 function catalogCoverReady(e) {
@@ -2345,76 +2430,9 @@ function catalogText() {
   $('#catalog-count').textContent = pagesText(m);
   [...catalogPages.children].forEach((img, i) => { img.alt = tr('wk.imgAlt', { t: catalogName(catalog), n: i + 1, m }); });
 }
-/* the pages side by side: the mouse drags them left and right (a finger swipes them, a trackpad scrolls them), and
-   each comes to rest in the middle (scroll snap); a drag of a fifth of a page or more goes on to the next one. The
-   arrows under them turn a page, and the count between shows the page in the middle. A page clicked without being
-   dragged opens in a picture window */
-let catalogDrag = null;
-const catalogStep = () => { const [a, b] = catalogPages.children; return b ? b.offsetLeft - a.offsetLeft : 0; };
-function catalogAt() {
-  const step = catalogStep(), n = catalogPages.children.length;
-  const i = step ? Math.min(n - 1, Math.max(0, Math.round(catalogPages.scrollLeft / step))) : 0;
-  loadCatalogImage(catalogPages.children[i]);
-  $('#catalog-at').textContent = `${i + 1} / ${n}`;
-  $('#catalog-prev').disabled = i === 0;
-  $('#catalog-next').disabled = i === n - 1;
-  return i;
-}
-function catalogGo(i) {
-  const n = catalogPages.children.length;
-  loadCatalogImage(catalogPages.children[i]);
-  catalogPages.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * catalogStep(), behavior: CALM ? 'auto' : 'smooth' });
-}
-catalogPages.addEventListener('pointerdown', (e) => {
-  if (catalogPages.childElementCount > 1 && e.pointerType !== 'touch' && e.button === 0) catalogDrag = { x: e.clientX, left: catalogPages.scrollLeft, id: e.pointerId, moved: false };
-});
-catalogPages.addEventListener('pointermove', (e) => {
-  const d = catalogDrag;
-  if (!d || e.pointerId !== d.id || (!d.moved && Math.abs(e.clientX - d.x) < 6)) return;
-  if (!d.moved) {   // a drag, not a click: the pages follow the mouse, unsnapped
-    d.moved = true;
-    catalogTo = null;   // (taken again while still gliding)
-    catalogPages.setPointerCapture(d.id);
-    catalogPages.classList.add('held');
-  }
-  catalogPages.scrollLeft = d.left - (e.clientX - d.x);
-});
-/* let go, the pages glide to the page in the middle with snapping off, and it comes back once they are there: not at
-   the first scrollend, which can be the drag's own last move, so that snapping came back as the glide began and the
-   pages jumped instead (it depended on how the mouse was let go) */
-let catalogTo = null;   // where the pages are gliding to (scrollLeft)
-function catalogRest() {
-  if (catalogTo === null || (catalogDrag && catalogDrag.moved) || Math.abs(catalogPages.scrollLeft - catalogTo) > 1) return;
-  catalogTo = null;
-  catalogPages.classList.remove('held');
-}
-catalogPages.addEventListener('scrollend', catalogRest);
-const catalogLetGo = (e) => {
-  const d = catalogDrag;
-  if (!d || e.pointerId !== d.id) return;
-  catalogDrag = null;
-  if (!d.moved) return;
-  const step = catalogStep(), n = catalogPages.children.length, went = catalogPages.scrollLeft - d.left;
-  let to = Math.round(catalogPages.scrollLeft / step);
-  if (to === Math.round(d.left / step) && Math.abs(went) >= step / 5) to += Math.sign(went);
-  to = Math.min(n - 1, Math.max(0, to));
-  const target = catalogTo = to * step;
-  catalogGo(to);
-  catalogRest();   // already there: no glide, no scrollend
-  setTimeout(() => {   // a glide cut short by another scroll: snapping comes back all the same
-    if (catalogTo !== target || (catalogDrag && catalogDrag.moved)) return;
-    catalogTo = null;
-    catalogPages.classList.remove('held');
-  }, 1500);
-};
-catalogPages.addEventListener('pointerup', catalogLetGo);
-catalogPages.addEventListener('pointercancel', catalogLetGo);
-catalogPages.addEventListener('scroll', catalogAt, { passive: true });
-$('#catalog-prev').addEventListener('click', () => catalogGo(catalogAt() - 1));
-$('#catalog-next').addEventListener('click', () => catalogGo(catalogAt() + 1));
-catalogPages.addEventListener('click', (e) => {
-  if (e.target.matches('img')) zvOpen('catalog', [...catalogPages.children].indexOf(e.target), e.target);
-});
+/* the pages side by side (strip, js/core.js): dragged, swiped, or turned with the arrows under them, the count between;
+   a page clicked opens in a picture window */
+const catalogStrip = strip(catalogPages, $('#catalog-at'), $('#catalog-prev'), $('#catalog-next'), (i, img) => zvOpen('catalog', i, img), loadCatalogImage);
 
 /* ---------- goods item page ---------- */
 /* the picture: the item's page of the catalog, which the page morph lands on from the goods' card (js/router.js).
@@ -2865,8 +2883,8 @@ function makeCover(href, pics, pos, eager, look, deal) {
   a.dataset.d = `${(Math.random() * 0.22).toFixed(2)}s`;
   a.dataset.r = r.toFixed(4);
   if (look) a.dataset.look = look;   // the wall sizes a see-through round picture and cut-out characters for what shows of them
-  if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's share of the hand's width: the wall sizes the hand by its cards
-  if (fan && fan.ch) a.dataset.ch = fan.ch.toFixed(4);   // and a card's height in card widths (their mean): by their area
+  if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's (mean) share of the hand's width: the wall sizes the hand by its cards
+  if (fan && fan.ch) a.dataset.ch = fan.ch.toFixed(4);   // and a card's area in that width squared: by their area
   a.style.cssText = `--ar:${r.toFixed(4)};--pos:${pos}`;
   const ang = Math.random() * Math.PI * 2, dist = (150 + Math.random() * 150) * (innerWidth < 700 ? 0.55 : 1);
   a.style.setProperty('--fx', `${Math.round(Math.cos(ang) * dist)}px`);
@@ -2881,9 +2899,9 @@ function makeCover(href, pics, pos, eager, look, deal) {
 function picTag([s, W, H], eager) {
   return `<img src="${s}" width="${W}" height="${H}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 }
-/* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (for a .frame.fan whose
-   --cw is cwp, a card's share of the hand's width), the hand's width / height (r), that share as a number (cw) and,
-   for cards, their mean height in card widths (ch).
+/* pictures dealt as a hand of cards (dealCards), each on a card of its own shape: the cards (each with its width as a
+   share of the hand's, --cw; a .frame.fan's --cw is cwp, their mean share), the hand's width / height (r), that mean
+   share as a number (cw) and, for cards, a card's area in that mean width squared (ch).
    A collection's cover on the works wall, a multi-picture post's on Home, the catalog's on the goods page; and
    characters cut out (cut, dealFigures: each its own width, an even share of it as cw; each on a round light, the
    lights under them all, one size: LIT.fig times as wide as the tallest character is tall) */
@@ -2901,23 +2919,29 @@ function handOf(pics, eager, cut, deal) {
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
    it (the last in front), each at a slight turn of its own that grows from left to right, with a little chance in
    every step and turn so they never lie quite even (new on every page load, like the wall). Every card keeps its
-   picture's shape at one width, so a squarer picture is a shorter card; the steps go between the cards' middles.
-   Returns the box around them (width / height), a card's width (cw), the cards' mean height in card widths (ch), and
-   each card's top left corner before it turns (l, t) and its turn in degrees (r): fractions of that box. as: each
-   card's width / height. */
+   picture's shape and all are one size, one area (the user's word: at one width an upright card stood far bigger than
+   wide ones), so an upright picture is a narrower, taller card; the steps go between the cards' middles, a third of
+   their widths. Returns the box around them (width / height), the cards' mean width (cw), a card's area in that width
+   squared (ch: the wall sizes the hand by it), and each card's width (w), top left corner before it turns (l, t) and
+   its turn in degrees (r): fractions of that box. as: each card's width / height. */
 function dealCards(as) {
-  const hs = as.map((a) => 1 / a), hm = hs.reduce((s, h) => s + h, 0) / hs.length, wobble = (m) => (Math.random() * 2 - 1) * m;
-  const cards = hs.map((h, k) => ({ h, mx: 0.5 + k * (0.34 + wobble(0.07)), my: hm / 2 + k * hm * (0.09 + wobble(0.04)), r: -8 + k * 7 + wobble(3) }));
+  const rs = as.map(Math.sqrt), rm = rs.reduce((s, v) => s + v, 0) / rs.length, wobble = (m) => (Math.random() * 2 - 1) * m;
+  const ws = rs.map((v) => v / rm), hs = ws.map((w, k) => w / as[k]), hm = hs.reduce((s, h) => s + h, 0) / hs.length;   // one area, the mean width 1
+  let mx = ws[0] / 2;
+  const cards = ws.map((w, k) => {
+    if (k) mx += ((ws[k - 1] + w) / 2) * (0.34 + wobble(0.07));
+    return { w, h: hs[k], mx, my: hm / 2 + k * hm * (0.09 + wobble(0.04)), r: -8 + k * 7 + wobble(3) };
+  });
   const xs = [], ys = [];
   for (const c of cards) {   // each card's corners, turned about its middle
     const t = c.r * Math.PI / 180, s = Math.sin(t), co = Math.cos(t);
-    for (const [px, py] of [[-0.5, -c.h / 2], [0.5, -c.h / 2], [-0.5, c.h / 2], [0.5, c.h / 2]]) {
+    for (const [px, py] of [[-c.w / 2, -c.h / 2], [c.w / 2, -c.h / 2], [-c.w / 2, c.h / 2], [c.w / 2, c.h / 2]]) {
       xs.push(c.mx + px * co - py * s);
       ys.push(c.my + px * s + py * co);
     }
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
-  return { r: W / H, cw: 1 / W, ch: hm, cards: cards.map((c) => ({ l: (c.mx - 0.5 - x0) / W, t: (c.my - c.h / 2 - y0) / H, r: c.r })) };
+  return { r: W / H, cw: 1 / W, ch: 1 / (rm * rm), cards: cards.map((c) => ({ w: c.w / W, l: (c.mx - c.w / 2 - x0) / W, t: (c.my - c.h / 2 - y0) / H, r: c.r })) };
 }
 /* characters cut out (a work's "cut", tools/cover_cutouts.py), dealt like the cards: all of them in order from left to
    right, each a little lower than the one before and over it (the last in front), overlapping it by about a third,
@@ -4672,9 +4696,10 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
    its date, and its reposts and likes (read again once a day). A click opens the post on X. ---------- */
 const xWall = $('#x-wall');
 const X_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own, kept while the page is open
-/* the posts' words that change with the language: here, or in another box of them (a fan photo's post, js/fanphotos.js) */
+/* the posts' words that change with the language: each post's link (its cover here; the day under a fan photo's post,
+   js/fanphotos.js) is named by its day and counts */
 function xText(box = xWall) {
-  box.querySelectorAll('.cover').forEach((a) => {
+  box.querySelectorAll('[data-like]').forEach((a) => {
     const d = dot(a.dataset.d), s = tr('x.stats', { rt: a.dataset.rt, like: a.dataset.like });
     a.querySelector('.st-row').title = s;
     a.setAttribute('aria-label', `${tr('x.post', { d })} ${s}`);
@@ -4702,9 +4727,9 @@ function xLayout() {
   if (!n) return;
   const wide = W >= 600, gap = wide ? 18 : 12, most = wide ? 4 : 2, target = wide ? 230 : 160;
   const rb = items.map((el) => +el.dataset.r || 1);   // each cover's width / height
-  const r = items.map((el, i) => {   // its width beside pictures 1 tall: a hand's, its width over a card's height
+  const r = items.map((el, i) => {   // its width beside pictures 1 tall: a hand's, its width over its cards' mean height
     if (!('cw' in el.dataset)) return rb[i];
-    const hs = [...el.querySelectorAll('.fan-c')].map((c) => 1 / parseFloat(c.style.getPropertyValue('--ca')));
+    const hs = [...el.querySelectorAll('.fan-c')].map((c) => parseFloat(c.style.getPropertyValue('--cw')) / 100 / +el.dataset.cw / parseFloat(c.style.getPropertyValue('--ca')));   // in mean card widths
     return 1 / +el.dataset.cw / (hs.reduce((s, v) => s + v, 0) / hs.length);
   });
   const t = r.map((v, i) => v / rb[i]);   // and its height there: 1, or more for a hand
@@ -5891,8 +5916,9 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
    on a collage like a collection's, each with a page of its own, /fans/<no.>/<n>. The words, whichever are
-   known: who took it (linked to their post), the day it was shared, the goods in it (linked to their pages). A click
-   on a photo on its page opens it in a picture window (js/lightbox.js ZV_SETS.fan). */
+   known: who took it (linked to their post), the day it was shared, the goods in it (linked to their pages); under
+   them the post on X they come from, when they are its pictures (fanPost). A click on a photo on its page opens it in a
+   picture window (js/lightbox.js ZV_SETS.fan, .fanpost). */
 const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
 const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
 const fanTitle = (p) => p.t || `No.${fanNo(p)}`;   // its name when it has one (whose photos they are: fp-004 @icchy_hsym), else its number
@@ -5953,29 +5979,72 @@ function renderFan(i, piece = -1) {
   }
   /* previous / next: on a set's photo, the set's other photos; otherwise the wall's order */
   const m = one ? p.pics.length : FAN_PHOTOS.length, at = one ? piece : i;
-  /* the post on X the photos come from (on a set's photo's page, the one it is in), as the home page shows its latest */
-  const posts = (p.posts || []).filter((x) => !one || x.pics.includes(piece + 1));
+  /* the post on X the photos come from (on a set's photo's page, the one it is in) */
+  const posts = (p.posts || []).map((x, k) => [x, k]).filter(([x]) => !one || x.pics.includes(piece + 1));
   $('#fn-post').hidden = !posts.length;
-  $('#fn-posts').replaceChildren(...posts.map((x) => fanPost(p, x)));
+  $('#fn-posts').replaceChildren(...posts.map(([x, k]) => fanPost(p, x, k)));
   [['prev', (at - 1 + m) % m], ['next', (at + 1) % m]].forEach(([k, j]) => {
     $(`#fn-${k}`).href = pagePath(one ? `${p.id}/${j + 1}` : FAN_PHOTOS[j].id);
     $(`#fn-${k}-t`).textContent = one ? `No.${no2(j + 1)}` : fanTitle(FAN_PHOTOS[j]);
   });
   fanText(i, piece);
 }
-/* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post), laid out as
-   the home page lays out its latest X posts (js/home.js, the user's word): its pictures as a cover, up to three of them
-   dealt as cards (xPicks), under it its day, then its reposts and likes, as they were when it was added. Its cards
-   are about as tall as the posts' there (--pw, the cover's width over a card's height: css/fanphotos.css). A click
-   opens it on X. */
-function fanPost(p, x) {
-  const a = makeCover(x.url, xPicks(x.pics.map((n) => [fanSrc(p, n - 1), p.pics[n - 1][0], p.pics[n - 1][1]])), '50% 50%', false);
-  a.target = '_blank'; a.rel = 'noopener';
-  delete a.dataset.rv;   // it comes in with its part of the page
-  a.dataset.d = x.d || ''; a.dataset.rt = x.rt || 0; a.dataset.like = x.like || 0;
-  a.style.setProperty('--pw', ('cw' in a.dataset ? 1 / (a.dataset.cw * a.dataset.ch) : +a.dataset.r).toFixed(4));
-  a.querySelector('.cap-m').replaceWith(dateLine('cap-m', x.d || '', [['rt', x.rt], ['heart', x.like]]));
-  return a;
+/* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post; k: its number
+   there). The user's words: its author as its title, their name and handle and their picture, as X shows them (linked
+   to their page on X); its words; its photos as a catalog's pages are shown (strip, js/core.js), all of one area, a
+   click opening them in a picture window; under them its day, reposts and likes as they were when it was added,
+   linked to the post */
+function fanPost(p, x, k) {
+  const who = x.url.split('/')[3], box = el('article', 'fn-x'), h = el('h2', 'tl-h fn-who'), a = el('a');
+  a.href = `https://x.com/${who}`; a.target = '_blank'; a.rel = 'noopener';
+  if (x.av) {   // their picture on X (tools/fan_photos.py --avatar)
+    const im = el('img', 'fn-av');
+    im.src = `/img/fans/av/${who}.webp`; im.width = im.height = 96; im.alt = ''; im.decoding = 'async';
+    a.append(im);
+  }
+  const nm = el('span', 'fn-nm', x.name || `@${who}`);
+  if (x.name) nm.append(el('small', '', `@${who}`));
+  a.append(nm);
+  h.append(a);
+  box.append(h);
+  if (x.text) box.append(postWords(x.text));
+  const ks = x.pics.map((n) => Math.sqrt(p.pics[n - 1][0] / p.pics[n - 1][1]));   // each as wide as makes them one area
+  const row = el('div', 'cat-strip fn-strip');
+  row.tabIndex = 0; row.setAttribute('role', 'region');
+  row.dataset.i18nAria = 'fans.strip'; row.setAttribute('aria-label', tr('fans.strip'));
+  row.style.cssText = `--k0:${ks[0].toFixed(4)};--kn:${ks[ks.length - 1].toFixed(4)};--km:${Math.max(...ks).toFixed(4)}`;
+  row.append(...x.pics.map((n, j) => {
+    const im = el('img'), [W, H] = p.pics[n - 1];
+    im.src = fanSrc(p, n - 1); im.width = W; im.height = H; im.alt = ''; im.decoding = 'async'; im.draggable = false;
+    if (j) im.loading = 'lazy';
+    im.style.setProperty('--k', ks[j].toFixed(4));
+    return im;
+  }));
+  const turn = el('div', 'cat-turn'), at = el('p', 'cat-at'), [back, on] = [['←', 'fans.prev'], ['→', 'fans.next']].map(([t, key]) => {
+    const b = el('button', 'cat-btn', t);
+    b.type = 'button'; b.dataset.i18nAria = key; b.setAttribute('aria-label', tr(key));
+    return b;
+  });
+  turn.append(back, at, on);
+  const when = el('a', 'fn-when');   // (its counts' words: xText, js/home.js)
+  when.href = x.url; when.target = '_blank'; when.rel = 'noopener';
+  when.dataset.d = x.d || ''; when.dataset.rt = x.rt || 0; when.dataset.like = x.like || 0;
+  when.append(el('span', '', dot(x.d || '')), stats([['rt', x.rt], ['heart', x.like]]));
+  box.append(row, turn, when);
+  strip(row, at, back, on, (i, img) => zvOpen('fanpost', i, img, k)).at();
+  return box;
+}
+/* a post's words, in its lines, its @names and #tags linked to X as X links them */
+function postWords(text) {
+  const p = el('p', 'fn-words');
+  text.split(/(@\w+|#[^\s#@]+)/).forEach((t, k) => {
+    if (!(k % 2)) { if (t) p.append(t); return; }
+    const a = el('a', '', t);
+    a.href = t[0] === '@' ? `https://x.com/${t.slice(1)}` : `https://x.com/hashtag/${encodeURIComponent(t.slice(1))}`;
+    a.target = '_blank'; a.rel = 'noopener';
+    p.append(a);
+  });
+  return p;
 }
 /* a set's photo on its collage: a cover like the wall's, linking to the photo's page */
 function fanSetCover(p, n) {
@@ -6018,19 +6087,32 @@ function fanText(i, piece = -1) {
     });
     layoutFanSet();   // after the words: on touch screens they sit under the photos and add to the covers' height
   } else box.querySelector('img').alt = one ? `${fanAlt(p)} (${piece + 1} / ${p.pics.length})` : fanAlt(p);
-  xText($('#fn-posts'));   // the post's counts and words, as on the home page
+  $('#fn-posts').querySelectorAll('.fn-strip').forEach((s) => {   // the post's photos
+    const ims = s.querySelectorAll('img');
+    ims.forEach((im, j) => { im.alt = `${fanAlt(p)} (${j + 1} / ${ims.length})`; });
+  });
+  xText($('#fn-posts'));   // its counts under it, as on the home page
 }
 /* the picture a page shares with its wall cover, for the page morph (js/router.js): the cover's photo in front, and on
    the page that photo (its tile on a set's collage) */
 const fanCoverPic = (id) => [...document.querySelectorAll(`#fc-${id} img`)].pop();
 const fanPagePic = (id) => { const c = $('#fc-' + id); return (c && $(`#fn-imgs [data-n="${c.dataset.n}"] img`)) || $('#fn-imgs img'); };
-/* the picture window: the photo on the page shown (key: its id, or "<id>/<n from 0>" for a set's photo) */
-function fanZv(key) {
-  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], n = k == null ? 0 : +k, [W, H, ZW] = p.pics[n];
-  return [{
+/* the picture window: the photo on the page shown (key: its id, or "<id>/<n from 0>" for a set's photo); a post's
+   photos (fanPostZv, key "<id>/<the post's number in its posts>") */
+function fanZvPic(p, n, no) {
+  const [W, H, ZW] = p.pics[n];
+  return {
     src: fanSrc(p, n), zsrc: ZW ? fanSrc(p, n).replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
-    no: `${n + 1} / ${p.pics.length}`, cap: [fanTitle(p), p.by !== p.t && p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
-  }];
+    no, cap: [fanTitle(p), p.by !== p.t && p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
+  };
+}
+function fanZv(key) {
+  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], n = k == null ? 0 : +k;
+  return [fanZvPic(p, n, `${n + 1} / ${p.pics.length}`)];
+}
+function fanPostZv(key) {
+  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], { pics } = p.posts[+k];
+  return pics.map((n, j) => fanZvPic(p, n - 1, `${j + 1} / ${pics.length}`));
 }
 $('#fn-imgs').addEventListener('click', (e) => {
   const im = e.target.closest('img');

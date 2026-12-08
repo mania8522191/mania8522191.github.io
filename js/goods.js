@@ -145,8 +145,8 @@ const goodsSortText = sortControl($('#g-sort'), (dir) => {
   if (scrollY > top) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
   goodsYearsUpdate();
 });
-/* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right;
-   then the event's goods, the cards that open their item pages ---------- */
+/* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right
+   (strip); then the event's goods, the cards that open their item pages ---------- */
 const catalogPages = $('#catalog-pages');
 function loadCatalogImage(img) {
   if (!img?.dataset.src) return;
@@ -169,8 +169,7 @@ function renderCatalog(catalog, fresh) {
   if (currentCatalog !== catalog) {
     catalogObserver?.disconnect();
     currentCatalog = catalog;
-    catalogDrag = catalogTo = null;
-    catalogPages.classList.remove('held');
+    catalogStrip.stop();
     $('#catalog-event').textContent = evName(catalog.ev);
     $('#catalog-pixiv').href = 'https://www.pixiv.net/artworks/' + catalog.id;
     catalogPages.replaceChildren(...catalog.dims.map(([width, height], i) => {
@@ -188,7 +187,7 @@ function renderCatalog(catalog, fresh) {
   }
   if (fresh) catalogPages.scrollLeft = 0;
   catalogText();
-  catalogAt();
+  catalogStrip.at();
 }
 // Load the other visible pages once the cover is ready. Scrolling and the arrows can request a page sooner.
 function catalogCoverReady(e) {
@@ -206,76 +205,9 @@ function catalogText() {
   $('#catalog-count').textContent = pagesText(m);
   [...catalogPages.children].forEach((img, i) => { img.alt = tr('wk.imgAlt', { t: catalogName(catalog), n: i + 1, m }); });
 }
-/* the pages side by side: the mouse drags them left and right (a finger swipes them, a trackpad scrolls them), and
-   each comes to rest in the middle (scroll snap); a drag of a fifth of a page or more goes on to the next one. The
-   arrows under them turn a page, and the count between shows the page in the middle. A page clicked without being
-   dragged opens in a picture window */
-let catalogDrag = null;
-const catalogStep = () => { const [a, b] = catalogPages.children; return b ? b.offsetLeft - a.offsetLeft : 0; };
-function catalogAt() {
-  const step = catalogStep(), n = catalogPages.children.length;
-  const i = step ? Math.min(n - 1, Math.max(0, Math.round(catalogPages.scrollLeft / step))) : 0;
-  loadCatalogImage(catalogPages.children[i]);
-  $('#catalog-at').textContent = `${i + 1} / ${n}`;
-  $('#catalog-prev').disabled = i === 0;
-  $('#catalog-next').disabled = i === n - 1;
-  return i;
-}
-function catalogGo(i) {
-  const n = catalogPages.children.length;
-  loadCatalogImage(catalogPages.children[i]);
-  catalogPages.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * catalogStep(), behavior: CALM ? 'auto' : 'smooth' });
-}
-catalogPages.addEventListener('pointerdown', (e) => {
-  if (catalogPages.childElementCount > 1 && e.pointerType !== 'touch' && e.button === 0) catalogDrag = { x: e.clientX, left: catalogPages.scrollLeft, id: e.pointerId, moved: false };
-});
-catalogPages.addEventListener('pointermove', (e) => {
-  const d = catalogDrag;
-  if (!d || e.pointerId !== d.id || (!d.moved && Math.abs(e.clientX - d.x) < 6)) return;
-  if (!d.moved) {   // a drag, not a click: the pages follow the mouse, unsnapped
-    d.moved = true;
-    catalogTo = null;   // (taken again while still gliding)
-    catalogPages.setPointerCapture(d.id);
-    catalogPages.classList.add('held');
-  }
-  catalogPages.scrollLeft = d.left - (e.clientX - d.x);
-});
-/* let go, the pages glide to the page in the middle with snapping off, and it comes back once they are there: not at
-   the first scrollend, which can be the drag's own last move, so that snapping came back as the glide began and the
-   pages jumped instead (it depended on how the mouse was let go) */
-let catalogTo = null;   // where the pages are gliding to (scrollLeft)
-function catalogRest() {
-  if (catalogTo === null || (catalogDrag && catalogDrag.moved) || Math.abs(catalogPages.scrollLeft - catalogTo) > 1) return;
-  catalogTo = null;
-  catalogPages.classList.remove('held');
-}
-catalogPages.addEventListener('scrollend', catalogRest);
-const catalogLetGo = (e) => {
-  const d = catalogDrag;
-  if (!d || e.pointerId !== d.id) return;
-  catalogDrag = null;
-  if (!d.moved) return;
-  const step = catalogStep(), n = catalogPages.children.length, went = catalogPages.scrollLeft - d.left;
-  let to = Math.round(catalogPages.scrollLeft / step);
-  if (to === Math.round(d.left / step) && Math.abs(went) >= step / 5) to += Math.sign(went);
-  to = Math.min(n - 1, Math.max(0, to));
-  const target = catalogTo = to * step;
-  catalogGo(to);
-  catalogRest();   // already there: no glide, no scrollend
-  setTimeout(() => {   // a glide cut short by another scroll: snapping comes back all the same
-    if (catalogTo !== target || (catalogDrag && catalogDrag.moved)) return;
-    catalogTo = null;
-    catalogPages.classList.remove('held');
-  }, 1500);
-};
-catalogPages.addEventListener('pointerup', catalogLetGo);
-catalogPages.addEventListener('pointercancel', catalogLetGo);
-catalogPages.addEventListener('scroll', catalogAt, { passive: true });
-$('#catalog-prev').addEventListener('click', () => catalogGo(catalogAt() - 1));
-$('#catalog-next').addEventListener('click', () => catalogGo(catalogAt() + 1));
-catalogPages.addEventListener('click', (e) => {
-  if (e.target.matches('img')) zvOpen('catalog', [...catalogPages.children].indexOf(e.target), e.target);
-});
+/* the pages side by side (strip, js/core.js): dragged, swiped, or turned with the arrows under them, the count between;
+   a page clicked opens in a picture window */
+const catalogStrip = strip(catalogPages, $('#catalog-at'), $('#catalog-prev'), $('#catalog-next'), (i, img) => zvOpen('catalog', i, img), loadCatalogImage);
 
 /* ---------- goods item page ---------- */
 /* the picture: the item's page of the catalog, which the page morph lands on from the goods' card (js/router.js).

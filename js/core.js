@@ -65,6 +65,85 @@ if (document.fonts) {   // measured again in the real font (a title's glyphs may
    to the one width they share (css/nav.css .ttl), a long one in a smaller font */
 ['#wk-title', '#bk-title', '#catalog-title', '#it-title', '#fn-title'].forEach((s) => fitWatch($(s), 9));
 
+/* ---------- pictures side by side, one in the middle at a time (.cat-strip, css/goods.css): an event's catalog
+   (js/goods.js), a fan photo's post on X (js/fanphotos.js). The mouse drags them left and right (a finger swipes them,
+   a trackpad scrolls them), and each comes to rest in the middle (scroll snap); a drag of a fifth of a picture or more
+   goes on to the next one. The arrows under them turn, and the count between shows the one in the middle. A picture
+   clicked without being dragged opens (open: its number from 0, the picture); seen: the one in the middle, each time.
+   Returns at() (the one in the middle, its count and arrows brought up to date), go(n) and stop() (a drag or a glide
+   under way forgotten, for new pictures) ---------- */
+function strip(box, count, prev, next, open, seen) {
+  let drag = null, to = null;   // a drag of the mouse under way; where the pictures glide to after it (scrollLeft)
+  const kids = () => box.children;
+  const mid = (k) => { const r = k.getBoundingClientRect(), b = box.getBoundingClientRect(); return box.scrollLeft + r.left + r.width / 2 - b.left - b.width / 2; };   // the scrollLeft that puts it in the middle
+  function at() {
+    const ks = kids(), n = ks.length;
+    let i = 0, best = Infinity;
+    for (let k = 0; k < n; k++) { const d = Math.abs(mid(ks[k]) - box.scrollLeft); if (d < best) { best = d; i = k; } }
+    if (n) seen?.(ks[i]);
+    count.textContent = `${i + 1} / ${n}`;
+    prev.disabled = i === 0;
+    next.disabled = i >= n - 1;
+    return i;
+  }
+  function go(i) {
+    const ks = kids(), k = ks[Math.min(ks.length - 1, Math.max(0, i))];
+    if (!k) return;
+    seen?.(k);
+    box.scrollTo({ left: mid(k), behavior: CALM ? 'auto' : 'smooth' });
+  }
+  box.addEventListener('pointerdown', (e) => {
+    if (box.childElementCount > 1 && e.pointerType !== 'touch' && e.button === 0) drag = { x: e.clientX, left: box.scrollLeft, from: at(), id: e.pointerId, moved: false };
+  });
+  box.addEventListener('pointermove', (e) => {
+    const d = drag;
+    if (!d || e.pointerId !== d.id || (!d.moved && Math.abs(e.clientX - d.x) < 6)) return;
+    if (!d.moved) {   // a drag, not a click: the pictures follow the mouse, unsnapped
+      d.moved = true;
+      to = null;   // (taken again while still gliding)
+      box.setPointerCapture(d.id);
+      box.classList.add('held');
+    }
+    box.scrollLeft = d.left - (e.clientX - d.x);
+  });
+  /* let go, the pictures glide to the one in the middle with snapping off, and it comes back once they are there: not
+     at the first scrollend, which can be the drag's own last move, so that snapping came back as the glide began and
+     the pictures jumped instead (it depended on how the mouse was let go) */
+  function rest() {
+    if (to === null || (drag && drag.moved) || Math.abs(box.scrollLeft - to) > 1) return;
+    to = null;
+    box.classList.remove('held');
+  }
+  box.addEventListener('scrollend', rest);
+  const letGo = (e) => {
+    const d = drag;
+    if (!d || e.pointerId !== d.id) return;
+    drag = null;
+    if (!d.moved) return;
+    const ks = kids(), went = box.scrollLeft - d.left;
+    let i = at();
+    if (i === d.from && Math.abs(went) >= ks[i].offsetWidth / 5) i += Math.sign(went);
+    i = Math.min(ks.length - 1, Math.max(0, i));
+    const target = to = mid(ks[i]);
+    go(i);
+    rest();   // already there: no glide, no scrollend
+    setTimeout(() => {   // a glide cut short by another scroll: snapping comes back all the same
+      if (to !== target || (drag && drag.moved)) return;
+      to = null;
+      box.classList.remove('held');
+    }, 1500);
+  };
+  box.addEventListener('pointerup', letGo);
+  box.addEventListener('pointercancel', letGo);
+  box.addEventListener('scroll', at, { passive: true });
+  prev.addEventListener('click', () => go(at() - 1));
+  next.addEventListener('click', () => go(at() + 1));
+  box.addEventListener('click', (e) => {
+    if (e.target.matches('img')) open([...kids()].indexOf(e.target), e.target);
+  });
+  return { at, go, stop() { drag = to = null; box.classList.remove('held'); } };
+}
+
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
    their category's folder since 2026-12-06):
      /illustrations (its categories /illustrations/fanart, /originalart, /nsfw; a tag's page /illustrations/tags/<tag>);

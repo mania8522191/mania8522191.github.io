@@ -275,11 +275,18 @@ def turned_box(items):
 
 
 def deal_cards(aspects):
-    """js/wall.js dealCards, without its chance: each card a third of a width right of the one before and a little lower,
-    turned from -8 degrees by 7 more each. Cards one wide; returns (middle x, middle y, w, h, turn) and the box"""
-    hs = [1 / a for a in aspects]
+    """js/wall.js dealCards, without its chance: cards of one area (widths as the square root of width / height, their
+    mean 1), each a third of their widths right of the one before and a little lower, turned from -8 degrees by 7 more
+    each. Returns (middle x, middle y, w, h, turn) and the box"""
+    rs = [math.sqrt(a) for a in aspects]
+    ws = [r / (sum(rs) / len(rs)) for r in rs]
+    hs = [w / a for w, a in zip(ws, aspects)]
     hm = sum(hs) / len(hs)
-    cards = [(.5 + k * .34, hm / 2 + k * hm * .09, 1, h, -8 + k * 7) for k, h in enumerate(hs)]
+    cards, mx = [], ws[0] / 2
+    for k, (w, h) in enumerate(zip(ws, hs)):
+        if k:
+            mx += (ws[k - 1] + w) / 2 * .34
+        cards.append((mx, hm / 2 + k * hm * .09, w, h, -8 + k * 7))
     return cards, turned_box(cards)
 
 
@@ -316,7 +323,7 @@ def picture(key):
     if look[0] == 'hand':
         ims = look[1]
         cards, (x0, y0, bw, bh) = deal_cards([im.width / im.height for im in ims])
-        s = min(BOX[0] / bw, BOX[1] / bh)   # pixels for one card's width
+        s = min(BOX[0] / bw, BOX[1] / bh)   # pixels for the cards' mean width
         ox, oy = W / 2 - bw * s / 2 - x0 * s, H / 2 - bh * s / 2 - y0 * s
         for im, (mx, my, cw, ch, r) in zip(ims, cards):
             w, h = round(cw * s), round(ch * s)
