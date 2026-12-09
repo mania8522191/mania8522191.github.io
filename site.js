@@ -160,6 +160,7 @@ const EVENTS = [
    account: the subtitle under its title), url (their post), goods (the slugs of the goods in it), d (the day it was
    shared) */
 const FAN_PHOTOS = [
+  {"id":"fp-008","d":"2020-08-24","type":"goods","pics":[[1200,842,1528,1072],[708,1200,982,1665],[712,1200,986,1661]],"by":"@ns_zkh","posts":[{"url":"https://x.com/ns_zkh/status/1297729569164673024","av":true,"d":"2020-08-24","pics":[1,2,3],"name":"櫻井🌸侑","text":"台灣 8/22~8/23開拓動漫祭\nFF36    戰利品\n\n攤位：Mania\n作者：Mania\nFimmeL Vol.5: Hololive's summer vacation\nHololive Gamers  掛軸\n\n@mania8522191 #白上フブキ #戌神ころね #猫又おかゆ #大神ミオ  #ホロライブ #絵フブキ #絵かゆ #できたてころね #みおーん絵 #ボイスのミオかわいい"}]},
   {"id":"fp-007","d":"2023-04-30","type":"artbook","pics":[[1200,1022,2048,1744]],"by":"@Schneerest_MPM","posts":[{"url":"https://x.com/Schneerest_MPM/status/1652595515039813632","av":true,"d":"2023-04-30","pics":[1],"name":"八郎(ひー郎)/BEAT担当/宝鐘海賊団プラモ部☄️🏴‍☠️🎧️🔧","text":"Mania(@mania8522191)様\n\n今回初めてすいちゃん関連も\n買ってみようかと思ってた時に\n友人から勧められ新刊を頂きました\n鮮やかでとても好きな色使いでした\n割と早めに行ったつもりでしたが\nアクスタ他新刊セットも\n無くなってたのは残念でしたが\nまたご縁があれば🙇‍♂️🙇‍♂️🙇‍♂️\n\n#ホロクル #ホロクル5th"}]},
   {"id":"fp-006","d":"2022-05-20","type":"itasha","pics":[[1200,800,2048,1365],[800,1200,1365,2048],[1200,800,2048,1365],[1200,799,2048,1364],[1200,800,2048,1365],[1200,797,2048,1360],[1200,800,2048,1365]],"by":"@AO_stamin","posts":[{"url":"https://x.com/AO_stamin/status/1527648722397450242","name":"AO_garage名北","av":true,"d":"2022-05-20","pics":[1,2,3],"text":"「ゆーあーきんぐ」\nホロライブ0期生アイドルVtuber\n星街すいせいさんを貼らせていただきました～！！\n実はボディー色もすいちゃんに寄せましたw\nイラスト:Mania先生@mania8522191\nデザイン/施工/撮影:うど@udo_woodo\nフォント:ゆうたONE様@yuta_ptv\n#ほしまちぎゃらりー"}]},
   {"id":"fp-001","pics":[[1200,900,4032,3024]]},
@@ -614,6 +615,7 @@ const I18N = {
     "fans.goods": "照片裡的周邊：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "畫冊",
+    "fans.type.goods": "周邊",
     "fans.strip": "貼文的照片：左右拖曳翻頁",
     "fans.prev": "上一張",
     "fans.next": "下一張",
@@ -925,6 +927,7 @@ const I18N = {
     "fans.goods": "Goods in it: ",
     "fans.type.itasha": "Itasha",
     "fans.type.artbook": "Art book",
+    "fans.type.goods": "Goods",
     "fans.strip": "The post's photos: drag sideways to turn them",
     "fans.prev": "Previous photo",
     "fans.next": "Next photo",
@@ -1236,6 +1239,7 @@ const I18N = {
     "fans.goods": "写っているグッズ：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "画集",
+    "fans.type.goods": "グッズ",
     "fans.strip": "ポストの写真：左右にドラッグしてめくる",
     "fans.prev": "前の写真",
     "fans.next": "次の写真",
