@@ -23,7 +23,7 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--type KIN
   --to ID         the photo joins that one as its next photo: a set
   --replace ID/N  make that one's photo N (from 1) anew from <photo> (to blur something, say)
   --type          what it is, its title on its cover and page (left out: its number, No.04): a kind with words in
-                  js/i18n.js, "fans.type.<kind>" in all three languages (itasha: 痛車, a car wrapped in the art); a
+                  js/i18n.js, "fans.type.<kind>" in all three languages (itasha: 痛車, a car wrapped in the art; artbook: 畫冊, one of my art books); a
                   new kind's words go there first
   --by            who took it, their account (@icchy_hsym): the subtitle under its title (left out: none)
   --url           their post; the account links to it

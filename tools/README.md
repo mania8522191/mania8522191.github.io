@@ -455,7 +455,7 @@ About 頁聯絡方式（CONTACT）每個平台前面的金色圓圈，和頁尾�
 Cinzel 的小寫是小號大寫，數字 1 長得跟 I 一樣，@benzbird1 會顯示成 @BENZBIRDI。
 
 - 加一個新的：`python tools/fan_photos.py <照片> --type itasha --by @帳號 --url 原文網址 --goods 周邊的slug --date 2026-12-03 --save`
-  （都可以不寫；`--goods` 有好幾個時用逗號隔開）。`--type` 是類型，當標題：`itasha` 是痛車（英文 Itasha，日文 痛車）；
+  （都可以不寫；`--goods` 有好幾個時用逗號隔開）。`--type` 是類型，當標題：`itasha` 是痛車（英文 Itasha，日文 痛車），`artbook` 是畫冊（英文 Art book，日文 画集）；
   要新的類型，先在 `js/i18n.js` 三種語言都加一行 `"fans.type.<類型>"`。`--by` 是拍照的人的帳號，當副標題
 - 加進已有的一組，當它的下一張：`python tools/fan_photos.py <照片> --to fp-004 --save`
 - 重做其中一張（例如補模糊）：`python tools/fan_photos.py <照片> --replace fp-004/3 --blur ... --save`，位置和文字都不變
@@ -502,6 +502,9 @@ fp-006 是 @AO_stamin 的藍色星街すいせい痛車，7 張都是 X 上的�
 第 2、3 張 `--to fp-006 --post 同一則/photo/2`、`/photo/3`（第 3 張加 `--blur 1685,935,1860,1125`），
 第 4～7 張 `--to fp-006`，依序加 `--blur 1350,1045,1495,1165`、`235,845,318,940`、`360,305,445,445`（開車的人的臉）、`0,975,95,1135`。
 這則貼文文字的第一行是歌詞，我不寫，使用者自己加在 `"text"` 的開頭（已補上，跟 RiN、いっちー 那兩則一樣）。
+fp-007 是 @Schneerest_MPM（八郎）拍的 MIRA93 vol.1（FF40 那本）封面，1 張，類型是使用者選的畫冊，用 X 上的原圖（2048 px；使用者資料夾裡的 `@Schneerest_MPM.jpg` 是 X 縮過的 1200 px）：
+`python tools/fan_photos.py Fu8y3NnaUAAgJmR.jpg --type artbook --by @Schneerest_MPM --date 2023-04-30 --post https://x.com/Schneerest_MPM/status/1652595515039813632/photo/1 --posted 2023-04-30 --avatar 頭貼.jpg --save`。
+沒有車牌和人臉，不用模糊。作者的名字裡有表情符號（還有看不見的連接字元），所以名字和貼文文字是在瀏覽器裡照 X 上的字元一個個取出來，寫進 `js/data.js` 的 `"name"`、`"text"`，再用雜湊值確認跟 X 上一字不差。只有一張的照片，封面和頁面不寫「1 張」，跟其他單張一樣。
 
 照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
 拍攝地點、時間這些相機資料都不會留著；頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`，檔名 `<id>_<第幾張>.webp`。
