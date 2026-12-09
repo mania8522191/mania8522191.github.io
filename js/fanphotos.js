@@ -2,9 +2,10 @@
    (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
    collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
-   on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is what it is
-   (type: 痛車; else its number), under it as a subtitle the account whose photos they are (by: @icchy_hsym, the
-   user's word), then whichever else is known: the day it was shared, how many photos, the goods in it (linked to their
+   on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is the account
+   whose photos they are (by: @icchy_hsym), under it as a subtitle what it is (type: 痛車), each in the font of its
+   place (the user's word, 2026-12-09: 標題跟副標互換, 字體也要交換); with no account its title is what it is, else
+   its number. Then whichever else is known: the day it was shared, how many photos, the goods in it (linked to their
    pages); under them the post on X they come from, when they are its pictures (fanPost). A click on a photo
    opens it in a picture window with the set's others (js/lightbox.js ZV_SETS.fan, .fanpost); a set's photo has no
    page of its own (till 2026-12-08 it had, /fans/<no.>/<n>: the user wanted the window straight away). */
@@ -12,6 +13,8 @@ const byFan = new Map(FAN_PHOTOS.map((p, i) => [p.id, i]));
 const fanNo = (p) => no2(Number(p.id.slice(3)));   // fp-004: No.04, /fans/04
 const fanType = (p) => p.type && tr('fans.type.' + p.type);   // what it is, in the language shown: 痛車
 const fanTitle = (p) => fanType(p) || `No.${fanNo(p)}`;   // its kind when known, else its number
+const fanHead = (p) => p.by || fanTitle(p);   // its title: whose photos they are (their account), else its kind or number
+const fanSub = (p) => (p.by && fanType(p)) || '';   // its subtitle, under an account: its kind
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
@@ -37,13 +40,13 @@ function fansWall() {
   fanWall.append(...FAN_PHOTOS.map(fanCover));
   fansText();
 }
-/* under a cover's title its subtitle, who (their account), then the day and how many photos (whichever are known) */
+/* a cover's title (their account), under it its subtitle (its kind), then the day and how many photos (whichever are known) */
 const fanMeta = (p) => [p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
 function fansText() {
   fanWall.querySelectorAll('.cover').forEach((a) => {
     const p = FAN_PHOTOS[byFan.get(a.id.slice(3))];
-    coverText(a, fanTitle(p), fanMeta(p), `${fanTitle(p)} · ${fanAlt(p)}`);
-    a.querySelector('.ov-s').textContent = a.querySelector('.cap-s').textContent = p.by || '';
+    coverText(a, fanHead(p), fanMeta(p), `${fanTitle(p)} · ${fanAlt(p)}`);
+    a.querySelector('.ov-s').textContent = a.querySelector('.cap-s').textContent = fanSub(p);
   });
 }
 function layoutFans() {
@@ -154,18 +157,19 @@ const fanNear = (i) => [['prev', (i - 1 + FAN_PHOTOS.length) % FAN_PHOTOS.length
 /* the words on a page; again on a language change */
 function fanText(i) {
   const p = FAN_PHOTOS[i];
-  $('#fn-title').textContent = fanTitle(p);
-  fitLine($('#fn-title'));
-  const sub = $('#fn-sub');   // its subtitle: who took it (their account), linked to their post when there is one
-  sub.hidden = !p.by;
+  const title = $('#fn-title');   // its title: who took it (their account), linked to their post when there is one
   if (p.by && p.url) {
     const a = el('a', '', p.by);
     a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-    sub.replaceChildren(a);
-  } else sub.textContent = p.by || '';
+    title.replaceChildren(a);
+  } else title.textContent = fanHead(p);
+  fitLine(title);
+  const sub = $('#fn-sub');   // its subtitle, under an account: what it is
+  sub.textContent = fanSub(p);
+  sub.hidden = !sub.textContent;
   $('#fn-date').hidden = !p.d;
   $('#fn-date').textContent = p.d ? tr('fans.shared', { d: dot(p.d) }) : '';
-  fanNear(i).forEach(([k, j]) => { $(`#fn-${k}-t`).textContent = fanTitle(FAN_PHOTOS[j]); });
+  fanNear(i).forEach(([k, j]) => { $(`#fn-${k}-t`).textContent = fanHead(FAN_PHOTOS[j]); });
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
@@ -190,7 +194,7 @@ function fanZvPic(p, n, no) {
   const [W, H, ZW] = p.pics[n];
   return {
     src: fanSrc(p, n), zsrc: ZW ? fanSrc(p, n).replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
-    no, cap: [fanTitle(p), p.by].filter(Boolean).join(' · '), alt: fanAlt(p),
+    no, cap: [fanHead(p), fanSub(p)].filter(Boolean).join(' · '), alt: fanAlt(p),
   };
 }
 function fanZv(id) {

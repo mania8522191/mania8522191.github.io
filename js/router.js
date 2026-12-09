@@ -193,7 +193,7 @@ function toPart(part) {
 const SITE_TITLE = document.title, TAB_HEADS = { work: '#wk-title', tag: '#tag-h', book: '#bk-title', catalog: '#catalog-title', item: '#it-title' };
 const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'About', fans: 'Fans' };
 function tabTitle() {
-  const fan = () => ['Fan Photos', $('#fn-title').textContent, !$('#fn-sub').hidden && $('#fn-sub').textContent].filter(Boolean).join(' ');   // its kind, then whose they are
+  const fan = () => ['Fan Photos', $('#fn-title').textContent, !$('#fn-sub').hidden && $('#fn-sub').textContent].filter(Boolean).join(' ');   // whose they are, then its kind
   const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? fan() : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
   document.title = name ? `${name}｜mania8522191` : SITE_TITLE;
 }

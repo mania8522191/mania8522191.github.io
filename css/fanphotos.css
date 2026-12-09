@@ -2,14 +2,13 @@
    .cover, .proj); here only the words shown while there are no photos yet, a set's photos opening in a picture
    window, and the post on X a set's photos come from */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
-/* a set's subtitle under its title (its kind, 痛車): the account whose photos they are, smaller than the title and
+/* a set's subtitle under its title (the account whose photos they are): what it is (痛車), smaller than the title and
    bigger than the day and count under it (the user's word), in sizes the site has: on its page a work's month's
    (.proj-sub, css/works.css), on a cover a step under its title (hovered: --fs-name, --fs-body, --fs-label; touch
-   screens: --fs-lead, --fs-small, --fs-label). Written as it is, in the body font, spaced as the home page's
-   "Illustrations by" (.hero-by): the user's pick A once the whole site went one weight (it was B, light, before).
-   Not the titles' Cinzel, whose 1 is an I (@benzbird1 read @BENZBIRDI); not in capitals: wide-spaced Figtree
-   capitals are the 12px gold labels' look, and the account in them looked like a label blown up. A set with no
-   account: no line, no room kept for it */
+   screens: --fs-lead, --fs-small, --fs-label). In the body font, spaced as the home page's "Illustrations by"
+   (.hero-by). Title and subtitle changed places on 2026-12-09 (the user: 標題跟副標互換, 字體也要交換): each place
+   kept its font, so the account is now in the titles' Cinzel, whose lowercase are small capitals and whose 1 reads
+   as an I (@benzbird1 shows as @BENZBIRDI). A set with no account: no line, no room kept for it */
 .ov-s,.cap-s,#fn-sub{font-family:var(--f-body);letter-spacing:.03em;overflow-wrap:anywhere}
 .ov-s{font-size:var(--fs-body)}
 .cap-s{font-size:var(--fs-small);color:var(--fg-2)}
