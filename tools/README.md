@@ -508,6 +508,11 @@ fp-007 是 @Schneerest_MPM（八郎）拍的 MIRA93 vol.1（FF40 那本）封面
 fp-008 是 @ns_zkh（櫻井🌸侑）2020-08-24 那則 FF36 戰利品貼文的 3 張，拍的是 Hololive Gamers 掛軸，類型是周邊（使用者：畫冊以外都用周邊），照 X 的順序，都是 X 上的原圖（1528 px 和 1665、1661 px 高；使用者資料夾裡的 3 張本來是縮過的 1200 px 和 680 px 高，照使用者說的直接換成了原圖）：
 `python tools/fan_photos.py EgJ0-xQUcAAJcN7.jpg --type goods --by @ns_zkh --date 2020-08-24 --post https://x.com/ns_zkh/status/1297729569164673024/photo/1 --posted 2020-08-24 --avatar 頭貼.jpg --save`，
 第 2、3 張 `EgJ1BOwVoAEp1DK.jpg`、`EgJ1B6bVAAUo28u.jpg` 用 `--to fp-008 --post 同一則/photo/2`、`/photo/3`。沒有車牌和人臉，不用模糊。名字和貼文文字一樣是在瀏覽器裡照 X 上的字元取出來的（貼文裡連著的空格，網站上會併成一個）。
+fp-009 是 @mlo_8828（B帽子楓茉｜もみじも）2023-09-04 那則貼文的 1 張，拍的是滑鼠墊和 MIRA93 vol.2（SPECTER），類型是周邊。使用者存的就是 X 上的原圖（1024 px；X 上沒有更大的，比頁面用的 1200 px 還小，所以沒有另存大圖）：
+`python tools/fan_photos.py F5LBDeJaUAAy81X.jpg --type goods --by @mlo_8828 --date 2023-09-04 --post https://x.com/mlo_8828/status/1698632287041229144/photo/1 --posted 2023-09-04 --avatar 頭貼.jpg --save`。
+fp-010 是 @aurwoora（Auraaa）2023-12-24 那則 Comic Fiesta 2023 戰利品合照，1 張，類型是周邊，用 X 上的原圖（2048 px；使用者資料夾裡的 `@aurwoora.jpg` 是 X 縮過的 1200 px）：
+`python tools/fan_photos.py GCC4y0gaMAAWu7W.jpg --type goods --by @aurwoora --date 2023-12-24 --post https://x.com/aurwoora/status/1738592658778648689/photo/1 --posted 2023-12-24 --avatar 頭貼.jpg --save`。
+兩張都沒有車牌和人臉，不用模糊；名字和貼文文字一樣是在瀏覽器裡照 X 上的字元取出來的，行尾的空格去掉。
 
 照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
 拍攝地點、時間這些相機資料都不會留著；頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`，檔名 `<id>_<第幾張>.webp`。
