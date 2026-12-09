@@ -24,9 +24,7 @@
 .fn-head{display:flex;align-items:center;gap:14px;width:var(--col);margin-bottom:14px;text-align:left}
 .fn-head a{color:inherit;text-decoration:none;transition:color .35s}   /* as X shows them: the gold of a hover is enough */
 .fn-head a:hover{color:var(--g-gold)}
-.fn-av-a{flex:none;border-radius:50%}
-.fn-av{display:block;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px var(--ring-line);transition:box-shadow .35s}
-.fn-av-a:hover .fn-av{box-shadow:0 0 0 1px var(--g-gold)}
+.fn-av{display:block;flex:none;width:56px;height:56px;border-radius:50%}
 .fn-id{display:grid;gap:2px;min-width:0}
 .fn-nm{margin:0;line-height:1.3}
 .fn-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0;font-size:var(--fs-small);letter-spacing:.04em;color:var(--mute);font-variant-numeric:tabular-nums}

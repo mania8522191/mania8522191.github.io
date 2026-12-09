@@ -6003,19 +6003,17 @@ const fanPostPics = (p, x) => x.pics.flatMap((v, j) => (v === null ? []
 function fanPost(p, x, k) {
   const who = x.url.split('/')[3], box = el('article', 'fn-x'), head = el('header', 'fn-head'), id = el('div', 'fn-id');
   const link = (cls, href, ...kids) => { const a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.append(...kids); return a; };
-  if (x.av) {   // their picture on X (tools/fan_photos.py --avatar): their page, as their name is (once, for a reader)
+  if (x.av) {   // their picture on X (tools/fan_photos.py --avatar): only a picture, no frame, no link (the user's word, 2026-12-09)
     const im = el('img', 'fn-av');
     im.src = `/img/fans/av/${who}.webp`; im.width = im.height = 96; im.alt = ''; im.decoding = 'async';
-    const a = link('fn-av-a', `https://x.com/${who}`, im);
-    a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');
-    head.append(a);
+    head.append(im);
   }
   const h = el('h2', 'tl-h fn-nm'), meta = el('p', 'fn-meta');
   h.append(link('', `https://x.com/${who}`, x.name || `@${who}`));
   if (x.name) meta.append(link('', `https://x.com/${who}`, `@${who}`));
   if (x.d) {   // (its words: fanText)
-    const t = el('time', '', fanMonth(x.d));
-    t.dateTime = x.d;   // the day, for machines
+    const t = el('time', '', dot(x.d));   // to its day (the user's word, 2026-12-09: 貼文這邊的日期 可以顯示日)
+    t.dateTime = x.d;
     if (x.name) { const s = el('span', 'fn-sep', '·'); s.setAttribute('aria-hidden', 'true'); meta.append(s); }
     meta.append(link('fn-when', x.url, t));
   }
