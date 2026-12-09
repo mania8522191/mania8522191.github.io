@@ -164,7 +164,7 @@ const FAN_PHOTOS = [
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
   {"id":"fp-004","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
-  {"id":"fp-005","d":"2026-12-06","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984],[1200,800],[1200,800]],"by":"@benzbird1","posts":[{"url":"https://x.com/benzbird1/status/2129493932535120114","name":"RiN","av":true,"d":"2026-12-06","pics":[3,4],"text":"\"瞬いたソワレ 今だ!\"\n\n\"寝息を立てる太陽の目を盗ん で\"\n\n\"大脱走さ 逃げ出そうぜ!\"\n\nHololive 0期生-星街すいせい\n\nソワレのMVに登場する華やかなステージの要素を取り入れ、満天の星が輝く夜空と引き立て合うデザインで輝きに満ちた作品が仕上げました\n\n一人の星詠みとして、すいちゃんの歌は自分の人生のあらゆる場面で、いつも私に寄り添ってくれました\n\n歌に救われてきた自分も、今度はその想いに応えたい気持ちを込めて、今回の作品には自分のすべてを注ぎ込みました\n\nすいちゃんに出会えて本当によかった\n\nこれからも頂点を目指して、突き進んでください！\n\n#星街すいせい\n#ほしまちぎゃらりー\n#きらめくほしまち\n#痛車"}]}
+  {"id":"fp-005","d":"2026-12-06","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984],[1200,800],[1200,800]],"by":"@benzbird1","posts":[{"url":"https://x.com/benzbird1/status/2129493932535120114","name":"RiN","av":true,"d":"2026-12-06","pics":[3,[1200,800,4096,2730],4,[1200,800,4096,2730],[800,1200,2730,4096]],"text":"\"瞬いたソワレ 今だ!\"\n\n\"寝息を立てる太陽の目を盗ん で\"\n\n\"大脱走さ 逃げ出そうぜ!\"\n\nHololive 0期生-星街すいせい\n\nソワレのMVに登場する華やかなステージの要素を取り入れ、満天の星が輝く夜空と引き立て合うデザインで輝きに満ちた作品が仕上げました\n\n一人の星詠みとして、すいちゃんの歌は自分の人生のあらゆる場面で、いつも私に寄り添ってくれました\n\n歌に救われてきた自分も、今度はその想いに応えたい気持ちを込めて、今回の作品には自分のすべてを注ぎ込みました\n\nすいちゃんに出会えて本当によかった\n\nこれからも頂点を目指して、突き進んでください！\n\n#星街すいせい\n#ほしまちぎゃらりー\n#きらめくほしまち\n#痛車"}]}
 ];
 
 /* ==================== js/core.js ==================== */
@@ -5994,6 +5994,12 @@ function renderFan(i) {
    (linked to their page on X), and its month by the handle (linked to the post; no reposts or likes); its words, plain
    text; its photos as a catalog's pages are shown (strip, js/core.js), all of one height, a click opening them in a
    picture window, the arrows right under them. The head and the words take the widest photo's width (--col) */
+/* a post's pictures as [src, dims], in their order on X (its pics: photo j of the post at j - 1): one of the set's
+   photos (its number), a picture of the post's own ([w, h(, full w, h)]: shown under the post only, not among the
+   set's photos at the top, the user's word, 2026-12-09: 底下補上那3張 不用放到上面), or none (null: left out) */
+const fanPostPics = (p, x) => x.pics.flatMap((v, j) => (v === null ? []
+  : typeof v === 'number' ? [[fanSrc(p, v - 1), p.pics[v - 1]]]
+    : [[`/img/fans/post/${x.url.split('/').pop()}_${j + 1}.webp`, v]]));
 function fanPost(p, x, k) {
   const who = x.url.split('/')[3], box = el('article', 'fn-x'), head = el('header', 'fn-head'), id = el('div', 'fn-id');
   const link = (cls, href, ...kids) => { const a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.append(...kids); return a; };
@@ -6018,16 +6024,16 @@ function fanPost(p, x, k) {
   head.append(id);
   box.append(head);
   if (x.text) box.append(el('p', 'fn-words', x.text));   // its words in their lines, all plain text: no links (the user's word)
-  const as = x.pics.map((n) => p.pics[n - 1][0] / p.pics[n - 1][1]), km = Math.sqrt(Math.max(...as));
+  const pics = fanPostPics(p, x), as = pics.map(([, [W, H]]) => W / H), km = Math.sqrt(Math.max(...as));
   const ks = as.map((a) => a / km);   // one height (the user's word): the widest as wide as at one area, upright ones narrower
   box.style.setProperty('--km', km.toFixed(4));
   const row = el('div', 'cat-strip fn-strip');
   row.tabIndex = 0; row.setAttribute('role', 'region');
   row.dataset.i18nAria = 'fans.strip'; row.setAttribute('aria-label', tr('fans.strip'));
   row.style.cssText = `--k0:${ks[0].toFixed(4)};--kn:${ks[ks.length - 1].toFixed(4)};--km:${km.toFixed(4)}`;
-  row.append(...x.pics.map((n, j) => {
-    const im = el('img'), [W, H] = p.pics[n - 1];
-    im.src = fanSrc(p, n - 1); im.width = W; im.height = H; im.alt = ''; im.decoding = 'async'; im.draggable = false;
+  row.append(...pics.map(([src, [W, H]], j) => {
+    const im = el('img');
+    im.src = src; im.width = W; im.height = H; im.alt = ''; im.decoding = 'async'; im.draggable = false;
     if (j) im.loading = 'lazy';
     im.style.setProperty('--k', ks[j].toFixed(4));
     return im;
@@ -6100,20 +6106,19 @@ const fanCoverPic = (id) => [...document.querySelectorAll(`#fc-${id} img`)].pop(
 const fanPagePic = (id) => { const c = $('#fc-' + id); return (c && $(`#fn-imgs [data-n="${c.dataset.n}"] img`)) || $('#fn-imgs img'); };
 /* the picture window: the page's photos (key: its id); a post's photos (fanPostZv, key "<id>/<the post's number in its
    posts>") */
-function fanZvPic(p, n, no) {
-  const [W, H, ZW] = p.pics[n];
+function fanZvPic(p, src, [W, H, ZW], no) {
   return {
-    src: fanSrc(p, n), zsrc: ZW ? fanSrc(p, n).replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
+    src, zsrc: ZW ? src.replace('/img/fans/', '/img/fans/z/') : null, w: W, h: H, zw: ZW || W,
     no, cap: [fanHead(p), fanSub(p)].filter(Boolean).join(' · '), alt: fanAlt(p),
   };
 }
 function fanZv(id) {
   const p = FAN_PHOTOS[byFan.get(id)];
-  return p.pics.map((d, n) => fanZvPic(p, n, `${n + 1} / ${p.pics.length}`));
+  return p.pics.map((d, n) => fanZvPic(p, fanSrc(p, n), d, `${n + 1} / ${p.pics.length}`));
 }
 function fanPostZv(key) {
-  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], { pics } = p.posts[+k];
-  return pics.map((n, j) => fanZvPic(p, n - 1, `${j + 1} / ${pics.length}`));
+  const [id, k] = key.split('/'), p = FAN_PHOTOS[byFan.get(id)], pics = fanPostPics(p, p.posts[+k]);
+  return pics.map(([src, d], j) => fanZvPic(p, src, d, `${j + 1} / ${pics.length}`));
 }
 /* the photo, or a set's photo on its collage (a click, Enter or Space): in a picture window, the set's others a step away */
 function fanOpen(e) {

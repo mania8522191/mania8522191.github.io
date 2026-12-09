@@ -7,6 +7,7 @@ Display P3, which looks dull on a page without its colour profile), then saved a
   img/fans/<id>_<n>.webp     photo n (from 1) on its page: long side 1200
   img/fans/z/<id>_<n>.webp   full size for the picture window, when bigger (never shrunk)
   img/fans/av/<handle>.webp  the picture of the X account whose post the photos come from (--avatar)
+  img/fans/post/<its number>_<j>.webp   photo j of a post on X shown under it only (--own); full size in z/post/
 
 A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the next number>; its page is
 /fans/<that number>.
@@ -14,8 +15,8 @@ A new one goes first (the newest) into FAN_PHOTOS in js/data.js, its id fp-<the 
 usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--type KIND] [--by NAME] [--url URL]
                                   [--goods SLUG[,SLUG ...]] [--date YYYY-MM-DD]
                                   [--blur L,T,R,B[/L,T,R,B ...]]
-                                  [--post URL [--posted YYYY-MM-DD] [--name NAME] [--avatar PICTURE]] [--save]
-                                  [--out DIR]
+                                  [--post URL[/photo/J] [--own] [--posted YYYY-MM-DD] [--name NAME]
+                                  [--avatar PICTURE]] [--save] [--out DIR]
        python tools/fan_photos.py --post URL [--posted …] [--name …] [--avatar …] [--save]
        python tools/fan_photos.py --remove ID [--save]
 
@@ -39,8 +40,12 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--type KIN
                   photo, or later with no photo (the second form: on every set with that post): --posted (its day),
                   --name (its author's name on X), --avatar (their picture on X, square, made 168 px; in the second form --blur blurs it,
                   as a photo's plates are). Its words go straight into js/data.js, the post's "text" (lines joined by
-                  \\n)
-  --save          write it into js/data.js (without it: only the pictures, to look at first)
+                  \\n). Its pictures keep their order on X: URL/photo/J (as X writes it) makes the photo its picture J
+                  (left out: after the last); a picture of it left out is null in its "pics"
+  --own           with --to ID and --post URL/photo/J: the photo is the post's own, shown under it only, not among
+                  the set's photos at the top (the user's word: 底下補上那3張 不用放到上面); its size goes in the
+                  post's "pics" at J. Given again for a J holding one of its own, that one is made anew (to blur, say)
+  --save         write it into js/data.js (without it: only the pictures, to look at first)
   --remove ID     take one off the wall, all its photos; with --save its entry too
   --out DIR       write the pictures under DIR instead of the site, to try it out
 """
@@ -107,6 +112,12 @@ def picture(out, pid, n, zoom=False):
     return os.path.join(out, 'img', 'fans', 'z' if zoom else '', f'{pid}_{n}.webp')
 
 
+def own_picture(out, number, j, zoom=False):
+    """Picture j (from 1) of the post on X with that number, shown under the post only (--own): on its page, or its
+    full size."""
+    return os.path.join(out, 'img', 'fans', 'z' if zoom else '', 'post', f'{number}_{j}.webp')
+
+
 def avatar(path, out, who, boxes=()):
     """An X account's picture (who: the handle in its posts' address), its middle square at AV px, in sRGB; boxes of
     it blurred (a number plate: blur)."""
@@ -122,9 +133,14 @@ def ordered(d, keys):
     return {k: d[k] for k in sorted(d, key=lambda k: keys.index(k) if k in keys else len(keys))}
 
 
+def shown(entry):
+    """An entry as printed: a post's words by their length only (they may hold lines the user put in themselves)."""
+    return {**entry, 'posts': [{**x, 'text': f'({len(x["text"])} characters)'} if 'text' in x else x for x in entry['posts']]} if 'posts' in entry else entry
+
+
 def main(argv):
     out = C.out_root(argv)
-    save = C.flag(argv, '--save')
+    save, own = C.flag(argv, '--save'), C.flag(argv, '--own')
     gone, redo, to = C.option(argv, '--remove'), C.option(argv, '--replace'), C.option(argv, '--to')
     by, url, goods = C.option(argv, '--by'), C.option(argv, '--url'), C.option(argv, '--goods')
     date, kind, boxes = C.option(argv, '--date'), C.option(argv, '--type'), C.option(argv, '--blur')
@@ -141,13 +157,28 @@ def main(argv):
                 if os.path.exists(f):
                     os.remove(f)
                     print('removed', os.path.relpath(f, out))
+        for x in p.get('posts', []):   # its posts' own pictures, unless another set shows that one of the post too
+            for j, v in enumerate(x['pics'], 1):
+                if not isinstance(v, list) or any(len(y['pics']) >= j and isinstance(y['pics'][j - 1], list) for q in photos
+                                                  if q is not p for y in q.get('posts', []) if y['url'] == x['url']):
+                    continue
+                for zoom in (False, True):
+                    f = own_picture(out, x['url'].split('/')[-1], j, zoom)
+                    if os.path.exists(f):
+                        os.remove(f)
+                        print('removed', os.path.relpath(f, out))
         if save:
             photos.remove(p)
             C.save('FAN_PHOTOS', photos)
         return
-    who = post and re.fullmatch(r'https://(?:x|twitter)\.com/(\w+)/status/\d+', post)
-    if post and not who:
-        sys.exit("--post: the post's address on X, https://x.com/<name>/status/<number>")
+    m = post and re.fullmatch(r'(https://(?:x|twitter)\.com/(\w+)/status/(\d+))(?:/photo/(\d+))?', post)
+    if post and not m:
+        sys.exit("--post: the post's address on X, https://x.com/<name>/status/<number>, or a picture of it, …/photo/<J>")
+    post, handle, number, place = (m[1], m[2], m[3], m[4] and int(m[4])) if m else (None, None, None, None)
+    if place == 0:
+        sys.exit('--post: …/photo/J counts from 1')
+    if own and (redo or not (to and post)):
+        sys.exit('--own: with --to ID (the set) and --post URL/photo/J (the post it is shown under); not with --replace')
     if not post and any(v is not None for v in (posted, name, av)):
         sys.exit('--posted, --name and --avatar go with --post')
     if posted and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', posted):
@@ -164,11 +195,13 @@ def main(argv):
             sys.exit(f'--post: no photos are of {post} yet (give it with the first of them)')
         if boxes and not av:
             sys.exit('--blur: with no photo, it blurs the --avatar picture')
+        if place:
+            sys.exit('--post: …/photo/J goes with a photo')
         if av:
-            avatar(av, out, who[1], boxes)
+            avatar(av, out, handle, boxes)
         for p in sets:
             p['posts'] = [ordered({**x, **info}, POST_KEYS) if x['url'] == post else x for x in p['posts']]
-            print('entry:', p)
+            print('entry:', shown(p))
         if save:
             C.save('FAN_PHOTOS', photos)
         return
@@ -199,6 +232,20 @@ def main(argv):
     else:
         item, n = None, 1
         pid = 'fp-%03d' % (max([int(p['id'][3:]) for p in photos] + [0]) + 1)
+    old = next((x for x in (item or {}).get('posts', []) if x['url'] == post), {}) if post else {}
+    slots, j = list(old.get('pics', [])), None   # the post's pictures in their order on X; the photo's place there
+    if post:
+        j = place or (slots.index(n) + 1 if not own and n in slots else len(slots) + 1)
+        held = slots[j - 1] if j <= len(slots) else None
+        if own and isinstance(held, int):
+            sys.exit(f"--own: picture {j} of the post is {pid}/{held}, one of the set's photos")
+        if not own and held is not None and held != n:
+            sys.exit(f'--post: picture {j} of the post is taken')
+        if not own and n in slots and slots.index(n) + 1 != j:
+            sys.exit(f'--post: {pid}/{n} is its picture {slots.index(n) + 1} already')
+
+    def path(zoom=False):   # where it goes: a photo of the set, or a picture of the post's own
+        return own_picture(out, number, j, zoom) if own else picture(out, pid, n, zoom)
     with Image.open(argv[0]) as src:   # upright, in sRGB; a new picture, so none of the camera's data goes with it
         im = srgb(ImageOps.exif_transpose(src), src.info.get('icc_profile'))
     for l, t, r, b in boxes:
@@ -206,31 +253,34 @@ def main(argv):
             sys.exit(f'--blur: {l},{t},{r},{b} is not inside the photo ({im.width}x{im.height})')
     im = blur(im, boxes)
     page = C.fit_long(im, C.PAGE_LONG)
-    kb = C.save_webp(page, picture(out, pid, n), C.PAGE_Q) // 1024
-    size, msg = [page.width, page.height], f'{pid}/{n}: page {page.width}x{page.height} {kb} KB'
+    kb = C.save_webp(page, path(), C.PAGE_Q) // 1024
+    label = f'{pid}: picture {j} of post {number}, under it only' if own else f'{pid}/{n}'
+    size, msg = [page.width, page.height], f'{label}: page {page.width}x{page.height} {kb} KB'
     if im.size != page.size:
-        mb = C.save_webp(im, picture(out, pid, n, True), C.ZOOM_Q, method=4) / 1e6
+        mb = C.save_webp(im, path(True), C.ZOOM_Q, method=4) / 1e6
         size += [im.width, im.height]
         msg += f' | zoom {im.width}x{im.height} {mb:.1f} MB'
-    elif os.path.exists(picture(out, pid, n, True)):   # made anew from a smaller photo: no full size any more
-        os.remove(picture(out, pid, n, True))
+    elif os.path.exists(path(True)):   # made anew from a smaller photo: no full size any more
+        os.remove(path(True))
     print(msg)
     words = {k: v for k, v in {'d': date, 'type': kind, 'by': by, 'url': url, 'goods': slugs}.items() if v}
     if item:   # its place, and its words unless given anew
         pics = list(item['pics'])
         if redo:
             pics[n - 1] = size
-        else:
+        elif not own:   # a picture of the post's own is not one of the set's photos
             pics.append(size)
         entry = {**item, 'pics': pics, **words}
     else:
         entry = {'id': pid, 'pics': [size], **words}
-    if post:   # the post it is a picture of: its photos (numbers from 1), and its words when given
+    if post:   # the post it is a picture of: its pictures in their order on X (the set's: their numbers; its own: their
+        # sizes; ones left out: null), and its words when given
         if av:
-            avatar(av, out, who[1])
+            avatar(av, out, handle)
+        slots += [None] * (j - len(slots))
+        slots[j - 1] = size if own else n
         posts = list(entry.get('posts', []))
-        old = next((x for x in posts if x['url'] == post), {})
-        new = ordered({**{k: v for k, v in old.items() if k != 'pics'}, 'url': post, **info, 'pics': sorted(set(old.get('pics', [])) | {n})}, POST_KEYS)
+        new = ordered({**{k: v for k, v in old.items() if k != 'pics'}, 'url': post, **info, 'pics': slots}, POST_KEYS)
         if old:
             posts[posts.index(old)] = new
         else:
@@ -241,7 +291,7 @@ def main(argv):
         photos[photos.index(item)] = entry
     else:
         photos.insert(0, entry)
-    print('entry:', entry)
+    print('entry:', shown(entry))
     if save:
         C.save('FAN_PHOTOS', photos)
 

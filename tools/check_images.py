@@ -97,6 +97,11 @@ def referenced():
         for x in p.get('posts', []):   # the picture of the account whose post on X they come from
             if x.get('av'):
                 refs.add(f'img/fans/av/{x["url"].split("/")[3]}.webp')
+            for j, pic in enumerate(x['pics'], 1):   # the post's own pictures (under it only), and their full sizes
+                if isinstance(pic, list):
+                    refs.add(f'img/fans/post/{x["url"].split("/")[-1]}_{j}.webp')
+                    if len(pic) > 2:
+                        refs.add(f'img/fans/z/post/{x["url"].split("/")[-1]}_{j}.webp')
     import share_pages   # the link previews of the works, art books and goods (share/, tools/share_pages.py)
     refs |= {f'img/share/{key}.jpg' for key, *_ in share_pages.pages().values()}
     game = js('game.js')
