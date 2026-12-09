@@ -164,7 +164,7 @@ const FAN_PHOTOS = [
   {"id":"fp-002","pics":[[1200,669,5308,2961]]},
   {"id":"fp-003","pics":[[960,720]]},
   {"id":"fp-004","d":"2023-03-19","type":"itasha","pics":[[1200,900,3648,2736],[1200,900,3648,2736],[1200,900,3648,2736],[1200,900],[1200,900],[900,1200],[1200,900]],"by":"@icchy_hsym","posts":[{"url":"https://x.com/icchy_hsym/status/1637237428602945536","name":"いっちー","av":true,"d":"2023-03-19","pics":[4,5,6,7],"text":"「お気に召したなら共にゆこう、道連れにしてあげるわ」\n\nホロライブ0期生の星街すいせい2ndライブの新衣装に貼り替えました☄️\nライブ見て貼らずには居られなかった…\n\nイラスト : Mania(@mania8522191)様\n\n印刷 : Sakata Designers(@sakatandao)様\n\n#ほしまちぎゃらりー\n#星街すいせい\n#ホロライブ"}]},
-  {"id":"fp-005","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984]],"by":"@benzbird1"}
+  {"id":"fp-005","d":"2026-12-06","type":"itasha","pics":[[1200,900,4032,3024],[1200,800,5976,3984],[1200,800],[1200,800]],"by":"@benzbird1","posts":[{"url":"https://x.com/benzbird1/status/2129493932535120114","name":"RiN","av":true,"d":"2026-12-06","pics":[3,4]}]}
 ];
 
 /* ==================== js/core.js ==================== */
@@ -5914,7 +5914,7 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
    on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is the account
    whose photos they are (by: @icchy_hsym), under it as a subtitle what it is (type: 痛車), each in the font of its
    place (the user's word, 2026-12-09: 標題跟副標互換, 字體也要交換); with no account its title is what it is, else
-   its number. Then whichever else is known: the day it was shared, how many photos, the goods in it (linked to their
+   its number. Then whichever else is known: the month it was shared, how many photos, the goods in it (linked to their
    pages); under them the post on X they come from, when they are its pictures (fanPost). A click on a photo
    opens it in a picture window with the set's others (js/lightbox.js ZV_SETS.fan, .fanpost); a set's photo has no
    page of its own (till 2026-12-08 it had, /fans/<no.>/<n>: the user wanted the window straight away). */
@@ -5925,6 +5925,7 @@ const fanTitle = (p) => fanType(p) || `No.${fanNo(p)}`;   // its kind when known
 const fanHead = (p) => p.by || fanTitle(p);   // its title: whose photos they are (their account), else its kind or number
 const fanSub = (p) => (p.by && fanType(p)) || '';   // its subtitle, under an account: its kind
 const fanSrc = (p, n) => `/img/fans/${p.id}_${n + 1}.webp`;
+const fanMonth = (d) => dot(d.slice(0, 7));   // a day shown to its month, 2023.03 (the user's word, 2026-12-09: 日期顯示到月份就好)
 const fanAlt = (p) => (p.by ? tr('fans.alt', { n: p.by }) : tr('fans.altAnon'));
 const fanWall = $('#fan-wall');
 const FAN_SEED = (WALL_SEED ^ 0xc2b2ae35) >>> 0, FAN_SET_SEED = (WALL_SEED ^ 0x27d4eb2f) >>> 0;   // arrangements of their own, kept while browsing like the wall's
@@ -5949,8 +5950,8 @@ function fansWall() {
   fanWall.append(...FAN_PHOTOS.map(fanCover));
   fansText();
 }
-/* a cover's title (their account), under it its subtitle (its kind), then the day and how many photos (whichever are known) */
-const fanMeta = (p) => [p.d && dot(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
+/* a cover's title (their account), under it its subtitle (its kind), then the month and how many photos (whichever are known) */
+const fanMeta = (p) => [p.d && fanMonth(p.d), p.pics.length > 1 && tr('cover.pages', { n: p.pics.length })].filter(Boolean).join(' · ');
 function fansText() {
   fanWall.querySelectorAll('.cover').forEach((a) => {
     const p = FAN_PHOTOS[byFan.get(a.id.slice(3))];
@@ -5990,7 +5991,7 @@ function renderFan(i) {
 }
 /* a post on X that photos of a set are the pictures of (posts in js/data.js: tools/fan_photos.py --post; k: its number
    there), laid out as a post (the user's words): at its head its author as X shows them, their picture, name and handle
-   (linked to their page on X), and its day by the handle (linked to the post; no reposts or likes); its words, plain
+   (linked to their page on X), and its month by the handle (linked to the post; no reposts or likes); its words, plain
    text; its photos as a catalog's pages are shown (strip, js/core.js), all of one height, a click opening them in a
    picture window, the arrows right under them. The head and the words take the widest photo's width (--col) */
 function fanPost(p, x, k) {
@@ -6007,8 +6008,8 @@ function fanPost(p, x, k) {
   h.append(link('', `https://x.com/${who}`, x.name || `@${who}`));
   if (x.name) meta.append(link('', `https://x.com/${who}`, `@${who}`));
   if (x.d) {   // (its words: fanText)
-    const t = el('time', '', dot(x.d));
-    t.dateTime = x.d;
+    const t = el('time', '', fanMonth(x.d));
+    t.dateTime = x.d;   // the day, for machines
     if (x.name) { const s = el('span', 'fn-sep', '·'); s.setAttribute('aria-hidden', 'true'); meta.append(s); }
     meta.append(link('fn-when', x.url, t));
   }
@@ -6077,7 +6078,7 @@ function fanText(i) {
   sub.textContent = fanSub(p);
   sub.hidden = !sub.textContent;
   $('#fn-date').hidden = !p.d;
-  $('#fn-date').textContent = p.d ? tr('fans.shared', { d: dot(p.d) }) : '';
+  $('#fn-date').textContent = p.d ? tr('fans.shared', { d: fanMonth(p.d) }) : '';
   fanNear(i).forEach(([k, j]) => { $(`#fn-${k}-t`).textContent = fanHead(FAN_PHOTOS[j]); });
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
