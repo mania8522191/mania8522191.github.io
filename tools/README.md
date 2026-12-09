@@ -496,12 +496,12 @@ fp-005 的第 3、4 張是 RiN（@benzbird1）貼文的第 1、3 張（使用者
 `python tools/fan_photos.py HY17aKfbIAEbgIc.jpg --to fp-005 --own --post https://x.com/benzbird1/status/2129493932535120114/photo/2 --save`，
 第 4 張 `HY17bvXasAATZlC.jpg` 一樣用 `/photo/4`，第 5 張 `HY17cWHaoAAN4Lz.jpg` 用 `/photo/5` 加模糊（見下面）。
 fp-006 是 @AO_stamin 的藍色星街すいせい痛車，7 張都是 X 上的原圖（2048 px，使用者資料夾裡的也換成了原圖）：
-第 1～3 張是 AO_garage名北 2022-05-20 那則貼文的（照 X 的順序），第 4～7 張是同一台車 2022-10-07 另一則貼文的
-（使用者：一起放進這組；沒有那則的網址，所以只放照片）：
+第 1～3 張是 AO_garage名北 2022-05-20 那則貼文的（照 X 的順序），第 4～7 張是同一台車 2022-10-07 兩則回覆裡的
+（都掛在他的置頂貼文 https://x.com/AO_stamin/status/1477228027860103169 底下：第 4、5 張是 https://x.com/AO_stamin/status/1578339582978199552 的第 2、4 張，第 6、7 張是接著那則 https://x.com/AO_stamin/status/1578339602053869569 的第 1、3 張；使用者：一起放進這組，只放照片、不掛貼文。這兩則另外 3 張拍的是左側和方向盤，是別的繪師畫的，不在這組）：
 `python tools/fan_photos.py FTNMZIvUEAAqA3X.jpg --type itasha --by @AO_stamin --date 2022-05-20 --post https://x.com/AO_stamin/status/1527648722397450242/photo/1 --posted 2022-05-20 --name AO_garage名北 --avatar 頭貼.jpg --blur 1615,900,1695,1035 --save`，
 第 2、3 張 `--to fp-006 --post 同一則/photo/2`、`/photo/3`（第 3 張加 `--blur 1685,935,1860,1125`），
 第 4～7 張 `--to fp-006`，依序加 `--blur 1350,1045,1495,1165`、`235,845,318,940`、`360,305,445,445`（開車的人的臉）、`0,975,95,1135`。
-這則貼文文字的第一行是歌詞，我不寫，由使用者自己加在 `"text"` 的開頭（跟 RiN、いっちー 那兩則一樣）。
+這則貼文文字的第一行是歌詞，我不寫，使用者自己加在 `"text"` 的開頭（已補上，跟 RiN、いっちー 那兩則一樣）。
 
 照片會先照相機的紀錄轉正、顏色轉成網頁用的 sRGB（iPhone 常拍成 Display P3，不轉會顯得灰），再存成一張新的圖，
 拍攝地點、時間這些相機資料都不會留著；頁面上的圖長邊 1200，比較大的原尺寸放在 `img/fans/z/`，檔名 `<id>_<第幾張>.webp`。
