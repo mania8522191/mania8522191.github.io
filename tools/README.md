@@ -474,6 +474,8 @@ Cinzel 的小寫是小號大寫，數字 1 長得跟 I 一樣，@benzbird1 會�
 - 只放在貼文底下、不放在上面照片組的照片（使用者：「底下補上那3張 不用放到上面」）：加 `--own`，
   一起給 `--to <id>` 和 `--post 網址/photo/第幾張`。不算進照片組的張數；存在 `img/fans/post/<貼文編號>_<第幾張>.webp`，
   原尺寸在 `img/fans/z/post/`，資料裡那個位置記的是它的大小。同一個位置再給一次 `--own`，就是重做那張（例如重新模糊）
+- X 上的照片要用原圖：在 X 點開照片，按右鍵「在新分頁中開啟圖片」，把網址最後的 `name=large`（也可能是 `medium`、`small`、`900x900`）改成 `name=orig` 再存，就是 X 上最大的那張
+  （`https://pbs.twimg.com/media/<代號>?format=jpg&name=orig`，分頁標題會寫大小）。直接存的常常只有 1200 px，看圖視窗就沒有原尺寸可以放大
 
 日期、暱稱是加的時候抄下來的，不會自己更新：貼文的第一張照片加
 `--posted 2023-03-19 --name 暱稱 --avatar 頭貼.jpg`，其他張只要 `--post`。
@@ -484,10 +486,13 @@ Cinzel 的小寫是小號大寫，數字 1 長得跟 I 一樣，@benzbird1 會�
 `python tools/fan_photos.py FriiqgEakAAWpHt.jpg --to fp-004 --post https://x.com/icchy_hsym/status/1637237428602945536 --posted 2023-03-19 --blur ... --save`，
 いっちー 的頭貼（車牌模糊 `278,260,342,302`）：
 `python tools/fan_photos.py --post https://x.com/icchy_hsym/status/1637237428602945536 --name いっちー --avatar 頭貼.jpg --blur 278,260,342,302 --save`
+這 4 張後來換成 X 上的原圖（3648 px，2026-12-09）：`python tools/fan_photos.py FriiqgEakAAWpHt.jpg --replace fp-004/4 --blur 638,1745,979,1982/3055,997,3283,1125 --save`，
+第 5～7 張一樣用 `--replace fp-004/5`～`/7`（第 5 張加 `--blur 2943,0,3162,255`）。
 fp-005 的第 3、4 張是 RiN（@benzbird1）貼文的第 1、3 張（使用者挑的兩張，不用模糊）：
 `python tools/fan_photos.py HY17YvaaMAALWed.jpg --to fp-005 --date 2026-12-06 --post https://x.com/benzbird1/status/2129493932535120114 --posted 2026-12-06 --name RiN --avatar 頭貼.jpg --save`，
 `python tools/fan_photos.py HY17a4taYAAGiwf.jpg --to fp-005 --post https://x.com/benzbird1/status/2129493932535120114 --save`
-（當時兩張排成 `[3,4]`，後來照 X 的順序改成 `[3,null,4]`）。貼文的第 2、4、5 張只放在貼文底下（X 上的原圖，4096 px）：
+（當時兩張排成 `[3,4]`，後來照 X 的順序改成 `[3,null,4]`；使用者給的是 X 縮過的 1200 px，
+後來用 `--replace fp-005/3`、`fp-005/4` 換成 X 上的原圖，4096 px）。貼文的第 2、4、5 張只放在貼文底下（也是原圖）：
 `python tools/fan_photos.py HY17aKfbIAEbgIc.jpg --to fp-005 --own --post https://x.com/benzbird1/status/2129493932535120114/photo/2 --save`，
 第 4 張 `HY17bvXasAATZlC.jpg` 一樣用 `/photo/4`，第 5 張 `HY17cWHaoAAN4Lz.jpg` 用 `/photo/5` 加模糊（見下面）。
 
@@ -497,8 +502,8 @@ fp-005 的第 3、4 張是 RiN（@benzbird1）貼文的第 1、3 張（使用者
 模糊到看不出字。模糊是圓的：框中間一個橢圓全糊，往外慢慢淡掉，一直淡到框外一段距離，邊緣羽化到看不出分界線
 （`fan_photos.py` 的 `CORE`、`FADE`）。目前紅色 AE86 那組（fp-004）的第 1～4 張和藍色那組（fp-005）的第 2 張有模糊車牌，例如
 `python tools/fan_photos.py IMG_20230316_152929.jpg --replace fp-004/3 --blur 2905,1215,3100,1515/257,863,407,965 --save`
-（第 1 張 `225,1690,540,2065`、第 2 張 `0,1185,155,1330`、第 4 張 `210,574,322,652/1005,328,1080,370`；
-藍色第 2 張 `1320,2135,1460,2320`）。fp-004 的第 5 張模糊的是背景路人的臉：`968,0,1040,84`。
+（第 1 張 `225,1690,540,2065`、第 2 張 `0,1185,155,1330`、第 4 張 `638,1745,979,1982/3055,997,3283,1125`；
+藍色第 2 張 `1320,2135,1460,2320`）。fp-004 的第 5 張模糊的是背景路人的臉：`2943,0,3162,255`。
 RiN 貼文的第 5 張（車尾，直的）：車牌（亞利桑那州的個人化車牌，還是照樣模糊）`1185,2815,1645,3050`、
 左邊白車的車牌 `215,1545,285,1590`、背景六個人的頭 `580,1485,660,1570/840,1480,920,1560/895,1460,980,1550/`
 `1690,1405,1760,1495/1730,1420,1810,1510/1865,1460,1945,1545`（本來就失焦看不清楚，照規則還是糊掉）。
