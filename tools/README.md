@@ -510,7 +510,7 @@ fp-008 是 @ns_zkh（櫻井🌸侑）2020-08-24 那則 FF36 戰利品貼文的 3
 第 2、3 張 `EgJ1BOwVoAEp1DK.jpg`、`EgJ1B6bVAAUo28u.jpg` 用 `--to fp-008 --post 同一則/photo/2`、`/photo/3`。沒有車牌和人臉，不用模糊。名字和貼文文字一樣是在瀏覽器裡照 X 上的字元取出來的（貼文裡連著的空格，網站上會併成一個）。
 fp-009 是 @mlo_8828（B帽子楓茉｜もみじも）2023-09-04 那則貼文的 1 張，拍的是滑鼠墊和 MIRA93 vol.2（SPECTER），類型是周邊。使用者存的就是 X 上的原圖（1024 px；X 上沒有更大的，比頁面用的 1200 px 還小，所以沒有另存大圖）：
 `python tools/fan_photos.py F5LBDeJaUAAy81X.jpg --type goods --by @mlo_8828 --date 2023-09-04 --post https://x.com/mlo_8828/status/1698632287041229144/photo/1 --posted 2023-09-04 --avatar 頭貼.jpg --save`。
-fp-010 是 @aurwoora（Auraaa）2023-12-24 那則 Comic Fiesta 2023 戰利品合照，1 張，類型是周邊，用 X 上的原圖（2048 px；使用者資料夾裡的 `@aurwoora.jpg` 是 X 縮過的 1200 px）：
+fp-010 是 @aurwoora（Auraaa）2023-12-24 那則 Comic Fiesta 2023 戰利品合照，1 張，類型是周邊，用 X 上的原圖（2048 px，使用者資料夾裡的 `@aurwoora.jpg` 本來是 X 縮過的 1200 px，也換成了原圖）：
 `python tools/fan_photos.py GCC4y0gaMAAWu7W.jpg --type goods --by @aurwoora --date 2023-12-24 --post https://x.com/aurwoora/status/1738592658778648689/photo/1 --posted 2023-12-24 --avatar 頭貼.jpg --save`。
 兩張都沒有車牌和人臉，不用模糊；名字和貼文文字一樣是在瀏覽器裡照 X 上的字元取出來的，行尾的空格去掉。
 
