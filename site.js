@@ -3285,7 +3285,7 @@ addEventListener('scroll', () => { if (!yearsRaf) yearsRaf = requestAnimationFra
    if even that is far shorter, the works after it stack under the short one */
 function buildUnits(order, lanes) {
   const items = order.map((el) => {
-    const r = +el.dataset.r, hand = 'cw' in el.dataset, up = lanes === 2 && !hand && r >= LONG && r < SOLO[0];
+    const r = +el.dataset.r, hand = 'cw' in el.dataset, up = lanes > 1 && !hand && r >= LONG && r < SOLO[0];
     const solo = up || (!hand && r >= SOLO[0] && r < SOLO[1]);   // at SOLO_AREA, in a row or a lane of its own
     return { el, r, up, solo, wide: r >= SOLO[1] || hand || solo, y: el.dataset.date.slice(0, 4), set: el.dataset.row };
   });
@@ -3295,7 +3295,7 @@ function buildUnits(order, lanes) {
     if (used.has(k)) continue;
     const a = items[k];
     let n = 1;
-    while (lanes === 2 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
+    while (lanes > 1 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
     if (n > 1) {   // works that go together, side by side
       units.push({ a, row: items.slice(k, k + n), set: true });
       for (let j = 1; j < n; j++) used.add(k + j);
@@ -3363,36 +3363,32 @@ function layoutWall() {
    the shorter one, so no hole is left above the hand). Upright ones always keep to their lane, at a little less when
    need be. */
 const SOLO = [0.8, 1.4], LONG = 0.45, SOLO_AREA = 2, ROUND = Math.sqrt(4 / Math.PI), SPAN = 1.2;
-const wallGap = (W) => (W >= 1000 ? 26 : W >= 600 ? 18 : 12);
 /* place the covers of `order` on `box`, the same way everywhere: the wall (with its year headers, `heads`) and a
    collection's pieces (no headers). `units`: the grouping made before (buildUnits), if made for as many lanes; returns
-   the one used. `size`: covers made smaller than the wall's own, at a column's width of `size` px, in as many lanes as
-   are each at least two such columns wide (with more than two lanes no rows, and wide cards across two of them):
-   collageFit */
-function collage(box, order, units, seed, heads, size) {
+   the one used */
+function collage(box, order, units, seed, heads) {
   const rand = seeded(seed);
   const W = box.clientWidth;
-  const gap = wallGap(W);
-  const lanes = size ? Math.max(1, Math.floor((W + gap) / (2 * size + 2 * gap))) : W >= 680 ? 2 : 1;
+  const lanes = W >= 680 ? 2 : 1;
+  const gap = W >= 1000 ? 26 : W >= 600 ? 18 : 12;
   const laneW = (W - (lanes - 1) * gap) / lanes;
-  const slot = (laneW - gap) / 2;   // half a lane: a pair's places
-  const colW = size || slot, laneU = size ? 2 * size + gap : laneW;   // the sizes covers are made at: a column's, a lane's
+  const colW = (laneW - gap) / 2;
   const touch = matchMedia('(hover: none)').matches;
   if (!units || units.lanes !== lanes) units = buildUnits(order, lanes);
   const big = (c) => colW * Math.sqrt(SOLO_AREA * c.r) * (c.el.dataset.look === 'clear' ? ROUND : 1) * (0.96 + rand() * 0.08);   // at SOLO_AREA
   const plan = units.map((u) => {
     const { look, cw: card, ch } = u.a.el.dataset;
     const hand = card && look !== 'cut' ? (colW * Math.sqrt(SOLO_AREA / (+ch || 1)) * (0.96 + rand() * 0.08)) / card : 0;   // its cards at SOLO_AREA
-    const span = lanes > 1 && +ch < 1 && hand > laneU * SPAN;   // wide cards: across two lanes (of two: the wall), one far too narrow
-    const p = { u, span, row: u.row || (span && lanes === 2 ? [u.a] : null), wa: u.row ? 0 : u.pair ? colW * (0.9 + rand() * 0.1)
-      : u.a.solo ? Math.min(laneU, big(u.a))
-      : look === 'cut' ? laneU * (0.94 + rand() * 0.06)
-      : hand ? Math.min(span ? 2 * laneU - gap : laneU, hand) : laneU * (0.86 + rand() * 0.14) };
+    const span = lanes === 2 && +ch < 1 && hand > laneW * SPAN;   // wide cards: across the wall, a lane far too narrow
+    const p = { u, span, row: u.row || (span ? [u.a] : null), wa: u.row ? 0 : u.pair ? colW * (0.9 + rand() * 0.1)
+      : u.a.solo ? Math.min(laneW, big(u.a))
+      : look === 'cut' ? laneW * (0.94 + rand() * 0.06)
+      : hand ? Math.min(span ? W - gap * 2 : laneW, hand) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
       const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
-    } else if (p.row) p.wr = [p.wa];
+    } else if (span) p.wr = [p.wa];
     if (u.b) p.wb = colW * (0.9 + rand() * 0.1);
     p.ex = u.sa || u.sb || [];
     p.we = p.ex.map(() => colW * (0.9 + rand() * 0.1));
@@ -3411,7 +3407,7 @@ function collage(box, order, units, seed, heads, size) {
   for (let k = 0; k < plan.length; k++) {
     let p = plan[k];
     const nx = plan[k + 1];   // a hand across the wall, the lanes far apart: the next cover of its year in a lane first
-    if (p.span && lanes === 2 && !p.waited && nx && !nx.row && yearOf(nx) === yearOf(p) && Math.abs(laneH[0] - laneH[1]) > gap * 3) {
+    if (p.span && !p.waited && nx && !nx.row && yearOf(nx) === yearOf(p) && Math.abs(laneH[0] - laneH[1]) > gap * 3) {
       p.waited = true;
       [plan[k], plan[k + 1]] = [nx, p];
       p = nx;
@@ -3431,7 +3427,7 @@ function collage(box, order, units, seed, heads, size) {
       const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
       let x = (room * share[0]) / sum;
       p.row.forEach((c, i) => {
-        const hit = laneH.map((v, L) => L).filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
+        const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
         const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
         const y = top === 0 ? rand() * gap : top + gap * (0.55 + rand() * 0.9);
         placeCover(c.el, x, y, tilt());
@@ -3442,20 +3438,10 @@ function collage(box, order, units, seed, heads, size) {
       low.forEach((b, L) => { laneH[L] = b; });
       continue;
     }
-    if (p.span) {   // (more than two lanes) wide cards across two of them, the two whose taller one is the shortest
-      let L = 0;
-      for (let j = 1; j < lanes - 1; j++) if (Math.max(laneH[j], laneH[j + 1]) < Math.max(laneH[L], laneH[L + 1]) - 60) L = j;
-      const top = Math.max(laneH[L], laneH[L + 1]), y = top === 0 ? rand() * gap : top + gap * (0.55 + rand() * 0.9);
-      placeCover(p.u.a.el, L * (laneW + gap) + (2 * laneW + gap - p.wa) * rand(), y, tilt());
-      p.u.a.el.style.zIndex = String(++z);
-      laneH[L] = laneH[L + 1] = y + h.get(p.u.a.el);
-      fresh[L] = fresh[L + 1] = false;
-      continue;
-    }
     let L = 0;
-    if (lanes > 1 && k > 0) {   // the shortest lane, the leftmost of those about as short, so the order reads left to right
-      const low = Math.min(...laneH);
-      L = laneH.findIndex((v) => v <= low + 60);
+    if (lanes === 2 && k > 0) {
+      const d = laneH[1] - laneH[0];
+      L = d < -60 ? 1 : 0;   // the shorter lane, the left one when they are level, so the order reads left to right
     }
     /* the only unit of its year: centre it rather than leave a lane empty. Only under a year header, which levels the
        lanes first: without one (a tag's page) a centred cover reached into the other lane, over what was there */
@@ -3467,27 +3453,27 @@ function collage(box, order, units, seed, heads, size) {
     let bottom;
     if (u.pair) {
       const ya = y0 + rand() * 24;
-      const xa = u.b ? x0 + (slot - p.wa) * rand() : x0 + (laneW - p.wa) / 2 + (rand() - 0.5) * gap;   // a lone one sits mid-lane
+      const xa = u.b ? x0 + (colW - p.wa) * rand() : x0 + (laneW - p.wa) / 2 + (rand() - 0.5) * gap;   // a lone one sits mid-lane
       placeCover(u.a.el, xa, ya, tilt());
       let botA = ya + h.get(u.a.el), botB = botA;
       if (u.b) {
-        const yb = y0 + rand() * 24, xb = x0 + slot + gap + (slot - p.wb) * rand();
+        const yb = y0 + rand() * 24, xb = x0 + colW + gap + (colW - p.wb) * rand();
         placeCover(u.b.el, xb, yb, tilt());
         botB = yb + h.get(u.b.el);
       }
       if (p.ex.length) {   // the works stacked under the short one, beside the long one
-        const cx = u.sa ? x0 : x0 + slot + gap;
+        const cx = u.sa ? x0 : x0 + colW + gap;
         let yy = u.sa ? botA : botB;
         p.ex.forEach((c, i) => {
           const y = yy + gap * (0.6 + rand() * 0.6);
-          placeCover(c.el, cx + (slot - p.we[i]) * rand(), y, tilt());
+          placeCover(c.el, cx + (colW - p.we[i]) * rand(), y, tilt());
           yy = y + h.get(c.el);
         });
         if (u.sa) botA = yy; else botB = yy;
       }
       bottom = Math.max(botA, botB);
     } else {
-      const spill = !touch && lanes > 1 && !lone && rand() < 0.18 ? (L === 0 ? 1 : L === lanes - 1 || rand() < 0.5 ? -1 : 1) * (6 + rand() * 16) : 0;   // toward a lane beside it
+      const spill = !touch && lanes === 2 && !lone && rand() < 0.18 ? (L === 0 ? 1 : -1) * (6 + rand() * 16) : 0;
       const xa = Math.min(W - p.wa, Math.max(0, x0 + (laneW - p.wa) * rand() + spill));
       placeCover(u.a.el, xa, y0, tilt());
       bottom = y0 + h.get(u.a.el);
@@ -3500,18 +3486,6 @@ function collage(box, order, units, seed, heads, size) {
   }
   box.style.height = `${Math.ceil(Math.max(...laneH))}px`;
   return units;
-}
-/* the covers of `order` on `box` (as collage places them) as big as lets all of them stay within `room` px of height:
-   the fan photos' wall (the user's word, 2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小).
-   Never bigger than the wall's own; the more covers, the smaller all of them, in more lanes. Too many even at the
-   smallest size (a square cover about 34 px wide): taller than the room */
-function collageFit(box, order, seed, room) {
-  const W = box.clientWidth, gap = wallGap(W), lanes = W >= 680 ? 2 : 1, full = ((W - (lanes - 1) * gap) / lanes - gap) / 2;
-  const fits = (size) => { collage(box, order, null, seed, null, size); return parseFloat(box.style.height) <= room; };
-  if (fits(full)) return;
-  let lo = 24, hi = full;
-  for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
-  collage(box, order, null, seed, null, lo);
 }
 let wallRaf = 0;
 addEventListener('resize', () => { cancelAnimationFrame(wallRaf); wallRaf = requestAnimationFrame(layoutWall); });
@@ -5945,8 +5919,9 @@ async function bdSaveOrig(p, q, at) {   // a picture as it was sent, saved (to p
 
 /* ==================== js/fanphotos.js ==================== */
 /* Fan Photos (/fans, above the board): photos of my goods taken by the people who bought them, picked and added by me
-   (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
-   collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
+   (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), shown the way the works are: covers on a collage like the
+   works wall's (js/wall.js), newest first, or on screens that hover in a heap round the middle of a screen's room,
+   anew on every page load (heapFans); a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
    on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is the account
    whose photos they are (by: @icchy_hsym), under it as a subtitle what it is (type: 痛車), each in the font of its
@@ -5969,7 +5944,7 @@ const FAN_SEED = (WALL_SEED ^ 0xc2b2ae35) >>> 0, FAN_SET_SEED = (WALL_SEED ^ 0x2
 
 /* a cover like a work's: the photo, or a set's photos dealt as cards (a pair both, more three of them: coverPieces),
    its words with a subtitle under its title (.ov-s, .cap-s: css/fanphotos.css). No year on it: the collage keeps them
-   in the order they were added */
+   in the order they were added, newest first (the heap: in one of chance) */
 function fanCover(p, i) {
   const picks = p.pics.length === 2 ? [0, 1] : coverPieces({ dims: p.pics });
   const a = makeCover(pagePath(p.id), picks.map((n) => [fanSrc(p, n), p.pics[n][0], p.pics[n][1]]), 'center', i < 4);
@@ -5997,11 +5972,13 @@ function fansText() {
   });
   fanFit();
 }
-/* the wall keeps to one room, its covers as big as lets all of them stay in it, smaller as more come (the user's word,
-   2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小): a screen's height under the header
-   (.fan-room, css/fanphotos.css; the screen with its bars shown, which does not change as a phone's bars come and go).
-   On touch screens a cover's words sit under it and would not fit so small a cover: there the wall is as it was (the
-   user's word, 2026-12-11, shown it one screen high with no words under the covers: 手機維持現在) */
+/* on screens that hover the wall keeps to one room, a screen's height under the header (.fan-room, css/fanphotos.css;
+   the screen with its bars shown, which does not change as a phone's bars come and go), its covers as big as lets all
+   of them stay in it, smaller as more come, gathered round its middle, laid anew on every page load (the user's words,
+   2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小; then 每次重整都隨機變換照片位置,
+   全照片往正中央收緊一點, 不要有太多空隙): heapFans. On touch screens a cover's words sit under it and would not fit
+   so small a cover: there the wall is as it was, a collage like the works wall's (the user's word, 2026-12-11, shown it
+   one screen high with no words under the covers: 手機維持現在) */
 const fanRoom = el('div', 'fan-room');
 fanRoom.setAttribute('aria-hidden', 'true');
 fanWall.before(fanRoom);
@@ -6010,8 +5987,73 @@ function layoutFans() {
   if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
   if (fanTouch.matches) collage(fanWall, order, null, FAN_SEED, null);
-  else collageFit(fanWall, order, FAN_SEED, fanRoom.offsetHeight);
+  else heapFans(order);
   fanFit();
+}
+/* the heap: the covers laid down one by one in an order of chance (`seed`: new on every page load, kept while
+   browsing, FAN_SEED), each as near the middle as it goes, a small gap from those down before it (less than the works wall's),
+   each about the middle a little apart by chance so they never line up quite even, and at a slight turn of its own like
+   the wall's covers; it grows as wide for its height as the room is. Every photo, a set's every card, of about one
+   area, as on the works wall (SOLO_AREA columns squared, js/wall.js collage). `s`: the column, in px. Returns where
+   each goes (the box round it turned, from the heap's top left) and the heap's size */
+function fanHeap(items, s, W, room, seed) {
+  const rand = seeded(seed), k = W / room, gap = (W >= 1000 ? 26 : W >= 600 ? 18 : 12) * 0.6;
+  const order = items.map((it, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const down = [];
+  for (const i of order) {
+    const { r, cw, ch } = items[i];
+    const w = (cw ? (s * Math.sqrt(SOLO_AREA / ch)) / cw : s * Math.sqrt(SOLO_AREA * r)) * (0.96 + rand() * 0.08), h = w / r;
+    const tilt = rand() < 0.5 ? (rand() - 0.5) * 2 : 0, t = Math.abs(Math.sin((tilt * Math.PI) / 180));
+    const bw = w + h * t, bh = h + w * t, g = gap * (0.75 + rand() * 0.5);
+    const tx = (rand() - 0.5) * 0.5 * s * k, ty = (rand() - 0.5) * 0.5 * s;   // where it would lie: about the middle
+    /* there, or as near it as it goes: its left edge there or against one down before it (the gap between them), the
+       nearest first; at each, its top there or right above or under those down before it in its way */
+    const xs = [tx - bw / 2], y0 = ty - bh / 2;
+    down.forEach((d) => xs.push(d.x - g - bw, d.x + d.w + g));
+    let at = null, best = Infinity;
+    for (const [x, cx] of xs.map((x) => [x, ((x + bw / 2 - tx) / k) ** 2]).sort((p, q) => p[1] - q[1])) {
+      if (cx >= best) break;
+      const runs = [];   // the tops it may not have here (from just under to just over each one in its way), joined
+      down.filter((d) => x > d.x - g - bw + 0.01 && x < d.x + d.w + g - 0.01).map((d) => [d.y - g - bh, d.y + d.h + g]).sort((p, q) => p[0] - q[0])
+        .forEach(([a, b]) => { const r = runs[runs.length - 1]; if (r && a < r[1] - 0.01) r[1] = Math.max(r[1], b); else runs.push([a, b]); });
+      const hit = runs.find(([a, b]) => y0 > a + 0.01 && y0 < b - 0.01), y = !hit ? y0 : y0 - hit[0] < hit[1] - y0 ? hit[0] : hit[1];
+      if (cx + (y - y0) ** 2 < best) { at = [x, y]; best = cx + (y - y0) ** 2; }
+    }
+    down.push({ i, x: at[0], y: at[1], w: bw, h: bh, cw: w, ch: h, tilt });
+  }
+  const x0 = Math.min(...down.map((d) => d.x)), y0 = Math.min(...down.map((d) => d.y));
+  down.forEach((d) => { d.x -= x0; d.y -= y0; });
+  return { down, w: Math.max(...down.map((d) => d.x + d.w)), h: Math.max(...down.map((d) => d.y + d.h)) };
+}
+/* the heap at the biggest column that keeps it within the wall's width and the room, never more than the works wall's
+   own (two lanes of two columns: js/wall.js collage), down to 24 px (a photo about 34 px wide; past that, taller than
+   the room). Of a few heaps, each in an order of its own, the one that packs closest, its covers the biggest (fewer
+   tries as covers come, for the time it takes). Its covers placed, the heap in the middle of the wall's width */
+function heapFans(order) {
+  const W = fanWall.clientWidth, room = fanRoom.offsetHeight, gap = W >= 1000 ? 26 : W >= 600 ? 18 : 12, lanes = W >= 680 ? 2 : 1;
+  const items = order.map((a) => ({ r: +a.dataset.r, cw: +a.dataset.cw || 0, ch: +a.dataset.ch || 1 }));
+  const full = ((W - (lanes - 1) * gap) / lanes - gap) / 2, tries = Math.max(1, Math.min(6, Math.round(120 / items.length)));
+  let heap = null, size = 0;
+  for (let t = 0; t < tries; t++) {
+    const seed = (FAN_SEED + t * 0x9e3779b9) >>> 0, fits = (s) => { const h = fanHeap(items, s, W, room, seed); return h.w <= W - 2 && h.h <= room ? h : null; };   // (a px to spare either side for rounding)
+    let lo = full, h = fits(full);
+    if (!h) {
+      let hi = full;
+      lo = 24;
+      for (let n = 0; n < 14; n++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      h = fanHeap(items, lo, W, room, seed);
+    }
+    if (!heap || lo > size) { heap = h; size = lo; }
+  }
+  const x0 = (W - heap.w) / 2;
+  heap.down.forEach((d, z) => {
+    const a = order[d.i];
+    a.style.width = `${Math.round(d.cw)}px`;
+    placeCover(a, x0 + d.x + (d.w - d.cw) / 2, d.y + (d.h - d.ch) / 2, d.tilt);
+    a.style.zIndex = String(z + 2);
+  });
+  fanWall.style.height = `${Math.ceil(heap.h)}px`;
 }
 /* a cover's words over it, on so small a cover: its title (the account) on one line, a long one shrunk to fit, and its
    subtitle (the kind) never bigger than that (--t: css/fanphotos.css) */

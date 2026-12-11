@@ -1,6 +1,7 @@
 /* Fan Photos (/fans, above the board): photos of my goods taken by the people who bought them, picked and added by me
-   (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), newest first, shown the way the works are: covers on a
-   collage like the works wall's (js/wall.js), a set of them (one car, one share) dealt as a hand of cards like a
+   (FAN_PHOTOS in js/data.js, made with tools/fan_photos.py), shown the way the works are: covers on a collage like the
+   works wall's (js/wall.js), newest first, or on screens that hover in a heap round the middle of a screen's room,
+   anew on every page load (heapFans); a set of them (one car, one share) dealt as a hand of cards like a
    collection. A cover opens its page, /fans/<no.> (the number in its id): the photo, or a set's photos as covers
    on a collage like a collection's, with no words on them (no numbers: the user's word). Its title is the account
    whose photos they are (by: @icchy_hsym), under it as a subtitle what it is (type: 痛車), each in the font of its
@@ -23,7 +24,7 @@ const FAN_SEED = (WALL_SEED ^ 0xc2b2ae35) >>> 0, FAN_SET_SEED = (WALL_SEED ^ 0x2
 
 /* a cover like a work's: the photo, or a set's photos dealt as cards (a pair both, more three of them: coverPieces),
    its words with a subtitle under its title (.ov-s, .cap-s: css/fanphotos.css). No year on it: the collage keeps them
-   in the order they were added */
+   in the order they were added, newest first (the heap: in one of chance) */
 function fanCover(p, i) {
   const picks = p.pics.length === 2 ? [0, 1] : coverPieces({ dims: p.pics });
   const a = makeCover(pagePath(p.id), picks.map((n) => [fanSrc(p, n), p.pics[n][0], p.pics[n][1]]), 'center', i < 4);
@@ -51,11 +52,13 @@ function fansText() {
   });
   fanFit();
 }
-/* the wall keeps to one room, its covers as big as lets all of them stay in it, smaller as more come (the user's word,
-   2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小): a screen's height under the header
-   (.fan-room, css/fanphotos.css; the screen with its bars shown, which does not change as a phone's bars come and go).
-   On touch screens a cover's words sit under it and would not fit so small a cover: there the wall is as it was (the
-   user's word, 2026-12-11, shown it one screen high with no words under the covers: 手機維持現在) */
+/* on screens that hover the wall keeps to one room, a screen's height under the header (.fan-room, css/fanphotos.css;
+   the screen with its bars shown, which does not change as a phone's bars come and go), its covers as big as lets all
+   of them stay in it, smaller as more come, gathered round its middle, laid anew on every page load (the user's words,
+   2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小; then 每次重整都隨機變換照片位置,
+   全照片往正中央收緊一點, 不要有太多空隙): heapFans. On touch screens a cover's words sit under it and would not fit
+   so small a cover: there the wall is as it was, a collage like the works wall's (the user's word, 2026-12-11, shown it
+   one screen high with no words under the covers: 手機維持現在) */
 const fanRoom = el('div', 'fan-room');
 fanRoom.setAttribute('aria-hidden', 'true');
 fanWall.before(fanRoom);
@@ -64,8 +67,73 @@ function layoutFans() {
   if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
   if (fanTouch.matches) collage(fanWall, order, null, FAN_SEED, null);
-  else collageFit(fanWall, order, FAN_SEED, fanRoom.offsetHeight);
+  else heapFans(order);
   fanFit();
+}
+/* the heap: the covers laid down one by one in an order of chance (`seed`: new on every page load, kept while
+   browsing, FAN_SEED), each as near the middle as it goes, a small gap from those down before it (less than the works wall's),
+   each about the middle a little apart by chance so they never line up quite even, and at a slight turn of its own like
+   the wall's covers; it grows as wide for its height as the room is. Every photo, a set's every card, of about one
+   area, as on the works wall (SOLO_AREA columns squared, js/wall.js collage). `s`: the column, in px. Returns where
+   each goes (the box round it turned, from the heap's top left) and the heap's size */
+function fanHeap(items, s, W, room, seed) {
+  const rand = seeded(seed), k = W / room, gap = (W >= 1000 ? 26 : W >= 600 ? 18 : 12) * 0.6;
+  const order = items.map((it, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const down = [];
+  for (const i of order) {
+    const { r, cw, ch } = items[i];
+    const w = (cw ? (s * Math.sqrt(SOLO_AREA / ch)) / cw : s * Math.sqrt(SOLO_AREA * r)) * (0.96 + rand() * 0.08), h = w / r;
+    const tilt = rand() < 0.5 ? (rand() - 0.5) * 2 : 0, t = Math.abs(Math.sin((tilt * Math.PI) / 180));
+    const bw = w + h * t, bh = h + w * t, g = gap * (0.75 + rand() * 0.5);
+    const tx = (rand() - 0.5) * 0.5 * s * k, ty = (rand() - 0.5) * 0.5 * s;   // where it would lie: about the middle
+    /* there, or as near it as it goes: its left edge there or against one down before it (the gap between them), the
+       nearest first; at each, its top there or right above or under those down before it in its way */
+    const xs = [tx - bw / 2], y0 = ty - bh / 2;
+    down.forEach((d) => xs.push(d.x - g - bw, d.x + d.w + g));
+    let at = null, best = Infinity;
+    for (const [x, cx] of xs.map((x) => [x, ((x + bw / 2 - tx) / k) ** 2]).sort((p, q) => p[1] - q[1])) {
+      if (cx >= best) break;
+      const runs = [];   // the tops it may not have here (from just under to just over each one in its way), joined
+      down.filter((d) => x > d.x - g - bw + 0.01 && x < d.x + d.w + g - 0.01).map((d) => [d.y - g - bh, d.y + d.h + g]).sort((p, q) => p[0] - q[0])
+        .forEach(([a, b]) => { const r = runs[runs.length - 1]; if (r && a < r[1] - 0.01) r[1] = Math.max(r[1], b); else runs.push([a, b]); });
+      const hit = runs.find(([a, b]) => y0 > a + 0.01 && y0 < b - 0.01), y = !hit ? y0 : y0 - hit[0] < hit[1] - y0 ? hit[0] : hit[1];
+      if (cx + (y - y0) ** 2 < best) { at = [x, y]; best = cx + (y - y0) ** 2; }
+    }
+    down.push({ i, x: at[0], y: at[1], w: bw, h: bh, cw: w, ch: h, tilt });
+  }
+  const x0 = Math.min(...down.map((d) => d.x)), y0 = Math.min(...down.map((d) => d.y));
+  down.forEach((d) => { d.x -= x0; d.y -= y0; });
+  return { down, w: Math.max(...down.map((d) => d.x + d.w)), h: Math.max(...down.map((d) => d.y + d.h)) };
+}
+/* the heap at the biggest column that keeps it within the wall's width and the room, never more than the works wall's
+   own (two lanes of two columns: js/wall.js collage), down to 24 px (a photo about 34 px wide; past that, taller than
+   the room). Of a few heaps, each in an order of its own, the one that packs closest, its covers the biggest (fewer
+   tries as covers come, for the time it takes). Its covers placed, the heap in the middle of the wall's width */
+function heapFans(order) {
+  const W = fanWall.clientWidth, room = fanRoom.offsetHeight, gap = W >= 1000 ? 26 : W >= 600 ? 18 : 12, lanes = W >= 680 ? 2 : 1;
+  const items = order.map((a) => ({ r: +a.dataset.r, cw: +a.dataset.cw || 0, ch: +a.dataset.ch || 1 }));
+  const full = ((W - (lanes - 1) * gap) / lanes - gap) / 2, tries = Math.max(1, Math.min(6, Math.round(120 / items.length)));
+  let heap = null, size = 0;
+  for (let t = 0; t < tries; t++) {
+    const seed = (FAN_SEED + t * 0x9e3779b9) >>> 0, fits = (s) => { const h = fanHeap(items, s, W, room, seed); return h.w <= W - 2 && h.h <= room ? h : null; };   // (a px to spare either side for rounding)
+    let lo = full, h = fits(full);
+    if (!h) {
+      let hi = full;
+      lo = 24;
+      for (let n = 0; n < 14; n++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      h = fanHeap(items, lo, W, room, seed);
+    }
+    if (!heap || lo > size) { heap = h; size = lo; }
+  }
+  const x0 = (W - heap.w) / 2;
+  heap.down.forEach((d, z) => {
+    const a = order[d.i];
+    a.style.width = `${Math.round(d.cw)}px`;
+    placeCover(a, x0 + d.x + (d.w - d.cw) / 2, d.y + (d.h - d.ch) / 2, d.tilt);
+    a.style.zIndex = String(z + 2);
+  });
+  fanWall.style.height = `${Math.ceil(heap.h)}px`;
 }
 /* a cover's words over it, on so small a cover: its title (the account) on one line, a long one shrunk to fit, and its
    subtitle (the kind) never bigger than that (--t: css/fanphotos.css) */
