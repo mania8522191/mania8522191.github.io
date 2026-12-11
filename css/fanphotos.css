@@ -2,6 +2,9 @@
    .cover, .proj); here only the words shown while there are no photos yet, a set's photos opening in a picture
    window, and the post on X a set's photos come from */
 .fp-empty{max-width:34em;margin:clamp(48px,8vw,96px) auto 0;text-align:center;color:var(--mute)}
+/* the room the wall keeps to (js/fanphotos.js layoutFans): a screen's height under the header, with a little to spare
+   (svh: the screen with a phone's bars shown, so it does not change as they come and go) */
+.fan-room{position:absolute;top:0;left:0;width:0;height:calc(100vh - var(--head) - 48px);height:calc(100svh - var(--head) - 48px);visibility:hidden;pointer-events:none}
 /* a set's subtitle under its title (the account whose photos they are): what it is (痛車), smaller than the title and
    bigger than the day and count under it (the user's word), in sizes the site has: on its page a work's month's
    (.proj-sub, css/works.css), on a cover a step under its title (hovered: --fs-name, --fs-body, --fs-label; touch
@@ -10,7 +13,11 @@
    kept its font, so the account is now in the titles' Cinzel, whose lowercase are small capitals and whose 1 reads
    as an I (@benzbird1 shows as @BENZBIRDI). A set with no account: no line, no room kept for it */
 .ov-s,.cap-s,#fn-sub{font-family:var(--f-body);letter-spacing:.03em;overflow-wrap:anywhere}
-.ov-s{font-size:var(--fs-body)}
+.ov-s{font-size:min(var(--fs-body),var(--t,var(--fs-body)))}
+/* on the wall's covers, small as they are to keep to its room (js/fanphotos.js layoutFans): the words closer to the
+   edges, the title on one line, a long one shrunk to fit (fanFit) */
+#fan-wall .ov{padding:12px}
+#fan-wall .ov-t{max-width:100%;white-space:nowrap;overflow:hidden}
 .cap-s{font-size:var(--fs-small);color:var(--fg-2)}
 .ov-s:empty,.cap-s:empty{display:none}
 #fn-imgs .cover{cursor:zoom-in}

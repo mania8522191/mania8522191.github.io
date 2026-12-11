@@ -49,11 +49,32 @@ function fansText() {
     coverText(a, fanHead(p), fanMeta(p), `${fanTitle(p)} · ${fanAlt(p)}`);
     a.querySelector('.ov-s').textContent = a.querySelector('.cap-s').textContent = fanSub(p);
   });
+  fanFit();
 }
+/* the wall keeps to one room, its covers as big as lets all of them stay in it, smaller as more come (the user's word,
+   2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小): a screen's height under the header
+   (.fan-room, css/fanphotos.css; the screen with its bars shown, which does not change as a phone's bars come and go).
+   On touch screens a cover's words sit under it and would not fit so small a cover: there the wall is as it was, for
+   now (asked, 2026-12-11) */
+const fanRoom = el('div', 'fan-room');
+fanRoom.setAttribute('aria-hidden', 'true');
+fanWall.before(fanRoom);
+const fanTouch = matchMedia('(hover: none)');
 function layoutFans() {
   if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
-  collage(fanWall, order, null, FAN_SEED, null);
+  if (fanTouch.matches) collage(fanWall, order, null, FAN_SEED, null);
+  else collageFit(fanWall, order, FAN_SEED, fanRoom.offsetHeight);
+  fanFit();
+}
+/* a cover's words over it, on so small a cover: its title (the account) on one line, a long one shrunk to fit, and its
+   subtitle (the kind) never bigger than that (--t: css/fanphotos.css) */
+function fanFit() {
+  fanWall.querySelectorAll('.ov-t').forEach((t) => {
+    t._fitMin = 11;
+    fitLine(t);
+    t.parentElement.style.setProperty('--t', t.style.fontSize || '');
+  });
 }
 
 /* ---------- a page: a photo's, or a set's (its photos on a collage, as a collection's pieces are on its page) ---------- */
