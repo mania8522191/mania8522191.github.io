@@ -6000,8 +6000,8 @@ function fansText() {
 /* the wall keeps to one room, its covers as big as lets all of them stay in it, smaller as more come (the user's word,
    2026-12-11: 所有照片固定放在一個範圍裡, 以後再新增照片的話就逐漸把所有封面縮小): a screen's height under the header
    (.fan-room, css/fanphotos.css; the screen with its bars shown, which does not change as a phone's bars come and go).
-   On touch screens a cover's words sit under it and would not fit so small a cover: there the wall is as it was, for
-   now (asked, 2026-12-11) */
+   On touch screens a cover's words sit under it and would not fit so small a cover: there the wall is as it was (the
+   user's word, 2026-12-11, shown it one screen high with no words under the covers: 手機維持現在) */
 const fanRoom = el('div', 'fan-room');
 fanRoom.setAttribute('aria-hidden', 'true');
 fanWall.before(fanRoom);
