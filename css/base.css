@@ -35,6 +35,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --ring-line:rgba(208,166,90,.42);
   --ring-halo:rgba(208,166,90,.08);
   --ring-shadow:0 6px 22px rgba(0,0,0,.5);
+  --ring-bg-pic:rgba(11,11,11,.75);   /* a round button's ground on a picture (below), darker so it reads */
   /* the round soft light behind a cut-out character or a round picture, to show its outline on the dark ground: on its
      cover, its page and in its window (css/works.css .fan-l .art-lit, css/lightbox.css) */
   --lit:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,255,255,.08) 50%,rgba(255,255,255,0));
@@ -73,9 +74,12 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    buttons (.ring-btn) are that ring alone, with a finger's room round it: the back button at a page title's top left
    (上一頁, .back: js/router.js, its place css/nav.css), its mark ↰ (the user's 把上一頁按鈕的設計也改成一致), and then every
    other (the user's 全部改成一樣, both 2026-12-12): the arrows of a catalog's, a fan post's and the game's cards'
-   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×. Their marks are
-   in index.html (go-*); one with a way to go steps that way on hover (.go-back, .go-next), the others stay put. Turned
-   off (the first or the last picture), a round one is dim and does not light */
+   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×, and (the
+   user's 影片播放鍵和小 ✕ 改, the same day) a board thumbnail's ✕, a minimized window's ✕ and a video's play mark
+   (.tl-play, css/works.css: a ring alone in its card, lit with it). On a picture its ground is darker (--ring-bg-pic:
+   a window's arrows, the play mark, a thumbnail's ✕). Their marks are in index.html (go-*); one with a way to go steps
+   that way on hover (.go-back, .go-next), the others stay put (the play mark too). Turned off (the first or the last
+   picture), a round one is dim and does not light */
 .go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:color .35s}
 .go-ic,.ring-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .3s}
 .ring-btn{--gx:0px;--gy:0px;position:relative;cursor:pointer}
@@ -83,7 +87,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .ring-btn:disabled{opacity:.3;cursor:default}
 .go-ic svg,.ring-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
 .go-btn:hover,.go-btn:focus-visible{color:var(--g-gold)}
-.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.tl-card:hover .go-ic,.tl-card:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.ring-btn:hover:not(:disabled) svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
 .go-btn:focus-visible,.ring-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}

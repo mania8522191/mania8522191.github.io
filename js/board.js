@@ -263,8 +263,9 @@ async function bdPrep(file, max, own) {   // the two copies to send: as sent (o)
     bmp.close();
   }
 }
-function bdThumb(url, label, drop) {   // a picture picked, with its × to take it out
-  const li = el('li'), img = el('img'), x = el('button', 'bd-x', '×');
+function bdThumb(url, label, drop) {   // a picture picked, with its ✕ to take it out (a round button, css/base.css)
+  const li = el('li'), img = el('img'), x = el('button', 'ring-btn bd-x');
+  x.innerHTML = '<svg aria-hidden="true"><use href="#go-x"/></svg>';
   img.src = url;
   img.alt = '';
   x.type = 'button';

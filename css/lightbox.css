@@ -58,7 +58,7 @@
 .zw.max .zv-ic-unmax{display:inline}   /* filling the screen: the button puts it back, two squares */
 .zv-plus{transform-origin:7px 7px;transition:transform .4s var(--ease-out)}
 .zv-zoom[aria-pressed="true"] .zv-plus{transform:scaleY(0)}   /* zoomed in, the magnifier's + turns to − */
-.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
+.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:var(--ring-bg-pic)}   /* the middle of the picture's area */
 .zv-prev{left:12px}
 .zv-next{right:12px}
 
@@ -122,9 +122,8 @@
 .zv-chip:hover .zv-chip-b{color:var(--g-gold)}
 .zv-chip-b img{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg-2)}
 .zv-chip-t{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.zv-chip-x{display:grid;place-items:center;flex:none;width:30px;height:30px;margin:0 5px 0 2px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:background .25s}
-.zv-chip-x:hover{background:rgba(242,239,233,.07)}
-.zv-chip-b:focus-visible,.zv-chip-x:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
+.zv-chip-x{margin:0 4px 0 2px}   /* its ✕ (a round button, css/base.css), as far from the pill's round end all round */
+.zv-chip-b:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
 .proj-imgs img{cursor:zoom-in}
 .about-txt a{text-underline-offset:5px;text-decoration-thickness:1px}
 .about-txt a:hover{color:var(--mute)}

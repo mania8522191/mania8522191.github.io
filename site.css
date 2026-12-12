@@ -38,6 +38,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --ring-line:rgba(208,166,90,.42);
   --ring-halo:rgba(208,166,90,.08);
   --ring-shadow:0 6px 22px rgba(0,0,0,.5);
+  --ring-bg-pic:rgba(11,11,11,.75);   /* a round button's ground on a picture (below), darker so it reads */
   /* the round soft light behind a cut-out character or a round picture, to show its outline on the dark ground: on its
      cover, its page and in its window (css/works.css .fan-l .art-lit, css/lightbox.css) */
   --lit:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,255,255,.08) 50%,rgba(255,255,255,0));
@@ -76,9 +77,12 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    buttons (.ring-btn) are that ring alone, with a finger's room round it: the back button at a page title's top left
    (上一頁, .back: js/router.js, its place css/nav.css), its mark ↰ (the user's 把上一頁按鈕的設計也改成一致), and then every
    other (the user's 全部改成一樣, both 2026-12-12): the arrows of a catalog's, a fan post's and the game's cards'
-   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×. Their marks are
-   in index.html (go-*); one with a way to go steps that way on hover (.go-back, .go-next), the others stay put. Turned
-   off (the first or the last picture), a round one is dim and does not light */
+   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×, and (the
+   user's 影片播放鍵和小 ✕ 改, the same day) a board thumbnail's ✕, a minimized window's ✕ and a video's play mark
+   (.tl-play, css/works.css: a ring alone in its card, lit with it). On a picture its ground is darker (--ring-bg-pic:
+   a window's arrows, the play mark, a thumbnail's ✕). Their marks are in index.html (go-*); one with a way to go steps
+   that way on hover (.go-back, .go-next), the others stay put (the play mark too). Turned off (the first or the last
+   picture), a round one is dim and does not light */
 .go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:color .35s}
 .go-ic,.ring-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .3s}
 .ring-btn{--gx:0px;--gy:0px;position:relative;cursor:pointer}
@@ -86,7 +90,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .ring-btn:disabled{opacity:.3;cursor:default}
 .go-ic svg,.ring-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
 .go-btn:hover,.go-btn:focus-visible{color:var(--g-gold)}
-.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.tl-card:hover .go-ic,.tl-card:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.ring-btn:hover:not(:disabled) svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
 .go-btn:focus-visible,.ring-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}
@@ -222,10 +226,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #home-x .sns-body{padding:0 calc(var(--b) + 16px)}
 .sns-pop .tl-h{margin:0;font-size:var(--fs-name)}
 /* videos: three across (on phones a list, each picture beside its title); the cards are the work page's timelapse
-   cards (css/works.css) with a smaller play button */
+   cards (css/works.css) */
 .yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;margin-top:6px;text-align:left}
-.yt-item .tl-play{width:56px;height:56px;margin:-28px 0 0 -28px}
-.yt-item .tl-play::after{left:22px;top:17px;border-width:11px 0 11px 17px}
 .yt-t{margin:12px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yt-d{margin:4px 0 0}
 /* a video's date, with its views and likes at the other end of the line */
@@ -257,8 +259,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .yt-item{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px}
   .yt-item .tl-card{grid-row:span 2}
   .yt-t{margin:0}
-  .yt-item .tl-play{width:40px;height:40px;margin:-20px 0 0 -20px}
-  .yt-item .tl-play::after{left:15px;top:11px;border-width:9px 0 9px 14px}
 }
 /* the next convention, under the name: a pill to the events page, with the corner buttons' look (--ring-* in
    css/base.css): the same ground, line, shadow, and the same halo on hover */
@@ -628,9 +628,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tl-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),opacity .4s}
 .tl-card:hover img{transform:scale(1.03);opacity:.85}
 .tl-card:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
-.tl-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border:1px solid var(--fg);border-radius:50%;background:rgba(11,11,11,.55);transition:transform .5s var(--ease-out),background .3s}
-.tl-play::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent var(--fg)}
-.tl-card:hover .tl-play{transform:scale(1.08);background:rgba(11,11,11,.8)}
+.tl-play{position:absolute;left:50%;top:50%;margin:-16px 0 0 -16px;background:var(--ring-bg-pic)}   /* its play mark: a round button's ring (.go-ic, css/base.css), lit with the card (js/work.js: tlPlay) */
 .tl-dur{position:absolute;right:10px;bottom:10px;padding:2px 8px;background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tl-box iframe{display:block;width:100%;aspect-ratio:16 / 9;border:0;background:var(--bg-2)}
 /* the video's title, and under it its link, both centred (the user's 移到下方 不要跟影片名稱並列 兩者都置中, 2026-12-12) */
@@ -1029,7 +1027,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zw.max .zv-ic-unmax{display:inline}   /* filling the screen: the button puts it back, two squares */
 .zv-plus{transform-origin:7px 7px;transition:transform .4s var(--ease-out)}
 .zv-zoom[aria-pressed="true"] .zv-plus{transform:scaleY(0)}   /* zoomed in, the magnifier's + turns to − */
-.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
+.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:var(--ring-bg-pic)}   /* the middle of the picture's area */
 .zv-prev{left:12px}
 .zv-next{right:12px}
 
@@ -1093,9 +1091,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zv-chip:hover .zv-chip-b{color:var(--g-gold)}
 .zv-chip-b img{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg-2)}
 .zv-chip-t{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.zv-chip-x{display:grid;place-items:center;flex:none;width:30px;height:30px;margin:0 5px 0 2px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:background .25s}
-.zv-chip-x:hover{background:rgba(242,239,233,.07)}
-.zv-chip-b:focus-visible,.zv-chip-x:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
+.zv-chip-x{margin:0 4px 0 2px}   /* its ✕ (a round button, css/base.css), as far from the pill's round end all round */
+.zv-chip-b:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
 .proj-imgs img{cursor:zoom-in}
 .about-txt a{text-underline-offset:5px;text-decoration-thickness:1px}
 .about-txt a:hover{color:var(--mute)}
@@ -1247,7 +1244,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bd-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 .bd-thumbs li.off img{opacity:.2}   /* the review page: a reply's picture marked to remove */
 .bd-thumbs li.new{outline:1px solid var(--g-gold);outline-offset:-1px}
-.bd-x{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:var(--fg);font:inherit;font-size:var(--fs-body);line-height:1;cursor:pointer}
+.bd-x{position:absolute;top:6px;right:6px;background:var(--ring-bg-pic)}   /* its ✕ (a round button on a picture, css/base.css) */
 .bd-rules{margin:0;padding-left:1.2em;font-size:var(--fs-label);line-height:1.9;color:var(--mute)}
 .bd-ts{min-height:65px}   /* the spam check's box, before it loads */
 .bd-form .btn,.bd-login .btn,.bd-admin .btn,.bd-more{justify-self:start}

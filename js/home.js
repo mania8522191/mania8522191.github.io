@@ -202,7 +202,7 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
       im.addEventListener('error', hq, { once: true });
       im.addEventListener('load', () => { if (im.naturalWidth < 200 && !im.src.includes('hqdefault')) hq(); });   // YouTube's stand-in is 120 px
       im.src = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
-      card.append(im, el('span', 'tl-play'));
+      card.append(im, tlPlay());
       item.dataset.v = v.v || 0; item.dataset.l = v.l || 0;
       item.append(card, el('p', 'yt-t', v.t), dateLine('yt-d', v.d, [['view', v.v], ['thumb', v.l]]));
       return item;

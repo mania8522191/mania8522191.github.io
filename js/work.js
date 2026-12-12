@@ -54,7 +54,7 @@ function renderWork(i, piece = -1) {
     card.href = url; card.target = '_blank'; card.rel = 'noopener';
     const im = el('img');
     im.src = `/img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
-    card.append(im, el('span', 'tl-play'), el('span', 'tl-dur', w.yt.dur));
+    card.append(im, tlPlay(), el('span', 'tl-dur', w.yt.dur));
     if (window.SELF_HOSTED) ytInline(card, w.yt.id, w.yt.t);
     $('#wk-tl-box').replaceChildren(card);
     $('#wk-tl-title').textContent = w.yt.t;
@@ -175,6 +175,12 @@ function workText(i, piece = -1) {
   stepsText(t);
   const card = $('#wk-tl-box .tl-card');
   if (card) card.setAttribute('aria-label', tr('tl.play', { t: w.yt.t }));
+}
+function tlPlay() {   // a video card's play mark (also the home page's videos): a round button's ring (css/base.css), lit with its card
+  const s = el('span', 'go-ic tl-play');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<svg><use href="#go-play"/></svg>';
+  return s;
 }
 /* a YouTube card that plays here, in its own place, when clicked (the work page's timelapse; the home page's latest
    videos open YouTube instead). Changing page only hides a view, so a player still going is put back to its card

@@ -3548,7 +3548,7 @@ function renderWork(i, piece = -1) {
     card.href = url; card.target = '_blank'; card.rel = 'noopener';
     const im = el('img');
     im.src = `/img/yt/${w.yt.id}.webp`; im.width = 1280; im.height = 720; im.alt = ''; im.loading = 'lazy';
-    card.append(im, el('span', 'tl-play'), el('span', 'tl-dur', w.yt.dur));
+    card.append(im, tlPlay(), el('span', 'tl-dur', w.yt.dur));
     if (window.SELF_HOSTED) ytInline(card, w.yt.id, w.yt.t);
     $('#wk-tl-box').replaceChildren(card);
     $('#wk-tl-title').textContent = w.yt.t;
@@ -3669,6 +3669,12 @@ function workText(i, piece = -1) {
   stepsText(t);
   const card = $('#wk-tl-box .tl-card');
   if (card) card.setAttribute('aria-label', tr('tl.play', { t: w.yt.t }));
+}
+function tlPlay() {   // a video card's play mark (also the home page's videos): a round button's ring (css/base.css), lit with its card
+  const s = el('span', 'go-ic tl-play');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<svg><use href="#go-play"/></svg>';
+  return s;
 }
 /* a YouTube card that plays here, in its own place, when clicked (the work page's timelapse; the home page's latest
    videos open YouTube instead). Changing page only hides a view, so a player still going is put back to its card
@@ -4691,7 +4697,7 @@ fetch('/yt-latest.json', { cache: 'no-cache' })
       im.addEventListener('error', hq, { once: true });
       im.addEventListener('load', () => { if (im.naturalWidth < 200 && !im.src.includes('hqdefault')) hq(); });   // YouTube's stand-in is 120 px
       im.src = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
-      card.append(im, el('span', 'tl-play'));
+      card.append(im, tlPlay());
       item.dataset.v = v.v || 0; item.dataset.l = v.l || 0;
       item.append(card, el('p', 'yt-t', v.t), dateLine('yt-d', v.d, [['view', v.v], ['thumb', v.l]]));
       return item;
@@ -5672,8 +5678,9 @@ async function bdPrep(file, max, own) {   // the two copies to send: as sent (o)
     bmp.close();
   }
 }
-function bdThumb(url, label, drop) {   // a picture picked, with its × to take it out
-  const li = el('li'), img = el('img'), x = el('button', 'bd-x', '×');
+function bdThumb(url, label, drop) {   // a picture picked, with its ✕ to take it out (a round button, css/base.css)
+  const li = el('li'), img = el('img'), x = el('button', 'ring-btn bd-x');
+  x.innerHTML = '<svg aria-hidden="true"><use href="#go-x"/></svg>';
   img.src = url;
   img.alt = '';
   x.type = 'button';
