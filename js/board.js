@@ -121,12 +121,12 @@ function bdCompare(p, a, b, at, admin) {
   Object.assign(range, { type: 'range', min: 0, max: 100, step: 1, value: 50 });
   range.dataset.i18nAria = 'board.cmp';
   range.setAttribute('aria-label', tr('board.cmp'));
-  const zoom = el('button', 'bd-zoom');
+  const zoom = el('button', 'ring-btn bd-zoom');
   zoom.type = 'button';
   zoom.dataset.i18nAria = zoom.dataset.i18nTitle = 'board.zoom';
   zoom.title = tr('board.zoom');
   zoom.setAttribute('aria-label', zoom.title);
-  zoom.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM15.5 15.5 20.5 20.5M10.5 7.5v6M7.5 10.5h6"/></svg>';
+  zoom.innerHTML = '<svg aria-hidden="true"><use href="#go-zoom"/></svg>';
   zoom.addEventListener('click', () => bdOpen(p.id, at, pb));
   const put = (v) => { const x = Math.max(0, Math.min(100, v)); fig.style.setProperty('--x', `${x}%`); range.value = x; };
   const toward = (e) => { const r = fig.getBoundingClientRect(); put(((e.clientX - r.left) / r.width) * 100); };

@@ -91,10 +91,14 @@
     return {line:word(promo && !single ? 'subtotal':'sum')+'  '+priceText(single ? value-50 : value),
       note:promo ? L(products.find(g => g.slug === 'set-b').note) : ''};
   }
-  /* the site's own buttons: the ring circles (.cat-btn) for − + ×, the gold pill (.btn) to add to the list */
+  /* the site's own buttons: the round ones (.ring-btn, css/base.css) for − + ×, the gold pill (.btn) to add to the list */
   function button(cls, text, label, action) {
     const node = el('button',cls,text);
     node.type = 'button'; node.setAttribute('aria-label',label); node.addEventListener('click',action); return node;
+  }
+  function ring(mark, label, action) {   // mark: its symbol in index.html
+    const node = button('ring-btn','',label,action);
+    node.innerHTML = '<svg aria-hidden="true"><use href="#'+mark+'"/></svg>'; return node;
   }
   let drawn = new Map(), drawnCount = 0, drawnSum = '';   // what the last paint showed: each line's quantity, the count, the total
   /* moved: after the visitor's own change, which then moves into place (not when the page or the language changes) */
@@ -120,8 +124,8 @@
         li.inert = true; fold(li,false).finished.then(done,done);   // the last one: the line folds away first
       };
       li.dataset.entry = identify(row);
-      const more = button('cat-btn','+',word('qty')+' +1 '+label,() => change(1)); more.disabled = row.qty >= 99;
-      controls.append(button('cat-btn','−',word('qty')+' −1 '+label,() => change(-1)),more,button('cat-btn','×',word('remove')+' '+label,() => change(-row.qty)));
+      const more = ring('go-plus',word('qty')+' +1 '+label,() => change(1)); more.disabled = row.qty >= 99;
+      controls.append(ring('go-minus',word('qty')+' −1 '+label,() => change(-1)),more,ring('go-x',word('remove')+' '+label,() => change(-row.qty)));
       li.append(photo,copy,controls);
       if (['set-a','set-b','kikan'].includes(row.slug)) {
         const note = el('input','ff-note'); note.type='text'; note.maxLength=80; note.value=row.note;

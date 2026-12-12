@@ -44,21 +44,21 @@
   .zv-rs[data-d="se"]::after{right:15px;bottom:15px}
 }
 
-/* the bar along the top; its buttons are the site's (.pill, css/base.css), a gold icon and a word.
-   Minimize, maximize and close (and the arrows) are the icon only: their names show on hover. */
+/* the bar along the top; its buttons are the site's (css/base.css): zoom (a book's: put it straight) a pill, a gold
+   icon and a word; minimize, maximize and close (and the arrows) round ones (.ring-btn), their names shown on hover */
 .zv-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .zv-cap{flex:1;min-width:0;margin:0;font-family:var(--f-display);font-size:var(--fs-small);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zv-cap span{margin-right:10px;color:var(--g-gold);font-variant-numeric:tabular-nums}
 .zv-btn{flex:none;white-space:nowrap}
 .zv-btn[hidden]{display:none}
-.zv-ico{width:36px;padding:0}
-.zv-ic{fill:none;stroke:var(--g-gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.zv-min{--gx:-1px;--gy:1px}   /* (its mark points down to the left) */
+.zv-ic{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .zv-ic-unmax{display:none}
 .zw.max .zv-ic-max{display:none}
 .zw.max .zv-ic-unmax{display:inline}   /* filling the screen: the button puts it back, two squares */
 .zv-plus{transform-origin:7px 7px;transition:transform .4s var(--ease-out)}
 .zv-zoom[aria-pressed="true"] .zv-plus{transform:scaleY(0)}   /* zoomed in, the magnifier's + turns to − */
-.zv-prev,.zv-next{position:absolute;top:calc(50% + 7px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
+.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
 .zv-prev{left:12px}
 .zv-next{right:12px}
 
@@ -69,9 +69,12 @@
 .zv-stage.nozoom{cursor:default}   /* already shown at its actual size */
 .zv-canvas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:max-content;height:max-content;min-width:100%;min-height:100%;padding:16px 12px}
 .zw.multi .zv-canvas{padding-inline:56px}   /* room for the arrows */
-@container (width <= 430px){   /* narrow: zoom (the 3D view's reset) shows its icon only; the arrows go to the bottom corners (js/lightbox.js: zvFit) */
+@container (width <= 430px){   /* narrow: zoom (the 3D view's reset) shows its icon only, a round button like those by it (.ring-btn, css/base.css); the arrows go to the bottom corners (js/lightbox.js: zvFit) */
   .zv-zoom .zv-t,.b3v-reset .zv-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .zv-zoom,.b3v-reset{width:36px;padding:0}
+  .zv-zoom,.b3v-reset{position:relative;width:32px;height:32px;padding:0;border-radius:50%;color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
+  .zv-zoom::before,.b3v-reset::before{content:"";position:absolute;inset:-6px;border-radius:50%}   /* a finger's room */
+  .zv-zoom:hover,.zv-zoom:focus-visible,.b3v-reset:hover,.b3v-reset:focus-visible{background:var(--g-gold);color:#111}
+  .zv-bar .zv-zoom>svg,.zv-bar .b3v-reset>svg{width:13px;height:13px;stroke-width:1.7;color:inherit}
   .zw.multi .zv-canvas{padding-inline:12px}
   .zv-prev,.zv-next{top:auto;bottom:12px}
 }

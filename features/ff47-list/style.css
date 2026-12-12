@@ -1,5 +1,5 @@
 /* FF47's booth list on its catalog page, in the site's look: a gold heading that opens it with the menu's chevron,
-   plain lines (names in the body face, prices grey), the ring circles of the back button (.cat-btn) for − + ×, the
+   plain lines (names in the body face, prices grey), the site's round buttons (.ring-btn) for − + ×, the
    message board's fields for the notes, a ring pill for the design picker, the gold pill (.btn) for the buttons */
 .ff-list{max-width:780px;margin:0 auto clamp(30px,5vw,70px);padding:14px clamp(14px,3vw,32px);border-block:1px solid var(--line)}
 .ff-list summary{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 auto;padding:8px 0;list-style:none;cursor:pointer;color:var(--g-gold);font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.06em}
@@ -15,7 +15,6 @@
 .ff-line small{display:block;margin-top:2px;color:var(--mute);font-size:var(--fs-small);font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .ff-feedback{color:var(--mute);font-size:var(--fs-small)}
 .ff-controls,.ff-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.ff-controls .cat-btn:disabled{opacity:.35;cursor:default;box-shadow:none;border-color:var(--ring-line)}
 .ff-note{box-sizing:border-box;grid-column:2 / -1;min-width:0;max-width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--fg);font:inherit;font-size:var(--fs-small);transition:border-color .35s,box-shadow .35s}
 .ff-note:focus{outline:none;border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
 /* the design picker: a ring pill with the gold chevron, its list dark */

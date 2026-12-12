@@ -40,9 +40,6 @@
 @media (hover:none){.cat-strip{cursor:auto}}
 .cat-turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .cat-at{margin:0;min-width:4.5em;text-align:center;font-size:var(--fs-small);letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
-.cat-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-family:inherit;font-size:var(--fs-body);cursor:pointer;transition:border-color .35s,box-shadow .35s,opacity .3s}
-.cat-btn:hover:not(:disabled){border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.cat-btn:disabled{opacity:.3;cursor:default}
 .cat-goods{margin-top:clamp(56px,7vw,96px)}
 .g-card{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;text-decoration:none;min-width:0;scroll-margin-top:calc(var(--head) + 24px)}
 /* cards in one row share their rows, so names, descriptions and prices line up even when one name wraps */
@@ -128,9 +125,8 @@
 .gd-glint::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.55) 47.5%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.24) 51.5%,rgba(255,255,255,0) 54%) 100% 0/250% 100% no-repeat;opacity:0;animation:gd-sweep 1.2s var(--ease-io) var(--d,0s) both}
 @keyframes gd-sweep{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:1}}
 @media (hover:none){.gd.cut .gd-goods img{cursor:auto}}
-.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-family:inherit;font-size:var(--fs-body);cursor:pointer;opacity:0;pointer-events:none;transition:border-color .35s,box-shadow .35s,opacity .4s}
+.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;opacity:0;pointer-events:none;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .4s}   /* (a round button, css/base.css) */
 .gd.cut .gd-out{opacity:1;pointer-events:auto}
-.gd-out:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .gd:not(.open) .gd-out{display:none}   /* (right: the frame's corner, which is narrower than the figure when the screen is low) */
 /* the morph as the picture opens or closes: the page moves into its new place, the rest changes in a short fade */
 .gd-swap::view-transition-group(gd-page){animation-duration:.7s;animation-timing-function:var(--ease-out)}

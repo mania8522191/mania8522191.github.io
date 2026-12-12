@@ -78,11 +78,9 @@
 .deck-card.tilt::after,.deck-card:focus-visible::after{opacity:1}
 .deck-card:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .deck-track.drag .deck-card{--lift:0px;--rx:0deg;--ry:0deg}
-.deck-arr{position:absolute;top:calc(50% - 16px);z-index:2;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(11,11,11,.78);color:var(--fg);font:inherit;font-size:var(--fs-body);cursor:pointer;transition:background .3s,color .3s,opacity .3s}
-.deck-arr:hover{background:var(--fg);color:var(--bg)}
+.deck-arr{position:absolute;top:calc(50% - 9px);z-index:2}   /* (round buttons, css/base.css) */
 .deck-arr:disabled{opacity:0;pointer-events:none}
 .deck-arr.prev{left:-6px}.deck-arr.next{right:-6px}
-.deck-arr:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 @media (hover:none){.deck-arr{display:none}}
 /* roster: characters with a card show it on hover */
 .char-img{position:relative}

@@ -216,9 +216,10 @@ function fanPost(p, x, k) {
     im.style.setProperty('--k', ks[j].toFixed(4));
     return im;
   }));
-  const turn = el('div', 'cat-turn'), at = el('p', 'cat-at'), [back, on] = [['←', 'fans.prev'], ['→', 'fans.next']].map(([t, key]) => {
-    const b = el('button', 'cat-btn', t);
+  const turn = el('div', 'cat-turn'), at = el('p', 'cat-at'), [back, on] = [['go-back', 'fans.prev'], ['go-next', 'fans.next']].map(([m, key]) => {
+    const b = el('button', `ring-btn ${m}`);   // (a round button, css/base.css)
     b.type = 'button'; b.dataset.i18nAria = key; b.setAttribute('aria-label', tr(key));
+    b.innerHTML = `<svg aria-hidden="true"><use href="#${m}"/></svg>`;
     return b;
   });
   turn.append(back, at, on);

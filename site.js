@@ -5138,12 +5138,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
    goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
-const backBtn = el('button', 'back');
+const backBtn = el('button', 'ring-btn back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
 backBtn.setAttribute('aria-label', tr('nav.back'));
 backBtn.title = tr('nav.back');
-backBtn.innerHTML = '<svg aria-hidden="true"><use href="#go-ret"/></svg>';   // (its ring: the link buttons', css/base.css)
+backBtn.innerHTML = '<svg aria-hidden="true"><use href="#go-ret"/></svg>';   // (a round button, css/base.css)
 /* the pages inside a part have it (a work, a tag, an art book, the catalog, an item), not the parts the menu opens
    (the user asked): their title (first heading) in a box as wide as its words, and the one button moves into the shown
    page's */
@@ -5530,12 +5530,12 @@ function bdCompare(p, a, b, at, admin) {
   Object.assign(range, { type: 'range', min: 0, max: 100, step: 1, value: 50 });
   range.dataset.i18nAria = 'board.cmp';
   range.setAttribute('aria-label', tr('board.cmp'));
-  const zoom = el('button', 'bd-zoom');
+  const zoom = el('button', 'ring-btn bd-zoom');
   zoom.type = 'button';
   zoom.dataset.i18nAria = zoom.dataset.i18nTitle = 'board.zoom';
   zoom.title = tr('board.zoom');
   zoom.setAttribute('aria-label', zoom.title);
-  zoom.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM15.5 15.5 20.5 20.5M10.5 7.5v6M7.5 10.5h6"/></svg>';
+  zoom.innerHTML = '<svg aria-hidden="true"><use href="#go-zoom"/></svg>';
   zoom.addEventListener('click', () => bdOpen(p.id, at, pb));
   const put = (v) => { const x = Math.max(0, Math.min(100, v)); fig.style.setProperty('--x', `${x}%`); range.value = x; };
   const toward = (e) => { const r = fig.getBoundingClientRect(); put(((e.clientX - r.left) / r.width) * 100); };
@@ -6137,9 +6137,10 @@ function fanPost(p, x, k) {
     im.style.setProperty('--k', ks[j].toFixed(4));
     return im;
   }));
-  const turn = el('div', 'cat-turn'), at = el('p', 'cat-at'), [back, on] = [['←', 'fans.prev'], ['→', 'fans.next']].map(([t, key]) => {
-    const b = el('button', 'cat-btn', t);
+  const turn = el('div', 'cat-turn'), at = el('p', 'cat-at'), [back, on] = [['go-back', 'fans.prev'], ['go-next', 'fans.next']].map(([m, key]) => {
+    const b = el('button', `ring-btn ${m}`);   // (a round button, css/base.css)
     b.type = 'button'; b.dataset.i18nAria = key; b.setAttribute('aria-label', tr(key));
+    b.innerHTML = `<svg aria-hidden="true"><use href="#${m}"/></svg>`;
     return b;
   });
   turn.append(back, at, on);
@@ -6573,10 +6574,14 @@ document.addEventListener('visibilitychange', bgmSync);
     return {line:word(promo && !single ? 'subtotal':'sum')+'  '+priceText(single ? value-50 : value),
       note:promo ? L(products.find(g => g.slug === 'set-b').note) : ''};
   }
-  /* the site's own buttons: the ring circles (.cat-btn) for − + ×, the gold pill (.btn) to add to the list */
+  /* the site's own buttons: the round ones (.ring-btn, css/base.css) for − + ×, the gold pill (.btn) to add to the list */
   function button(cls, text, label, action) {
     const node = el('button',cls,text);
     node.type = 'button'; node.setAttribute('aria-label',label); node.addEventListener('click',action); return node;
+  }
+  function ring(mark, label, action) {   // mark: its symbol in index.html
+    const node = button('ring-btn','',label,action);
+    node.innerHTML = '<svg aria-hidden="true"><use href="#'+mark+'"/></svg>'; return node;
   }
   let drawn = new Map(), drawnCount = 0, drawnSum = '';   // what the last paint showed: each line's quantity, the count, the total
   /* moved: after the visitor's own change, which then moves into place (not when the page or the language changes) */
@@ -6602,8 +6607,8 @@ document.addEventListener('visibilitychange', bgmSync);
         li.inert = true; fold(li,false).finished.then(done,done);   // the last one: the line folds away first
       };
       li.dataset.entry = identify(row);
-      const more = button('cat-btn','+',word('qty')+' +1 '+label,() => change(1)); more.disabled = row.qty >= 99;
-      controls.append(button('cat-btn','−',word('qty')+' −1 '+label,() => change(-1)),more,button('cat-btn','×',word('remove')+' '+label,() => change(-row.qty)));
+      const more = ring('go-plus',word('qty')+' +1 '+label,() => change(1)); more.disabled = row.qty >= 99;
+      controls.append(ring('go-minus',word('qty')+' −1 '+label,() => change(-1)),more,ring('go-x',word('remove')+' '+label,() => change(-row.qty)));
       li.append(photo,copy,controls);
       if (['set-a','set-b','kikan'].includes(row.slug)) {
         const note = el('input','ff-note'); note.type='text'; note.maxLength=80; note.value=row.note;

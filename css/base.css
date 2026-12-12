@@ -57,9 +57,9 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    white, the mark before it gold; on hover, while its menu is open or when its tab is chosen, the line and the word
    light gold with a faint halo round it. Two sizes: .pill, 36px high, for a page's small buttons (share, the
    timelapse, SORT, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
-   main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.cat-btn,
-   .gd-out, .bd-zoom) are 36px circles of the same ring with a gold mark (the back button: the ring below). A new button
-   takes one of the two classes (a link on or back: .go-btn, below), not a look of its own */
+   main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.ring-btn,
+   below) are a link button's ring. A new button takes one of these classes (a link on or back: .go-btn, below), not a
+   look of its own */
 .pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
 .btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
 .btn.ghost{color:var(--fg)}
@@ -69,19 +69,25 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 /* a link on to another site (在 X 看更多), or back to a page (全部完稿), and the board's two small actions (save the
    original, log out): what were underlined words, now the words and beside them a small ring of the same look
    holding a gold mark (the user's pick C, 2026-12-12: 整個網站的這種按紐 做更好的設計); hovered, the words gold, the
-   ring filled gold, its mark dark and a step on its way (--gx, --gy: on to another site, up and right). The back button
-   at a page title's top left (上一頁, .back: js/router.js, its place css/nav.css) is that ring alone, its mark ↰ (the
-   user's 把上一頁按鈕的設計也改成一致, 2026-12-12), with a finger's room round it */
+   ring filled gold, its mark dark and a step on its way (--gx, --gy: on to another site, up and right). The round
+   buttons (.ring-btn) are that ring alone, with a finger's room round it: the back button at a page title's top left
+   (上一頁, .back: js/router.js, its place css/nav.css), its mark ↰ (the user's 把上一頁按鈕的設計也改成一致), and then every
+   other (the user's 全部改成一樣, both 2026-12-12): the arrows of a catalog's, a fan post's and the game's cards'
+   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×. Their marks are
+   in index.html (go-*); one with a way to go steps that way on hover (.go-back, .go-next), the others stay put. Turned
+   off (the first or the last picture), a round one is dim and does not light */
 .go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:color .35s}
-.go-ic,.back{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
-.go-ic svg,.back svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
+.go-ic,.ring-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .3s}
+.ring-btn{--gx:0px;--gy:0px;position:relative;cursor:pointer}
+.ring-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.ring-btn:disabled{opacity:.3;cursor:default}
+.go-ic svg,.ring-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
 .go-btn:hover,.go-btn:focus-visible{color:var(--g-gold)}
-.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.back:hover,.back:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.back:hover svg,.back:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
-.go-btn:focus-visible,.back:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.ring-btn:hover:not(:disabled) svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
+.go-btn:focus-visible,.ring-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}
-.back{cursor:pointer}
-.back::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.go-next{--gx:2px;--gy:0px}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}

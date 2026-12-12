@@ -4,7 +4,7 @@
 .site-head .in{justify-content:flex-start}
 /* the back button (js/router.js) at the top left of the title of a page inside a part: the title sits in a box as wide as
    its words (.ttl), so the button keeps as far from the title whatever its length, off the top left corner of its first
-   line (--back-x: where that line starts in the box, js/router.js). The link buttons' ring (.go-ic, css/base.css),
+   line (--back-x: where that line starts in the box, js/router.js). The round buttons' ring (.ring-btn, css/base.css),
    with a thin arrow inside whose tail turns down at a right angle (↰, go-ret in index.html). Where there is no room at the words' left (a
    long title on a phone), it goes above the first letter */
 .ttl{position:relative;width:fit-content;max-width:100%;margin-inline:auto}

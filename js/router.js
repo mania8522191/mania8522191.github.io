@@ -250,12 +250,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
    goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
-const backBtn = el('button', 'back');
+const backBtn = el('button', 'ring-btn back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
 backBtn.setAttribute('aria-label', tr('nav.back'));
 backBtn.title = tr('nav.back');
-backBtn.innerHTML = '<svg aria-hidden="true"><use href="#go-ret"/></svg>';   // (its ring: the link buttons', css/base.css)
+backBtn.innerHTML = '<svg aria-hidden="true"><use href="#go-ret"/></svg>';   // (a round button, css/base.css)
 /* the pages inside a part have it (a work, a tag, an art book, the catalog, an item), not the parts the menu opens
    (the user asked): their title (first heading) in a box as wide as its words, and the one button moves into the shown
    page's */

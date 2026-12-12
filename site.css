@@ -60,9 +60,9 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    white, the mark before it gold; on hover, while its menu is open or when its tab is chosen, the line and the word
    light gold with a faint halo round it. Two sizes: .pill, 36px high, for a page's small buttons (share, the
    timelapse, SORT, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
-   main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.cat-btn,
-   .gd-out, .bd-zoom) are 36px circles of the same ring with a gold mark (the back button: the ring below). A new button
-   takes one of the two classes (a link on or back: .go-btn, below), not a look of its own */
+   main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.ring-btn,
+   below) are a link button's ring. A new button takes one of these classes (a link on or back: .go-btn, below), not a
+   look of its own */
 .pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
 .btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
 .btn.ghost{color:var(--fg)}
@@ -72,19 +72,25 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 /* a link on to another site (在 X 看更多), or back to a page (全部完稿), and the board's two small actions (save the
    original, log out): what were underlined words, now the words and beside them a small ring of the same look
    holding a gold mark (the user's pick C, 2026-12-12: 整個網站的這種按紐 做更好的設計); hovered, the words gold, the
-   ring filled gold, its mark dark and a step on its way (--gx, --gy: on to another site, up and right). The back button
-   at a page title's top left (上一頁, .back: js/router.js, its place css/nav.css) is that ring alone, its mark ↰ (the
-   user's 把上一頁按鈕的設計也改成一致, 2026-12-12), with a finger's room round it */
+   ring filled gold, its mark dark and a step on its way (--gx, --gy: on to another site, up and right). The round
+   buttons (.ring-btn) are that ring alone, with a finger's room round it: the back button at a page title's top left
+   (上一頁, .back: js/router.js, its place css/nav.css), its mark ↰ (the user's 把上一頁按鈕的設計也改成一致), and then every
+   other (the user's 全部改成一樣, both 2026-12-12): the arrows of a catalog's, a fan post's and the game's cards'
+   pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×. Their marks are
+   in index.html (go-*); one with a way to go steps that way on hover (.go-back, .go-next), the others stay put. Turned
+   off (the first or the last picture), a round one is dim and does not light */
 .go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:color .35s}
-.go-ic,.back{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
-.go-ic svg,.back svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
+.go-ic,.ring-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .3s}
+.ring-btn{--gx:0px;--gy:0px;position:relative;cursor:pointer}
+.ring-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.ring-btn:disabled{opacity:.3;cursor:default}
+.go-ic svg,.ring-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
 .go-btn:hover,.go-btn:focus-visible{color:var(--g-gold)}
-.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.back:hover,.back:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.back:hover svg,.back:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
-.go-btn:focus-visible,.back:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic,.ring-btn:hover:not(:disabled),.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg,.ring-btn:hover:not(:disabled) svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
+.go-btn:focus-visible,.ring-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}
-.back{cursor:pointer}
-.back::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.go-next{--gx:2px;--gy:0px}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -687,9 +693,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (hover:none){.cat-strip{cursor:auto}}
 .cat-turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .cat-at{margin:0;min-width:4.5em;text-align:center;font-size:var(--fs-small);letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
-.cat-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-family:inherit;font-size:var(--fs-body);cursor:pointer;transition:border-color .35s,box-shadow .35s,opacity .3s}
-.cat-btn:hover:not(:disabled){border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.cat-btn:disabled{opacity:.3;cursor:default}
 .cat-goods{margin-top:clamp(56px,7vw,96px)}
 .g-card{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;text-decoration:none;min-width:0;scroll-margin-top:calc(var(--head) + 24px)}
 /* cards in one row share their rows, so names, descriptions and prices line up even when one name wraps */
@@ -775,9 +778,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gd-glint::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.55) 47.5%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.24) 51.5%,rgba(255,255,255,0) 54%) 100% 0/250% 100% no-repeat;opacity:0;animation:gd-sweep 1.2s var(--ease-io) var(--d,0s) both}
 @keyframes gd-sweep{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:1}}
 @media (hover:none){.gd.cut .gd-goods img{cursor:auto}}
-.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);font-family:inherit;font-size:var(--fs-body);cursor:pointer;opacity:0;pointer-events:none;transition:border-color .35s,box-shadow .35s,opacity .4s}
+.gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;opacity:0;pointer-events:none;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .4s}   /* (a round button, css/base.css) */
 .gd.cut .gd-out{opacity:1;pointer-events:auto}
-.gd-out:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .gd:not(.open) .gd-out{display:none}   /* (right: the frame's corner, which is narrower than the figure when the screen is low) */
 /* the morph as the picture opens or closes: the page moves into its new place, the rest changes in a short fade */
 .gd-swap::view-transition-group(gd-page){animation-duration:.7s;animation-timing-function:var(--ease-out)}
@@ -810,7 +812,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-head .in{justify-content:flex-start}
 /* the back button (js/router.js) at the top left of the title of a page inside a part: the title sits in a box as wide as
    its words (.ttl), so the button keeps as far from the title whatever its length, off the top left corner of its first
-   line (--back-x: where that line starts in the box, js/router.js). The link buttons' ring (.go-ic, css/base.css),
+   line (--back-x: where that line starts in the box, js/router.js). The round buttons' ring (.ring-btn, css/base.css),
    with a thin arrow inside whose tail turns down at a right angle (↰, go-ret in index.html). Where there is no room at the words' left (a
    long title on a phone), it goes above the first letter */
 .ttl{position:relative;width:fit-content;max-width:100%;margin-inline:auto}
@@ -941,11 +943,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .deck-card.tilt::after,.deck-card:focus-visible::after{opacity:1}
 .deck-card:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .deck-track.drag .deck-card{--lift:0px;--rx:0deg;--ry:0deg}
-.deck-arr{position:absolute;top:calc(50% - 16px);z-index:2;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(11,11,11,.78);color:var(--fg);font:inherit;font-size:var(--fs-body);cursor:pointer;transition:background .3s,color .3s,opacity .3s}
-.deck-arr:hover{background:var(--fg);color:var(--bg)}
+.deck-arr{position:absolute;top:calc(50% - 9px);z-index:2}   /* (round buttons, css/base.css) */
 .deck-arr:disabled{opacity:0;pointer-events:none}
 .deck-arr.prev{left:-6px}.deck-arr.next{right:-6px}
-.deck-arr:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 @media (hover:none){.deck-arr{display:none}}
 /* roster: characters with a card show it on hover */
 .char-img{position:relative}
@@ -1015,21 +1015,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .zv-rs[data-d="se"]::after{right:15px;bottom:15px}
 }
 
-/* the bar along the top; its buttons are the site's (.pill, css/base.css), a gold icon and a word.
-   Minimize, maximize and close (and the arrows) are the icon only: their names show on hover. */
+/* the bar along the top; its buttons are the site's (css/base.css): zoom (a book's: put it straight) a pill, a gold
+   icon and a word; minimize, maximize and close (and the arrows) round ones (.ring-btn), their names shown on hover */
 .zv-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .zv-cap{flex:1;min-width:0;margin:0;font-family:var(--f-display);font-size:var(--fs-small);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zv-cap span{margin-right:10px;color:var(--g-gold);font-variant-numeric:tabular-nums}
 .zv-btn{flex:none;white-space:nowrap}
 .zv-btn[hidden]{display:none}
-.zv-ico{width:36px;padding:0}
-.zv-ic{fill:none;stroke:var(--g-gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.zv-min{--gx:-1px;--gy:1px}   /* (its mark points down to the left) */
+.zv-ic{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .zv-ic-unmax{display:none}
 .zw.max .zv-ic-max{display:none}
 .zw.max .zv-ic-unmax{display:inline}   /* filling the screen: the button puts it back, two squares */
 .zv-plus{transform-origin:7px 7px;transition:transform .4s var(--ease-out)}
 .zv-zoom[aria-pressed="true"] .zv-plus{transform:scaleY(0)}   /* zoomed in, the magnifier's + turns to − */
-.zv-prev,.zv-next{position:absolute;top:calc(50% + 7px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
+.zv-prev,.zv-next{position:absolute;top:calc(50% + 9px);z-index:1;background:rgba(11,11,11,.75)}   /* the middle of the picture's area */
 .zv-prev{left:12px}
 .zv-next{right:12px}
 
@@ -1040,9 +1040,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zv-stage.nozoom{cursor:default}   /* already shown at its actual size */
 .zv-canvas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:max-content;height:max-content;min-width:100%;min-height:100%;padding:16px 12px}
 .zw.multi .zv-canvas{padding-inline:56px}   /* room for the arrows */
-@container (width <= 430px){   /* narrow: zoom (the 3D view's reset) shows its icon only; the arrows go to the bottom corners (js/lightbox.js: zvFit) */
+@container (width <= 430px){   /* narrow: zoom (the 3D view's reset) shows its icon only, a round button like those by it (.ring-btn, css/base.css); the arrows go to the bottom corners (js/lightbox.js: zvFit) */
   .zv-zoom .zv-t,.b3v-reset .zv-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .zv-zoom,.b3v-reset{width:36px;padding:0}
+  .zv-zoom,.b3v-reset{position:relative;width:32px;height:32px;padding:0;border-radius:50%;color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
+  .zv-zoom::before,.b3v-reset::before{content:"";position:absolute;inset:-6px;border-radius:50%}   /* a finger's room */
+  .zv-zoom:hover,.zv-zoom:focus-visible,.b3v-reset:hover,.b3v-reset:focus-visible{background:var(--g-gold);color:#111}
+  .zv-bar .zv-zoom>svg,.zv-bar .b3v-reset>svg{width:13px;height:13px;stroke-width:1.7;color:inherit}
   .zw.multi .zv-canvas{padding-inline:12px}
   .zv-prev,.zv-next{top:auto;bottom:12px}
 }
@@ -1283,9 +1286,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bd-la{left:10px}
 .bd-lb{right:10px;color:var(--g-gold)}
 .bd-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}   /* the keyboard's way to move it */
-.bd-zoom{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);cursor:zoom-in;transition:border-color .35s,box-shadow .35s}
-.bd-zoom:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
-.bd-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.bd-zoom{position:absolute;right:10px;bottom:10px;cursor:zoom-in}   /* (a round button, css/base.css) */
 .bd-more{justify-self:center}
 .bd-empty{margin:0;font-size:var(--fs-small);color:var(--mute);text-align:center}
 /* the review page */
@@ -1513,7 +1514,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ==================== css/../features/ff47-list/style.css ==================== */
 /* FF47's booth list on its catalog page, in the site's look: a gold heading that opens it with the menu's chevron,
-   plain lines (names in the body face, prices grey), the ring circles of the back button (.cat-btn) for − + ×, the
+   plain lines (names in the body face, prices grey), the site's round buttons (.ring-btn) for − + ×, the
    message board's fields for the notes, a ring pill for the design picker, the gold pill (.btn) for the buttons */
 .ff-list{max-width:780px;margin:0 auto clamp(30px,5vw,70px);padding:14px clamp(14px,3vw,32px);border-block:1px solid var(--line)}
 .ff-list summary{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 auto;padding:8px 0;list-style:none;cursor:pointer;color:var(--g-gold);font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.06em}
@@ -1529,7 +1530,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ff-line small{display:block;margin-top:2px;color:var(--mute);font-size:var(--fs-small);font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .ff-feedback{color:var(--mute);font-size:var(--fs-small)}
 .ff-controls,.ff-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.ff-controls .cat-btn:disabled{opacity:.35;cursor:default;box-shadow:none;border-color:var(--ring-line)}
 .ff-note{box-sizing:border-box;grid-column:2 / -1;min-width:0;max-width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--fg);font:inherit;font-size:var(--fs-small);transition:border-color .35s,box-shadow .35s}
 .ff-note:focus{outline:none;border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
 /* the design picker: a ring pill with the gold chevron, its list dark */
