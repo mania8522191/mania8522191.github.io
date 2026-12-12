@@ -160,11 +160,12 @@
 .pc-cap{font-size:var(--fs-label);letter-spacing:.32em;color:var(--g-gold)}
 .pc-fig img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 200px);background:var(--bg-2);cursor:zoom-in}
 .proj-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(72px,9vw,128px);padding-top:28px;border-top:1px solid var(--line)}
-.proj-nav a{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;text-decoration:none;min-width:0}
+/* each: a link button's ring alone, ← or → (.go-btn, css/base.css; the user's 文字移除 也改成同樣設計, 2026-12-12), and
+   under it the page it goes to, gold with the ring while hovered */
+.proj-nav a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;align-content:start;min-width:0}
 .proj-nav .nm.fit{justify-self:stretch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.proj-nav .lbl{font-size:var(--fs-lead);letter-spacing:.08em}
-.proj-nav .nm{font-family:var(--f-display);font-size:var(--fs-small);color:var(--mute);letter-spacing:.04em;overflow-wrap:anywhere}
-.proj-nav a:hover .lbl{color:var(--mute)}
+.proj-nav .nm{font-family:var(--f-display);font-size:var(--fs-small);color:var(--mute);letter-spacing:.04em;overflow-wrap:anywhere;transition:color .35s}
+.proj-nav a:hover .nm,.proj-nav a:focus-visible .nm{color:var(--g-gold)}
 .proj-nav .next{text-align:right;justify-items:end}
 
 /* process timelapse video (links to YouTube; plays inline when self-hosted) */
@@ -207,6 +208,9 @@
 .tl-card:hover img{transform:scale(1.03);opacity:.85}
 .tl-card:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .tl-play{position:absolute;left:50%;top:50%;margin:-16px 0 0 -16px;background:var(--ring-bg-pic)}   /* its play mark: a round button's ring (.go-ic, css/base.css), lit with the card (js/work.js: tlPlay) */
+/* on a work page as big as it was before (78px; the user's 改成之前的大小 設計保留, 2026-12-12), its ▷ with it */
+.tl-box .tl-play{width:78px;height:78px;margin:-39px 0 0 -39px}
+.tl-box .tl-play svg{width:32px;height:32px;stroke-width:1.3}   /* a line a little finer than the small ▷'s, drawn bigger (2.6px) */
 .tl-dur{position:absolute;right:10px;bottom:10px;padding:2px 8px;background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tl-box iframe{display:block;width:100%;aspect-ratio:16 / 9;border:0;background:var(--bg-2)}
 /* the video's title, and under it its link, both centred (the user's 移到下方 不要跟影片名稱並列 兩者都置中, 2026-12-12) */

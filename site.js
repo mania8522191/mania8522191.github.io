@@ -444,6 +444,8 @@ const I18N = {
     "wk.altAlt": "{t}（第 {n} 張的差分 {k}）",
     "wk.sketchAlt": "{t}（第 {n} 張的草稿）",
     "list.sep": "、",
+    "list.prev": "上一個",
+    "list.next": "下一個",
     "tl.h": "製作過程影片",
     "tl.yt": "在 YouTube 觀看",
     "tl.play": "在 YouTube 播放：{t}",
@@ -756,6 +758,8 @@ const I18N = {
     "wk.altAlt": "{t} (variant {k} of piece {n})",
     "wk.sketchAlt": "{t} (sketch for piece {n})",
     "list.sep": ", ",
+    "list.prev": "Previous",
+    "list.next": "Next",
     "tl.h": "Process timelapse",
     "tl.yt": "Watch on YouTube",
     "tl.play": "Play on YouTube: {t}",
@@ -1068,6 +1072,8 @@ const I18N = {
     "wk.altAlt": "{t}（{n}枚目の差分{k}）",
     "wk.sketchAlt": "{t}（{n}枚目のラフ）",
     "list.sep": "、",
+    "list.prev": "前へ",
+    "list.next": "次へ",
     "tl.h": "メイキング動画",
     "tl.yt": "YouTubeで見る",
     "tl.play": "YouTubeで再生：{t}",
@@ -3566,10 +3572,8 @@ function renderWork(i, piece = -1) {
     return im;
   }));
 
-  /* previous / next: on a piece's page, the collection's other pieces; otherwise they stay inside Fan Art or
-     Original Art and follow the wall's order */
-  $('#wk-prev .lbl').textContent = one ? '← Previous Piece' : '← Previous Project';
-  $('#wk-next .lbl').textContent = one ? 'Next Piece →' : 'Next Project →';
+  /* previous / next (rings, index.html): on a piece's page, the collection's other pieces; otherwise they stay inside
+     Fan Art or Original Art and follow the wall's order */
   if (one) {
     const m = w.dims.length, p = (piece - 1 + m) % m, nx = (piece + 1) % m;
     $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;

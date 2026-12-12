@@ -72,10 +72,8 @@ function renderWork(i, piece = -1) {
     return im;
   }));
 
-  /* previous / next: on a piece's page, the collection's other pieces; otherwise they stay inside Fan Art or
-     Original Art and follow the wall's order */
-  $('#wk-prev .lbl').textContent = one ? '← Previous Piece' : '← Previous Project';
-  $('#wk-next .lbl').textContent = one ? 'Next Piece →' : 'Next Project →';
+  /* previous / next (rings, index.html): on a piece's page, the collection's other pieces; otherwise they stay inside
+     Fan Art or Original Art and follow the wall's order */
   if (one) {
     const m = w.dims.length, p = (piece - 1 + m) % m, nx = (piece + 1) % m;
     $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;

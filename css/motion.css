@@ -51,9 +51,6 @@
 .ov-t,.ov-s,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
 .cover:hover .ov-t,.cover:hover .ov-s,.cover:hover .ov-m,.cover:focus-visible .ov-t,.cover:focus-visible .ov-s,.cover:focus-visible .ov-m{transform:none;will-change:transform}
 .cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}   /* goods lift instead (css/goods.css) */
-.proj-nav .lbl{display:inline-block;transition:color .3s,transform .5s var(--ease-out)}
-.proj-nav a:not(.next):hover .lbl{transform:translateX(-8px)}
-.proj-nav a.next:hover .lbl{transform:translateX(8px)}
 .ar{display:inline-block;transition:transform .5s var(--ease-out)}
 .channels a{transition:padding .5s var(--ease-out),color .3s}
 .channels a:hover .ar{transform:translate(5px,-5px)}

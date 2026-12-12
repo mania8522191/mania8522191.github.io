@@ -76,7 +76,9 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    other (the user's 全部改成一樣, both 2026-12-12): the arrows of a catalog's, a fan post's and the game's cards'
    pictures, a picture window's buttons, the goods' put-back ✕, the board's zoom, the FF47 list's − + ×, and (the
    user's 影片播放鍵和小 ✕ 改, the same day) a board thumbnail's ✕, a minimized window's ✕ and a video's play mark
-   (.tl-play, css/works.css: a ring alone in its card, lit with it). On a picture its ground is darker (--ring-bg-pic:
+   (.tl-play, css/works.css: a ring alone in its card, lit with it; on a work page 78px). A page's previous / next
+   (.proj-nav, css/works.css) is a link button whose words went (the user's 文字移除, 2026-12-12): its ring, and under
+   it the name of where it goes. On a picture its ground is darker (--ring-bg-pic:
    a window's arrows, the play mark, a thumbnail's ✕). Their marks are in index.html (go-*); one with a way to go steps
    that way on hover (.go-back, .go-next), the others stay put (the play mark too). Turned off (the first or the last
    picture), a round one is dim and does not light */
