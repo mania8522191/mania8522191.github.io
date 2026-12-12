@@ -5,7 +5,7 @@
     <div class="ig-grid" id="ig-grid"></div></div>
     <a class="go-btn home-more" href="https://www.instagram.com/mania8522191/" target="_blank" rel="noopener"><span>在 Instagram 看更多</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
   </div></section>`);
-  $('#yt-btn').insertAdjacentHTML('beforebegin', `<button class="sns-btn" id="ig-btn" type="button" aria-label="Instagram" aria-controls="home-ig" aria-expanded="false" hidden><svg viewBox="0 0 50 50" aria-hidden="true"><circle class="sns-c" cx="25" cy="25" r="24.5"/><use href="#sns-ig" x="12" y="12" width="26" height="26"/></svg></button>`);
+  $('#yt-btn').insertAdjacentHTML('beforebegin', `<button class="sns-btn" id="ig-btn" type="button" aria-label="Instagram" aria-controls="home-ig" aria-expanded="false" hidden><svg viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ig" x="12" y="12" width="26" height="26"/></svg></button>`);
   registerSns($('#ig-btn'));
 
   const igGrid = $('#ig-grid');

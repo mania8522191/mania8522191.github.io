@@ -361,7 +361,8 @@ function strip(box, count, prev, next, open, seen) {
 
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
    their category's folder since 2026-12-06):
-     /illustrations (its categories /illustrations/fanart, /originalart, /nsfw; a tag's page /illustrations/tags/<tag>);
+     /illustrations/fanart, /originalart, /nsfw: the wall's categories (Fan Art its first page: /illustrations itself
+       goes there, the user's 不用 /illustrations 這個網址, 2026-12-13); a tag's page /illustrations/tags/<tag>;
        a work in its category's folder, /illustrations/fanart/<year>/<no.> (or /originalart/…): the category's works of
        that year numbered from the oldest, 01 up (the wall's dates); a collection's piece one folder further,
        /illustrations/fanart/<year>/<no.>/<piece>
@@ -4023,6 +4024,8 @@ const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
 fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);   // (the title: js/core.js)
+/* their links are only as wide as their words (css/works.css .proj-nav): more room is told by the bar's width */
+if (window.ResizeObserver) new ResizeObserver(() => { fitLine($('#bk-prev-t')); fitLine($('#bk-next-t')); }).observe($('#bk-prev').parentElement);
 function renderBook(i) {
   const b = BOOKS[i], blur = b.blur || [];
   $('#bk-title').textContent = b.t;
@@ -4867,20 +4870,21 @@ function snsSize(s) {
   inner.style.maxHeight = `${Math.max(160, s.btn.getBoundingClientRect().bottom - $('.site-head').getBoundingClientRect().bottom - 14)}px`;
   return [inner.offsetWidth + 2, inner.offsetHeight + 2];
 }
-/* the ring opens into the window, or the window closes back into the ring, from wherever it is now. On the way it
-   also takes on the window's ground and deeper shadow, or gives them back for the button's (the same see-through
-   ground as the event pill, for now), so that where the window ends as the ring, the button takes over looking just
-   the same */
+/* the button's frame opens into the window, or the window closes back into the frame, from wherever it is now. On
+   the way it also takes on the window's rounder corners, thinner line, ground and deeper shadow, or gives them back
+   for the button's (the same see-through ground as the event pill, for now), so that where the window ends as the
+   frame, the button takes over looking just the same */
 function snsMove(s, open) {
   const pop = s.pop, b = `${s.btn.offsetWidth}px`, dock = getComputedStyle(snsDock), now = getComputedStyle(pop);
-  const ring = { width: b, height: b, backgroundColor: dock.getPropertyValue('--ring-bg').trim(), boxShadow: dock.getPropertyValue('--ring-shadow').trim() };
-  const from = pop.hidden ? ring : { width: now.width, height: now.height, backgroundColor: now.backgroundColor, boxShadow: now.boxShadow };
+  const ring = { width: b, height: b, borderRadius: getComputedStyle(s.btn).borderTopLeftRadius, borderWidth: getComputedStyle(s.btn.querySelector('.sns-c')).strokeWidth,
+    backgroundColor: dock.getPropertyValue('--ring-bg').trim(), boxShadow: dock.getPropertyValue('--ring-shadow').trim() };
+  const from = pop.hidden ? ring : { width: now.width, height: now.height, borderRadius: now.borderTopLeftRadius, borderWidth: now.borderTopWidth, backgroundColor: now.backgroundColor, boxShadow: now.boxShadow };
   if (pop.anim) pop.anim.cancel();
   if (pop.hidden) { pop.hidden = false; pop.querySelector('.sns-body').scrollTop = 0; }   // opened again: from its top
   const [w, h] = open ? snsSize(s) : [s.btn.offsetWidth, s.btn.offsetWidth];
   pop.style.width = `${w}px`; pop.style.height = `${h}px`;
   const rest = getComputedStyle(pop);
-  const to = open ? { width: `${w}px`, height: `${h}px`, backgroundColor: rest.backgroundColor, boxShadow: rest.boxShadow } : ring;
+  const to = open ? { width: `${w}px`, height: `${h}px`, borderRadius: rest.borderTopLeftRadius, borderWidth: rest.borderTopWidth, backgroundColor: rest.backgroundColor, boxShadow: rest.boxShadow } : ring;
   s.btn.classList.add('morph');
   snsOver();
   const done = (a) => {
@@ -4987,7 +4991,10 @@ function parse() {
     }
     return { h, next: 'fan', idx: byFan.get(id) };
   }
-  if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
+  if (h === 'work' || h === 'timeline') {   // the wall's own address (and #timeline, an old one): Fan Art, its first page, at
+    h = 'fanart';   // Fan Art's address (the user: 不用 /illustrations 這個網址, 2026-12-13)
+    history.replaceState(history.state, '', pagePath(h) + location.search);
+  }
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
   if (h.startsWith('w-')) {
     if (h.slice(2) in MOVED) { history.replaceState(history.state, '', pagePath('w-' + MOVED[h.slice(2)]) + location.search); return parse(); }   // now a collection's piece
@@ -5187,7 +5194,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
+   goods; an art book: the art books; a fan photo or a set: Fan Photos). A work's page (or a piece's) always goes to
+   the page above it, never back to the work the ← → under the pages came from (the user: work的上一頁按鈕 是要連到
+   work總覽, 2026-12-13): back in the history to it when the visit came from there, past the works (or the pieces) gone
+   through, so it is just as it was left; otherwise in this page's place. Only on the pages inside a part ---------- */
 const backBtn = el('button', 'ring-btn back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -5223,7 +5233,7 @@ let visitAt = -1, goingUp = false;   // this page's place in the visit (0: the f
 function upFrom() {
   const r = parse();
   if (r.next === 'work') return r.piece >= 0 ? 'w-' + WORKS[r.idx].id : WORKS[r.idx].cat === 'original' ? 'original' : 'fanart';
-  if (r.next === 'tag') return 'work';
+  if (r.next === 'tag') return 'fanart';
   if (r.next === 'item') {
     const catalog = catalogByEvent.get(GOODS[r.idx].ev);
     return catalog ? 'g-' + catalogSlug(catalog) : 'goods';
@@ -5234,11 +5244,20 @@ function upFrom() {
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
-  if (visitAt > 0) { history.back(); return; }
+  const up = pagePath(upFrom());
+  if (view === 'work') {
+    const near = lastPiece < 0 ? (p) => /^w-[^/]+$/.test(pageName(p)) : (p) => pageName(p).startsWith(`w-${lastWork}/`);
+    let k = visitAt - 1;
+    while (k >= 0 && trail[k] && near(trail[k])) k--;
+    if (k >= 0 && trail[k] === up) { history.go(k - visitAt); return; }
+  } else if (visitAt > 0) { history.back(); return; }
   goingUp = true;   // in place of this entry: going on pressing it climbs, and never back down
-  history.replaceState(null, '', pagePath(upFrom()) + location.search);
+  history.replaceState(null, '', up + location.search);
   route();
 });
+/* the address of each page of the visit so far, by its place in it (kept in the tab's sessionStorage, for a reload) */
+let trail = [];
+try { trail = JSON.parse(sessionStorage.getItem('trail')) || []; } catch (e) { /* none kept */ }
 
 /* to another page of the site: a new entry in the history, then the page (route) */
 function go(path) {
@@ -5253,10 +5272,13 @@ function route() {
   if (shownAt !== null && shownAt !== location.pathname) leftAt.set(shownAt, scrollY);   // the page being left
   const r = parse();
   /* a new entry has no place yet: one after the page before (going up: the same place) */
-  visitAt = st && Number.isInteger(st.at) ? st.at : goingUp ? Math.max(0, visitAt) : visitAt + 1;
+  const placed = st && Number.isInteger(st.at);
+  visitAt = placed ? st.at : goingUp ? Math.max(0, visitAt) : visitAt + 1;
+  if (!placed && !goingUp) trail.length = visitAt;   // a new entry: the ones that were after it are gone
   goingUp = false;
   if (!history.state || history.state.at !== visitAt) history.replaceState({ ...(history.state || {}), at: visitAt }, '');
-  shownAt = location.pathname;   // (parse may have rewritten an old address)
+  shownAt = trail[visitAt] = location.pathname;   // (parse may have rewritten an old address)
+  try { sessionStorage.setItem('trail', JSON.stringify(trail)); } catch (e) { /* kept for this page only */ }
   const from = view;
   if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fans')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */
@@ -6776,7 +6798,7 @@ document.addEventListener('visibilitychange', bgmSync);
 })();
 
 /* ==================== js/main.js ==================== */
-/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the share button */
+/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the slide to the next page, the share button */
 document.addEventListener('click', (e) => { const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang); });
 applyStatic();
 setTimeout(() => document.documentElement.classList.remove('intro'), 3400);
@@ -6805,8 +6827,7 @@ document.addEventListener('dragstart', (e) => {
 addEventListener('keydown', (e) => {
   if (zvInWin(e) || (view !== 'work' && view !== 'item' && view !== 'book') || e.altKey || e.metaKey || e.ctrlKey) return;
   const k = view === 'work' ? 'wk' : view === 'book' ? 'bk' : 'it';
-  if (e.key === 'ArrowRight') go($(`#${k}-next`).getAttribute('href'));
-  if (e.key === 'ArrowLeft') go($(`#${k}-prev`).getAttribute('href'));
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !sliding) slideTo($(`#${k}-${e.key === 'ArrowRight' ? 'next' : 'prev'}`), e.key === 'ArrowRight');
 });
 /* on a phone a work's, a book's or an item's page follows a finger sideways; let go past about a quarter of the
    screen, or flicked, it slides away and the next comes in from the other side (to the left the next one, to the right
@@ -6845,34 +6866,51 @@ function swipeEnd(e) {
   const s = sw, root = s.root, dx = e.clientX - s.x, fwd = dx < 0;
   if (!s.on) { sw = null; return; }
   swUntil = e.timeStamp + 400;   // the click a lifted finger may still send: nothing
-  const href = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`).getAttribute('href');
+  const link = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`);
   const far = Math.abs(dx) > innerWidth * 0.28 || (Math.abs(dx) > 40 && Math.abs(s.v) > 0.45 && (s.v < 0) === fwd);
-  const done = (ms) => setTimeout(() => { root.style.transition = ''; sw = null; }, ms);
-  if (e.type !== 'pointerup' || !far || !href) {   // back to its place
+  if (e.type !== 'pointerup' || !far || !link.getAttribute('href') || sliding) {   // back to its place
     s.busy = true;
     root.style.transition = 'transform .45s var(--ease-out), opacity .45s var(--ease-out)';
     root.style.transform = root.style.opacity = '';
-    done(CALM ? 0 : 460);
+    setTimeout(() => { root.style.transition = ''; sw = null; }, CALM ? 0 : 460);
     return;
   }
-  if (CALM) { sw = null; go(href); return; }
   s.busy = true;
+  slideTo(link, fwd, () => { sw = null; }, true);
+}
+document.addEventListener('pointerup', swipeEnd);
+document.addEventListener('pointercancel', swipeEnd);
+document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+/* to the one before or after (the ← → under a work's, a book's, an item's or a fan set's page, the arrow keys, a
+   swipe's end): the page slides away to that side, fading, and the other comes in from the other side, as a swipe
+   has it on a phone (the user: 按這兩個按鈕切換時要做補間動畫特效, 2026-12-13). Thrown by a finger, it flies off the
+   screen from where the finger left it; from its place, it goes as far as the next one comes (a third of the screen),
+   so it is still seen going as it fades, with no empty screen between the two */
+let sliding = false;
+function slideTo(a, fwd, after, thrown) {
+  const to = a.pathname + (a.search || location.search), root = VIEWS[view];
+  const turn = () => (to === location.pathname + location.search ? route() : go(to));
+  if (CALM) { turn(); if (after) after(); return; }
+  sliding = true;
   root.style.transition = 'transform .22s var(--ease-out), opacity .22s linear';
-  root.style.transform = `translateX(${fwd ? -innerWidth : innerWidth}px)`;
+  root.style.transform = `translateX(${(fwd ? -1 : 1) * (thrown ? 1 : 0.3) * innerWidth}px)`;
   root.style.opacity = '0';
   setTimeout(() => {
-    go(href);
+    turn();
     root.style.transition = 'none';
     root.style.transform = `translateX(${(fwd ? 0.3 : -0.3) * innerWidth}px)`;
     void root.offsetWidth;
     root.style.transition = 'transform .42s var(--ease-out), opacity .42s var(--ease-out)';
     root.style.transform = root.style.opacity = '';
-    done(440);
+    setTimeout(() => { root.style.transition = ''; sliding = false; if (after) after(); }, 440);
   }, 220);
 }
-document.addEventListener('pointerup', swipeEnd);
-document.addEventListener('pointercancel', swipeEnd);
-document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('click', (e) => {
+  const a = e.target instanceof Element ? e.target.closest('.proj-nav a[href]') : null;
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();   // (not the page change of every link, js/main.js above)
+  if (!sliding) slideTo(a, a.classList.contains('next'));
+}, true);
 /* a link inside words (.peek, js/core.js): a finger's first tap opens its window and stays on the page, a tap on the
    window or the words again goes, a tap anywhere else closes it (the user's 改成乙, 2026-12-12). A mouse's click and
    the keyboard go at once (a mouse has opened it by coming over it) */

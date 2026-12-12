@@ -186,7 +186,8 @@ function strip(box, count, prev, next, open, seen) {
 
 /* ---------- addresses: every page has a path, in folders as the menu has them (the user's scheme, 2026-11-28; works in
    their category's folder since 2026-12-06):
-     /illustrations (its categories /illustrations/fanart, /originalart, /nsfw; a tag's page /illustrations/tags/<tag>);
+     /illustrations/fanart, /originalart, /nsfw: the wall's categories (Fan Art its first page: /illustrations itself
+       goes there, the user's 不用 /illustrations 這個網址, 2026-12-13); a tag's page /illustrations/tags/<tag>;
        a work in its category's folder, /illustrations/fanart/<year>/<no.> (or /originalart/…): the category's works of
        that year numbered from the oldest, 01 up (the wall's dates); a collection's piece one folder further,
        /illustrations/fanart/<year>/<no.>/<piece>

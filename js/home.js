@@ -328,20 +328,21 @@ function snsSize(s) {
   inner.style.maxHeight = `${Math.max(160, s.btn.getBoundingClientRect().bottom - $('.site-head').getBoundingClientRect().bottom - 14)}px`;
   return [inner.offsetWidth + 2, inner.offsetHeight + 2];
 }
-/* the ring opens into the window, or the window closes back into the ring, from wherever it is now. On the way it
-   also takes on the window's ground and deeper shadow, or gives them back for the button's (the same see-through
-   ground as the event pill, for now), so that where the window ends as the ring, the button takes over looking just
-   the same */
+/* the button's frame opens into the window, or the window closes back into the frame, from wherever it is now. On
+   the way it also takes on the window's rounder corners, thinner line, ground and deeper shadow, or gives them back
+   for the button's (the same see-through ground as the event pill, for now), so that where the window ends as the
+   frame, the button takes over looking just the same */
 function snsMove(s, open) {
   const pop = s.pop, b = `${s.btn.offsetWidth}px`, dock = getComputedStyle(snsDock), now = getComputedStyle(pop);
-  const ring = { width: b, height: b, backgroundColor: dock.getPropertyValue('--ring-bg').trim(), boxShadow: dock.getPropertyValue('--ring-shadow').trim() };
-  const from = pop.hidden ? ring : { width: now.width, height: now.height, backgroundColor: now.backgroundColor, boxShadow: now.boxShadow };
+  const ring = { width: b, height: b, borderRadius: getComputedStyle(s.btn).borderTopLeftRadius, borderWidth: getComputedStyle(s.btn.querySelector('.sns-c')).strokeWidth,
+    backgroundColor: dock.getPropertyValue('--ring-bg').trim(), boxShadow: dock.getPropertyValue('--ring-shadow').trim() };
+  const from = pop.hidden ? ring : { width: now.width, height: now.height, borderRadius: now.borderTopLeftRadius, borderWidth: now.borderTopWidth, backgroundColor: now.backgroundColor, boxShadow: now.boxShadow };
   if (pop.anim) pop.anim.cancel();
   if (pop.hidden) { pop.hidden = false; pop.querySelector('.sns-body').scrollTop = 0; }   // opened again: from its top
   const [w, h] = open ? snsSize(s) : [s.btn.offsetWidth, s.btn.offsetWidth];
   pop.style.width = `${w}px`; pop.style.height = `${h}px`;
   const rest = getComputedStyle(pop);
-  const to = open ? { width: `${w}px`, height: `${h}px`, backgroundColor: rest.backgroundColor, boxShadow: rest.boxShadow } : ring;
+  const to = open ? { width: `${w}px`, height: `${h}px`, borderRadius: rest.borderTopLeftRadius, borderWidth: rest.borderTopWidth, backgroundColor: rest.backgroundColor, boxShadow: rest.boxShadow } : ring;
   s.btn.classList.add('morph');
   snsOver();
   const done = (a) => {

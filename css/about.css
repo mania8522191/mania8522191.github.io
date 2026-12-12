@@ -36,12 +36,14 @@
 .channels{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .channels a{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:18px;padding:19px 4px;border-bottom:1px solid var(--line);text-decoration:none}
 .channels a:hover{padding-left:16px;color:var(--mute)}
-/* the site's logo in a thin gold ring, in front of each channel name (the logos are the sns-* symbols in index.html).
-   Ring and logo are one svg: as separate boxes they snapped to pixels apart while the row slid on hover, and the
-   logo wobbled inside its ring */
+/* the site's logo in a gold frame, in front of each channel name (the logos are the sns-* symbols in index.html).
+   Every logo button's frame (here, the goods' shops, the home page's corner buttons) is a rounded square with a 2px
+   line, so they are not taken for the round buttons and their thin rings (the user's 圓框改成圓角的方框 / 加粗一點
+   跟圓形按鈕做出區別, 2026-12-13). Frame and logo are one svg: as separate boxes they snapped to pixels apart while
+   the row slid on hover, and the logo wobbled inside its frame */
 .sns{flex:none;fill:var(--g-gold)}
 .sns-badge{align-self:center;width:clamp(40px,4.4vw,50px);height:auto;overflow:visible;fill:var(--g-gold)}
-.sns-c{fill:transparent;stroke:rgba(208,166,90,.42);vector-effect:non-scaling-stroke;transition:stroke .35s,fill .35s}
+.sns-c{fill:transparent;stroke:rgba(208,166,90,.42);stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .35s,fill .35s}
 .channels a:hover .sns-c{stroke:var(--g-gold);fill:rgba(208,166,90,.08)}
 .ch{font-family:var(--f-display);font-size:var(--fs-head);letter-spacing:.08em}
 .hd{font-size:var(--fs-small);color:var(--mute);overflow-wrap:anywhere}

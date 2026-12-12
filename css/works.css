@@ -160,12 +160,14 @@
 .pc-fig img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 200px);background:var(--bg-2);cursor:zoom-in}
 .proj-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(72px,9vw,128px);padding-top:28px;border-top:1px solid var(--line)}
 /* each: a link button's ring alone, ← or → (.go-btn, css/base.css; the user's 文字移除 也改成同樣設計, 2026-12-12), and
-   under it the page it goes to, gold with the ring while hovered */
-.proj-nav a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;align-content:start;min-width:0}
+   under it the page it goes to, gold with the ring while hovered. The link is only as big as its ring and words, not
+   its half of the bar, so it lights only where it shows (the user: 懸停的範圍跟顯示的範圍不一致, 2026-12-13); a name
+   longer than its half wraps, or shrinks and ends in … (.fit) */
+.proj-nav a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;align-content:start;justify-self:start;align-self:start;width:max-content;max-width:100%;min-width:0}
 .proj-nav .nm.fit{justify-self:stretch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proj-nav .nm{font-family:var(--f-display);font-size:var(--fs-small);color:var(--mute);letter-spacing:.04em;overflow-wrap:anywhere;transition:color .35s}
 .proj-nav a:hover .nm,.proj-nav a:focus-visible .nm{color:var(--g-gold)}
-.proj-nav .next{text-align:right;justify-items:end}
+.proj-nav .next{text-align:right;justify-items:end;justify-self:end}
 
 /* process timelapse video (links to YouTube; plays inline when self-hosted) */
 .tl{display:grid;justify-items:center;gap:12px;margin-top:clamp(56px,7vw,100px);text-align:center}

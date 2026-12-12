@@ -49,7 +49,10 @@ function parse() {
     }
     return { h, next: 'fan', idx: byFan.get(id) };
   }
-  if (h === 'work' || h === 'timeline') return { h, next: 'works', idx: -1 };   // #timeline: an old address of the wall
+  if (h === 'work' || h === 'timeline') {   // the wall's own address (and #timeline, an old one): Fan Art, its first page, at
+    h = 'fanart';   // Fan Art's address (the user: 不用 /illustrations 這個網址, 2026-12-13)
+    history.replaceState(history.state, '', pagePath(h) + location.search);
+  }
   if (h === 'fanart' || h === 'original' || h === 'nsfw') return { h, next: 'works', idx: -1, cat: h === 'fanart' ? 'fan' : h };
   if (h.startsWith('w-')) {
     if (h.slice(2) in MOVED) { history.replaceState(history.state, '', pagePath('w-' + MOVED[h.slice(2)]) + location.search); return parse(); }   // now a collection's piece
@@ -249,7 +252,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books; a fan photo or a set: Fan Photos). Only on the pages inside a part ---------- */
+   goods; an art book: the art books; a fan photo or a set: Fan Photos). A work's page (or a piece's) always goes to
+   the page above it, never back to the work the ← → under the pages came from (the user: work的上一頁按鈕 是要連到
+   work總覽, 2026-12-13): back in the history to it when the visit came from there, past the works (or the pieces) gone
+   through, so it is just as it was left; otherwise in this page's place. Only on the pages inside a part ---------- */
 const backBtn = el('button', 'ring-btn back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -285,7 +291,7 @@ let visitAt = -1, goingUp = false;   // this page's place in the visit (0: the f
 function upFrom() {
   const r = parse();
   if (r.next === 'work') return r.piece >= 0 ? 'w-' + WORKS[r.idx].id : WORKS[r.idx].cat === 'original' ? 'original' : 'fanart';
-  if (r.next === 'tag') return 'work';
+  if (r.next === 'tag') return 'fanart';
   if (r.next === 'item') {
     const catalog = catalogByEvent.get(GOODS[r.idx].ev);
     return catalog ? 'g-' + catalogSlug(catalog) : 'goods';
@@ -296,11 +302,20 @@ function upFrom() {
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
 backBtn.addEventListener('click', () => {
-  if (visitAt > 0) { history.back(); return; }
+  const up = pagePath(upFrom());
+  if (view === 'work') {
+    const near = lastPiece < 0 ? (p) => /^w-[^/]+$/.test(pageName(p)) : (p) => pageName(p).startsWith(`w-${lastWork}/`);
+    let k = visitAt - 1;
+    while (k >= 0 && trail[k] && near(trail[k])) k--;
+    if (k >= 0 && trail[k] === up) { history.go(k - visitAt); return; }
+  } else if (visitAt > 0) { history.back(); return; }
   goingUp = true;   // in place of this entry: going on pressing it climbs, and never back down
-  history.replaceState(null, '', pagePath(upFrom()) + location.search);
+  history.replaceState(null, '', up + location.search);
   route();
 });
+/* the address of each page of the visit so far, by its place in it (kept in the tab's sessionStorage, for a reload) */
+let trail = [];
+try { trail = JSON.parse(sessionStorage.getItem('trail')) || []; } catch (e) { /* none kept */ }
 
 /* to another page of the site: a new entry in the history, then the page (route) */
 function go(path) {
@@ -315,10 +330,13 @@ function route() {
   if (shownAt !== null && shownAt !== location.pathname) leftAt.set(shownAt, scrollY);   // the page being left
   const r = parse();
   /* a new entry has no place yet: one after the page before (going up: the same place) */
-  visitAt = st && Number.isInteger(st.at) ? st.at : goingUp ? Math.max(0, visitAt) : visitAt + 1;
+  const placed = st && Number.isInteger(st.at);
+  visitAt = placed ? st.at : goingUp ? Math.max(0, visitAt) : visitAt + 1;
+  if (!placed && !goingUp) trail.length = visitAt;   // a new entry: the ones that were after it are gone
   goingUp = false;
   if (!history.state || history.state.at !== visitAt) history.replaceState({ ...(history.state || {}), at: visitAt }, '');
-  shownAt = location.pathname;   // (parse may have rewritten an old address)
+  shownAt = trail[visitAt] = location.pathname;   // (parse may have rewritten an old address)
+  try { sessionStorage.setItem('trail', JSON.stringify(trail)); } catch (e) { /* kept for this page only */ }
   const from = view;
   if (from !== null && from !== r.next && !CALM && TOP_VIEWS.has(r.next) && !((from === 'work' || from === 'tag') && r.next === 'works') && !((from === 'item' || from === 'catalog') && r.next === 'goods') && !(from === 'book' && r.next === 'artbook') && !(from === 'fan' && r.next === 'fans')) { curtainTo(r); return; }
   /* inside a collection: between its grid and a piece's page, the picture morphs too */

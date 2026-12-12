@@ -1,4 +1,4 @@
-/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the share button */
+/* Start-up: language buttons, routing, no saving the artwork, arrow keys and swipes, the slide to the next page, the share button */
 document.addEventListener('click', (e) => { const b = e.target.closest('.lang button'); if (b) setLang(b.dataset.lang); });
 applyStatic();
 setTimeout(() => document.documentElement.classList.remove('intro'), 3400);
@@ -27,8 +27,7 @@ document.addEventListener('dragstart', (e) => {
 addEventListener('keydown', (e) => {
   if (zvInWin(e) || (view !== 'work' && view !== 'item' && view !== 'book') || e.altKey || e.metaKey || e.ctrlKey) return;
   const k = view === 'work' ? 'wk' : view === 'book' ? 'bk' : 'it';
-  if (e.key === 'ArrowRight') go($(`#${k}-next`).getAttribute('href'));
-  if (e.key === 'ArrowLeft') go($(`#${k}-prev`).getAttribute('href'));
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !sliding) slideTo($(`#${k}-${e.key === 'ArrowRight' ? 'next' : 'prev'}`), e.key === 'ArrowRight');
 });
 /* on a phone a work's, a book's or an item's page follows a finger sideways; let go past about a quarter of the
    screen, or flicked, it slides away and the next comes in from the other side (to the left the next one, to the right
@@ -67,34 +66,51 @@ function swipeEnd(e) {
   const s = sw, root = s.root, dx = e.clientX - s.x, fwd = dx < 0;
   if (!s.on) { sw = null; return; }
   swUntil = e.timeStamp + 400;   // the click a lifted finger may still send: nothing
-  const href = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`).getAttribute('href');
+  const link = $(`#${SWIPE[view]}-${fwd ? 'next' : 'prev'}`);
   const far = Math.abs(dx) > innerWidth * 0.28 || (Math.abs(dx) > 40 && Math.abs(s.v) > 0.45 && (s.v < 0) === fwd);
-  const done = (ms) => setTimeout(() => { root.style.transition = ''; sw = null; }, ms);
-  if (e.type !== 'pointerup' || !far || !href) {   // back to its place
+  if (e.type !== 'pointerup' || !far || !link.getAttribute('href') || sliding) {   // back to its place
     s.busy = true;
     root.style.transition = 'transform .45s var(--ease-out), opacity .45s var(--ease-out)';
     root.style.transform = root.style.opacity = '';
-    done(CALM ? 0 : 460);
+    setTimeout(() => { root.style.transition = ''; sw = null; }, CALM ? 0 : 460);
     return;
   }
-  if (CALM) { sw = null; go(href); return; }
   s.busy = true;
+  slideTo(link, fwd, () => { sw = null; }, true);
+}
+document.addEventListener('pointerup', swipeEnd);
+document.addEventListener('pointercancel', swipeEnd);
+document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+/* to the one before or after (the ← → under a work's, a book's, an item's or a fan set's page, the arrow keys, a
+   swipe's end): the page slides away to that side, fading, and the other comes in from the other side, as a swipe
+   has it on a phone (the user: 按這兩個按鈕切換時要做補間動畫特效, 2026-12-13). Thrown by a finger, it flies off the
+   screen from where the finger left it; from its place, it goes as far as the next one comes (a third of the screen),
+   so it is still seen going as it fades, with no empty screen between the two */
+let sliding = false;
+function slideTo(a, fwd, after, thrown) {
+  const to = a.pathname + (a.search || location.search), root = VIEWS[view];
+  const turn = () => (to === location.pathname + location.search ? route() : go(to));
+  if (CALM) { turn(); if (after) after(); return; }
+  sliding = true;
   root.style.transition = 'transform .22s var(--ease-out), opacity .22s linear';
-  root.style.transform = `translateX(${fwd ? -innerWidth : innerWidth}px)`;
+  root.style.transform = `translateX(${(fwd ? -1 : 1) * (thrown ? 1 : 0.3) * innerWidth}px)`;
   root.style.opacity = '0';
   setTimeout(() => {
-    go(href);
+    turn();
     root.style.transition = 'none';
     root.style.transform = `translateX(${(fwd ? 0.3 : -0.3) * innerWidth}px)`;
     void root.offsetWidth;
     root.style.transition = 'transform .42s var(--ease-out), opacity .42s var(--ease-out)';
     root.style.transform = root.style.opacity = '';
-    done(440);
+    setTimeout(() => { root.style.transition = ''; sliding = false; if (after) after(); }, 440);
   }, 220);
 }
-document.addEventListener('pointerup', swipeEnd);
-document.addEventListener('pointercancel', swipeEnd);
-document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('click', (e) => {
+  const a = e.target instanceof Element ? e.target.closest('.proj-nav a[href]') : null;
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();   // (not the page change of every link, js/main.js above)
+  if (!sliding) slideTo(a, a.classList.contains('next'));
+}, true);
 /* a link inside words (.peek, js/core.js): a finger's first tap opens its window and stays on the page, a tap on the
    window or the words again goes, a tap anywhere else closes it (the user's 改成乙, 2026-12-12). A mouse's click and
    the keyboard go at once (a mouse has opened it by coming over it) */

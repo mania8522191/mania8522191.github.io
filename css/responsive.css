@@ -53,7 +53,7 @@
   .about-fig{max-width:420px;margin-bottom:14px}
   .about-fig .about-badge{right:10px}
   .proj-nav{grid-template-columns:minmax(0,1fr)}
-  .proj-nav .next{text-align:left;justify-items:start}
+  .proj-nav .next{text-align:left;justify-items:start;justify-self:start}
   .pc-pair{grid-template-columns:minmax(0,auto)}
   .proj-imgs.side{grid-template-columns:minmax(0,1fr)}
   .proj-imgs.side>.art-lit{grid-area:var(--i) / 1 / span 1 / span 1}

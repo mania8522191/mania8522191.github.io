@@ -67,6 +67,8 @@ const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
 fitWatch($('#bk-prev-t'), 10); fitWatch($('#bk-next-t'), 10);   // (the title: js/core.js)
+/* their links are only as wide as their words (css/works.css .proj-nav): more room is told by the bar's width */
+if (window.ResizeObserver) new ResizeObserver(() => { fitLine($('#bk-prev-t')); fitLine($('#bk-next-t')); }).observe($('#bk-prev').parentElement);
 function renderBook(i) {
   const b = BOOKS[i], blur = b.blur || [];
   $('#bk-title').textContent = b.t;
