@@ -59,13 +59,25 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    timelapse, SORT, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
    main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.cat-btn,
    .back, .gd-out, .bd-zoom) are 36px circles of the same ring with a gold mark. A new button takes one of the two
-   classes, not a look of its own */
+   classes (a link on or back: .go-btn, below), not a look of its own */
 .pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
 .btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
 .btn.ghost{color:var(--fg)}
 .pill:hover,.pill[aria-expanded="true"],.pill[aria-selected="true"],.btn:hover{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
 .pill:focus-visible,.btn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .pill>svg:first-child,.btn>svg:first-child{flex:none;width:1.15em;height:1.15em;color:var(--g-gold)}
+/* a link on to another site (在 X 看更多), or back to a page (全部完稿), and the board's two small actions (save the
+   original, log out): what were underlined words, now the words and beside them a small ring of the same look
+   holding a gold mark (the user's pick C, 2026-12-12: 整個網站的這種按紐 做更好的設計); hovered, the words gold, the
+   ring filled gold, its mark dark and a step on its way (--gx, --gy: on to another site, up and right) */
+.go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:color .35s}
+.go-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
+.go-ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
+.go-btn:hover,.go-btn:focus-visible{color:var(--g-gold)}
+.go-btn:hover .go-ic,.go-btn:focus-visible .go-ic{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.go-btn:hover .go-ic svg,.go-btn:focus-visible .go-ic svg{transform:translate(var(--gx,1px),var(--gy,-1px))}
+.go-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.go-back{--gx:-2px;--gy:0px}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}

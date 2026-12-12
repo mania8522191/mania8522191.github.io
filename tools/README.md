@@ -27,6 +27,14 @@
 送出、追蹤），字是金色，`.btn ghost` 是白字。圓形按鈕（翻頁、返回、放回品書、放大）是 36px 的同一種圓框。
 新的按鈕加上 `pill` 或 `btn` 就好，不要另外寫框和顏色。
 
+**連結按鈕**（`.go-btn`，2026-12-12 起，你選的 C）：原本是底線字的連結（在 X／YouTube 看更多、在 YouTube 觀看、
+在 pixiv 查看、前往 Google 雲端相簿、全部完稿，和留言板管理頁的下載原檔、登出）改成「字＋旁邊一個 32px 小圓框」，
+圓框是同一種暗金細框，裡面是金色小圖示；滑鼠移上去字變金色、圓框填滿金色、圖示往它的方向動一下。
+圖示在 `index.html` 的 `go-out`（到別的網站 ↗）、`go-back`（← 回去，圓框放在字前面）、`go-dl`（下載）、`go-exit`（登出）。
+寫法：`<a class="go-btn"><span data-i18n="…">字</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>`；
+翻譯放在裡面的 `span`，不要放在 `a` 上（不然換語言時會把圓框洗掉），翻譯的字也不要再加 ↗。
+句子中間的連結（關於頁的介紹、作品頁的周邊名稱）維持底線字。
+
 **程式**（`js/`）照這個順序合併成一個 `site.js`，前面檔案定義的東西後面的檔案可以直接用：
 `data` 資料 → `core` 共用小工具 → `i18n` 三種語言的文字 → `game` 遊戲頁 → `lightbox` 看圖的視窗 →
 `menu` 手機選單 → `goods` 周邊 → `event` 展場 → `wall` 作品牆 → `work` 作品頁 → `tag` 標籤頁 → `artbook` 畫冊列表、畫冊頁 →
@@ -689,7 +697,7 @@ Illustrations 和 Art Books 裡點圖（作品、製作過程、畫冊跨頁）�
 - 看起來粗細不同，是字型本身不同：標題的 Cinzel 和明朝體筆畫細，內文的 Figtree 和中文的思源黑體（Noto Sans TC）筆畫比較粗；
   白字也比灰字顯得粗。不是字重的差別
 - 按鈕不會自己用網頁的字型：圓形按鈕（`.cat-btn`、`.gd-out`）的 ← → ✕ 寫了 `font-family:inherit`，跟網站字型一樣；
-  新的按鈕用 `.pill` 或 `.btn`（已經是 `font:inherit`），不要另外做
+  新的按鈕用 `.pill`、`.btn` 或連結用的 `.go-btn`（都已經是 `font:inherit`），不要另外做
 
 ## NSFW 預覽
 

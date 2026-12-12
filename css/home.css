@@ -62,8 +62,6 @@
 /* X: a logo's width of room on each side, so the posts stay in the middle, clear of the logo's corner */
 #home-x .sns-body{padding:0 calc(var(--b) + 16px)}
 .sns-pop .tl-h{margin:0;font-size:var(--fs-name)}
-.home-more{margin-top:10px;font-size:var(--fs-small);color:var(--fg);text-underline-offset:5px;text-decoration-thickness:1px}
-.home-more:hover{color:var(--mute)}
 /* videos: three across (on phones a list, each picture beside its title); the cards are the work page's timelapse
    cards (css/works.css) with a smaller play button */
 .yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;margin-top:6px;text-align:left}
@@ -157,6 +155,3 @@
 .nsfw-pic:hover .nsfw-tag{letter-spacing:.32em}
 .nsfw-pic:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .nsfw-note{margin:0;max-width:34em;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.04em;text-wrap:balance}
-.nsfw-go{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1px solid rgba(208,166,90,.65);color:var(--fg);text-decoration:none;font-size:var(--fs-small);letter-spacing:.12em;transition:background .35s,border-color .35s,color .35s}
-.nsfw-go:hover{background:var(--g-gold);border-color:var(--g-gold);color:#111}
-.nsfw-go:focus-visible{outline:1px solid var(--fg);outline-offset:4px}

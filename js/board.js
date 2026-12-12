@@ -89,9 +89,10 @@ function bdPic(p, q, at, admin) {
   b.append(img);
   b.addEventListener('click', () => bdOpen(p.id, at, img));
   if (!admin) return b;
-  const box = el('div', 'bd-pw'), save = el('button', 'bd-orig', tr('board.orig'));   // the review page: save it as it was sent, to paint over it
+  const box = el('div', 'bd-pw'), save = el('button', 'go-btn bd-orig');   // the review page: save it as it was sent, to paint over it
   save.type = 'button';
-  save.dataset.i18n = 'board.orig';
+  save.innerHTML = '<span data-i18n="board.orig"></span><span class="go-ic" aria-hidden="true"><svg><use href="#go-dl"/></svg></span>';
+  save.firstChild.textContent = tr('board.orig');
   save.addEventListener('click', () => bdSaveOrig(p, q, at));
   box.append(b, save);
   return box;
