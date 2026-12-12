@@ -255,7 +255,7 @@ backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
 backBtn.setAttribute('aria-label', tr('nav.back'));
 backBtn.title = tr('nav.back');
-backBtn.innerHTML = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M8.5 2.5 3 7.5l5.5 5M3 7.5h23.5v15"/></svg>';
+backBtn.innerHTML = '<svg aria-hidden="true"><use href="#go-ret"/></svg>';   // (its ring: the link buttons', css/base.css)
 /* the pages inside a part have it (a work, a tag, an art book, the catalog, an item), not the parts the menu opens
    (the user asked): their title (first heading) in a box as wide as its words, and the one button moves into the shown
    page's */

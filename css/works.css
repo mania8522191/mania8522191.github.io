@@ -211,7 +211,8 @@
 .tl-card:hover .tl-play{transform:scale(1.08);background:rgba(11,11,11,.8)}
 .tl-dur{position:absolute;right:10px;bottom:10px;padding:2px 8px;background:rgba(11,11,11,.85);font-size:var(--fs-label);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tl-box iframe{display:block;width:100%;aspect-ratio:16 / 9;border:0;background:var(--bg-2)}
-.tl-cap{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;font-size:var(--fs-small);color:var(--fg-2)}
+/* the video's title, and under it its link, both centred (the user's 移到下方 不要跟影片名稱並列 兩者都置中, 2026-12-12) */
+.tl-cap{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:var(--fs-small);color:var(--fg-2)}
 /* a page's buttons (the timelapse, share: .pill, css/base.css) on a row of their own under the date and count (the
    empty ::after breaks the row before them) */
 .proj-meta:has(.meta-btn)::after{content:"";flex-basis:100%;order:1}
