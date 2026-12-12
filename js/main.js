@@ -22,7 +22,7 @@ const onArt = (t) => t instanceof Element && !!t.closest(ART);
 document.addEventListener('contextmenu', (e) => { if (onArt(e.target)) e.preventDefault(); });
 document.addEventListener('dragstart', (e) => {
   const t = e.target;
-  if (onArt(t) || (t instanceof Element && t.querySelector('img'))) e.preventDefault();   // a link around a picture
+  if (onArt(t) || (t instanceof Element && t.querySelector('img') && !t.matches('.peek'))) e.preventDefault();   // a link around a picture (not a link inside words: its window's picture is not dragged with it)
 });
 addEventListener('keydown', (e) => {
   if (zvInWin(e) || (view !== 'work' && view !== 'item' && view !== 'book') || e.altKey || e.metaKey || e.ctrlKey) return;

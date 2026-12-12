@@ -125,5 +125,3 @@
 .zv-chip-x{margin:0 4px 0 2px}   /* its ✕ (a round button, css/base.css), as far from the pill's round end all round */
 .zv-chip-b:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
 .proj-imgs img{cursor:zoom-in}
-.about-txt a{text-underline-offset:5px;text-decoration-thickness:1px}
-.about-txt a:hover{color:var(--mute)}

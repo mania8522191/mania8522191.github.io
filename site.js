@@ -194,7 +194,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
-   links: [words, address] */
+   links: [words, address]. Each is a link inside words (.peek), with its window */
 function linkLine(box, words, links) {
   while (box.children.length > links.length) {
     const last = box.lastElementChild;
@@ -203,13 +203,47 @@ function linkLine(box, words, links) {
   }
   links.forEach(([t, href], k) => {
     let a = box.children[k];
-    if (!a) { a = el('a'); box.append(document.createTextNode(''), a); }
+    if (!a) { a = el('a', 'peek'); a.append(''); box.append(document.createTextNode(''), a); }
     a.previousSibling.data = k ? tr('list.sep') : words;
-    a.textContent = t;
+    a.firstChild.data = t;
     a.href = href;
+    peekSet(a);
   });
   box.hidden = !links.length;
 }
+/* a link inside words (.peek, css/base.css): where there is a mouse, a small window over it holding what it goes to,
+   a goods' first cut-out, a book's front cover (half of its cover's spread) or the game's picture. The picture loads
+   when the mouse first comes onto its line (peekLoad), not with the page */
+const PEEK = matchMedia('(hover: hover)');
+function peekSet(a) {
+  const n = pageName(a.getAttribute('href')), book = n.startsWith('ab-') && BOOKS[byBook[n.slice(3)]];
+  const pic = !PEEK.matches ? '' : n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : book ? `/img/ab/${book.slug}_p0.webp` : n === 'game' ? '/img/game-cover.webp' : '';
+  let pop = a.querySelector('.pop');
+  if (!pic) { if (pop) pop.remove(); return; }
+  if (!pop) { pop = el('span', 'pop'); pop.setAttribute('aria-hidden', 'true'); pop.append(el('img')); a.append(pop); }
+  const img = pop.firstChild;
+  img.alt = '';
+  img.className = book ? (book.rtl ? 'bk rtl' : 'bk') : n === 'game' ? 'gm' : '';
+  if (img.dataset.src !== pic) { img.dataset.src = pic; img.removeAttribute('src'); }
+}
+const peekLoad = (line) => line.querySelectorAll('.peek img:not([src])').forEach((i) => { i.decoding = 'async'; i.src = i.dataset.src; });
+/* placed as it opens: under the words when the header leaves no room above them, and moved in from a side of the
+   screen (--px), its tail staying at the words */
+function peekPlace(a) {
+  const pop = a.querySelector('.pop');
+  if (!pop) return;
+  peekLoad(a.parentElement);
+  const r = a.getBoundingClientRect(), half = pop.offsetWidth / 2, cx = r.left + r.width / 2, w = document.documentElement.clientWidth, m = 12;
+  a.classList.toggle('below', r.top - pop.offsetHeight - 16 < $('.site-head').getBoundingClientRect().bottom + m);
+  a.style.setProperty('--px', `${Math.round(Math.max(m - (cx - half), Math.min(0, w - m - (cx + half))))}px`);
+}
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+  const a = e.target.closest('.peek');
+  if (a) peekPlace(a);
+  else if (e.target.querySelector(':scope > .peek')) peekLoad(e.target);   // onto a line: its pictures start coming
+});
+document.addEventListener('focusin', (e) => { const a = e.target instanceof Element && e.target.closest('.peek'); if (a) peekPlace(a); });
 
 /* a line of words that stays on one line (a page's title, a book's name): when it is too long for its line, its font
    shrinks to fit (down to a floor). Measured again when the line's width changes, and once more fonts have come */
@@ -530,7 +564,7 @@ const I18N = {
     "about.p1": "mania8522191，以 hololive 的星街すいせい為主要題材的插畫創作者。2019 年開始在 pixiv 發表作品，內容包括紀念插畫、和其他 VTuber 的聯動圖，以及 BanG Dream!、アズールレーン 的同人創作。",
     "about.p2": "也製作周邊，曾以攤位 J44 參加台灣 Fancy Frontier 47。",
     "about.p3": "目前正一個人開發卡牌策略遊戲。",
-    "about.gameLink": "看遊戲介紹 →",
+    "about.gameLink": "看遊戲介紹",
     "facts.works": "件作品",
     "facts.pages": "張圖",
     "facts.since": "開始在 pixiv 發表",
@@ -844,7 +878,7 @@ const I18N = {
     "about.p1": "mania8522191 is an illustrator who mainly draws hololive's Hoshimachi Suisei. Posting on pixiv since 2019, with commemorative illustrations, collaborations with other VTubers, and fan art of BanG Dream! and Azur Lane.",
     "about.p2": "Also makes goods, and exhibited at Fancy Frontier 47 in Taiwan (booth J44).",
     "about.p3": "Currently developing a card strategy game solo. ",
-    "about.gameLink": "See the game →",
+    "about.gameLink": "See the game",
     "facts.works": "works",
     "facts.pages": "images",
     "facts.since": "first pixiv post",
@@ -1158,7 +1192,7 @@ const I18N = {
     "about.p1": "hololive の星街すいせいを中心に描いているイラストレーターです。2019年から pixiv に作品を投稿しており、記念イラストや他の VTuber とのコラボイラスト、BanG Dream!・アズールレーンのファンアートなどを描いています。",
     "about.p2": "グッズ制作も行っており、台湾の Fancy Frontier 47 にサークル参加しました（スペース J44）。",
     "about.p3": "現在、カードストラテジーゲームを個人で開発中です。",
-    "about.gameLink": "ゲーム紹介へ →",
+    "about.gameLink": "ゲーム紹介へ",
     "facts.works": "作品",
     "facts.pages": "枚のイラスト",
     "facts.since": "pixiv 投稿開始",
@@ -5367,6 +5401,7 @@ function artOf(img) {
 /* About page: the photo and avatar swap */
 /* ---------- about: the photo and the plush avatar trade places when the small round one is clicked ---------- */
 const aboutMain = $('#about-main'), aboutSwap = $('#about-swap');
+document.querySelectorAll('.about-txt .peek').forEach(peekSet);   // the link to the game in the words, with its window (js/core.js)
 const aboutBadge = aboutSwap.querySelector('img'), aboutIc = aboutSwap.querySelector('.about-swap-ic');
 const ABOUT_PICS = {
   photo: { big: '/img/me.webp', small: '/img/me-badge.webp', alt: 'about.photoAlt' },
@@ -6759,7 +6794,7 @@ const onArt = (t) => t instanceof Element && !!t.closest(ART);
 document.addEventListener('contextmenu', (e) => { if (onArt(e.target)) e.preventDefault(); });
 document.addEventListener('dragstart', (e) => {
   const t = e.target;
-  if (onArt(t) || (t instanceof Element && t.querySelector('img'))) e.preventDefault();   // a link around a picture
+  if (onArt(t) || (t instanceof Element && t.querySelector('img') && !t.matches('.peek'))) e.preventDefault();   // a link around a picture (not a link inside words: its window's picture is not dragged with it)
 });
 addEventListener('keydown', (e) => {
   if (zvInWin(e) || (view !== 'work' && view !== 'item' && view !== 'book') || e.altKey || e.metaKey || e.ctrlKey) return;

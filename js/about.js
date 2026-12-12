@@ -1,6 +1,7 @@
 /* About page: the photo and avatar swap */
 /* ---------- about: the photo and the plush avatar trade places when the small round one is clicked ---------- */
 const aboutMain = $('#about-main'), aboutSwap = $('#about-swap');
+document.querySelectorAll('.about-txt .peek').forEach(peekSet);   // the link to the game in the words, with its window (js/core.js)
 const aboutBadge = aboutSwap.querySelector('img'), aboutIc = aboutSwap.querySelector('.about-swap-ic');
 const ABOUT_PICS = {
   photo: { big: '/img/me.webp', small: '/img/me-badge.webp', alt: 'about.photoAlt' },
