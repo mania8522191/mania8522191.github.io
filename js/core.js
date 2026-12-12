@@ -32,35 +32,41 @@ function linkLine(box, words, links) {
     a.previousSibling.data = k ? tr('list.sep') : words;
     a.firstChild.data = t;
     a.href = href;
+    a.classList.remove('open');   // (the page shown again, or another in its place: its windows closed)
     peekSet(a);
   });
   box.hidden = !links.length;
 }
-/* a link inside words (.peek, css/base.css): where there is a mouse, a small window over it holding what it goes to,
-   a goods' first cut-out, a book's front cover (half of its cover's spread) or the game's picture. The picture loads
-   when the mouse first comes onto its line (peekLoad), not with the page */
-const PEEK = matchMedia('(hover: hover)');
+/* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book's front
+   cover (half of its cover's spread) or the game's picture. The picture loads when it is first wanted (peekLoad: a
+   mouse coming onto its line, or a first tap), not with the page */
 function peekSet(a) {
   const n = pageName(a.getAttribute('href')), book = n.startsWith('ab-') && BOOKS[byBook[n.slice(3)]];
-  const pic = !PEEK.matches ? '' : n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : book ? `/img/ab/${book.slug}_p0.webp` : n === 'game' ? '/img/game-cover.webp' : '';
+  const pic = n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : book ? `/img/ab/${book.slug}_p0.webp` : n === 'game' ? '/img/game-cover.webp' : '';
   let pop = a.querySelector('.pop');
   if (!pic) { if (pop) pop.remove(); return; }
   if (!pop) { pop = el('span', 'pop'); pop.setAttribute('aria-hidden', 'true'); pop.append(el('img')); a.append(pop); }
   const img = pop.firstChild;
   img.alt = '';
-  img.className = book ? (book.rtl ? 'bk rtl' : 'bk') : n === 'game' ? 'gm' : '';
-  if (img.dataset.src !== pic) { img.dataset.src = pic; img.removeAttribute('src'); }
+  img.classList.toggle('bk', !!book);
+  img.classList.toggle('rtl', !!(book && book.rtl));
+  img.classList.toggle('gm', n === 'game');
+  if (img.dataset.src !== pic) { img.dataset.src = pic; img.removeAttribute('src'); img.classList.remove('loaded'); }
 }
-const peekLoad = (line) => line.querySelectorAll('.peek img:not([src])').forEach((i) => { i.decoding = 'async'; i.src = i.dataset.src; });
+const peekLoad = (line) => line.querySelectorAll('.peek img:not([src])').forEach((i) => {
+  i.decoding = 'async';
+  i.src = i.dataset.src;
+  i.decode().then(() => i.classList.add('loaded'), () => {});   // it fades in once it can be drawn
+});
 /* placed as it opens: under the words when the header leaves no room above them, and moved in from a side of the
-   screen (--px), its tail staying at the words */
+   screen (--px), its tail staying at the words. Its size is css/base.css's (--pw, --ph): a closed one has none */
 function peekPlace(a) {
-  const pop = a.querySelector('.pop');
-  if (!pop) return;
+  if (!a.querySelector('.pop')) return;
   peekLoad(a.parentElement);
-  const r = a.getBoundingClientRect(), half = pop.offsetWidth / 2, cx = r.left + r.width / 2, w = document.documentElement.clientWidth, m = 12;
-  a.classList.toggle('below', r.top - pop.offsetHeight - 16 < $('.site-head').getBoundingClientRect().bottom + m);
-  a.style.setProperty('--px', `${Math.round(Math.max(m - (cx - half), Math.min(0, w - m - (cx + half))))}px`);
+  const s = getComputedStyle(a), pw = parseFloat(s.getPropertyValue('--pw')), ph = parseFloat(s.getPropertyValue('--ph'));
+  const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, w = document.documentElement.clientWidth, m = 12;
+  a.classList.toggle('below', r.top - ph - 16 < $('.site-head').getBoundingClientRect().bottom + m);
+  a.style.setProperty('--px', `${Math.round(Math.max(m - (cx - pw / 2), Math.min(0, w - m - (cx + pw / 2))))}px`);
 }
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;

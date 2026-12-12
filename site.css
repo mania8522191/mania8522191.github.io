@@ -98,29 +98,36 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}
 .go-next{--gx:2px;--gy:0px}
 /* a link inside words (這張插畫做成了周邊：A、B, 看遊戲介紹): the words white over a fine dotted gold line, a name
-   moving to the next line whole (a long one wraps inside itself). Hovered or reached by the keyboard, the words and
-   the line turn gold, the line whole, and over the words a small window of the buttons' look comes up holding, on a
-   round light, what the link goes to: a goods' cut-out, a book's front cover, the game's picture (the user's pick F,
-   2026-12-12, after 沒新設計嗎). The window is made only where there is a mouse and its picture loads on the first
-   hover of its line (peekSet, js/core.js); under the words when the header leaves no room above them, and moved in
-   from a side of the screen (--px), its tail still at the words. A phone shows the words and line; a tap goes */
-.peek{position:relative;display:inline-block;color:var(--fg);text-decoration:underline dotted rgba(208,166,90,.8);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s}
-.peek .pop{position:absolute;left:calc(50% + var(--px,0px));bottom:calc(100% + 16px);z-index:5;display:grid;place-items:center;width:168px;height:132px;border:1px solid var(--ring-line);border-radius:16px;background:rgba(11,11,11,.94);box-shadow:var(--ring-shadow),0 12px 28px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,10px) scale(.94);transform-origin:calc(50% - var(--px,0px)) 100%;transition:opacity .3s,transform .45s var(--ease-out);pointer-events:none}
+   moving to the next line whole (a long one wraps inside itself). Open, the words and the line turn gold, the line
+   whole, and over the words a small window of the buttons' look comes up holding, on a round light, what the link
+   goes to: a goods' cut-out, a book's front cover, the game's picture (the user's pick F, 2026-12-12, after 沒新設計嗎).
+   It opens while a mouse is over it or the keyboard is on it, and on a phone at a first tap (.open), a tap on the
+   window or the words then going (the user's 改成乙, js/main.js). Its picture loads when first wanted and fades in
+   (peekSet, js/core.js). Closed, the window is not there at all (display), so one near a side of a phone leaves no
+   room to scroll to; open, it is under the words when the header leaves no room above them (.below) and moved in
+   from a side of the screen (--px), its tail still at the words */
+.peek{--pw:168px;--ph:132px;--from:translate(-50%,10px) scale(.94);position:relative;display:inline-block;color:var(--fg);text-decoration:underline dotted rgba(208,166,90,.8);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s}
+.peek.below{--from:translate(-50%,-10px) scale(.94)}
+.peek .pop{position:absolute;left:calc(50% + var(--px,0px));bottom:calc(100% + 16px);z-index:5;display:none;place-items:center;width:var(--pw);height:var(--ph);border:1px solid var(--ring-line);border-radius:16px;background:rgba(11,11,11,.94);box-shadow:var(--ring-shadow),0 12px 28px rgba(0,0,0,.55);opacity:0;transform:var(--from);transform-origin:calc(50% - var(--px,0px)) 100%;transition:opacity .3s,transform .45s var(--ease-out),display .45s allow-discrete;pointer-events:none}
 .peek .pop::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--lit)}
 .peek .pop::after{content:"";position:absolute;left:calc(50% - var(--px,0px));top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ring-line)}
-.peek.below .pop{top:calc(100% + 16px);bottom:auto;transform:translate(-50%,-10px) scale(.94);transform-origin:calc(50% - var(--px,0px)) 0}
+.peek.below .pop{top:calc(100% + 16px);bottom:auto;transform-origin:calc(50% - var(--px,0px)) 0}
 .peek.below .pop::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ring-line)}
-.peek img{position:relative;max-width:132px;max-height:100px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.peek img{position:relative;max-width:132px;max-height:100px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));opacity:0;transition:opacity .3s}
+.peek img.loaded{opacity:1}
 .peek img.bk,.peek img.gm{width:132px;height:93px;max-height:none;object-fit:cover;object-position:right;filter:none;box-shadow:0 4px 12px rgba(0,0,0,.6)}
 .peek img.bk{outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}   /* a black cover still a book on the dark */
 .peek img.rtl{object-position:left}   /* a book bound on the right: its front cover the spread's left half */
 .peek img.gm{height:74px}
 @media (hover:hover){
   .peek:hover{color:var(--g-gold);text-decoration-style:solid}
-  .peek:hover .pop{opacity:1;transform:translate(-50%,0) scale(1)}
+  .peek:hover .pop{display:grid;opacity:1;transform:translate(-50%,0) scale(1)}
 }
-.peek:focus-visible{color:var(--g-gold);text-decoration-style:solid;outline:1px solid var(--fg);outline-offset:4px}
-.peek:focus-visible .pop{opacity:1;transform:translate(-50%,0) scale(1)}
+.peek:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.peek:focus-visible,.peek.open{color:var(--g-gold);text-decoration-style:solid}
+.peek:focus-visible .pop,.peek.open .pop{display:grid;opacity:1;transform:translate(-50%,0) scale(1)}
+.peek.open .pop{pointer-events:auto}   /* a tap on it goes */
+@starting-style{.peek:hover .pop,.peek:focus-visible .pop,.peek.open .pop{opacity:0;transform:var(--from)}}   /* where it comes from as it opens */
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}

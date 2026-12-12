@@ -95,6 +95,23 @@ function swipeEnd(e) {
 document.addEventListener('pointerup', swipeEnd);
 document.addEventListener('pointercancel', swipeEnd);
 document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+/* a link inside words (.peek, js/core.js): a finger's first tap opens its window and stays on the page, a tap on the
+   window or the words again goes, a tap anywhere else closes it (the user's 改成乙, 2026-12-12). A mouse's click and
+   the keyboard go at once (a mouse has opened it by coming over it) */
+let pressBy = '';
+document.addEventListener('pointerdown', (e) => { pressBy = e.pointerType; }, true);
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented) return;   // (the end of a swipe)
+  const a = e.target instanceof Element ? e.target.closest('.peek') : null;
+  const first = !!a && pressBy !== 'mouse' && e.detail > 0 && !a.classList.contains('open') && !!a.querySelector('.pop');
+  document.querySelectorAll('.peek.open').forEach((o) => o.classList.remove('open'));
+  if (!first) return;
+  e.preventDefault();
+  e.stopPropagation();
+  peekPlace(a);
+  a.classList.add('open');
+}, true);
+addEventListener('popstate', () => document.querySelectorAll('.peek.open').forEach((o) => o.classList.remove('open')));
 /* the share button on a work's, a book's, a catalog's and an item's page: a phone's own share sheet (LINE, IG, X…);
    on a computer the page's address is copied, and a gold bubble over the button says so (css/works.css .share-tip) */
 const PHONE = matchMedia('(hover: none) and (pointer: coarse)');
