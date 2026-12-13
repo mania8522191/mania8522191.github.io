@@ -381,7 +381,7 @@ function registerSns(btn) {
   SNS.push(s);
   snsWatch.observe(pop.firstElementChild);
   for (const node of [pop, btn]) {
-    node.addEventListener('pointerenter', () => pop.classList.add('lit'));
+    node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pop.classList.add('lit'); });   // a mouse only: a phone has no hover look
     node.addEventListener('pointerleave', () => pop.classList.remove('lit'));
   }
   btn.addEventListener('click', () => snsSet(snsAt === s ? null : s));

@@ -1184,7 +1184,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    the row slid on hover, and the logo wobbled inside its frame */
 .sns{flex:none;fill:var(--g-gold)}
 .sns-badge{align-self:center;width:clamp(40px,4.4vw,50px);height:auto;overflow:visible;fill:var(--g-gold)}
-.sns-c{fill:transparent;stroke:rgba(208,166,90,.42);stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .35s,fill .35s}
+.sns-c{fill:transparent;stroke:rgba(208,166,90,.42);stroke-width:3;vector-effect:non-scaling-stroke;transition:stroke .35s,fill .35s}
 @media (hover:hover){.channels a:hover .sns-c{stroke:var(--g-gold);fill:rgba(208,166,90,.08)}}
 .ch{font-family:var(--f-display);font-size:var(--fs-head);letter-spacing:.08em}
 .hd{font-size:var(--fs-small);color:var(--mute);overflow-wrap:anywhere}

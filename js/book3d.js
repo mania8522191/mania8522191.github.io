@@ -133,8 +133,8 @@ const b3Warm = (b) => { if (!b3Warmed.has(b.slug)) { b3Warmed.add(b.slug); new I
 /* on the list, a book turns toward you while the pointer is on it */
 function b3Hover(card, box, b) {
   const on = () => { b3Warm(b); b3Tween(box, b3At(box, B3_HOVER), 700); }, off = () => b3Tween(box, b3At(box, B3_REST), 900);
-  card.addEventListener('pointerenter', on);
-  card.addEventListener('pointerleave', off);
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });   // a mouse only: a phone has no hover look
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
   card.addEventListener('focus', on);
   card.addEventListener('blur', off);
 }
