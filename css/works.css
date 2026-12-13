@@ -92,6 +92,9 @@
    bare: no card and no shadow, each on a round light under them all (.fan-l, js/wall.js handOf) that shows its black
    outline; on hover the lights dim with the characters */
 .frame.cut .fan-c{overflow:visible;background:none;box-shadow:none}
+/* a layer of their own all the time, not only on hover: dropping it as the hover ends redrew the bare outline half a
+   pixel off where it stood (懸停移開後  跟原本的圖之間有偏移一點) */
+.frame.cut,.frame.cut .fan-c,.cover .frame.clear{will-change:transform}
 .fan-l{position:absolute;background:var(--lit);pointer-events:none;transition:opacity .5s var(--ease-out)}
 .cover:focus-visible .fan-l{opacity:.48}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cover:hover .fan-l{opacity:.48}}
 /* a work whose picture is see-through round its art ("clear": the 2025 round one): no box and no shadow, on a round
