@@ -251,6 +251,27 @@ document.addEventListener('pointerover', (e) => {
 });
 document.addEventListener('focusin', (e) => { const a = e.target instanceof Element && e.target.closest('.peek'); if (a) peekPlace(a); });
 
+/* a finger has no hover. While it presses, what it presses (and everything that is in) gets .tap, and keeps it a
+   moment after it lets go: each :hover look in css/ has a .tap twin, and the :hover itself only applies on screens
+   with a mouse (@media (hover:hover)), so a phone or tablet shows the look on a tap and it doesn't stay stuck after.
+   A press that turns into a scroll drops it (pointercancel); a short wait first keeps a scroll from flashing it */
+let tapEls = [], tapT = 0, tapOn = false;
+const tapShow = () => { tapOn = true; tapEls.forEach((n) => n.classList.add('tap')); };
+const tapOff = () => { clearTimeout(tapT); tapOn = false; tapEls.forEach((n) => n.classList.remove('tap')); tapEls = []; };
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' || !(e.target instanceof Element)) return;
+  tapOff();
+  for (let n = e.target; n && n !== document.body; n = n.parentElement) tapEls.push(n);
+  tapT = setTimeout(tapShow, 60);
+}, { passive: true });
+document.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'mouse' || !tapEls.length) return;
+  clearTimeout(tapT);
+  if (!tapOn) tapShow();   // a quick tap still shows it
+  tapT = setTimeout(tapOff, 450);
+}, { passive: true });
+document.addEventListener('pointercancel', tapOff, { passive: true });
+
 /* a line of words that stays on one line (a page's title, a book's name): when it is too long for its line, its font
    shrinks to fit (down to a floor). Measured again when the line's width changes, and once more fonts have come */
 function fitLine(el) {
@@ -559,6 +580,7 @@ const I18N = {
     "f4.p": "10 回合內還沒分出勝負？雙方剩下的牌庫會被摧毀，打到有一方倒下為止。",
     "chars.h": "角色一覽",
     "chars.sub": "共 18 位角色，立繪陸續公開中。點角色可以看完整立繪；標有 CARD 的角色，滑鼠移上去會顯示卡牌。",
+    "chars.subTouch": "共 18 位角色，立繪陸續公開中。點角色可以看完整立繪；標有 CARD 的角色，會連卡牌一起顯示。",
     "chars.tbd": "char{n} 的立繪尚未公開",
     "chars.view": "看 char{n} 的完整立繪",
     "chars.full": "char{n} 的完整立繪",
@@ -873,6 +895,7 @@ const I18N = {
     "f4.p": "No winner after 10 turns? Both remaining decks are destroyed, and the fight goes on until one side falls.",
     "chars.h": "Characters",
     "chars.sub": "18 characters, with more art revealed over time. Click a character to see the full art; hover over those marked CARD to see their card.",
+    "chars.subTouch": "18 characters, with more art revealed over time. Tap a character to see the full art; those marked CARD show their card next to it.",
     "chars.tbd": "Art for char{n} is not revealed yet",
     "chars.view": "View the full art of char{n}",
     "chars.full": "Full art of char{n}",
@@ -1187,6 +1210,7 @@ const I18N = {
     "f4.p": "10ターンで決着がつかなければ、双方の残りの山札が破壊され、どちらかが倒れるまで戦いは続きます。",
     "chars.h": "キャラクター",
     "chars.sub": "全18キャラクター。立ち絵は順次公開中です。クリックで立ち絵全体を表示、CARD の付いたキャラクターはマウスを乗せるとカードが見られます。",
+    "chars.subTouch": "全18キャラクター。立ち絵は順次公開中です。タップで立ち絵全体を表示、CARD の付いたキャラクターはカードも並べて表示されます。",
     "chars.tbd": "char{n} の立ち絵は未公開です",
     "chars.view": "char{n} の立ち絵を見る",
     "chars.full": "char{n} の立ち絵",
@@ -1411,6 +1435,12 @@ const CHAR_ART = new Set([1, 2, 3, 5, 8, 9, 11, 13, 15, 16, 18]);
 const CHAR_CARD = new Set([11, 13, 16]);
 const PAIR_W = {"11": 1025, "13": 1025, "16": 1025};   // characters whose card is shown on hover and next to the art
 const charList = $('#chars');
+/* a phone or tablet can't hover, so its intro says a tap shows those characters' art with the card beside it */
+if (matchMedia('(hover: none)').matches) {
+  const sub = $('.chars-sub[data-i18n="chars.sub"]');
+  sub.dataset.i18n = 'chars.subTouch';
+  sub.textContent = tr('chars.subTouch');
+}
 const artChars = [];
 const no2 = (n) => String(n).padStart(2, '0');
 for (let n = 1; n <= 18; n++) {

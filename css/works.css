@@ -43,7 +43,7 @@
 .years-in::-webkit-scrollbar{display:none}
 .years-in::before,.years-in::after{content:"";flex:1 0 8px}
 .years-in button{flex:none;padding:6px clamp(7px,1.1vw,14px);border:0;background:none;color:var(--mute);font-family:var(--f-display);font-size:var(--fs-bar);letter-spacing:.12em;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .3s}
-.years-in button:hover{color:var(--fg-2)}
+.years-in button.tap{color:var(--fg-2)}@media (hover:hover){.years-in button:hover{color:var(--fg-2)}}
 .years-in button[aria-current="true"]{color:var(--fg)}
 .years-in button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 /* sort menu at the right end of the year bar: a .pill (css/base.css) that opens a small panel (newest first / oldest first);
@@ -60,7 +60,7 @@
 .sortx-menu::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--g-gold),transparent);opacity:.7}
 .sortx.open .sortx-menu{visibility:visible;opacity:1;transform:none;transition:opacity .25s ease,transform .45s var(--ease-out),visibility 0s}
 .sortx-menu button{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-small);letter-spacing:.04em;text-align:left;cursor:pointer;transition:background .25s,color .25s}
-.sortx-menu button:hover{background:rgba(242,239,233,.05);color:var(--fg-2)}
+.sortx-menu button.tap{background:rgba(242,239,233,.05);color:var(--fg-2)}@media (hover:hover){.sortx-menu button:hover{background:rgba(242,239,233,.05);color:var(--fg-2)}}
 .sortx-menu button[aria-checked="true"]{color:var(--fg)}
 .sortx-menu button:focus-visible{outline:1px solid var(--fg);outline-offset:-1px}
 .sortx-dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--mute);transition:background .3s,border-color .3s,transform .4s var(--ease-out)}
@@ -80,21 +80,21 @@
 .wall{margin-top:clamp(36px,5vw,64px)}
 .cover{position:absolute;left:0;top:0;display:block;text-decoration:none;scroll-margin-top:calc(var(--head) + 24px)}
 .cover .frame{box-shadow:0 14px 36px rgba(0,0,0,.55);transform:rotate(var(--tilt,0deg));transition:clip-path 1.3s var(--ease-out) var(--d,0s),transform .6s var(--ease-out)}
-.cover:hover,.cover:focus-visible{z-index:90!important}
-.cover:hover .frame,.cover:focus-visible .frame{transform:none;will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
+.cover:focus-visible,.cover.tap{z-index:90!important}@media (hover:hover){.cover:hover{z-index:90!important}}
+.cover:focus-visible .frame,.cover.tap .frame{transform:none;will-change:transform}@media (hover:hover){.cover:hover .frame{transform:none;will-change:transform}}   /* (a layer of its own meanwhile: css/motion.css) */
 .frame{position:relative;display:block;aspect-ratio:var(--ar);max-width:100%;overflow:hidden;background:var(--bg-2)}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
 /* a collection on the wall: three of its pieces dealt loosely as a hand of cards, from top left to bottom right, the
    last on top (each card's place and turn come from dealCards() in js/wall.js); on hover each turns a little further */
 .frame.fan{overflow:visible;background:none;box-shadow:none}
 .fan-c{position:absolute;width:var(--cw);aspect-ratio:var(--ca);overflow:hidden;background:var(--bg-2);box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .6s var(--ease-out)}
-.cover:hover .fan-c,.cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)));will-change:transform}   /* (a layer of its own meanwhile: css/motion.css) */
+.cover:focus-visible .fan-c,.cover.tap .fan-c{transform:rotate(calc(1.5 * var(--r)));will-change:transform}@media (hover:hover){.cover:hover .fan-c{transform:rotate(calc(1.5 * var(--r)));will-change:transform}}   /* (a layer of its own meanwhile: css/motion.css) */
 /* a work whose cover is its characters cut out ("cut", js/wall.js dealFigures): dealt like the cards, all of them, but
    bare: no card and no shadow, each on a round light under them all (.fan-l, js/wall.js handOf) that shows its black
    outline; on hover the lights dim with the characters */
 .frame.cut .fan-c{overflow:visible;background:none;box-shadow:none}
 .fan-l{position:absolute;background:var(--lit);pointer-events:none;transition:opacity .5s var(--ease-out)}
-.cover:hover .fan-l,.cover:focus-visible .fan-l{opacity:.48}
+.cover:focus-visible .fan-l,.cover.tap .fan-l{opacity:.48}@media (hover:hover){.cover:hover .fan-l{opacity:.48}}
 /* a work whose picture is see-through round its art ("clear": the 2025 round one): no box and no shadow, on a round
    light round it (.art-lit, js/wall.js makeCover) that dims with it on hover */
 .cover .frame.clear{background:none;box-shadow:none;overflow:visible}
@@ -103,16 +103,16 @@
 .art-lit{position:absolute;left:50%;aspect-ratio:1;background:var(--lit);pointer-events:none;opacity:0;transition:opacity .9s var(--ease-out)}
 .art-lit.on{opacity:1}
 .cover .art-lit{transition-duration:.5s}
-.cover:hover .art-lit.on,.cover:focus-visible .art-lit.on{opacity:.48}
+.cover:focus-visible .art-lit.on,.cover.tap .art-lit.on{opacity:.48}@media (hover:hover){.cover:hover .art-lit.on{opacity:.48}}
 /* on hover the cards darken one by one, as much as --veil, instead of a box over them: turned further they reach past
    it (a see-through picture darkens the same way: a box would show round its art) */
 .frame.fan .ov,.frame.clear .ov{background:none}
 .fan-c img,.frame.clear img{transition:filter .5s var(--ease-out)}
-.cover:hover .frame.fan img,.cover:focus-visible .frame.fan img,.cover:hover .frame.clear img,.cover:focus-visible .frame.clear img{filter:brightness(.48);transition:transform 1.4s var(--ease-out),filter .5s var(--ease-out)}
+.cover:focus-visible .frame.fan img,.cover:focus-visible .frame.clear img,.cover.tap .frame.fan img,.cover.tap .frame.clear img{filter:brightness(.48);transition:transform 1.4s var(--ease-out),filter .5s var(--ease-out)}@media (hover:hover){.cover:hover .frame.fan img,.cover:hover .frame.clear img{filter:brightness(.48);transition:transform 1.4s var(--ease-out),filter .5s var(--ease-out)}}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--veil);opacity:0}
 .ov-t{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.06em;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .ov-m{font-size:var(--fs-label);letter-spacing:.16em;color:var(--fg);opacity:.8}
-.cover:hover .ov,.cover:focus-visible .ov{opacity:1;will-change:opacity}
+.cover:focus-visible .ov,.cover.tap .ov{opacity:1;will-change:opacity}@media (hover:hover){.cover:hover .ov{opacity:1;will-change:opacity}}
 .cover:focus-visible{outline:1px solid var(--fg);outline-offset:6px}
 .cap{display:none}
 @media (hover:none){
@@ -138,7 +138,7 @@
 .proj-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-small);color:var(--mute)}
 .proj-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:var(--fs-small);color:var(--mute);max-width:46em}
 .proj-tags a{color:inherit;text-decoration:none;transition:color .3s}   /* each opens its tag's page */
-.proj-tags a:hover,.proj-tags a:focus-visible{color:var(--g-gold)}
+.proj-tags a:focus-visible,.proj-tags a.tap{color:var(--g-gold)}@media (hover:hover){.proj-tags a:hover{color:var(--g-gold)}}
 .proj-imgs{display:grid;justify-items:center;gap:clamp(16px,3vw,44px)}
 .proj-imgs img{display:block;height:auto;max-width:100%;background:var(--bg-2)}
 .proj-imgs.clear img{background:none}   /* see-through round the art ("clear", js/work.js) */
@@ -166,7 +166,7 @@
 .proj-nav a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;align-content:start;justify-self:start;align-self:start;width:max-content;max-width:100%;min-width:0}
 .proj-nav .nm.fit{justify-self:stretch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proj-nav .nm{font-family:var(--f-display);font-size:var(--fs-small);color:var(--mute);letter-spacing:.04em;overflow-wrap:anywhere;transition:color .35s}
-.proj-nav a:hover .nm,.proj-nav a:focus-visible .nm{color:var(--g-gold)}
+.proj-nav a:focus-visible .nm,.proj-nav a.tap .nm{color:var(--g-gold)}@media (hover:hover){.proj-nav a:hover .nm{color:var(--g-gold)}}
 .proj-nav .next{text-align:right;justify-items:end;justify-self:end}
 
 /* process timelapse video (links to YouTube; plays inline when self-hosted) */
@@ -195,7 +195,7 @@
 .step-btn{display:grid;justify-items:center;align-content:start;height:38px;padding:7px 0 0;border:0;background:none;font:inherit;color:var(--mute);cursor:pointer;transition:color .45s}
 .step-btn:has(~ [aria-current="true"]){color:var(--fg-2)}
 .step-btn[aria-current="true"]{color:var(--g-gold)}
-.step-btn:hover:not([aria-current="true"]){color:var(--fg)}
+.step-btn.tap:not([aria-current="true"]){color:var(--fg)}@media (hover:hover){.step-btn:hover:not([aria-current="true"]){color:var(--fg)}}
 .step-btn:focus-visible{outline:none}
 .step-btn:focus-visible b{outline:1px solid var(--fg);outline-offset:4px}
 /* a long picture, scrolled through like the finished one (js/work.js): its numbers stay at the foot of the screen, on
@@ -206,7 +206,7 @@
 @media (max-width:560px){.steps.tall .steps-nav{padding:0 10px}}
 .tl-card{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;background:var(--bg-2)}
 .tl-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),opacity .4s}
-.tl-card:hover img{transform:scale(1.03);opacity:.85}
+.tl-card.tap img{transform:scale(1.03);opacity:.85}@media (hover:hover){.tl-card:hover img{transform:scale(1.03);opacity:.85}}
 .tl-card:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .tl-play{position:absolute;left:50%;top:50%;margin:-16px 0 0 -16px;background:var(--ring-bg-pic)}   /* its play mark: a round button's ring (.go-ic, css/base.css), lit with the card (js/work.js: tlPlay) */
 /* on a work page as big as it was before (78px; the user's 改成之前的大小 設計保留, 2026-12-12), its ▷ with it */

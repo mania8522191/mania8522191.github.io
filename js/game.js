@@ -4,6 +4,12 @@ const CHAR_ART = new Set([1, 2, 3, 5, 8, 9, 11, 13, 15, 16, 18]);
 const CHAR_CARD = new Set([11, 13, 16]);
 const PAIR_W = {"11": 1025, "13": 1025, "16": 1025};   // characters whose card is shown on hover and next to the art
 const charList = $('#chars');
+/* a phone or tablet can't hover, so its intro says a tap shows those characters' art with the card beside it */
+if (matchMedia('(hover: none)').matches) {
+  const sub = $('.chars-sub[data-i18n="chars.sub"]');
+  sub.dataset.i18n = 'chars.subTouch';
+  sub.textContent = tr('chars.subTouch');
+}
 const artChars = [];
 const no2 = (n) => String(n).padStart(2, '0');
 for (let n = 1; n <= 18; n++) {

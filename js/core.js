@@ -76,6 +76,27 @@ document.addEventListener('pointerover', (e) => {
 });
 document.addEventListener('focusin', (e) => { const a = e.target instanceof Element && e.target.closest('.peek'); if (a) peekPlace(a); });
 
+/* a finger has no hover. While it presses, what it presses (and everything that is in) gets .tap, and keeps it a
+   moment after it lets go: each :hover look in css/ has a .tap twin, and the :hover itself only applies on screens
+   with a mouse (@media (hover:hover)), so a phone or tablet shows the look on a tap and it doesn't stay stuck after.
+   A press that turns into a scroll drops it (pointercancel); a short wait first keeps a scroll from flashing it */
+let tapEls = [], tapT = 0, tapOn = false;
+const tapShow = () => { tapOn = true; tapEls.forEach((n) => n.classList.add('tap')); };
+const tapOff = () => { clearTimeout(tapT); tapOn = false; tapEls.forEach((n) => n.classList.remove('tap')); tapEls = []; };
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' || !(e.target instanceof Element)) return;
+  tapOff();
+  for (let n = e.target; n && n !== document.body; n = n.parentElement) tapEls.push(n);
+  tapT = setTimeout(tapShow, 60);
+}, { passive: true });
+document.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'mouse' || !tapEls.length) return;
+  clearTimeout(tapT);
+  if (!tapOn) tapShow();   // a quick tap still shows it
+  tapT = setTimeout(tapOff, 450);
+}, { passive: true });
+document.addEventListener('pointercancel', tapOff, { passive: true });
+
 /* a line of words that stays on one line (a page's title, a book's name): when it is too long for its line, its font
    shrinks to fit (down to a floor). Measured again when the line's width changes, and once more fonts have come */
 function fitLine(el) {
