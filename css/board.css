@@ -46,7 +46,7 @@
 .bd-pic{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#141414;cursor:zoom-in}
 .bd-pic img{display:block;width:100%;height:auto;transition:transform .6s var(--ease-out)}
 .bd-pics:not([data-n="1"]) .bd-pic img{aspect-ratio:1;object-fit:cover}   /* several: square tiles; a click shows each whole */
-.bd-pic.tap img{transform:scale(1.03)}@media (hover:hover){.bd-pic:hover img{transform:scale(1.03)}}
+@media (hover:hover){.bd-pic:hover img{transform:scale(1.03)}}
 /* the owner's reply, under the post behind a thin gold line */
 .bd-reply{margin-top:22px;padding:2px 0 2px 20px;border-left:1px solid var(--ring-line)}
 .bd-rk{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;font-size:var(--fs-label);letter-spacing:.3em;color:var(--g-gold)}

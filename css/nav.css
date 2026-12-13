@@ -19,13 +19,13 @@
 .site-head .lang{margin-left:calc(var(--hd-gap) - 16px);padding-left:calc(var(--hd-gap) - 7px);border-left:1px solid var(--line)}
 .site-head .snd{margin-left:calc(var(--hd-gap) - 23px);padding-left:var(--hd-gap)}
 .lang button{padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
-.lang button[aria-pressed="true"],.lang button.tap{color:var(--fg)}@media (hover:hover){.lang button:hover{color:var(--fg)}}
+.lang button[aria-pressed="true"]{color:var(--fg)}@media (hover:hover){.lang button:hover{color:var(--fg)}}
 .lang button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .lang button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 /* background music on / off, beside the languages (js/sound.js), after a line like the one before them: four bars that
    dance while it plays; while it is off they are low, grey and struck through */
 .snd{display:inline-flex;align-items:center;justify-content:center;height:32px;margin-left:clamp(10px,1.8vw,26px);padding:0 6px 0 clamp(10px,1.8vw,22px);border:0;border-left:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:color .3s}
-.snd[aria-pressed="true"],.snd.tap{color:var(--fg)}@media (hover:hover){.snd:hover{color:var(--fg)}}
+.snd[aria-pressed="true"]{color:var(--fg)}@media (hover:hover){.snd:hover{color:var(--fg)}}
 .snd:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 .snd-bars::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1px;margin:-.5px 0 0 -9px;background:currentColor;transform:rotate(-45deg);transition:opacity .3s}
 .snd[aria-pressed="true"] .snd-bars::after{opacity:0}
