@@ -12,13 +12,15 @@ const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
 const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => {
-  const a = el('a', 'pill', t.replace(/\s*\([^)]*\)$/, ''));   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
+  const a = el('a', 'pill', `${t.replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`);   // its count after a space: 星街すいせい (40)   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
   a.href = tagHref(t);
   return a;
 });
-/* most works first, the row's three then the rest (the user, 2026-12-13: 角色按鈕順序 根據張數多寡來排列 從最多到最少;
-   a tie keeps js/data.js's order) */
-const charAll = [...CHARACTERS.shown, ...CHARACTERS.more].map((t, i) => [t, tagWorks(t).length, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((c) => c[0]);
+/* most works first, the row's three then the rest (the user, 2026-12-13: 角色按鈕順序 根據張數多寡來排列 從最多到最少);
+   a tie by time, the one with the newest work first (第二排列依據時間 越舊的圖越後面) */
+const charNew = (t) => tagWorks(t).sort(byMade)[0];
+const charAll = [...CHARACTERS.shown, ...CHARACTERS.more].filter((t) => tagWorks(t).length)
+  .sort((a, b) => tagWorks(b).length - tagWorks(a).length || byMade(charNew(a), charNew(b)));
 const CHAR_ROW = CHARACTERS.shown.length;
 $('#fan-chars-in').append(...charLinks(charAll.slice(0, CHAR_ROW)));
 charRest.append(...charLinks(charAll.slice(CHAR_ROW)).map((a, i) => {
