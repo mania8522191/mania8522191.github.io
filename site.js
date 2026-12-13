@@ -6894,11 +6894,16 @@ document.addEventListener('click', (e) => { if (e.timeStamp < swUntil) { e.preve
    swipe's end): the page slides away to that side, fading, and the other comes in from the other side, as a swipe
    has it on a phone (the user: 按這兩個按鈕切換時要做補間動畫特效, 2026-12-13). Thrown by a finger, it flies off the
    screen from where the finger left it; from its place, it goes as far as the next one comes (a third of the screen),
-   so it is still seen going as it fades, with no empty screen between the two */
+   so it is still seen going as it fades, with no empty screen between the two. The next one stays scrolled where this
+   one was, not back at the top (the user: 點擊時頁面不要跳回最上方，保持原來位置, 2026-12-13); a shorter page as far down as it goes */
 let sliding = false;
 function slideTo(a, fwd, after, thrown) {
   const to = a.pathname + (a.search || location.search), root = VIEWS[view];
-  const turn = () => (to === location.pathname + location.search ? route() : go(to));
+  const turn = () => {
+    const y = scrollY;
+    if (to === location.pathname + location.search) route(); else go(to);
+    scrollTo(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+  };
   if (CALM) { turn(); if (after) after(); return; }
   sliding = true;
   root.style.transition = 'transform .22s var(--ease-out), opacity .22s linear';
