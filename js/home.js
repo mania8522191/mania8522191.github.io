@@ -334,7 +334,7 @@ function snsSize(s) {
    frame, the button takes over looking just the same */
 function snsMove(s, open) {
   const pop = s.pop, b = `${s.btn.offsetWidth}px`, dock = getComputedStyle(snsDock), now = getComputedStyle(pop);
-  const ring = { width: b, height: b, borderRadius: getComputedStyle(s.btn).borderTopLeftRadius, borderWidth: getComputedStyle(s.btn.querySelector('.sns-c')).strokeWidth,
+  const ring = { width: b, height: b, borderRadius: getComputedStyle(s.btn).borderTopLeftRadius, borderWidth: getComputedStyle(s.btn).borderTopWidth,
     backgroundColor: dock.getPropertyValue('--ring-bg').trim(), boxShadow: dock.getPropertyValue('--ring-shadow').trim() };
   const from = pop.hidden ? ring : { width: now.width, height: now.height, borderRadius: now.borderTopLeftRadius, borderWidth: now.borderTopWidth, backgroundColor: now.backgroundColor, boxShadow: now.boxShadow };
   if (pop.anim) pop.anim.cancel();
