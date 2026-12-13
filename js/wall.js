@@ -16,6 +16,7 @@ function makeCover(href, pics, pos, eager, look, deal) {
   a.dataset.r = r.toFixed(4);
   if (look) a.dataset.look = look;   // the wall sizes a see-through round picture and cut-out characters for what shows of them
   if (fan) a.dataset.cw = fan.cw.toFixed(4);   // a card's (mean) share of the hand's width: the wall sizes the hand by its cards
+  if (cut && pics.length === 1) a.dataset.fw = fan.fw.toFixed(4);   // one cut-out character: how wide, in heights of itself
   if (fan && fan.ch) a.dataset.ch = fan.ch.toFixed(4);   // and a card's area in that width squared: by their area
   a.style.cssText = `--ar:${r.toFixed(4)};--pos:${pos}`;
   const ang = Math.random() * Math.PI * 2, dist = (150 + Math.random() * 150) * (innerWidth < 700 ? 0.55 : 1);
@@ -46,7 +47,7 @@ function handOf(pics, eager, cut, deal) {
   }).join('');
   const d = cut ? LIT.fig * Math.max(...fan.cards.map((c) => c.h)) : 0;   // the lights' size, as for the tallest
   const lights = cut ? fan.cards.map((c) => `<span class="fan-l" style="left:${pct(c.l + c.w / 2 - d / fan.r / 2)};top:${pct(c.t + c.h / 2 - d / 2)};width:${pct(d / fan.r)};height:${pct(d)}"></span>`).join('') : '';
-  return { r: fan.r, cw: fan.cw, cwp: pct(fan.cw), ch: fan.ch, cards: lights + cards };
+  return { r: fan.r, fw: fan.fw, cw: fan.cw, cwp: pct(fan.cw), ch: fan.ch, cards: lights + cards };
 }
 /* cards dealt loosely, from left to right and top to bottom: each a bit right of and below the one before and over
    it (the last in front), each at a slight turn of its own that grows from left to right, with a little chance in
@@ -101,7 +102,7 @@ function dealFigures(sizes, deal) {
     }
   }
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
-  return { r: W / H, cw: ws.reduce((s, w) => s + w, 0) / n / W,
+  return { r: W / H, fw: W, cw: ws.reduce((s, w) => s + w, 0) / n / W,
     cards: figs.map((f) => ({ w: f.w / W, h: f.h / H, l: (f.mx - f.w / 2 - x0) / W, t: (f.my - f.h / 2 - y0) / H, r: f.r, z: f.z })) };
 }
 /* a collection on the wall shows three of its pieces, any of them whatever its shape, a new pick on every page load,
@@ -481,6 +482,10 @@ function layoutWall() {
    under what is above it in both lanes (when they are far apart, the next cover that keeps to a lane goes first, into
    the shorter one, so no hole is left above the hand). Upright ones always keep to their lane, at a little less when
    need be. */
+/* cut-out characters fill their lane; a work of one character is as big as each of チビキーホルダー's three was when
+   they were one work, dealt CUT_FW wide (in heights of the tallest), so it keeps the size it had among the three
+   (the user, 2026-12-13: 封面大小改成跟還沒拆的時候的大小一樣) */
+const CUT_FW = 2.27;
 const SOLO = [0.8, 1.4], LONG = 0.45, SOLO_AREA = 2, ROUND = Math.sqrt(4 / Math.PI), SPAN = 1.2;
 /* place the covers of `order` on `box`, the same way everywhere: the wall (with its year headers, `heads`) and a
    collection's pieces (no headers). `units`: the grouping made before (buildUnits), if made for as many lanes; returns
@@ -501,7 +506,7 @@ function collage(box, order, units, seed, heads) {
     const span = lanes === 2 && +ch < 1 && hand > laneW * SPAN;   // wide cards: across the wall, a lane far too narrow
     const p = { u, span, row: u.row || (span ? [u.a] : null), wa: u.row ? 0 : u.pair ? colW * (0.9 + rand() * 0.1)
       : u.a.solo ? Math.min(laneW, big(u.a))
-      : look === 'cut' ? laneW * (0.94 + rand() * 0.06)
+      : look === 'cut' ? laneW * (0.94 + rand() * 0.06) * Math.min(1, (+u.a.el.dataset.fw || CUT_FW) / CUT_FW)
       : hand ? Math.min(span ? W - gap * 2 : laneW, hand) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
       const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
