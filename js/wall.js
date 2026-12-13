@@ -91,7 +91,9 @@ function dealFigures(sizes, deal) {
   const figs = deal ? deal.map(([x, y, r, z], k) => ({ w: ws[k], h: hs[k], mx: x, my: y, r, z })) : ws.map((w, k) => {
     if (k) mx += ((ws[k - 1] + w) / 2) * (0.66 + wobble(0.05));
     const bottom = 1 + (n > 1 ? (k / (n - 1)) * 0.1 : 0) + wobble(0.012);
-    return { w, h: hs[k], mx, my: bottom - hs[k] / 2, r: (n > 1 ? -6 + (12 * k) / (n - 1) : 0) + wobble(2), z: k };
+    return { w, h: hs[k], mx, my: bottom - hs[k] / 2, r: n > 1 ? -6 + (12 * k) / (n - 1) + wobble(2) : (Math.random() < 0.5 ? -1 : 1) * (4 + wobble(1.5)), z: k };
+    /* one alone leans one way or the other, as the outer two of three did, so on hover it turns further like them
+       (左右兩隻懸停都只有放大  沒有轉角度): upright it barely turned */
   });
   const xs = [], ys = [];
   for (const f of figs) {   // each one's corners, turned about its middle
