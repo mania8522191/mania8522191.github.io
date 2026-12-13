@@ -457,25 +457,37 @@ function inkRow(box, chosen) {
   box.classList.add('has-ink');
   box.append(ink);
   let placed = false;
-  const move = () => {
-    const c = box.querySelector(chosen);
+  const move = (to) => {
+    if (to === true) placed = false;   // the row moved: there at once
+    const c = to instanceof Element ? to : box.querySelector(chosen);
     if (!c || !c.offsetWidth) { if (!c) { ink.style.opacity = '0'; placed = false; } return; }   // hidden: placed when shown
     const s = getComputedStyle(c), gap = parseFloat(getComputedStyle(box).getPropertyValue('--ink-gap')) || 5;
     const pl = parseFloat(s.paddingLeft), pr = parseFloat(s.paddingRight), pb = parseFloat(s.paddingBottom);
+    const y = c.offsetTop + c.offsetHeight - pb + gap;
+    if (!placed && to instanceof Element) {   // no line yet (none chosen): it grows out from the middle of the one clicked
+      ink.style.transition = 'none';
+      ink.style.width = '0px';
+      ink.style.transform = `translate(${c.offsetLeft + c.offsetWidth / 2}px,${y}px)`;
+      ink.style.opacity = '1';
+      void ink.offsetWidth;
+      ink.style.transition = '';
+      placed = true;
+    }
     if (!placed) ink.style.transition = 'none';
     ink.style.width = `${c.offsetWidth - pl - pr}px`;
-    ink.style.transform = `translate(${c.offsetLeft + pl}px,${c.offsetTop + c.offsetHeight - pb + gap}px)`;
+    ink.style.transform = `translate(${c.offsetLeft + pl}px,${y}px)`;
     ink.style.opacity = '1';
     if (!placed) { void ink.offsetWidth; ink.style.transition = ''; placed = true; }
   };
   new MutationObserver(move).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed'] });
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => { placed = false; move(); });
+    const ro = new ResizeObserver(() => move(true));
     ro.observe(box);
     [...box.children].forEach((c) => { if (c !== ink) ro.observe(c); });
-  } else addEventListener('resize', () => { placed = false; move(); });
-  if (document.fonts) document.fonts.ready.then(() => { placed = false; move(); });
+  } else addEventListener('resize', () => move(true));
+  if (document.fonts) document.fonts.ready.then(() => move(true));
   move();
+  return move;   // move(a choice): the line to that one now, before it is chosen
 }
 document.querySelectorAll('.cats').forEach((b) => inkRow(b, 'a[aria-current="true"]'));
 document.querySelectorAll('.lang').forEach((b) => inkRow(b, 'button[aria-pressed="true"]'));
@@ -2304,7 +2316,21 @@ document.addEventListener('click', (e) => {   // a page chosen, or a click anywh
   const t = e.target instanceof Element ? e.target : null;
   navGrps.forEach((g) => { if (g.classList.contains('nav-grp') && g.classList.contains('open') && (!t || !g.contains(t) || t.closest('a'))) grpSet(g, false); });
 });
-document.addEventListener('portfolio-view', () => grpsShut());   // on every page change
+document.addEventListener('portfolio-view', () => grpsShut());
+/* the band's pages: one gold line under the page shown, as the header's. A page chosen there: the line glides to it
+   first, the band still open, and then the page changes (the user: 點擊次分類時，先播完底線滑動的特效，再跳轉網頁, 2026-12-13) */
+document.querySelectorAll('.nav-sub').forEach((sub) => {
+  const inkTo = inkRow(sub, 'a[aria-current="page"]');
+  new MutationObserver(() => inkTo(true)).observe(sub, { attributes: true, attributeFilter: ['style'] });   // the row placed under the name as it opens (subPlace)
+  sub.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!a || CALM || a.hasAttribute('aria-current') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();   // (not yet the page change, js/main.js, nor the band closing, above)
+    inkTo(a);
+    setTimeout(() => { grpSet(sub.parentElement, false); go(a.pathname + location.search); }, 550);
+  });
+});   // on every page change
 let navW = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== navW) { navW = innerWidth; grpsShut(); } });   // a new width: the band would be out of place
 function setMenu(open) {

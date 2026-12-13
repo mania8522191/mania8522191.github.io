@@ -41,7 +41,21 @@ document.addEventListener('click', (e) => {   // a page chosen, or a click anywh
   const t = e.target instanceof Element ? e.target : null;
   navGrps.forEach((g) => { if (g.classList.contains('nav-grp') && g.classList.contains('open') && (!t || !g.contains(t) || t.closest('a'))) grpSet(g, false); });
 });
-document.addEventListener('portfolio-view', () => grpsShut());   // on every page change
+document.addEventListener('portfolio-view', () => grpsShut());
+/* the band's pages: one gold line under the page shown, as the header's. A page chosen there: the line glides to it
+   first, the band still open, and then the page changes (the user: 點擊次分類時，先播完底線滑動的特效，再跳轉網頁, 2026-12-13) */
+document.querySelectorAll('.nav-sub').forEach((sub) => {
+  const inkTo = inkRow(sub, 'a[aria-current="page"]');
+  new MutationObserver(() => inkTo(true)).observe(sub, { attributes: true, attributeFilter: ['style'] });   // the row placed under the name as it opens (subPlace)
+  sub.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!a || CALM || a.hasAttribute('aria-current') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();   // (not yet the page change, js/main.js, nor the band closing, above)
+    inkTo(a);
+    setTimeout(() => { grpSet(sub.parentElement, false); go(a.pathname + location.search); }, 550);
+  });
+});   // on every page change
 let navW = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== navW) { navW = innerWidth; grpsShut(); } });   // a new width: the band would be out of place
 function setMenu(open) {

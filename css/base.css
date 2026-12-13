@@ -145,7 +145,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav-ink{position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--g-gold);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
 .nav.has-ink a[aria-current="page"]::after{transform:scaleX(0)}
 /* the same gold line under the chosen one of a row of choices (the wall's categories, the languages; js/core.js inkRow) */
-.has-ink{position:relative;--ink-gap:5px}
+:where(.has-ink){position:relative}   /* (the header's band stays fixed) */
+.has-ink{--ink-gap:5px}
 .ink{position:absolute;left:0;top:0;height:1px;width:0;background:var(--g-gold);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
 /* Work and About: a name with a small chevron. When the mouse comes over it, on a click or a tap, or from the keyboard,
    the header runs on below in a band with that part's pages side by side, their middle under the name (js/menu.js);
@@ -162,12 +163,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav.has-ink .nav-top.on .nav-lbl::after{transform:scaleX(0)}
 .nav-car{display:inline-block;width:.34em;height:.34em;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-.28em) rotate(45deg);transition:transform .45s var(--ease-out)}
 [aria-expanded="true"] > .nav-car{transform:translateY(.02em) rotate(-135deg)}
-.nav-sub{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + var(--head));display:flex;align-items:center;gap:clamp(28px,3vw,48px);padding:15px 0 17px var(--sub-x,0px);border-top:1px solid var(--line);background:var(--bg);box-shadow:0 26px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out),visibility 0s linear .45s}
+.nav-sub{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + var(--head));display:flex;align-items:center;gap:clamp(28px,3vw,48px);height:var(--head);padding:0 0 0 var(--sub-x,0px);background:var(--bg);box-shadow:0 26px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out),visibility 0s linear .45s}
 .nav-sub::before{content:"";position:absolute;left:var(--br-x,0px);width:var(--br-w,0px);bottom:100%;height:calc(var(--head) / 2)}   /* the way down from the name, under it only, still counts as the band */
 .nav-grp.open .nav-sub{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease-out),transform .45s var(--ease-out),visibility 0s}
 .nav-sub a{padding:4px 0}
 .nav-sub a::after{bottom:-2px}
-.nav.has-ink .nav-sub a[aria-current="page"]::after{transform:scaleX(1)}
+.nav-sub.has-ink a[aria-current="page"]::after{transform:scaleX(0)}   /* its line is the band's own gliding one (.ink, js/menu.js) */
 /* category switch: a dark curtain sweeps up over the page with a fine gold edge, names where you are going,
    then lifts away with the gold edge trailing */
 .curtain{position:fixed;left:0;right:0;top:var(--head);bottom:0;z-index:95;overflow:hidden;pointer-events:none}
