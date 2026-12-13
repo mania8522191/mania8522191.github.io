@@ -519,7 +519,7 @@ const I18N = {
     "home.dot": "第 {n} 張：{t}",
     "snd.label": "背景音樂",
     "works.sub": "{a} — {b} · {n} 件作品 · 點選封面看完整作品",
-    "works.chars": "依角色或組合瀏覽",
+    "works.chars": "依角色",
     "works.moreChars": "更多角色",
     "tag.sub": "{y} · {n} 件作品",
     "tag.sub1": "{y} · 1 件作品",
@@ -834,7 +834,7 @@ const I18N = {
     "home.dot": "Slide {n}: {t}",
     "snd.label": "Background music",
     "works.sub": "{a} — {b} · {n} works · Click a cover to see the full piece",
-    "works.chars": "Browse by character or duo",
+    "works.chars": "By character",
     "works.moreChars": "More characters",
     "tag.sub": "{y} · {n} works",
     "tag.sub1": "{y} · 1 work",
@@ -1149,7 +1149,7 @@ const I18N = {
     "home.dot": "{n}枚目：{t}",
     "snd.label": "BGM",
     "works.sub": "{a} — {b} · 全{n}作品 · 表紙をクリックすると作品ページを開きます",
-    "works.chars": "キャラクター・ユニットから探す",
+    "works.chars": "キャラクター別",
     "works.moreChars": "もっと見る",
     "tag.sub": "{y} · 全{n}作品",
     "tag.sub1": "{y} · 1作品",
@@ -3368,7 +3368,7 @@ function catText() {
   sub.textContent = tr(sub.dataset.i18n, catVars());
   $('#cats').querySelectorAll('a').forEach((a) => {
     a.setAttribute('aria-current', String(a.dataset.cat === (wallCat || 'fan')));
-    if (CAT_LIST[a.dataset.cat]) a.querySelector('.cats-n').textContent = CAT_LIST[a.dataset.cat].length;
+    if (CAT_LIST[a.dataset.cat]) a.querySelector('.cats-n').textContent = `(${CAT_LIST[a.dataset.cat].length})`;   // Fan Art (52) (the user, 2026-12-13)
   });
 }
 function yearText() {

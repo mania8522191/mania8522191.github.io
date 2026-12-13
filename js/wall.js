@@ -357,7 +357,7 @@ function catText() {
   sub.textContent = tr(sub.dataset.i18n, catVars());
   $('#cats').querySelectorAll('a').forEach((a) => {
     a.setAttribute('aria-current', String(a.dataset.cat === (wallCat || 'fan')));
-    if (CAT_LIST[a.dataset.cat]) a.querySelector('.cats-n').textContent = CAT_LIST[a.dataset.cat].length;
+    if (CAT_LIST[a.dataset.cat]) a.querySelector('.cats-n').textContent = `(${CAT_LIST[a.dataset.cat].length})`;   // Fan Art (52) (the user, 2026-12-13)
   });
 }
 function yearText() {

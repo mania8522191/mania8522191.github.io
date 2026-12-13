@@ -345,6 +345,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cats a::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
 /* the chosen one's line: css/base.css .ink; none on hover */
 .cats-n{margin-left:.5em;font-family:var(--f-body);font-size:var(--fs-label);letter-spacing:.04em;vertical-align:super;color:var(--mute)}
+.cats a:not([data-cat="nsfw"]) .cats-n{margin-left:.35em;font:inherit;letter-spacing:inherit;vertical-align:baseline;color:inherit}   /* a count in brackets, like the name (works張數改成 用() Fan Art (52) 這樣; NSFW's 18+ stays as it was) */
 .cats a[data-cat="nsfw"] .cats-n{color:#c4655a}
 @media (max-width:480px){.cats{gap:6px 20px}.cats a{font-size:var(--fs-small)}}
 /* NSFW: three blurred previews (blur baked into the files), a note, and the way to the cloud album */
