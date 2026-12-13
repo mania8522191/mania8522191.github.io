@@ -492,7 +492,7 @@ function collage(box, order, units, seed, heads) {
   const gap = W >= 1000 ? 26 : W >= 600 ? 18 : 12;
   const laneW = (W - (lanes - 1) * gap) / lanes;
   const colW = (laneW - gap) / 2;
-  const touch = matchMedia('(hover: none)').matches;
+  const touch = NO_HOVER;
   if (!units || units.lanes !== lanes) units = buildUnits(order, lanes);
   const big = (c) => colW * Math.sqrt(SOLO_AREA * c.r) * (c.el.dataset.look === 'clear' ? ROUND : 1) * (0.96 + rand() * 0.08);   // at SOLO_AREA
   const plan = units.map((u) => {

@@ -82,6 +82,7 @@
 .deck-arr:disabled{opacity:0;pointer-events:none}
 .deck-arr.prev{left:-6px}.deck-arr.next{right:-6px}
 @media (hover:none){.deck-arr{display:none}}
+.handheld .deck-arr{display:none}   /* the same on a phone or tablet that claims hover (js/core.js HANDHELD) */
 /* roster: characters with a card show it on hover */
 .char-img{position:relative}
 .char-cardwrap{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .45s var(--ease-out)}

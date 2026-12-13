@@ -133,8 +133,8 @@ const b3Warm = (b) => { if (!b3Warmed.has(b.slug)) { b3Warmed.add(b.slug); new I
 /* on the list, a book turns toward you while the pointer is on it */
 function b3Hover(card, box, b) {
   const on = () => { b3Warm(b); b3Tween(box, b3At(box, B3_HOVER), 700); }, off = () => b3Tween(box, b3At(box, B3_REST), 900);
-  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });   // a mouse only: a phone has no hover look
-  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
+  card.addEventListener('pointerenter', (e) => { if (hoverBy(e)) on(); });   // a mouse only: a phone has no hover look
+  card.addEventListener('pointerleave', (e) => { if (hoverBy(e)) off(); });
   card.addEventListener('focus', on);
   card.addEventListener('blur', off);
 }
@@ -150,7 +150,7 @@ function b3Hero(b) {
   stage.append(box);
   stage.addEventListener('click', () => b3vOpen(b, box));
   stage.addEventListener('pointermove', (e) => {
-    if (CALM || e.pointerType !== 'mouse') return;
+    if (CALM || !hoverBy(e)) return;
     const r = stage.getBoundingClientRect(), p = b3At(box, B3_REST);
     b3Tween(box, { rx: p.rx - ((e.clientY - r.top) / r.height - 0.5) * 12, ry: p.ry + ((e.clientX - r.left) / r.width - 0.5) * 22 }, 420);
   });
@@ -164,7 +164,7 @@ function b3Hero(b) {
 /* the 3D viewer: each book's cover in a window of its own (js/lightbox.js). Hold and drag to turn the book (it keeps
    spinning a little when flung), hold the left button to move it, wheel or pinch to zoom; double-click or double-tap
    the book to put it back */
-if (matchMedia('(hover: none)').matches) $('#b3v-tpl').content.querySelector('.zv-hint').dataset.i18n = 'b3.hintTouch';
+if (NO_HOVER) $('#b3v-tpl').content.querySelector('.zv-hint').dataset.i18n = 'b3.hintTouch';
 const b3vDensity = () => (navigator.userAgentData ? Math.min(2, devicePixelRatio || 1) : 1);   // Chromium draws a big 3D face at no more than 1 px per CSS px
 /* move the view: the book shifts across the stage, but never so far that its middle leaves its own outline */
 function b3vPanTo(w, x, y) {

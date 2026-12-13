@@ -3,8 +3,15 @@
    Samsung tablet with an S Pen tells the page it can hover, so a finger lit things there (the user, 2026-12-13:
    還是一樣，samsung tab s8，chrome; 用筆也要移除，行動版都不保留懸停特效). So the page goes by what is used: a finger or pen marks it touch, a mouse unmarks it;
    a touch screen starts marked until a mouse moves. */
-const inputBy = (e) => document.documentElement.classList.toggle('touch', e.pointerType !== 'mouse');
+/* A phone or tablet (a touch screen that is not a Windows or Chromebook laptop) never gets hover looks: its pen
+   hovering over the screen can pass for a mouse. NO_HOVER: the page behaves as on a screen that can't hover;
+   hoverBy(e): a pointer event from a real mouse. */
+const HANDHELD = navigator.maxTouchPoints > 0 && !/Windows NT|CrOS/.test(navigator.userAgent);
+const NO_HOVER = HANDHELD || matchMedia('(hover: none)').matches;
+const hoverBy = (e) => e.pointerType === 'mouse' && !HANDHELD;
+const inputBy = (e) => document.documentElement.classList.toggle('touch', !hoverBy(e));
 if (navigator.maxTouchPoints > 0) document.documentElement.classList.add('touch');
+if (HANDHELD) document.documentElement.classList.add('handheld');   // css: what a screen that can't hover gets
 addEventListener('pointerover', inputBy, { capture: true, passive: true });
 addEventListener('pointerdown', inputBy, { capture: true, passive: true });
 const byId = Object.fromEntries(WORKS.map((w, i) => [w.id, i]));
@@ -77,7 +84,7 @@ function peekPlace(a) {
   a.style.setProperty('--px', `${Math.round(Math.max(m - (cx - pw / 2), Math.min(0, w - m - (cx + pw / 2))))}px`);
 }
 document.addEventListener('pointerover', (e) => {
-  if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+  if (!hoverBy(e) || !(e.target instanceof Element)) return;
   const a = e.target.closest('.peek');
   if (a) peekPlace(a);
   else if (e.target.querySelector(':scope > .peek')) peekLoad(e.target);   // onto a line: its pictures start coming

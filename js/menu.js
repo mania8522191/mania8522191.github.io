@@ -30,11 +30,11 @@ navGrps.forEach((g) => {
   if (!g.classList.contains('nav-grp')) return;
   let shut = 0;
   g.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (!hoverBy(e)) return;
     clearTimeout(shut);
     if (!g.classList.contains('open')) { grpsShut(g); grpSet(g, true); g.dataset.hover = '1'; }
   });
-  g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') shut = setTimeout(() => grpSet(g, false), 200); });
+  g.addEventListener('pointerleave', (e) => { if (hoverBy(e)) shut = setTimeout(() => grpSet(g, false), 200); });
   g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) grpSet(g, false); });
 });
 document.addEventListener('click', (e) => {   // a page chosen, or a click anywhere else: the header's list closes

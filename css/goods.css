@@ -38,6 +38,7 @@
 .cat-strip.held{scroll-snap-type:none;cursor:grabbing}
 .cat-strip img{flex:none;width:calc(var(--p) * var(--k,1));height:auto;scroll-snap-align:center;box-shadow:0 14px 36px rgba(0,0,0,.55);-webkit-user-select:none;user-select:none}
 @media (hover:none){.cat-strip{cursor:auto}}
+.handheld .cat-strip{cursor:auto}   /* the same on a phone or tablet that claims hover (js/core.js HANDHELD) */
 .cat-turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .cat-at{margin:0;min-width:4.5em;text-align:center;font-size:var(--fs-small);letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
 .cat-goods{margin-top:clamp(56px,7vw,96px)}
@@ -125,6 +126,7 @@
 .gd-glint::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.55) 47.5%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.24) 51.5%,rgba(255,255,255,0) 54%) 100% 0/250% 100% no-repeat;opacity:0;animation:gd-sweep 1.2s var(--ease-io) var(--d,0s) both}
 @keyframes gd-sweep{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:1}}
 @media (hover:none){.gd.cut .gd-goods img{cursor:auto}}
+.handheld .gd.cut .gd-goods img{cursor:auto}   /* the same on a phone or tablet that claims hover (js/core.js HANDHELD) */
 .gd-out{position:absolute;top:14px;right:calc(100% - min(100%,var(--s) * 1.5) + 14px);z-index:2;opacity:0;pointer-events:none;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .4s}   /* (a round button, css/base.css) */
 .gd.cut .gd-out{opacity:1;pointer-events:auto}
 .gd:not(.open) .gd-out{display:none}   /* (right: the frame's corner, which is narrower than the figure when the screen is low) */

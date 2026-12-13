@@ -121,6 +121,10 @@
   .cap-t{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.04em;line-height:1.5;overflow-wrap:anywhere}
   .cap-m{font-size:var(--fs-label);color:var(--mute);letter-spacing:.1em}
 }
+.handheld .ov{display:none}
+.handheld .cap{position:relative;z-index:1;display:grid;gap:2px;margin-top:12px}   /* above its picture's shadow, which would darken it */
+.handheld .cap-t{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.04em;line-height:1.5;overflow-wrap:anywhere}
+.handheld .cap-m{font-size:var(--fs-label);color:var(--mute);letter-spacing:.1em}   /* the same on a phone or tablet that claims hover (js/core.js HANDHELD) */
 
 /* project page */
 .proj{max-width:1320px;margin:0 auto;padding-block:clamp(56px,8vw,112px) clamp(64px,8vw,110px)}

@@ -5,7 +5,7 @@ const CHAR_CARD = new Set([11, 13, 16]);
 const PAIR_W = {"11": 1025, "13": 1025, "16": 1025};   // characters whose card is shown on hover and next to the art
 const charList = $('#chars');
 /* a phone or tablet can't hover, so its intro says a tap shows those characters' art with the card beside it */
-if (matchMedia('(hover: none)').matches) {
+if (NO_HOVER) {
   const sub = $('.chars-sub[data-i18n="chars.sub"]');
   sub.dataset.i18n = 'chars.subTouch';
   sub.textContent = tr('chars.subTouch');
@@ -139,7 +139,7 @@ deckTrack.addEventListener('click', (e) => {
   zvOpen('cards', +b.dataset.i, b);
 });
 /* tilt toward the pointer (mouse only; off for reduced motion) */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !NO_HOVER) {
   deckTrack.addEventListener('pointermove', (e) => {
     if (deckMoved) return;
     const b = e.target.closest('.deck-card');

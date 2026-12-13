@@ -62,11 +62,10 @@ function fansText() {
 const fanRoom = el('div', 'fan-room');
 fanRoom.setAttribute('aria-hidden', 'true');
 fanWall.before(fanRoom);
-const fanTouch = matchMedia('(hover: none)');
 function layoutFans() {
   if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
-  if (fanTouch.matches) collage(fanWall, order, null, FAN_SEED, null);
+  if (NO_HOVER) collage(fanWall, order, null, FAN_SEED, null);
   else heapFans(order);
   fanFit();
 }

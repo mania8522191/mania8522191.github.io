@@ -381,7 +381,7 @@ function registerSns(btn) {
   SNS.push(s);
   snsWatch.observe(pop.firstElementChild);
   for (const node of [pop, btn]) {
-    node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pop.classList.add('lit'); });   // a mouse only: a phone has no hover look
+    node.addEventListener('pointerenter', (e) => { if (hoverBy(e)) pop.classList.add('lit'); });   // a mouse only: a phone has no hover look
     node.addEventListener('pointerleave', () => pop.classList.remove('lit'));
   }
   btn.addEventListener('click', () => snsSet(snsAt === s ? null : s));
@@ -389,7 +389,7 @@ function registerSns(btn) {
 snsDock.querySelectorAll('.sns-btn').forEach(registerSns);
 const snsOut = (e) => snsAt && e.target instanceof Element && !e.target.closest('.sns-dock');
 document.addEventListener('contextmenu', (e) => { if (snsOut(e)) { e.preventDefault(); snsSet(null); } });
-document.addEventListener('click', (e) => { if (snsOut(e) && matchMedia('(hover: none)').matches) snsSet(null); });
+document.addEventListener('click', (e) => { if (snsOut(e) && NO_HOVER) snsSet(null); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && snsAt) { const b = snsAt.btn; snsSet(null); b.focus(); } });
 /* the buttons are there on the home page only (js/router.js); leaving it shuts the window at once */
 function snsShow(on) {

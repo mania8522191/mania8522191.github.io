@@ -178,8 +178,15 @@ const FAN_PHOTOS = [
    Samsung tablet with an S Pen tells the page it can hover, so a finger lit things there (the user, 2026-12-13:
    還是一樣，samsung tab s8，chrome; 用筆也要移除，行動版都不保留懸停特效). So the page goes by what is used: a finger or pen marks it touch, a mouse unmarks it;
    a touch screen starts marked until a mouse moves. */
-const inputBy = (e) => document.documentElement.classList.toggle('touch', e.pointerType !== 'mouse');
+/* A phone or tablet (a touch screen that is not a Windows or Chromebook laptop) never gets hover looks: its pen
+   hovering over the screen can pass for a mouse. NO_HOVER: the page behaves as on a screen that can't hover;
+   hoverBy(e): a pointer event from a real mouse. */
+const HANDHELD = navigator.maxTouchPoints > 0 && !/Windows NT|CrOS/.test(navigator.userAgent);
+const NO_HOVER = HANDHELD || matchMedia('(hover: none)').matches;
+const hoverBy = (e) => e.pointerType === 'mouse' && !HANDHELD;
+const inputBy = (e) => document.documentElement.classList.toggle('touch', !hoverBy(e));
 if (navigator.maxTouchPoints > 0) document.documentElement.classList.add('touch');
+if (HANDHELD) document.documentElement.classList.add('handheld');   // css: what a screen that can't hover gets
 addEventListener('pointerover', inputBy, { capture: true, passive: true });
 addEventListener('pointerdown', inputBy, { capture: true, passive: true });
 const byId = Object.fromEntries(WORKS.map((w, i) => [w.id, i]));
@@ -252,7 +259,7 @@ function peekPlace(a) {
   a.style.setProperty('--px', `${Math.round(Math.max(m - (cx - pw / 2), Math.min(0, w - m - (cx + pw / 2))))}px`);
 }
 document.addEventListener('pointerover', (e) => {
-  if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+  if (!hoverBy(e) || !(e.target instanceof Element)) return;
   const a = e.target.closest('.peek');
   if (a) peekPlace(a);
   else if (e.target.querySelector(':scope > .peek')) peekLoad(e.target);   // onto a line: its pictures start coming
@@ -1468,7 +1475,7 @@ const CHAR_CARD = new Set([11, 13, 16]);
 const PAIR_W = {"11": 1025, "13": 1025, "16": 1025};   // characters whose card is shown on hover and next to the art
 const charList = $('#chars');
 /* a phone or tablet can't hover, so its intro says a tap shows those characters' art with the card beside it */
-if (matchMedia('(hover: none)').matches) {
+if (NO_HOVER) {
   const sub = $('.chars-sub[data-i18n="chars.sub"]');
   sub.dataset.i18n = 'chars.subTouch';
   sub.textContent = tr('chars.subTouch');
@@ -1602,7 +1609,7 @@ deckTrack.addEventListener('click', (e) => {
   zvOpen('cards', +b.dataset.i, b);
 });
 /* tilt toward the pointer (mouse only; off for reduced motion) */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !NO_HOVER) {
   deckTrack.addEventListener('pointermove', (e) => {
     if (deckMoved) return;
     const b = e.target.closest('.deck-card');
@@ -2184,7 +2191,7 @@ function zvFrame(kind, from, pop) {
   return w;
 }
 /* a picture's window (the pop-up for the game page's), with the zoom button, the picture, the arrows */
-if (matchMedia('(hover: none)').matches) $('#zv-pic-tpl').content.querySelector('.zv-hint').dataset.i18n = 'zv.hintTouch';
+if (NO_HOVER) $('#zv-pic-tpl').content.querySelector('.zv-hint').dataset.i18n = 'zv.hintTouch';
 function zvMake(kind, key, set, from) {
   const w = zvFrame(kind, from, ZV_POP.has(kind)), parts = $('#zv-pic-tpl').content.cloneNode(true), q = (s) => w.el.querySelector(s);
   w.el.querySelector('.zv-min').before(parts.querySelector('.zv-zoom'));
@@ -2313,11 +2320,11 @@ navGrps.forEach((g) => {
   if (!g.classList.contains('nav-grp')) return;
   let shut = 0;
   g.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (!hoverBy(e)) return;
     clearTimeout(shut);
     if (!g.classList.contains('open')) { grpsShut(g); grpSet(g, true); g.dataset.hover = '1'; }
   });
-  g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') shut = setTimeout(() => grpSet(g, false), 200); });
+  g.addEventListener('pointerleave', (e) => { if (hoverBy(e)) shut = setTimeout(() => grpSet(g, false), 200); });
   g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) grpSet(g, false); });
 });
 document.addEventListener('click', (e) => {   // a page chosen, or a click anywhere else: the header's list closes
@@ -3496,7 +3503,7 @@ function collage(box, order, units, seed, heads) {
   const gap = W >= 1000 ? 26 : W >= 600 ? 18 : 12;
   const laneW = (W - (lanes - 1) * gap) / lanes;
   const colW = (laneW - gap) / 2;
-  const touch = matchMedia('(hover: none)').matches;
+  const touch = NO_HOVER;
   if (!units || units.lanes !== lanes) units = buildUnits(order, lanes);
   const big = (c) => colW * Math.sqrt(SOLO_AREA * c.r) * (c.el.dataset.look === 'clear' ? ROUND : 1) * (0.96 + rand() * 0.08);   // at SOLO_AREA
   const plan = units.map((u) => {
@@ -4289,8 +4296,8 @@ const b3Warm = (b) => { if (!b3Warmed.has(b.slug)) { b3Warmed.add(b.slug); new I
 /* on the list, a book turns toward you while the pointer is on it */
 function b3Hover(card, box, b) {
   const on = () => { b3Warm(b); b3Tween(box, b3At(box, B3_HOVER), 700); }, off = () => b3Tween(box, b3At(box, B3_REST), 900);
-  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });   // a mouse only: a phone has no hover look
-  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
+  card.addEventListener('pointerenter', (e) => { if (hoverBy(e)) on(); });   // a mouse only: a phone has no hover look
+  card.addEventListener('pointerleave', (e) => { if (hoverBy(e)) off(); });
   card.addEventListener('focus', on);
   card.addEventListener('blur', off);
 }
@@ -4306,7 +4313,7 @@ function b3Hero(b) {
   stage.append(box);
   stage.addEventListener('click', () => b3vOpen(b, box));
   stage.addEventListener('pointermove', (e) => {
-    if (CALM || e.pointerType !== 'mouse') return;
+    if (CALM || !hoverBy(e)) return;
     const r = stage.getBoundingClientRect(), p = b3At(box, B3_REST);
     b3Tween(box, { rx: p.rx - ((e.clientY - r.top) / r.height - 0.5) * 12, ry: p.ry + ((e.clientX - r.left) / r.width - 0.5) * 22 }, 420);
   });
@@ -4320,7 +4327,7 @@ function b3Hero(b) {
 /* the 3D viewer: each book's cover in a window of its own (js/lightbox.js). Hold and drag to turn the book (it keeps
    spinning a little when flung), hold the left button to move it, wheel or pinch to zoom; double-click or double-tap
    the book to put it back */
-if (matchMedia('(hover: none)').matches) $('#b3v-tpl').content.querySelector('.zv-hint').dataset.i18n = 'b3.hintTouch';
+if (NO_HOVER) $('#b3v-tpl').content.querySelector('.zv-hint').dataset.i18n = 'b3.hintTouch';
 const b3vDensity = () => (navigator.userAgentData ? Math.min(2, devicePixelRatio || 1) : 1);   // Chromium draws a big 3D face at no more than 1 px per CSS px
 /* move the view: the book shifts across the stage, but never so far that its middle leaves its own outline */
 function b3vPanTo(w, x, y) {
@@ -4999,7 +5006,7 @@ function registerSns(btn) {
   SNS.push(s);
   snsWatch.observe(pop.firstElementChild);
   for (const node of [pop, btn]) {
-    node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pop.classList.add('lit'); });   // a mouse only: a phone has no hover look
+    node.addEventListener('pointerenter', (e) => { if (hoverBy(e)) pop.classList.add('lit'); });   // a mouse only: a phone has no hover look
     node.addEventListener('pointerleave', () => pop.classList.remove('lit'));
   }
   btn.addEventListener('click', () => snsSet(snsAt === s ? null : s));
@@ -5007,7 +5014,7 @@ function registerSns(btn) {
 snsDock.querySelectorAll('.sns-btn').forEach(registerSns);
 const snsOut = (e) => snsAt && e.target instanceof Element && !e.target.closest('.sns-dock');
 document.addEventListener('contextmenu', (e) => { if (snsOut(e)) { e.preventDefault(); snsSet(null); } });
-document.addEventListener('click', (e) => { if (snsOut(e) && matchMedia('(hover: none)').matches) snsSet(null); });
+document.addEventListener('click', (e) => { if (snsOut(e) && NO_HOVER) snsSet(null); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && snsAt) { const b = snsAt.btn; snsSet(null); b.focus(); } });
 /* the buttons are there on the home page only (js/router.js); leaving it shuts the window at once */
 function snsShow(on) {
@@ -6133,11 +6140,10 @@ function fansText() {
 const fanRoom = el('div', 'fan-room');
 fanRoom.setAttribute('aria-hidden', 'true');
 fanWall.before(fanRoom);
-const fanTouch = matchMedia('(hover: none)');
 function layoutFans() {
   if (VIEWS.fans.hidden || !fanWall.clientWidth) return;
   const order = [...fanWall.querySelectorAll('.cover')];
-  if (fanTouch.matches) collage(fanWall, order, null, FAN_SEED, null);
+  if (NO_HOVER) collage(fanWall, order, null, FAN_SEED, null);
   else heapFans(order);
   fanFit();
 }

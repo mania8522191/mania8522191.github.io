@@ -520,7 +520,7 @@ function zvFrame(kind, from, pop) {
   return w;
 }
 /* a picture's window (the pop-up for the game page's), with the zoom button, the picture, the arrows */
-if (matchMedia('(hover: none)').matches) $('#zv-pic-tpl').content.querySelector('.zv-hint').dataset.i18n = 'zv.hintTouch';
+if (NO_HOVER) $('#zv-pic-tpl').content.querySelector('.zv-hint').dataset.i18n = 'zv.hintTouch';
 function zvMake(kind, key, set, from) {
   const w = zvFrame(kind, from, ZV_POP.has(kind)), parts = $('#zv-pic-tpl').content.cloneNode(true), q = (s) => w.el.querySelector(s);
   w.el.querySelector('.zv-min').before(parts.querySelector('.zv-zoom'));

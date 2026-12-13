@@ -30,7 +30,7 @@
 **手機、平板上的懸停**（2026-12-13 起：你先說「有些做懸停的地方，對手機跟平板都沒效…電腦版照舊」，
 再說「直接移除好了，只保留電腦版的」）：手機、平板沒有懸停效果。`css/` 裡每一條 `:hover` 都包在 `@media (hover:hover) and (pointer:fine)` 裡，
 只在有滑鼠的螢幕上用，手機點過以後也不會卡在亮著的樣子；電腦上跟原本完全一樣。
-新寫的懸停也照這樣：`@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .x:hover{…}}`（`.touch` 由 js/core.js 依實際用手指、筆或滑鼠加上：Samsung Tab S8 有 S Pen，Chrome 會自稱能懸停，使用者 12/13 說「還是一樣，samsung tab s8，chrome」）（只寫 hover:hover 不夠：有些手機會自稱能懸停，使用者 12/13 說「那兩個按鈕懸停還是沒移除」）（`.peek` 例外，它在手機上點第一下用 `.open`，見下面「句子中間的連結」）。
+新寫的懸停也照這樣：`@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .x:hover{…}}`（`.touch` 由 js/core.js 依實際用手指、筆或滑鼠加上：Samsung Tab S8 有 S Pen，Chrome 會自稱能懸停，使用者 12/13 說「還是一樣，samsung tab s8，chrome」）。手機、平板（有觸控、又不是 Windows 筆電或 Chromebook，js/core.js HANDHELD）一律當成不能懸停：筆懸空也會被當成滑鼠（使用者：「用筆也要移除，行動版都不保留懸停特效」「展開後的框還是沒移除乾淨」）。JS 的懸停用 hoverBy(e)，判斷用 NO_HOVER；CSS 裡 `@media (hover:none)` 的規則另抄一份 `.handheld` 版本（只寫 hover:hover 不夠：有些手機會自稱能懸停，使用者 12/13 說「那兩個按鈕懸停還是沒移除」）（`.peek` 例外，它在手機上點第一下用 `.open`，見下面「句子中間的連結」）。
 遊戲頁角色的說明在手機上改成「點角色…標有 CARD 的角色，會連卡牌一起顯示」（`chars.subTouch`），因為點下去的大圖本來就是立繪加卡牌。
 
 **有底線的選項**（2026-12-13 起：你說「Works底下的三個分類，字體改成跟標題的分類一致，home那些，然後把這種有底線的按鈕全都統一…改成金色底線，然後跟標題底線一樣直接滑過去到點擊的分類就好」）：
