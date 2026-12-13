@@ -16,9 +16,9 @@ const WORKS = [
   {"id":"151695370","t":"星街すいせい「SHOUT IN CRISIS」","ym":"2023.02","d":"2026-11-05","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[858,1200,5000,7000]],"pos":"50% 35%","cat":"fan","steps":{"n":6,"d":[857,1200,5000,7000]}},
   {"id":"148923743","t":"星街すいせい×AZKi-「AZKiと未来へ」","ym":"2026.08","d":"2026-08-27","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","AZKi"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 31%","yt":{"id":"4jt6jOjVMuA","dur":"22:20","t":"星街すいせい×AZKi-「AZKiと未来へ」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"148494165","t":"星街すいせい×花譜-KAF-「DEADPOOL」","ym":"2026.08","d":"2026-08-16","lab":"hololive × 神椿スタジオ","tags":["バーチャルYouTuber","ホロライブ","hololive","星街すいせい","ほしまちぎゃらりー","神椿スタジオ"],"dims":[[900,2728,3000,9094]],"steps":{"n":12,"d":[900,2728,3000,9094]},"pos":"50% 29%","yt":{"id":"CqvN1sByvPU","dur":"21:41","t":"星街すいせい×花譜-KAF-「DEADPOOL」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
-  {"id":"f-chibi-arare","t":"仲町あられ","ym":"2026.08","d":"2026-08-12","lab":"VTuber","tags":["バーチャルYouTuber","仲町あられ"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","cut":[[867,875]],"clear":true},
-  {"id":"f-chibi-ina","t":"厨二イナちゃん","ym":"2026.08","d":"2026-08-12","lab":"hololive English","tags":["バーチャルYouTuber","hololive","HololiveEN","一伊那尓栖"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","cut":[[810,894]],"clear":true},
-  {"id":"148313240","t":"星街すいせい「星をみる少女」","ym":"2026.08","d":"2026-08-12","lab":"hololive","tags":["バーチャルYouTuber","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","cut":[[847,900]],"clear":true},
+  {"id":"f-chibi-arare","t":"仲町あられ","ym":"2026.08","d":"2026-08-12","lab":"VTuber","tags":["バーチャルYouTuber","仲町あられ"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","row":"chibi","cut":[[867,875]],"clear":true},
+  {"id":"f-chibi-ina","t":"厨二イナちゃん","ym":"2026.08","d":"2026-08-12","lab":"hololive English","tags":["バーチャルYouTuber","hololive","HololiveEN","一伊那尓栖"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","row":"chibi","cut":[[810,894]],"clear":true},
+  {"id":"148313240","t":"星街すいせい「星をみる少女」","ym":"2026.08","d":"2026-08-12","lab":"hololive","tags":["バーチャルYouTuber","hololive","星街すいせい","ほしまちぎゃらりー"],"dims":[[1000,1001]],"pos":"50% 50%","yt":{"id":"T3Oaep-xdDw","dur":"12:42","t":"チビキーホルダーPROCESS TIMELAPSE- 202608"},"cat":"fan","row":"chibi","cut":[[847,900]],"clear":true},
   {"id":"148068024","t":"あのそよ「ブレンドの香る窓辺で」","ym":"2026.08","d":"2026-08-06","lab":"BanG Dream!","tags":["バンドリ","BanG_Dream!","千早愛音","長崎そよ","あのそよ"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"JLrV-DkgcAM","dur":"57:59","t":"あのそよ「ブレンドの香る窓辺で」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"147595537","t":"miComet「シュガーラッシュ」「Lollipop」","ym":"","d":"2026-07-25","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","hololive","miComet","星街すいせい","ほしまちぎゃらりー"],"dims":[[1200,800,4500,3000]],"steps":{"n":12,"d":[1200,800,4500,3000]},"pos":"50% 35%","yt":{"id":"5IpNSzgaoDE","dur":"25:03","t":"miComet「シュガーラッシュ」「Lollipop」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
   {"id":"146954644","t":"星街すいせい×宝鐘マリン「Chatter Chatter」","ym":"","d":"2026-07-08","lab":"hololive","tags":["バーチャルYouTuber","ホロライブ","星街すいせい","ほしまちぎゃらりー","宝鐘マリン","マリンのお宝"],"dims":[[1200,675,4800,2700]],"steps":{"n":12,"d":[1200,675,5334,3000]},"pos":"50% 35%","yt":{"id":"3D9UhNnYtnw","dur":"49:12","t":"星街すいせい×宝鐘マリン「Chatter Chatter」PROCESS TIMELAPSE- 202608"},"cat":"fan"},
@@ -3429,9 +3429,9 @@ function buildUnits(order, lanes) {
     if (used.has(k)) continue;
     const a = items[k];
     let n = 1;
-    while (lanes > 1 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
+    while ((lanes > 1 || 'cw' in a.el.dataset) && a.set && k + n < items.length && items[k + n].set === a.set) n++;
     if (n > 1) {   // works that go together, side by side
-      units.push({ a, row: items.slice(k, k + n), set: true });
+      units.push({ a, row: items.slice(k, k + n), set: true, tight: items.slice(k, k + n).every((c) => 'fw' in c.el.dataset) });
       for (let j = 1; j < n; j++) used.add(k + j);
       continue;
     }
@@ -3523,7 +3523,7 @@ function collage(box, order, units, seed, heads) {
       : look === 'cut' ? laneW * (0.94 + rand() * 0.06) * Math.min(1, (+u.a.el.dataset.fw || CUT_FW) / CUT_FW)
       : hand ? Math.min(span ? W - gap * 2 : laneW, hand) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
-      const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      const ws = u.row.map(u.tight ? (c) => laneW * 0.97 * (+c.el.dataset.fw / CUT_FW) : u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
     } else if (span) p.wr = [p.wa];
@@ -3563,7 +3563,10 @@ function collage(box, order, units, seed, heads) {
       const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
       const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
       const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
-      let x = (room * share[0]) / sum;
+      /* the cut-out figures of one work split in three: close together in the middle, as they stood on the one cover
+         (空太多範圍出來了  集中一點) */
+      const near = p.u.tight ? gap * 0.3 : 0;
+      let x = near ? Math.max(0, (W - ws.reduce((s, w) => s + w, 0) - near * (ws.length - 1)) / 2) : (room * share[0]) / sum;
       p.row.forEach((c, i) => {
         const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
         const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
@@ -3571,7 +3574,7 @@ function collage(box, order, units, seed, heads) {
         placeCover(c.el, x, y, tilt());
         c.el.style.zIndex = String(++z);
         hit.forEach((L) => { low[L] = Math.max(low[L], y + h.get(c.el)); fresh[L] = false; });
-        x += ws[i] + gap + (room * share[i + 1]) / sum;
+        x += ws[i] + (near || gap + (room * share[i + 1]) / sum);
       });
       low.forEach((b, L) => { laneH[L] = b; });
       continue;

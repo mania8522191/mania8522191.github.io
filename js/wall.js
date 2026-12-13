@@ -415,9 +415,9 @@ function buildUnits(order, lanes) {
     if (used.has(k)) continue;
     const a = items[k];
     let n = 1;
-    while (lanes > 1 && a.set && k + n < items.length && items[k + n].set === a.set) n++;
+    while ((lanes > 1 || 'cw' in a.el.dataset) && a.set && k + n < items.length && items[k + n].set === a.set) n++;
     if (n > 1) {   // works that go together, side by side
-      units.push({ a, row: items.slice(k, k + n), set: true });
+      units.push({ a, row: items.slice(k, k + n), set: true, tight: items.slice(k, k + n).every((c) => 'fw' in c.el.dataset) });
       for (let j = 1; j < n; j++) used.add(k + j);
       continue;
     }
@@ -509,7 +509,7 @@ function collage(box, order, units, seed, heads) {
       : look === 'cut' ? laneW * (0.94 + rand() * 0.06) * Math.min(1, (+u.a.el.dataset.fw || CUT_FW) / CUT_FW)
       : hand ? Math.min(span ? W - gap * 2 : laneW, hand) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
-      const ws = u.row.map(u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      const ws = u.row.map(u.tight ? (c) => laneW * 0.97 * (+c.el.dataset.fw / CUT_FW) : u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
     } else if (span) p.wr = [p.wa];
@@ -549,7 +549,10 @@ function collage(box, order, units, seed, heads) {
       const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
       const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
       const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
-      let x = (room * share[0]) / sum;
+      /* the cut-out figures of one work split in three: close together in the middle, as they stood on the one cover
+         (空太多範圍出來了  集中一點) */
+      const near = p.u.tight ? gap * 0.3 : 0;
+      let x = near ? Math.max(0, (W - ws.reduce((s, w) => s + w, 0) - near * (ws.length - 1)) / 2) : (room * share[0]) / sum;
       p.row.forEach((c, i) => {
         const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
         const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
@@ -557,7 +560,7 @@ function collage(box, order, units, seed, heads) {
         placeCover(c.el, x, y, tilt());
         c.el.style.zIndex = String(++z);
         hit.forEach((L) => { low[L] = Math.max(low[L], y + h.get(c.el)); fresh[L] = false; });
-        x += ws[i] + gap + (room * share[i + 1]) / sum;
+        x += ws[i] + (near || gap + (room * share[i + 1]) / sum);
       });
       low.forEach((b, L) => { laneH[L] = b; });
       continue;
