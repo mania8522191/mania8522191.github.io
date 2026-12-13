@@ -3523,7 +3523,13 @@ function collage(box, order, units, seed, heads) {
       : look === 'cut' ? laneW * (0.94 + rand() * 0.06) * Math.min(1, (+u.a.el.dataset.fw || CUT_FW) / CUT_FW)
       : hand ? Math.min(span ? W - gap * 2 : laneW, hand) : laneW * (0.86 + rand() * 0.14) };
     if (u.row) {   // never wider together than the wall holds with a gap between them and at either end
-      const ws = u.row.map(u.tight ? (c) => laneW * 0.97 * (+c.el.dataset.fw / CUT_FW) : u.set ? () => colW * (0.9 + rand() * 0.1) : big), fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      const ws = u.row.map(u.tight ? (c) => laneW * 0.97 * (+c.el.dataset.fw / CUT_FW) : u.set ? () => colW * (0.9 + rand() * 0.1) : big);
+      let fit = Math.min(1, (W - gap * (ws.length + 1)) / ws.reduce((s, w) => s + w, 0));
+      if (u.tight) {   // the split figures stay in one lane, as the one cover did: a little overlap first, then a little smaller
+        const sum = ws.reduce((s, w) => s + w, 0), gaps = ws.length - 1;
+        p.near = sum + gap * 0.3 * gaps <= laneW ? gap * 0.3 : Math.max(-0.08 * laneW, (laneW - sum) / gaps);
+        fit = Math.min(1, (laneW - p.near * gaps) / sum);
+      }
       p.wr = ws.map((w) => w * fit);
       u.row.forEach((c, i) => { c.el.style.width = `${Math.round(p.wr[i])}px`; });
     } else if (span) p.wr = [p.wa];
@@ -3559,14 +3565,28 @@ function collage(box, order, units, seed, heads) {
       laneH.fill(top + hd.offsetHeight + gap * 1.1);
       fresh.fill(true);
     }
+    if (p.u.tight) {   /* one work split in three: side by side in the shorter lane, so nothing is left empty beside them
+                          (把封面排好啊  右上角空這麼大一塊) */
+      const L = lanes === 2 && laneH[1] < laneH[0] ? 1 : 0, ws = p.wr;
+      const total = ws.reduce((s, w) => s + w, 0) + p.near * (ws.length - 1);
+      let x = L * (laneW + gap) + Math.max(0, (laneW - total) / 2);
+      const y = laneH[L] === 0 ? rand() * gap : laneH[L] + gap * (0.55 + rand() * 0.9);
+      let low = laneH[L];
+      p.row.forEach((c, i) => {
+        placeCover(c.el, x, y + (rand() - 0.5) * gap * 0.4, tilt());
+        c.el.style.zIndex = String(++z);
+        low = Math.max(low, y + h.get(c.el));
+        x += ws[i] + p.near;
+      });
+      laneH[L] = low;
+      fresh[L] = false;
+      continue;
+    }
     if (p.row) {   // across the wall, spaced by chance: each one under what is above it in the lanes it reaches into
       const ws = p.wr, room = Math.max(0, W - ws.reduce((s, w) => s + w, 0) - gap * (ws.length - 1));
       const share = [0, ...ws].map(() => 0.4 + rand()), sum = share.reduce((s, v) => s + v, 0), low = [...laneH];
       const level = Math.max(...laneH);   // works that go together: on one line, under both lanes
-      /* the cut-out figures of one work split in three: close together in the middle, as they stood on the one cover
-         (空太多範圍出來了  集中一點) */
-      const near = p.u.tight ? gap * 0.3 : 0;
-      let x = near ? Math.max(0, (W - ws.reduce((s, w) => s + w, 0) - near * (ws.length - 1)) / 2) : (room * share[0]) / sum;
+      let x = (room * share[0]) / sum;
       p.row.forEach((c, i) => {
         const hit = [0, 1].filter((L) => x < L * (laneW + gap) + laneW && x + ws[i] > L * (laneW + gap));
         const top = p.u.set ? level : Math.max(...hit.map((L) => laneH[L]));
@@ -3574,7 +3594,7 @@ function collage(box, order, units, seed, heads) {
         placeCover(c.el, x, y, tilt());
         c.el.style.zIndex = String(++z);
         hit.forEach((L) => { low[L] = Math.max(low[L], y + h.get(c.el)); fresh[L] = false; });
-        x += ws[i] + (near || gap + (room * share[i + 1]) / sum);
+        x += ws[i] + gap + (room * share[i + 1]) / sum;
       });
       low.forEach((b, L) => { laneH[L] = b; });
       continue;
