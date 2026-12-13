@@ -136,10 +136,11 @@ const BOOKS = [
 ];
 
 /* the Fan Art wall's character buttons, each named as the tag its works carry (js/tag.js): "shown" always,
-   "more" behind "more characters"; a name without works is left out */
+   "more" behind "more characters"; a name without works is left out; one character each, no duos (the user,
+   2026-12-13: 1 3 8 9 按鈕移除), their button without the series in brackets (js/tag.js) */
 const CHARACTERS = {
-  "shown":["miComet","星街すいせい","あのそよ"],
-  "more":["さくらみこ","宝鐘マリン","千早愛音","長崎そよ","おかころ","とこまち","がうる・ぐら","猫又おかゆ","戌神ころね","AZKi","森カリオペ","一伊那尓栖","ワトソン・アメリア","小鳥遊キアラ","戌亥とこ","天音かなた","桐生ココ","聖園ミカ","仲正イチカ","天童アリス","高垣楓","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)","ドイッチュラント(アズールレーン)"]
+  "shown":["星街すいせい","さくらみこ","宝鐘マリン"],
+  "more":["千早愛音","長崎そよ","がうる・ぐら","猫又おかゆ","戌神ころね","AZKi","森カリオペ","一伊那尓栖","ワトソン・アメリア","小鳥遊キアラ","戌亥とこ","天音かなた","桐生ココ","聖園ミカ","仲正イチカ","天童アリス","高垣楓","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)","ドイッチュラント(アズールレーン)"]
 };
 
 /* conventions I take part in: js/event.js lists the ones not over yet as coming (the next one also on the home page),
