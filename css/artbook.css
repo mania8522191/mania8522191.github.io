@@ -9,13 +9,13 @@
 .ab-card:only-child{grid-column:1 / -1;justify-self:center;width:min(100%,calc(50% - clamp(11px,1.7vw,26px)))}
 .ab-stage{position:relative;display:grid;place-items:center;aspect-ratio:4 / 3;container-type:size}   /* JS sets the ratio per book format */
 .ab-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(44% 46% at 50% 52%,rgba(255,255,255,.075),rgba(255,255,255,0) 72%);opacity:.7;transition:opacity .7s;pointer-events:none}
-.ab-card:focus-visible .ab-stage::before{opacity:1}@media (hover:hover){.ab-card:hover .ab-stage::before{opacity:1}}
+.ab-card:focus-visible .ab-stage::before{opacity:1}@media (hover:hover) and (pointer:fine){.ab-card:hover .ab-stage::before{opacity:1}}
 .ab-stage .b3{width:min(66cqw,calc(72cqh * var(--arn)));transition:translate .9s var(--ease-out)}
-.ab-card:focus-visible .ab-stage .b3{translate:0 -8px}@media (hover:hover){.ab-card:hover .ab-stage .b3{translate:0 -8px}}
+.ab-card:focus-visible .ab-stage .b3{translate:0 -8px}@media (hover:hover) and (pointer:fine){.ab-card:hover .ab-stage .b3{translate:0 -8px}}
 .ab-card:focus-visible{outline:1px solid var(--fg);outline-offset:6px}
 .ab-info{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-inline:2px}
 .ab-t{font-family:var(--f-display);font-size:var(--fs-name);letter-spacing:.04em;line-height:calc(var(--fs-name) * 1.35);white-space:nowrap;overflow:hidden;transition:color .3s}   /* one line: JS shrinks a long name; the line keeps its height, so the lines under the names stay level */
-@media (hover:hover){.ab-card:hover .ab-t{color:var(--g-gold)}}
+@media (hover:hover) and (pointer:fine){.ab-card:hover .ab-t{color:var(--g-gold)}}
 .ab-cap{display:flex;align-items:baseline;gap:14px}
 .ab-ev,.catalog-ev{font-family:var(--f-display);font-size:var(--fs-bar);letter-spacing:.16em}   /* an event: under a book's name, and over a catalog's on the goods list (css/goods.css); as big as the years in the bar */
 .ab-ev{color:var(--fg-2)}

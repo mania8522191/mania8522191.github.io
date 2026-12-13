@@ -9,10 +9,10 @@
 /* the avatar sits on the photo's corner like a sticker and pops in once the photo has opened */
 .about-fig .about-badge{position:absolute;right:-18px;bottom:-22px;width:clamp(76px,9vw,108px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transform:rotate(-8deg);transition:opacity .7s var(--ease-out) calc(var(--d,0s) + .8s),transform 1s var(--ease-out) calc(var(--d,0s) + .8s)}
 .about-badge img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.5);transition:transform .5s var(--ease-out)}
-@media (hover:hover){.about-badge:hover img{transform:scale(1.07)}}
+@media (hover:hover) and (pointer:fine){.about-badge:hover img{transform:scale(1.07)}}
 .about-badge:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .about-swap-ic{position:absolute;left:-3px;top:-3px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .6s var(--ease-out)}
-@media (hover:hover){.about-badge:hover .about-swap-ic{transform:rotate(180deg)}}
+@media (hover:hover) and (pointer:fine){.about-badge:hover .about-swap-ic{transform:rotate(180deg)}}
 [data-rv="clip"].rv-pre:not(.rv-in) .about-badge{opacity:0;transform:scale(.5) rotate(-30deg)}
 /* the swap: the two pictures morph into each other's place while the page around them holds still */
 .ab-swap::view-transition-old(root),.ab-swap::view-transition-new(root){animation:none}
@@ -35,7 +35,7 @@
 .group-t{margin:0 0 10px;font-size:var(--fs-label);letter-spacing:.32em;color:var(--g-gold)}
 .channels{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .channels a{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:18px;padding:19px 4px;border-bottom:1px solid var(--line);text-decoration:none}
-@media (hover:hover){.channels a:hover{padding-left:16px;color:var(--mute)}}
+@media (hover:hover) and (pointer:fine){.channels a:hover{padding-left:16px;color:var(--mute)}}
 /* the site's logo in a gold frame, in front of each channel name (the logos are the sns-* symbols in index.html).
    Every logo button's frame (here, the goods' shops, the home page's corner buttons) is a rounded square with a 2px
    line, so they are not taken for the round buttons and their thin rings (the user's 圓框改成圓角的方框 / 加粗一點
@@ -44,7 +44,7 @@
 .sns{flex:none;fill:var(--g-gold)}
 .sns-badge{align-self:center;width:clamp(40px,4.4vw,50px);height:auto;overflow:visible;fill:var(--g-gold)}
 .sns-c{fill:transparent;stroke:rgba(208,166,90,.42);stroke-width:3;vector-effect:non-scaling-stroke;transition:stroke .35s,fill .35s}
-@media (hover:hover){.channels a:hover .sns-c{stroke:var(--g-gold);fill:rgba(208,166,90,.08)}}
+@media (hover:hover) and (pointer:fine){.channels a:hover .sns-c{stroke:var(--g-gold);fill:rgba(208,166,90,.08)}}
 .ch{font-family:var(--f-display);font-size:var(--fs-head);letter-spacing:.08em}
 .hd{font-size:var(--fs-small);color:var(--mute);overflow-wrap:anywhere}
 /* a channel with several accounts: one big name, the main handle on its row, the others stacked
@@ -53,11 +53,11 @@
 .channels .ch-multi>a{border-bottom:0;padding-bottom:6px}
 .ch-subs{list-style:none;margin:0;padding:0 4px 16px;display:grid;justify-items:end}
 .channels .ch-subs a{display:inline-grid;grid-template-columns:none;grid-auto-flow:column;align-items:baseline;gap:12px;padding:5px 0;border:0;font-size:var(--fs-small);color:var(--mute);transition:color .25s}
-@media (hover:hover){.channels .ch-subs a:hover{padding-left:0;color:var(--fg)}}
+@media (hover:hover) and (pointer:fine){.channels .ch-subs a:hover{padding-left:0;color:var(--fg)}}
 .channels .ch-subs .ar{grid-row:auto;align-self:baseline;font-size:var(--fs-small)}
 .sub-k{font-size:var(--fs-label);letter-spacing:.14em;color:var(--mute);opacity:.75}
 .ch-subs a.is-off .sub-h{opacity:.75}
-@media (hover:hover){.ch-subs a:hover .sub-h,.ch-subs a:hover .sub-k{opacity:1}}
+@media (hover:hover) and (pointer:fine){.ch-subs a:hover .sub-h,.ch-subs a:hover .sub-k{opacity:1}}
 .off-tag{align-self:center;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:var(--fs-label);line-height:1.6;letter-spacing:.1em;color:var(--mute)}
 .ar{font-size:var(--fs-body)}
 
@@ -68,4 +68,4 @@
 .foot-links .sns{width:20px;height:20px}
 .site-foot a{text-decoration:none}
 .foot-ai{margin-top:-8px;font-size:var(--fs-label)}   /* a note under the copyright line, close to it */
-@media (hover:hover){.site-foot a:hover{color:var(--fg)}}
+@media (hover:hover) and (pointer:fine){.site-foot a:hover{color:var(--fg)}}

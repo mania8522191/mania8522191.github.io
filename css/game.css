@@ -43,7 +43,7 @@
 .shot-main figcaption b{font-family:var(--f-display);letter-spacing:.12em;color:var(--g-gold);font-variant-numeric:tabular-nums}
 .shot-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .shot-thumbs button{aspect-ratio:16 / 9;overflow:hidden;padding:0;border:0;background:var(--bg-2);cursor:pointer;opacity:.5;outline:1px solid transparent;outline-offset:2px;transition:opacity .3s,outline-color .3s}
-@media (hover:hover){.shot-thumbs button:hover{opacity:.85}}
+@media (hover:hover) and (pointer:fine){.shot-thumbs button:hover{opacity:.85}}
 .shot-thumbs button[aria-pressed="true"]{opacity:1;outline-color:var(--g-gold)}
 .shot-thumbs button:focus-visible{outline-color:var(--fg)}
 .shot-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
@@ -68,7 +68,7 @@
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
   filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));transition:transform .7s var(--ease-out),filter .5s var(--ease-out)}
 .deck-card img{display:block;width:100%;height:auto;aspect-ratio:336 / 960;-webkit-user-drag:none;user-select:none}
-.deck-card:focus-visible{--lift:-8px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.62))}@media (hover:hover){.deck-card:hover{--lift:-8px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.62))}}
+.deck-card:focus-visible{--lift:-8px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.62))}@media (hover:hover) and (pointer:fine){.deck-card:hover{--lift:-8px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.62))}}
 .deck-card.tilt{transition:transform .14s ease-out,filter .5s var(--ease-out)}
 .deck-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s var(--ease-out);mix-blend-mode:overlay;
   background:radial-gradient(circle at var(--mx,50%) var(--my,22%),rgba(255,255,255,.62),rgba(255,255,255,.18) 22%,rgba(255,255,255,0) 46%),
@@ -88,9 +88,9 @@
 .char-img .char-cardwrap img{position:absolute;inset:0;width:100%;height:100%}
 .char-img .char-card-bg{object-fit:cover;filter:blur(12px) brightness(.7) saturate(1.2);transform:scale(1.2)}
 .char-img .char-card{object-fit:contain;object-position:50% 50%;transform:scale(1.05);transition:transform .7s var(--ease-out)}
-.char-btn:focus-visible .char-cardwrap{opacity:1}@media (hover:hover){.char-btn:hover .char-cardwrap{opacity:1}}
-.char-btn:focus-visible .char-img .char-card{transform:none}@media (hover:hover){.char-btn:hover .char-img .char-card{transform:none}}
-@media (hover:hover){.char-btn:hover .char-img .char-card-bg{transform:scale(1.2)}}
+.char-btn:focus-visible .char-cardwrap{opacity:1}@media (hover:hover) and (pointer:fine){.char-btn:hover .char-cardwrap{opacity:1}}
+.char-btn:focus-visible .char-img .char-card{transform:none}@media (hover:hover) and (pointer:fine){.char-btn:hover .char-img .char-card{transform:none}}
+@media (hover:hover) and (pointer:fine){.char-btn:hover .char-img .char-card-bg{transform:scale(1.2)}}
 .char-has-card .char-name::after{content:" · CARD";color:var(--g-gold);font-size:var(--fs-small);letter-spacing:.06em}
 .chars{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,2.6vw,36px) clamp(10px,1.6vw,20px)}
 .char{display:grid;gap:3px;align-content:start;min-width:0}
@@ -98,7 +98,7 @@
 .char-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .char-img{display:block;aspect-ratio:500 / 1364;overflow:hidden;background:var(--bg-2);margin-bottom:10px}
 .char-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-@media (hover:hover){.char-btn:hover .char-img img{transform:scale(1.05);transition:transform 1.2s var(--ease-out)}}
+@media (hover:hover) and (pointer:fine){.char-btn:hover .char-img img{transform:scale(1.05);transition:transform 1.2s var(--ease-out)}}
 .char-no{font-family:var(--f-display);font-size:var(--fs-label);letter-spacing:.14em;color:var(--g-gold)}
 .char-name{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.08em}
 .char.tbd .char-name{color:var(--mute)}
