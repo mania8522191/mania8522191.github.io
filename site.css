@@ -252,8 +252,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sns-dock.open .sns-tip-b{opacity:0;transform:scale(.7);transition-delay:0s}
 .sns-dock:not(:has(.sns-btn:not([hidden]))) .sns-tip{display:none}
 /* the window: the button's frame stretched; its line dim like the frame's and as thick (3px, css/about.css .sns-c; the user:
-   框也要加粗到跟logo一樣, 2026-12-13), lit while the mouse is on it or its button */
-.sns-pop{position:absolute;right:0;z-index:1;box-sizing:border-box;overflow:hidden;background:var(--ring-bg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:3px solid var(--ring-line);border-radius:calc(var(--b) / 2);box-shadow:0 18px 50px rgba(0,0,0,.6);outline:3px solid transparent;transition:border-color .35s,outline-color .35s}
+   框也要加粗到跟logo一樣, 2026-12-13), its corners as round as the button's (是展開的框要跟收合的框一樣 並且展開後的四角的圓角數值也要跟收合的一樣), lit while the mouse is on it or its button */
+.sns-pop{position:absolute;right:0;z-index:1;box-sizing:border-box;overflow:hidden;background:var(--ring-bg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:3px solid var(--ring-line);border-radius:calc(var(--b) / 4);box-shadow:0 18px 50px rgba(0,0,0,.6);outline:3px solid transparent;transition:border-color .35s,outline-color .35s}
 .sns-pop.lit{border-color:var(--g-gold);outline-color:var(--ring-halo)}
 /* the contents keep their size and their place at the bottom right while the window opens round them. The "more"
    link is a footer as tall as the button, so the logo in the corner sits beside it; on a screen too short for the rest
