@@ -136,10 +136,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-head .in{height:var(--head);display:flex;align-items:center;gap:16px}
 .logo{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:clamp(16px,4.2vw - 24px,32px)}   /* closer together on a narrow screen, so the menu stays on one line by the wordmark */
-.nav a{position:relative;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;transition:color .3s}
+.nav a{position:relative;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;color:var(--mute);transition:color .3s}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav a:not([aria-current="page"]):hover{color:var(--fg-2)}}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-.nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav a:hover::after{transform:scaleX(1);transform-origin:left center}}
-.nav a[aria-current="page"]{color:var(--mute)}
+.nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}   /* no line on hover: only the chosen one has it (the user, 2026-12-13: 電腦版金色底線的按鈕 懸停不要畫出底線) */
+.nav a[aria-current="page"]{color:var(--fg)}   /* the chosen one bright, the others dim, as everywhere (而且home那欄的按鈕 被選到的反而是變灰 跟其他地方相反 改成一致) */
 /* one underline that glides from the old tab to the new one */
 .nav{position:relative}
 .nav-ink{position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--g-gold);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
@@ -154,12 +155,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    and underlined */
 .nav{align-items:baseline}
 .nav-grp{position:relative}
-.nav-top{display:inline-flex;align-items:baseline;gap:7px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:color .3s}
-.nav-top.on{color:var(--mute)}
+.nav-top{display:inline-flex;align-items:baseline;gap:7px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;cursor:pointer;color:var(--mute);transition:color .3s}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav-top:not(.on):hover{color:var(--fg-2)}}
+.nav-top.on{color:var(--fg)}
 .nav-top:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .nav-lbl{position:relative}
 .nav-lbl::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-.nav-top.on .nav-lbl::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav-top:hover .nav-lbl::after{transform:scaleX(1);transform-origin:left center}}
+.nav-top.on .nav-lbl::after{transform:scaleX(1);transform-origin:left center}
 .nav.has-ink .nav-top.on .nav-lbl::after{transform:scaleX(0)}
 .nav-car{display:inline-block;width:.34em;height:.34em;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-.28em) rotate(45deg);transition:transform .45s var(--ease-out)}
 [aria-expanded="true"] > .nav-car{transform:translateY(.02em) rotate(-135deg)}

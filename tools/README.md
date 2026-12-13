@@ -853,3 +853,7 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 
 做圖的工具都可以加 `--out <資料夾>`，先把圖做到別的地方看看，不動到網站。
 需要 Python 3 和 Pillow；`foil_mask.py`、`goods_pieces.py`、`catalog_bg.py` 另外需要 psd-tools（`goods_pieces.py`、`catalog_bg.py` 還要 numpy）；`share_images.py` 要有 Google Chrome；`share_pages.py` 做圖要 numpy。
+
+
+## 底線選項：懸停不畫線，選到的亮（2026-12-13）
+使用者：「電腦版金色底線的按鈕 懸停不要畫出底線」「home那欄的按鈕 被選到的反而是變灰 跟其他地方相反 改成一致」。頁首選單、Work 展開列、作品分類、語言切換：只有選到的那個有金色底線，滑鼠移過去只把字變亮一點（--fg-2），不畫線。頁首選單也跟其他地方一樣：沒選到的暗（--mute），選到的亮（--fg）。手機選單（.m-nav）還是選到的變暗，沒改。

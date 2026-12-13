@@ -141,7 +141,7 @@
 @media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cats a:hover{color:var(--fg-2)}}
 .cats a[aria-current="true"]{color:var(--fg)}
 .cats a::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cats a:not([aria-current="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
+/* the chosen one's line: css/base.css .ink; none on hover */
 .cats-n{margin-left:.5em;font-family:var(--f-body);font-size:var(--fs-label);letter-spacing:.04em;vertical-align:super;color:var(--mute)}
 .cats a[data-cat="nsfw"] .cats-n{color:#c4655a}
 @media (max-width:480px){.cats{gap:6px 20px}.cats a{font-size:var(--fs-small)}}
