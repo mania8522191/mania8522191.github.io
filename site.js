@@ -447,6 +447,39 @@ const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);
 /* a url() for a CSS custom property, made absolute so it points at the same file whichever stylesheet uses it */
 const cssUrl = (path) => `url("${new URL(path, location.origin + '/').href}")`;
 
+/* ---------- a row of choices with one gold line under the chosen one (the categories over the wall, .cats; the
+   languages, .lang): the line glides from the old choice to the new one, as the header's does (.nav-ink, js/router.js).
+   It sits under the words, --ink-gap below them (padding left out), and finds its place again when the row or a
+   choice changes size, or the row is shown (the user: 有底線的按鈕全都統一…金色底線…直接滑過去到點擊的分類, 2026-12-13) ---------- */
+function inkRow(box, chosen) {
+  const ink = el('span', 'ink');
+  ink.setAttribute('aria-hidden', 'true');
+  box.classList.add('has-ink');
+  box.append(ink);
+  let placed = false;
+  const move = () => {
+    const c = box.querySelector(chosen);
+    if (!c || !c.offsetWidth) { if (!c) { ink.style.opacity = '0'; placed = false; } return; }   // hidden: placed when shown
+    const s = getComputedStyle(c), gap = parseFloat(getComputedStyle(box).getPropertyValue('--ink-gap')) || 5;
+    const pl = parseFloat(s.paddingLeft), pr = parseFloat(s.paddingRight), pb = parseFloat(s.paddingBottom);
+    if (!placed) ink.style.transition = 'none';
+    ink.style.width = `${c.offsetWidth - pl - pr}px`;
+    ink.style.transform = `translate(${c.offsetLeft + pl}px,${c.offsetTop + c.offsetHeight - pb + gap}px)`;
+    ink.style.opacity = '1';
+    if (!placed) { void ink.offsetWidth; ink.style.transition = ''; placed = true; }
+  };
+  new MutationObserver(move).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed'] });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => { placed = false; move(); });
+    ro.observe(box);
+    [...box.children].forEach((c) => { if (c !== ink) ro.observe(c); });
+  } else addEventListener('resize', () => { placed = false; move(); });
+  if (document.fonts) document.fonts.ready.then(() => { placed = false; move(); });
+  move();
+}
+document.querySelectorAll('.cats').forEach((b) => inkRow(b, 'a[aria-current="true"]'));
+document.querySelectorAll('.lang').forEach((b) => inkRow(b, 'button[aria-pressed="true"]'));
+
 /* ==================== js/i18n.js ==================== */
 /* Translations (zh / en / ja) and the helpers that pick the text in the current language */
 /* ---------- languages: zh (Traditional Chinese), en, ja ---------- */

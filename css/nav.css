@@ -18,9 +18,10 @@
 .site-head .in{--hd-gap:clamp(24px,2.6vw,36px)}
 .site-head .lang{margin-left:calc(var(--hd-gap) - 16px);padding-left:calc(var(--hd-gap) - 7px);border-left:1px solid var(--line)}
 .site-head .snd{margin-left:calc(var(--hd-gap) - 23px);padding-left:var(--hd-gap)}
-.lang button{padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
+.lang button{position:relative;padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
 .lang button[aria-pressed="true"]{color:var(--fg)}@media (hover:hover){.lang button:hover{color:var(--fg)}}
-.lang button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.lang button::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
+@media (hover:hover){.lang button:not([aria-pressed="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
 .lang button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 /* background music on / off, beside the languages (js/sound.js), after a line like the one before them: four bars that
    dance while it plays; while it is off they are low, grey and struck through */
@@ -42,6 +43,7 @@
 @keyframes snd-bar{from{height:3px}to{height:12px}}
 .m-tools{display:flex;align-items:center;gap:6px;margin:clamp(14px,3vh,26px) 0 0}
 .m-nav .lang button{font-family:var(--f-body);font-size:var(--fs-body);padding:8px 12px;opacity:1;transform:none}
+.m-nav .lang button::after{left:12px;right:12px;bottom:2px}
 
 /* mobile menu */
 .menu-btn{display:none;margin-left:auto;align-items:center;gap:10px;padding:8px 0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-label);letter-spacing:.2em;cursor:pointer}

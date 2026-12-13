@@ -140,13 +140,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo{font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:clamp(16px,4.2vw - 24px,32px)}   /* closer together on a narrow screen, so the menu stays on one line by the wordmark */
 .nav a{position:relative;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;transition:color .3s}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
 .nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover){.nav a:hover::after{transform:scaleX(1);transform-origin:left center}}
 .nav a[aria-current="page"]{color:var(--mute)}
 /* one underline that glides from the old tab to the new one */
 .nav{position:relative}
-.nav-ink{position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--mute);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
+.nav-ink{position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--g-gold);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
 .nav.has-ink a[aria-current="page"]::after{transform:scaleX(0)}
+/* the same gold line under the chosen one of a row of choices (the wall's categories, the languages; js/core.js inkRow) */
+.has-ink{position:relative;--ink-gap:5px}
+.ink{position:absolute;left:0;top:0;height:1px;width:0;background:var(--g-gold);pointer-events:none;opacity:0;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .3s}
 /* Work and About: a name with a small chevron. When the mouse comes over it, on a click or a tap, or from the keyboard,
    the header runs on below in a band with that part's pages side by side, their middle under the name (js/menu.js);
    no box. While one of those pages is shown, the underline stays under the name, and in the band that page is grey
@@ -157,7 +160,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav-top.on{color:var(--mute)}
 .nav-top:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .nav-lbl{position:relative}
-.nav-lbl::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
+.nav-lbl::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
 .nav-top.on .nav-lbl::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover){.nav-top:hover .nav-lbl::after{transform:scaleX(1);transform-origin:left center}}
 .nav.has-ink .nav-top.on .nav-lbl::after{transform:scaleX(0)}
 .nav-car{display:inline-block;width:.34em;height:.34em;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-.28em) rotate(45deg);transition:transform .45s var(--ease-out)}
@@ -329,14 +332,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sec-sub{margin:14px auto 0;text-align:center;color:var(--mute);font-size:var(--fs-small);letter-spacing:.04em;max-width:40em;text-wrap:balance}
 /* work categories under the WORKS title: Fan Art / Original Art, the one shown carries a gold rule */
 .cats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(24px,4vw,52px);margin:clamp(14px,2vw,22px) 0 0}
-.cats a{position:relative;padding:6px 2px;text-decoration:none;font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.14em;color:var(--mute);white-space:nowrap;transition:color .35s}
+.cats a{position:relative;padding:6px 2px;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;color:var(--mute);white-space:nowrap;transition:color .35s}
 @media (hover:hover){.cats a:hover{color:var(--fg-2)}}
 .cats a[aria-current="true"]{color:var(--fg)}
-.cats a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--ease-out)}
-.cats a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left center}
+.cats a::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
+@media (hover:hover){.cats a:not([aria-current="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
 .cats-n{margin-left:.5em;font-family:var(--f-body);font-size:var(--fs-label);letter-spacing:.04em;vertical-align:super;color:var(--mute)}
 .cats a[data-cat="nsfw"] .cats-n{color:#c4655a}
-@media (max-width:480px){.cats{gap:6px 20px}.cats a{font-size:var(--fs-small);letter-spacing:.1em}}
+@media (max-width:480px){.cats{gap:6px 20px}.cats a{font-size:var(--fs-small)}}
 /* NSFW: three blurred previews (blur baked into the files), a note, and the way to the cloud album */
 .nsfw{display:grid;justify-items:center;gap:clamp(22px,3vw,34px);margin-top:clamp(40px,5vw,64px);text-align:center}
 .nsfw-pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,30px)}
@@ -861,9 +864,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-head .in{--hd-gap:clamp(24px,2.6vw,36px)}
 .site-head .lang{margin-left:calc(var(--hd-gap) - 16px);padding-left:calc(var(--hd-gap) - 7px);border-left:1px solid var(--line)}
 .site-head .snd{margin-left:calc(var(--hd-gap) - 23px);padding-left:var(--hd-gap)}
-.lang button{padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
+.lang button{position:relative;padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
 .lang button[aria-pressed="true"]{color:var(--fg)}@media (hover:hover){.lang button:hover{color:var(--fg)}}
-.lang button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.lang button::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
+@media (hover:hover){.lang button:not([aria-pressed="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
 .lang button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 /* background music on / off, beside the languages (js/sound.js), after a line like the one before them: four bars that
    dance while it plays; while it is off they are low, grey and struck through */
@@ -885,6 +889,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes snd-bar{from{height:3px}to{height:12px}}
 .m-tools{display:flex;align-items:center;gap:6px;margin:clamp(14px,3vh,26px) 0 0}
 .m-nav .lang button{font-family:var(--f-body);font-size:var(--fs-body);padding:8px 12px;opacity:1;transform:none}
+.m-nav .lang button::after{left:12px;right:12px;bottom:2px}
 
 /* mobile menu */
 .menu-btn{display:none;margin-left:auto;align-items:center;gap:10px;padding:8px 0;border:0;background:none;color:var(--fg);font:inherit;font-size:var(--fs-label);letter-spacing:.2em;cursor:pointer}
