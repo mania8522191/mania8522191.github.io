@@ -49,11 +49,11 @@
    drawn again on the page once they stopped, finer and a pixel off, a jolt at the end (the user's word, 2026-12-06) */
 .ov{transition:opacity .5s var(--ease-out)}
 .ov-t,.ov-s,.ov-m{transform:translateY(14px);transition:transform .7s var(--ease-out)}
-.cover:focus-visible .ov-t,.cover:focus-visible .ov-s,.cover:focus-visible .ov-m{transform:none;will-change:transform}@media (hover:hover) and (pointer:fine){.cover:hover .ov-t,.cover:hover .ov-s,.cover:hover .ov-m{transform:none;will-change:transform}}
-@media (hover:hover) and (pointer:fine){.cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}}   /* goods lift instead (css/goods.css) */
+.cover:focus-visible .ov-t,.cover:focus-visible .ov-s,.cover:focus-visible .ov-m{transform:none;will-change:transform}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cover:hover .ov-t,:where(html:not(.touch)) .cover:hover .ov-s,:where(html:not(.touch)) .cover:hover .ov-m{transform:none;will-change:transform}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cover:hover .frame img{transform:scale(1.05);transition:transform 1.4s var(--ease-out);will-change:transform}}   /* goods lift instead (css/goods.css) */
 .ar{display:inline-block;transition:transform .5s var(--ease-out)}
 .channels a{transition:padding .5s var(--ease-out),color .3s}
-@media (hover:hover) and (pointer:fine){.channels a:hover .ar{transform:translate(5px,-5px)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .channels a:hover .ar{transform:translate(5px,-5px)}}
 
 /* page-to-page morph (View Transitions API) */
 @media (prefers-reduced-motion:no-preference){

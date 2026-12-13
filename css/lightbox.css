@@ -73,7 +73,7 @@
   .zv-zoom .zv-t,.b3v-reset .zv-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .zv-zoom,.b3v-reset{position:relative;width:32px;height:32px;padding:0;border-radius:50%;color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s}
   .zv-zoom::before,.b3v-reset::before{content:"";position:absolute;inset:-6px;border-radius:50%}   /* a finger's room */
-  .zv-zoom:focus-visible,.b3v-reset:focus-visible{background:var(--g-gold);color:#111}@media (hover:hover) and (pointer:fine){.zv-zoom:hover,.b3v-reset:hover{background:var(--g-gold);color:#111}}
+  .zv-zoom:focus-visible,.b3v-reset:focus-visible{background:var(--g-gold);color:#111}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .zv-zoom:hover,:where(html:not(.touch)) .b3v-reset:hover{background:var(--g-gold);color:#111}}
   .zv-bar .zv-zoom>svg,.zv-bar .b3v-reset>svg{width:13px;height:13px;stroke-width:1.7;color:inherit}
   .zw.multi .zv-canvas{padding-inline:12px}
   .zv-prev,.zv-next{top:auto;bottom:12px}
@@ -117,9 +117,9 @@
 /* the dock: minimized windows wait at the bottom left as pills, the picture and its name; a click brings one back */
 .zv-dock{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:41;display:flex;flex-wrap:wrap-reverse;gap:8px;max-width:calc(100% - 28px);pointer-events:none}
 .zv-chip{display:flex;align-items:center;height:42px;border:1px solid var(--ring-line);border-radius:999px;background:var(--bg);box-shadow:0 12px 28px rgba(0,0,0,.55);pointer-events:auto;transition:border-color .35s,box-shadow .35s;animation:lb-in .35s var(--ease-out) both}
-@media (hover:hover) and (pointer:fine){.zv-chip:hover{border-color:var(--g-gold);box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 3px var(--ring-halo)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .zv-chip:hover{border-color:var(--g-gold);box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 3px var(--ring-halo)}}
 .zv-chip-b{display:flex;align-items:center;gap:10px;height:100%;min-width:0;padding:0 4px 0 5px;border:0;border-radius:999px;background:none;color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;cursor:pointer;transition:color .35s}
-@media (hover:hover) and (pointer:fine){.zv-chip:hover .zv-chip-b{color:var(--g-gold)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .zv-chip:hover .zv-chip-b{color:var(--g-gold)}}
 .zv-chip-b img{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg-2)}
 .zv-chip-t{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .zv-chip-x{margin:0 4px 0 2px}   /* its ✕ (a round button, css/base.css), as far from the pill's round end all round */

@@ -19,14 +19,14 @@
 .site-head .lang{margin-left:calc(var(--hd-gap) - 16px);padding-left:calc(var(--hd-gap) - 7px);border-left:1px solid var(--line)}
 .site-head .snd{margin-left:calc(var(--hd-gap) - 23px);padding-left:var(--hd-gap)}
 .lang button{position:relative;padding:6px 7px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-label);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:color .3s}
-.lang button[aria-pressed="true"]{color:var(--fg)}@media (hover:hover) and (pointer:fine){.lang button:hover{color:var(--fg)}}
+.lang button[aria-pressed="true"]{color:var(--fg)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .lang button:hover{color:var(--fg)}}
 .lang button::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.lang button:not([aria-pressed="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .lang button:not([aria-pressed="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
 .lang button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 /* background music on / off, beside the languages (js/sound.js), after a line like the one before them: four bars that
    dance while it plays; while it is off they are low, grey and struck through */
 .snd{display:inline-flex;align-items:center;justify-content:center;height:32px;margin-left:clamp(10px,1.8vw,26px);padding:0 6px 0 clamp(10px,1.8vw,22px);border:0;border-left:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:color .3s}
-.snd[aria-pressed="true"]{color:var(--fg)}@media (hover:hover) and (pointer:fine){.snd:hover{color:var(--fg)}}
+.snd[aria-pressed="true"]{color:var(--fg)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .snd:hover{color:var(--fg)}}
 .snd:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
 .snd-bars::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1px;margin:-.5px 0 0 -9px;background:currentColor;transform:rotate(-45deg);transition:opacity .3s}
 .snd[aria-pressed="true"] .snd-bars::after{opacity:0}

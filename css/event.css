@@ -19,7 +19,7 @@
 .ev-cal-m[hidden]{display:none}
 .ev-cal-m.on{opacity:1;transform:none}
 .ev-cal-m a{padding:9px 16px;border-radius:9px;font-size:var(--fs-small);letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s}
-.ev-cal-m a:focus-visible{background:rgba(255,255,255,.05);color:var(--g-gold);outline:none}@media (hover:hover) and (pointer:fine){.ev-cal-m a:hover{background:rgba(255,255,255,.05);color:var(--g-gold);outline:none}}
+.ev-cal-m a:focus-visible{background:rgba(255,255,255,.05);color:var(--g-gold);outline:none}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ev-cal-m a:hover{background:rgba(255,255,255,.05);color:var(--g-gold);outline:none}}
 @media (max-width:640px){
   .ev{grid-template-columns:minmax(0,1fr);gap:6px}
   .ev-n{grid-row:auto}

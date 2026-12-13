@@ -26,7 +26,7 @@
 .sns-btn{position:relative;display:block;width:var(--b);height:var(--b);padding:0;border:0;border-radius:calc(var(--b) / 4);background:var(--ring-bg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:var(--ring-shadow);cursor:pointer}
 .sns-btn svg{display:block;width:100%;height:100%;overflow:visible;fill:var(--g-gold)}
 .sns-btn .sns-c{stroke:var(--ring-line);transition:stroke .35s}
-@media (hover:hover) and (pointer:fine){.sns-btn:hover .sns-c{stroke:var(--g-gold)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .sns-btn:hover .sns-c{stroke:var(--g-gold)}}
 .sns-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .sns-btn.morph{z-index:2;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}   /* its frame is the window now */
 .sns-btn.morph .sns-c{opacity:0}
@@ -34,7 +34,7 @@
 /* on hover, the event pill's faint gold halo round the frame (.hero-ev:hover); the window has it while lit, so it
    passes from one to the other as the frame opens and closes: back on the button at once, with no fade */
 .sns-btn::after{content:"";position:absolute;inset:-3px;border:3px solid var(--ring-halo);border-radius:calc(var(--b) / 4 + 3px);opacity:0;transition:opacity .35s;pointer-events:none}
-@media (hover:hover) and (pointer:fine){.sns-btn:hover::after{opacity:1}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .sns-btn:hover::after{opacity:1}}
 .sns-btn.morph::after{display:none}
 /* a speech bubble at the buttons' top left, as in a comic: a round gold bubble, black words ("最新 / 動態"), and a
    small tail, a triangle of equal sides, coming out of its bottom right. The tail points down along the diagonal to
@@ -82,12 +82,12 @@
 /* the words lie above every picture and its shadow, which would darken them (the covers have no stacking order of
    their own here); a picture under the pointer rises above the others, still under the words */
 .x-wall .cap{position:relative;z-index:2;display:grid;gap:4px;margin-top:8px}
-.x-wall .cover:focus-visible{z-index:auto!important}@media (hover:hover) and (pointer:fine){.x-wall .cover:hover{z-index:auto!important}}
-.x-wall .cover:focus-visible .frame{z-index:1}@media (hover:hover) and (pointer:fine){.x-wall .cover:hover .frame{z-index:1}}
+.x-wall .cover:focus-visible{z-index:auto!important}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .x-wall .cover:hover{z-index:auto!important}}
+.x-wall .cover:focus-visible .frame{z-index:1}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .x-wall .cover:hover .frame{z-index:1}}
 .x-wall .cap-t{font-family:var(--f-body);font-size:var(--fs-small);letter-spacing:0;line-height:1.55;color:var(--fg-2);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .x-wall .cap-t:empty{display:none}
 .x-wall .cap-m{display:grid;justify-items:start;gap:2px;font-size:var(--fs-label);letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums}
-.x-wall .cover:focus-visible .frame.fan img{filter:none}@media (hover:hover) and (pointer:fine){.x-wall .cover:hover .frame.fan img{filter:none}}   /* no words over the cards to make room for */
+.x-wall .cover:focus-visible .frame.fan img{filter:none}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .x-wall .cover:hover .frame.fan img{filter:none}}   /* no words over the cards to make room for */
 /* phones: smaller buttons; a window takes the screen's width */
 @media (max-width:720px){
   .sns-dock{--b:46px;bottom:max(72px,calc(env(safe-area-inset-bottom,0px) + 14px))}
@@ -102,7 +102,7 @@
 /* the next convention, under the name: a pill to the events page, with the corner buttons' look (--ring-* in
    css/base.css): the same ground, line, shadow, and the same halo on hover */
 .hero-ev{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;margin-top:clamp(18px,3.2vh,34px);padding:10px 20px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:var(--ring-shadow);color:var(--fg);font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;transition:border-color .35s,box-shadow .35s}
-@media (hover:hover) and (pointer:fine){.hero-ev:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .hero-ev:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
 .hero-ev:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .hero-ev[hidden]{display:none}
 .hero-ev-k{font-size:var(--fs-label);letter-spacing:.3em;color:var(--g-gold)}
@@ -114,13 +114,13 @@
 .hero-cap{position:absolute;left:0;right:0;bottom:calc(clamp(14px,3vh,32px) + 40px);width:fit-content;max-width:calc(100% - var(--pad-l) - var(--pad-r));margin-inline:auto;display:flex;align-items:baseline;gap:.7em;font-size:var(--fs-small);letter-spacing:.06em;color:var(--fg-2);text-decoration:none;text-shadow:0 1px 14px rgba(0,0,0,.8);transition:color .3s}
 .hero-cap-t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .hero-cap-ar{transition:transform .5s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.hero-cap:hover{color:var(--fg)}}
-@media (hover:hover) and (pointer:fine){.hero-cap:hover .hero-cap-ar{transform:translateX(5px)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .hero-cap:hover{color:var(--fg)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .hero-cap:hover .hero-cap-ar{transform:translateX(5px)}}
 .hero-cap:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .hero-dots{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,32px);display:flex;justify-content:center;gap:2px}
 .dot-btn{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
 .dot-btn i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(242,239,233,.75);transition:background-color .45s,border-color .45s,transform .45s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.dot-btn:hover i{border-color:var(--fg);transform:scale(1.25)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .dot-btn:hover i{border-color:var(--fg);transform:scale(1.25)}}
 .dot-btn[aria-current="true"] i{background:var(--g-gold);border-color:var(--g-gold)}
 .dot-btn:focus-visible{outline:none}
 .dot-btn:focus-visible i{outline:1px solid var(--fg);outline-offset:4px}
@@ -135,10 +135,10 @@
 /* work categories under the WORKS title: Fan Art / Original Art, the one shown carries a gold rule */
 .cats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(24px,4vw,52px);margin:clamp(14px,2vw,22px) 0 0}
 .cats a{position:relative;padding:6px 2px;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;color:var(--mute);white-space:nowrap;transition:color .35s}
-@media (hover:hover) and (pointer:fine){.cats a:hover{color:var(--fg-2)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cats a:hover{color:var(--fg-2)}}
 .cats a[aria-current="true"]{color:var(--fg)}
 .cats a::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.cats a:not([aria-current="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .cats a:not([aria-current="true"]):hover::after{transform:scaleX(1);transform-origin:left center}}   /* the chosen one's line: css/base.css .ink */
 .cats-n{margin-left:.5em;font-family:var(--f-body);font-size:var(--fs-label);letter-spacing:.04em;vertical-align:super;color:var(--mute)}
 .cats a[data-cat="nsfw"] .cats-n{color:#c4655a}
 @media (max-width:480px){.cats{gap:6px 20px}.cats a{font-size:var(--fs-small)}}
@@ -148,8 +148,8 @@
 .nsfw-pic{position:relative;display:block;overflow:hidden;background:var(--bg-2);box-shadow:0 14px 36px rgba(0,0,0,.55);text-decoration:none}
 .nsfw-pic img{display:block;width:auto;height:clamp(150px,24vw,320px);transform:rotate(var(--tilt,0deg)) scale(1.02);transition:transform 1.2s var(--ease-out),filter .6s}
 .nsfw-pic:nth-child(1){--tilt:-.6deg}.nsfw-pic:nth-child(3){--tilt:.6deg}
-@media (hover:hover) and (pointer:fine){.nsfw-pic:hover img{transform:scale(1.06);filter:brightness(1.12)}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nsfw-pic:hover img{transform:scale(1.06);filter:brightness(1.12)}}
 .nsfw-tag{position:absolute;inset:0;display:grid;place-content:center;font-family:var(--f-display);font-size:var(--fs-head);letter-spacing:.22em;padding-left:.22em;color:rgba(242,239,233,.92);text-shadow:0 2px 20px rgba(0,0,0,.55);transition:letter-spacing .8s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.nsfw-pic:hover .nsfw-tag{letter-spacing:.32em}}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nsfw-pic:hover .nsfw-tag{letter-spacing:.32em}}
 .nsfw-pic:focus-visible{outline:1px solid var(--fg);outline-offset:5px}
 .nsfw-note{margin:0;max-width:34em;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.04em;text-wrap:balance}

@@ -174,6 +174,14 @@ const FAN_PHOTOS = [
 
 /* ==================== js/core.js ==================== */
 /* Shared helpers: lookups, DOM shortcuts, the page views, cssUrl */
+/* hover looks only for a mouse (css: :where(html:not(.touch)) inside @media (hover:hover) and (pointer:fine)). A
+   Samsung tablet with an S Pen tells the page it can hover, so a finger lit things there (the user, 2026-12-13:
+   還是一樣，samsung tab s8，chrome; 用筆也要移除，行動版都不保留懸停特效). So the page goes by what is used: a finger or pen marks it touch, a mouse unmarks it;
+   a touch screen starts marked until a mouse moves. */
+const inputBy = (e) => document.documentElement.classList.toggle('touch', e.pointerType !== 'mouse');
+if (navigator.maxTouchPoints > 0) document.documentElement.classList.add('touch');
+addEventListener('pointerover', inputBy, { capture: true, passive: true });
+addEventListener('pointerdown', inputBy, { capture: true, passive: true });
 const byId = Object.fromEntries(WORKS.map((w, i) => [w.id, i]));
 /* when a work was finished: its year and month (ym), or, for one without (most older works), the month it went up
    on pixiv. The wall, its year headers and a work's previous / next go by it, latest first. */

@@ -64,7 +64,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
 .btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
 .btn.ghost{color:var(--fg)}
-.pill[aria-expanded="true"],.pill[aria-selected="true"]{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){.pill:hover,.btn:hover{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
+.pill[aria-expanded="true"],.pill[aria-selected="true"]{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .pill:hover,:where(html:not(.touch)) .btn:hover{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
 .pill:focus-visible,.btn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .pill>svg:first-child,.btn>svg:first-child{flex:none;width:1.15em;height:1.15em;color:var(--g-gold)}
 /* a link on to another site (在 X 看更多), or back to a page (全部完稿), and the board's two small actions (save the
@@ -88,9 +88,9 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .ring-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%}
 .ring-btn:disabled{opacity:.3;cursor:default}
 .go-ic svg,.ring-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
-.go-btn:focus-visible{color:var(--g-gold)}@media (hover:hover) and (pointer:fine){.go-btn:hover{color:var(--g-gold)}}
-.go-btn:focus-visible .go-ic,.tl-card:focus-visible .go-ic,.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){.go-btn:hover .go-ic,.tl-card:hover .go-ic,.ring-btn:hover:not(:disabled){border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
-.go-btn:focus-visible .go-ic svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}@media (hover:hover) and (pointer:fine){.go-btn:hover .go-ic svg,.ring-btn:hover:not(:disabled) svg{transform:translate(var(--gx,1px),var(--gy,-1px))}}
+.go-btn:focus-visible{color:var(--g-gold)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .go-btn:hover{color:var(--g-gold)}}
+.go-btn:focus-visible .go-ic,.tl-card:focus-visible .go-ic,.ring-btn:focus-visible{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .go-btn:hover .go-ic,:where(html:not(.touch)) .tl-card:hover .go-ic,:where(html:not(.touch)) .ring-btn:hover:not(:disabled){border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
+.go-btn:focus-visible .go-ic svg,.ring-btn:focus-visible svg{transform:translate(var(--gx,1px),var(--gy,-1px))}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .go-btn:hover .go-ic svg,:where(html:not(.touch)) .ring-btn:hover:not(:disabled) svg{transform:translate(var(--gx,1px),var(--gy,-1px))}}
 .go-btn:focus-visible,.ring-btn:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .go-back,.back{--gx:-2px;--gy:0px}
 .go-next{--gx:2px;--gy:0px}
@@ -117,8 +117,8 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .peek img.rtl{object-position:left}   /* a book bound on the right: its front cover the spread's left half */
 .peek img.gm{height:74px}
 @media (hover:hover) and (pointer:fine){
-  .peek:hover{color:var(--g-gold);text-decoration-style:solid}
-  .peek:hover .pop{display:grid;opacity:1;transform:translate(-50%,0) scale(1)}
+  :where(html:not(.touch)) .peek:hover{color:var(--g-gold);text-decoration-style:solid}
+  :where(html:not(.touch)) .peek:hover .pop{display:grid;opacity:1;transform:translate(-50%,0) scale(1)}
 }
 .peek:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .peek:focus-visible,.peek.open{color:var(--g-gold);text-decoration-style:solid}
@@ -138,7 +138,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{display:flex;gap:clamp(16px,4.2vw - 24px,32px)}   /* closer together on a narrow screen, so the menu stays on one line by the wordmark */
 .nav a{position:relative;text-decoration:none;font-size:var(--fs-bar);letter-spacing:.02em;white-space:nowrap;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-.nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){.nav a:hover::after{transform:scaleX(1);transform-origin:left center}}
+.nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav a:hover::after{transform:scaleX(1);transform-origin:left center}}
 .nav a[aria-current="page"]{color:var(--mute)}
 /* one underline that glides from the old tab to the new one */
 .nav{position:relative}
@@ -159,7 +159,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav-top:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .nav-lbl{position:relative}
 .nav-lbl::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--g-gold);transform:scaleX(0);transform-origin:right center;transition:transform .55s var(--ease-out)}
-.nav-top.on .nav-lbl::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){.nav-top:hover .nav-lbl::after{transform:scaleX(1);transform-origin:left center}}
+.nav-top.on .nav-lbl::after{transform:scaleX(1);transform-origin:left center}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .nav-top:hover .nav-lbl::after{transform:scaleX(1);transform-origin:left center}}
 .nav.has-ink .nav-top.on .nav-lbl::after{transform:scaleX(0)}
 .nav-car{display:inline-block;width:.34em;height:.34em;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-.28em) rotate(45deg);transition:transform .45s var(--ease-out)}
 [aria-expanded="true"] > .nav-car{transform:translateY(.02em) rotate(-135deg)}
