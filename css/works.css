@@ -9,7 +9,6 @@
 /* the Fan Art wall's character buttons, under its sub line: the gold label, then the names as the site's small
    buttons (.pill, css/base.css); "more characters" (its word gold) opens the rest under them */
 .fan-chars{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:900px;margin:18px auto 0}
-.fan-chars-k{margin-right:6px;color:var(--g-gold);font-size:var(--fs-small);letter-spacing:.06em}
 .fan-chars-in{display:contents}
 /* the rest open like the phone menu's groups (rows 0fr -> 1fr) and rise in one after another (--i, js/tag.js); closing,
    they fade out fast (this selector outranks .fan-chars a's transition). The negative margin takes back the row's gap

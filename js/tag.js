@@ -16,8 +16,12 @@ const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => 
   a.href = tagHref(t);
   return a;
 });
-$('#fan-chars-in').append(...charLinks(CHARACTERS.shown));
-charRest.append(...charLinks(CHARACTERS.more).map((a, i) => {
+/* most works first, the row's three then the rest (the user, 2026-12-13: 角色按鈕順序 根據張數多寡來排列 從最多到最少;
+   a tie keeps js/data.js's order) */
+const charAll = [...CHARACTERS.shown, ...CHARACTERS.more].map((t, i) => [t, tagWorks(t).length, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((c) => c[0]);
+const CHAR_ROW = CHARACTERS.shown.length;
+$('#fan-chars-in').append(...charLinks(charAll.slice(0, CHAR_ROW)));
+charRest.append(...charLinks(charAll.slice(CHAR_ROW)).map((a, i) => {
   a.style.setProperty('--i', i);   // its turn to rise in (css/works.css)
   return a;
 }));
