@@ -2982,7 +2982,7 @@ function evCalText(li) {
   const e = li._ev, title = tr('ev.calTitle', { n: e.name }), place = evPlace(e), page = location.origin + '/event';
   setText(li.querySelector('.ev-cal-b'), tr('ev.cal'));
   const g = li.querySelector('.ev-cal-g'), f = li.querySelector('.ev-cal-f');
-  g.textContent = `${tr('ev.calGoogle')} ↗`;
+  g.textContent = tr('ev.calGoogle');   // no ↗ (4那個箭頭移除)
   g.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${evYmd(e.from)}/${evAfter(e.to)}`, location: place, details: page });
   f.textContent = tr('ev.calFile');
   const esc = (s) => s.replace(/[\\;,]/g, (c) => '\\' + c), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
