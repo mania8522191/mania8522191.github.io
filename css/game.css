@@ -32,7 +32,7 @@
 .feats p,.g-body{margin:0;color:var(--fg-2);line-height:1.85}
 .g-follow{display:grid;justify-items:center;gap:12px;text-align:center}
 .g-follow > p:not(.g-k){margin:0;color:var(--fg-2);max-width:32em;line-height:1.85}
-.g-follow-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.g-follow-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 32px;margin-top:14px}
 .shots{display:grid;gap:14px}
 .shot-main{margin:0;display:grid;gap:12px}
 .shot-big{display:block;width:100%;aspect-ratio:16 / 9;overflow:hidden;padding:0;border:0;background:var(--bg-2);cursor:zoom-in}

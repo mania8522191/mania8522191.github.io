@@ -68,7 +68,7 @@
 .g-shops{margin:0;padding:0;list-style:none}
 .g-shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:14px 22px}
 .g-shops li+li{padding-top:22px;border-top:1px solid var(--line)}
-.g-shops .btn{flex:none}
+.g-shops .go-btn{flex:none}
 .g-shop-l{flex:1 1 18em;display:flex;align-items:center;gap:clamp(14px,1.6vw,20px);min-width:0;font-size:var(--fs-name)}
 .g-shop-l .sns-badge{flex:none}
 .g-shop-n{flex:1 1 auto;min-width:0;font-family:var(--f-display);letter-spacing:.04em;line-height:1.5}

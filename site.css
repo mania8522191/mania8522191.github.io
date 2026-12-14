@@ -777,7 +777,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .g-shops{margin:0;padding:0;list-style:none}
 .g-shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:14px 22px}
 .g-shops li+li{padding-top:22px;border-top:1px solid var(--line)}
-.g-shops .btn{flex:none}
+.g-shops .go-btn{flex:none}
 .g-shop-l{flex:1 1 18em;display:flex;align-items:center;gap:clamp(14px,1.6vw,20px);min-width:0;font-size:var(--fs-name)}
 .g-shop-l .sns-badge{flex:none}
 .g-shop-n{flex:1 1 auto;min-width:0;font-family:var(--f-display);letter-spacing:.04em;line-height:1.5}
@@ -957,7 +957,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .feats p,.g-body{margin:0;color:var(--fg-2);line-height:1.85}
 .g-follow{display:grid;justify-items:center;gap:12px;text-align:center}
 .g-follow > p:not(.g-k){margin:0;color:var(--fg-2);max-width:32em;line-height:1.85}
-.g-follow-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.g-follow-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 32px;margin-top:14px}
 .shots{display:grid;gap:14px}
 .shot-main{margin:0;display:grid;gap:12px}
 .shot-big{display:block;width:100%;aspect-ratio:16 / 9;overflow:hidden;padding:0;border:0;background:var(--bg-2);cursor:zoom-in}
