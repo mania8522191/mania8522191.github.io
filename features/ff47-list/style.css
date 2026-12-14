@@ -38,6 +38,10 @@
 .ff-product{display:grid;align-content:start;gap:12px;min-width:0}.ff-product .g-card{grid-column:auto}
 @supports(grid-template-rows:subgrid){.ff-product{grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;padding-bottom:clamp(44px,5vw,72px)}.ff-product .g-card{padding-bottom:0}.ff-pick{align-self:end}}   /* the add buttons of a row on one line */
 .ff-pick{justify-content:center}.ff-pick small{font-size:var(--fs-small);color:var(--mute)}.ff-pick small:empty{display:none}
+/* the add button in the card's middle, under the designs and their name; "added ×n" under it, in the middle too and out
+   of the line (in the card's space at its foot), so nothing moves when it shows and the longest words fit any card (要，修好它) */
+.ff-add{position:relative;display:flex}
+.ff-add small{position:absolute;top:100%;left:50%;translate:-50% 0;margin-top:8px;white-space:nowrap}
 /* the total in gold, the offer under it in grey, then the buttons */
 .ff-body>strong{display:block;margin:6px 0 4px;color:var(--g-gold);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .ff-body>p{margin:0 0 16px;color:var(--mute);font-size:var(--fs-small)}

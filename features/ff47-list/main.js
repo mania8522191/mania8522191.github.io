@@ -180,8 +180,8 @@
         else rows.push({slug:g.slug,variant,qty:1,note:''});
         storeRows(); paint(true); status.textContent=word('added')+' ×'+(found?.qty || 1); rise(status,400);
       });
-      const status=el('small'); status.setAttribute('role','status');
-      controls.append(add,status);
+      const status=el('small'), place=el('span','ff-add'); status.setAttribute('role','status');
+      place.append(add,status); controls.append(place);   // "added ×n" under the button, out of the line (style.css)
     }
     invalidate(); paint();
   }
