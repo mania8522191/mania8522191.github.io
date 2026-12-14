@@ -174,6 +174,10 @@
 .proj-nav .nm{font-family:var(--f-display);font-size:var(--fs-small);color:var(--mute);letter-spacing:.04em;overflow-wrap:anywhere;transition:color .35s}
 .proj-nav a:focus-visible .nm{color:var(--g-gold)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .proj-nav a:hover .nm{color:var(--g-gold)}}
 .proj-nav .next{text-align:right;justify-items:end;justify-self:end}
+/* only the ring is the button; the name under it is a label (底下的左右箭頭按鈕  文字不用算成按鈕的一部分). A press on the ring
+   still follows its link, which holds it */
+.proj-nav a{pointer-events:none}
+.proj-nav a .go-ic{pointer-events:auto}
 
 /* process timelapse video (links to YouTube; plays inline when self-hosted) */
 .tl{display:grid;justify-items:center;gap:12px;margin-top:clamp(56px,7vw,100px);text-align:center}
