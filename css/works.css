@@ -21,9 +21,12 @@
 .fan-chars-more .fan-chars-rest a{opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s,border-color .35s,box-shadow .35s,color .35s}
 .fan-chars-more.open .fan-chars-rest a{opacity:1;transform:none;transition:opacity .5s var(--ease-out) calc(var(--i) * 15ms),transform .7s var(--ease-out) calc(var(--i) * 15ms),border-color .35s,box-shadow .35s,color .35s}
 .fan-chars .pill{padding:0 18px}   /* no mark before the word */
-.fan-chars-tg{color:var(--g-gold)}
-.fan-chars-tg::after{content:'';width:5px;height:5px;margin-left:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
-.fan-chars-tg[aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+/* "more characters": a round button with its chevron alone (更多角色 按鈕 文字移除 只留符號 設計改成跟圓圈按鈕一樣), lit as on
+   hover all the while it is open (展開時持續顯示懸停), its chevron turned up */
+.fan-chars-tg{align-self:center}
+.fan-chars-tg[aria-expanded="true"]{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.fan-chars-tg path{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--ease-out)}
+.fan-chars-tg[aria-expanded="true"] path{transform:rotate(180deg)}
 #works{scroll-margin-top:calc(var(--head) + 24px)}
 /* the wall is also the timeline: each year opens with its number, a rule and how many works it holds */
 .wall-year{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(12px,2vw,24px);pointer-events:none}
