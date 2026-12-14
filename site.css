@@ -1598,6 +1598,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ff-pick select{box-sizing:border-box;width:100%;max-width:100%;height:36px;padding:0 40px 0 16px;border:1px solid var(--ring-line);border-radius:999px;box-shadow:var(--ring-shadow);background:var(--ring-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d0a65a'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--fg);font:inherit;font-size:var(--fs-small);text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .35s,box-shadow .35s,color .35s}
 .ff-pick select:focus-visible{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-pick select:hover{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
 .ff-pick option{background:var(--bg-2);color:var(--fg)}
+/* its list, where the browser lets a page draw it (Chrome's customizable select): a dark panel in the pills' thin gold
+   line with round corners, each design a row that lights gold like a pill, the chosen one gold (下拉選單 展開的框 把他設計改成
+   能跟膠囊按鈕符合設計的樣子). Elsewhere the browser's own list */
+@supports (appearance:base-select){
+  .ff-pick select,.ff-pick ::picker(select){appearance:base-select}
+  .ff-pick select{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+  .ff-pick select::picker-icon{display:none}   /* its chevron is the gold one drawn in its background */
+  .ff-pick ::picker(select){margin-top:8px;padding:6px;border:1px solid var(--ring-line);border-radius:20px;background:var(--bg-2);box-shadow:0 0 0 3px var(--ring-halo),0 22px 48px rgba(0,0,0,.6);color:var(--fg)}
+  .ff-pick option{display:block;padding:9px 16px;border-radius:999px;background:none;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.06em;white-space:normal;cursor:pointer;transition:background-color .25s,color .25s}
+  .ff-pick option::checkmark{display:none}
+  .ff-pick option:checked{color:var(--g-gold)}
+  .ff-pick option:focus-visible{outline:none;background:rgba(208,166,90,.1);color:var(--g-gold)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-pick option:hover{background:rgba(208,166,90,.1);color:var(--g-gold)}}
+}
 .ff-product{display:grid;align-content:start;gap:12px;min-width:0}.ff-product .g-card{grid-column:auto}
 @supports(grid-template-rows:subgrid){.ff-product{grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;padding-bottom:clamp(44px,5vw,72px)}.ff-product .g-card{padding-bottom:0}.ff-pick{align-self:start}}
 .ff-pick{justify-content:center}.ff-pick small{font-size:var(--fs-small);color:var(--mute)}.ff-pick small:empty{display:none}
