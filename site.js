@@ -6833,6 +6833,23 @@ document.addEventListener('visibilitychange', bgmSync);
     drawn = new Map(rows.map(r => [identify(r),r.qty])); drawnCount = count; drawnSum = sum.line;
     save.textContent=word('save'); save.disabled=!count; download.textContent=word('ready');
   }
+  /* the design picker: each design's picture in a ring, the chosen one lit; a click or a tap picks it, the arrow keys go
+     along them (radios, one group a product). Its name under them: every name in one place, only the chosen one seen, so
+     the place is as tall as the longest and nothing under it moves when another is picked (the user's pick of three
+     previews: 「C 上線」) */
+  function swatches(g, choices, chosen, keep) {
+    const box=el('div','ff-sw'), row=el('div','ff-sw-row'), names=el('div','ff-sw-name');
+    row.setAttribute('role','radiogroup'); row.setAttribute('aria-label',L(g.name)+' · '+word('design'));
+    choices.forEach((n,i) => {
+      const one=el('label','ff-sw-one'), input=el('input'), img=el('img'), name=el('span',i===chosen ? 'on' : '',n);
+      input.type='radio'; input.name='ff-'+g.slug; input.value=String(i); input.checked=i===chosen; input.setAttribute('aria-label',n);
+      img.src=thumbnail({slug:g.slug,variant:i}); img.alt=''; img.loading='lazy'; img.decoding='async';
+      img.addEventListener('load',() => one.classList.toggle('ff-tall',img.naturalHeight>img.naturalWidth),{once:true});   // a keychain
+      input.addEventListener('change',() => { names.querySelector('.on')?.classList.remove('on'); name.classList.add('on'); keep(i); rise(name,400); });
+      one.append(input,img); row.append(one); names.append(name);
+    });
+    box.append(row,names); return box;
+  }
   function setup() {
     if (view !== 'catalog' || currentCatalog !== catalog) { panel.hidden=true; return; }
     panel.hidden=false;
@@ -6841,20 +6858,13 @@ document.addEventListener('visibilitychange', bgmSync);
       if (!card || !$('#catalog-goods').contains(card)) continue;
       let wrap=card.closest('.ff-product');
       if (!wrap) { wrap=el('div','ff-product'); card.before(wrap); wrap.append(card,el('div','ff-pick')); }
-      const controls=wrap.querySelector('.ff-pick'), old=controls.querySelector('select')?.value, choices=variantNames(g);
+      const controls=wrap.querySelector('.ff-pick'), choices=variantNames(g);
+      let chosen=Number(controls.dataset.design || 0);   // kept when the language changes
+      const keep=i => { chosen=i; controls.dataset.design=i; };
       controls.replaceChildren();
-      const select=el('select');
-      if (choices.length) {
-        select.setAttribute('aria-label',L(g.name)+' · '+word('design'));
-        choices.forEach((name,i) => select.add(new Option(name,String(i))));
-        if (old != null) select.value=old;
-        /* which way the list will open, so it unrolls from the button's side */
-        const side=() => { const r=select.getBoundingClientRect(); select.toggleAttribute('data-up', r.bottom+choices.length*40+30>innerHeight && r.top>innerHeight-r.bottom); };
-        select.addEventListener('pointerdown',side); select.addEventListener('keydown',side);
-        controls.append(select);
-      }
+      if (choices.length) controls.append(swatches(g,choices,chosen,keep));
       const add=button('btn',word('add'),L(g.name)+' · '+word('add'),() => {
-        const variant=choices.length ? Number(select.value) : -1;
+        const variant=choices.length ? chosen : -1;
         const found=rows.find(r => r.slug===g.slug && r.variant===variant);
         if (found) found.qty=Math.min(99,found.qty+1);
         else rows.push({slug:g.slug,variant,qty:1,note:''});

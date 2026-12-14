@@ -1574,7 +1574,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ==================== css/../features/ff47-list/style.css ==================== */
 /* FF47's booth list on its catalog page, in the site's look: a heading of words and a round chevron button that opens it,
    plain lines (names in the body face, prices grey), the site's round buttons (.ring-btn) for − + ×, the
-   message board's fields for the notes, a ring pill for the design picker, the gold pill (.btn) for the buttons */
+   message board's fields for the notes, the designs' pictures in rings to pick one, the gold pill (.btn) for the buttons */
 .ff-list{max-width:780px;margin:0 auto clamp(30px,5vw,70px);padding:14px clamp(14px,3vw,32px);border-block:1px solid var(--line)}
 /* its head: words and a round button with the chevron, like the site's other links on (.go-btn, css/base.css); open, it
    stays lit as on hover, like "more characters" (這個把它做成 文字+圓型按鈕 一樣的設計 展開時跟 更多角色那個按鈕一樣 維持懸停) */
@@ -1595,36 +1595,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ff-controls,.ff-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .ff-note{box-sizing:border-box;grid-column:2 / -1;min-width:0;max-width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--fg);font:inherit;font-size:var(--fs-small);transition:border-color .35s,box-shadow .35s}
 .ff-note:focus{outline:none;border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
-/* the design picker: a ring pill with the gold chevron, its list dark */
-.ff-pick select{box-sizing:border-box;width:100%;max-width:100%;height:36px;padding:0 16px;border:1px solid var(--ring-line);border-radius:999px;box-shadow:var(--ring-shadow);background:var(--ring-bg);color:var(--fg);font:inherit;font-size:var(--fs-small);text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .35s,box-shadow .35s,color .35s}
-.ff-pick select:focus-visible{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-pick select:hover{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
-.ff-pick option{background:var(--bg-2);color:var(--fg)}
-/* its list, where the browser lets a page draw it (Chrome's customizable select): a dark panel in the pills' thin gold
-   line with round corners, each design a row that lights gold like a pill, the chosen one gold (下拉選單 展開的框 把他設計改成
-   能跟膠囊按鈕符合設計的樣子). Elsewhere the browser's own list */
-@supports (appearance:base-select){
-  .ff-pick select,.ff-pick ::picker(select){appearance:base-select}
-  .ff-pick select{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
-  .ff-pick select::picker-icon{display:none}
-  /* the same 8px from the button whether it opens downward or, short of room, upward (margin-block); it fades and
-     grows in and out (下拉選單做補間動畫效果 選單往上跟往下展開時 跟按紐間距不一致) */
-  @media (prefers-reduced-motion:no-preference){
-    /* unrolls like a scroll from the edge that touches the button: top-down when it opens below,
-       bottom-up when it opens above (main.js sets data-up); rolls back the same way */
-    .ff-pick ::picker(select){clip-path:inset(-40px round 20px);transition:clip-path .45s var(--ease-out),overlay .45s allow-discrete,display .45s allow-discrete}
-    .ff-pick ::picker(select):not(:popover-open){clip-path:inset(0 -40px 100% -40px round 20px)}
-    @starting-style{.ff-pick ::picker(select):popover-open{clip-path:inset(0 -40px 100% -40px round 20px)}}
-    .ff-pick select[data-up]::picker(select):not(:popover-open){clip-path:inset(100% -40px 0 -40px round 20px)}
-    @starting-style{.ff-pick select[data-up]::picker(select):popover-open{clip-path:inset(100% -40px 0 -40px round 20px)}}
-  }
-  .ff-pick ::picker(select){margin-block:8px;padding:6px;border:1px solid var(--ring-line);border-radius:20px;background:var(--bg-2);box-shadow:0 0 0 3px var(--ring-halo),0 22px 48px rgba(0,0,0,.6);color:var(--fg)}
-  .ff-pick option{display:block;padding:9px 16px;border-radius:999px;background:none;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.06em;white-space:normal;cursor:pointer;transition:background-color .25s,color .25s}
-  .ff-pick option::checkmark{display:none}
-  .ff-pick option:checked{color:var(--g-gold)}
-  .ff-pick option:focus-visible{outline:none;background:rgba(208,166,90,.1);color:var(--g-gold)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-pick option:hover{background:rgba(208,166,90,.1);color:var(--g-gold)}}
-}
+/* the design picker: each design's picture in a ring (the round buttons' thin gold line and dark ground), lit gold on
+   hover as they are, the chosen one lit gold; a board's picture fills its ring past its clear corners, a keychain's
+   (.ff-tall, main.js) is shown whole. Its name under them, all the names in one place and only the chosen one seen */
+.ff-sw{flex:0 0 100%;display:grid;justify-items:center;gap:8px;min-width:0}
+.ff-sw-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ff-sw-one{position:relative;display:grid;place-items:center;overflow:hidden;width:56px;height:56px;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);cursor:pointer;transition:border-color .35s,box-shadow .35s}
+.ff-sw-one input{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:50%;opacity:0;cursor:pointer}
+.ff-sw-one img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);pointer-events:none;transition:transform .45s var(--ease-out)}
+.ff-sw-one.ff-tall img{width:44px;height:44px;object-fit:contain;transform:none}
+.ff-sw-one:has(:checked){border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.ff-sw-one:has(:focus-visible){outline:1px solid var(--fg);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-sw-one:hover{border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}:where(html:not(.touch)) .ff-sw-one:hover img{transform:scale(1.42)}:where(html:not(.touch)) .ff-sw-one.ff-tall:hover img{transform:scale(1.1)}}
+.ff-sw-name{display:grid;max-width:100%;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.06em;text-align:center;text-wrap:balance}
+.ff-sw-name>span{grid-area:1 / 1;visibility:hidden}.ff-sw-name>.on{visibility:visible}
 .ff-product{display:grid;align-content:start;gap:12px;min-width:0}.ff-product .g-card{grid-column:auto}
-@supports(grid-template-rows:subgrid){.ff-product{grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;padding-bottom:clamp(44px,5vw,72px)}.ff-product .g-card{padding-bottom:0}.ff-pick{align-self:start}}
+@supports(grid-template-rows:subgrid){.ff-product{grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;padding-bottom:clamp(44px,5vw,72px)}.ff-product .g-card{padding-bottom:0}.ff-pick{align-self:end}}   /* the add buttons of a row on one line */
 .ff-pick{justify-content:center}.ff-pick small{font-size:var(--fs-small);color:var(--mute)}.ff-pick small:empty{display:none}
 /* the total in gold, the offer under it in grey, then the buttons */
 .ff-body>strong{display:block;margin:6px 0 4px;color:var(--g-gold);letter-spacing:.06em;font-variant-numeric:tabular-nums}
