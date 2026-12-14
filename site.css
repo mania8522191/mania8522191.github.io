@@ -1604,13 +1604,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @supports (appearance:base-select){
   .ff-pick select,.ff-pick ::picker(select){appearance:base-select}
   .ff-pick select{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
-  .ff-pick select::picker-icon{display:none}
+  .ff-pick select::picker-icon{display:none}   /* its chevron is the gold one drawn in its background */
   /* the same 8px from the button whether it opens downward or, short of room, upward (margin-block); it fades and
      grows in and out (下拉選單做補間動畫效果 選單往上跟往下展開時 跟按紐間距不一致) */
   @media (prefers-reduced-motion:no-preference){
     .ff-pick ::picker(select){opacity:1;transform:none;transition:opacity .22s ease,transform .4s var(--ease-out),overlay .4s allow-discrete,display .4s allow-discrete}
     .ff-pick ::picker(select):not(:popover-open){opacity:0;transform:scale(.96)}
-    @starting-style{.ff-pick ::picker(select):popover-open{opacity:0;transform:scale(.96)}}   /* its chevron is the gold one drawn in its background */
+    @starting-style{.ff-pick ::picker(select):popover-open{opacity:0;transform:scale(.96)}}
   }
   .ff-pick ::picker(select){margin-block:8px;padding:6px;border:1px solid var(--ring-line);border-radius:20px;background:var(--bg-2);box-shadow:0 0 0 3px var(--ring-halo),0 22px 48px rgba(0,0,0,.6);color:var(--fg)}
   .ff-pick option{display:block;padding:9px 16px;border-radius:999px;background:none;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.06em;white-space:normal;cursor:pointer;transition:background-color .25s,color .25s}
