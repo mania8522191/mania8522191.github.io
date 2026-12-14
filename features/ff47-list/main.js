@@ -27,11 +27,11 @@
     } catch { return []; }
   }
   let rows = readRows(), downloadURL = '', revision = 0;
-  const panel = el('details','ff-list'), summary = el('summary'), list = el('ul'), tally = el('strong');
+  const panel = el('details','ff-list'), summary = el('summary','go-btn'), list = el('ul'), tally = el('strong');
   const offer = el('p'), save = el('button','btn'), download = el('a','btn ghost'), feedback = el('span','ff-feedback');
   const body = el('div','ff-body'), head = el('span'), countBox = el('span','ff-n');
   save.type = 'button'; feedback.setAttribute('role','status'); download.download = 'FF47-mania8522191.png';
-  body.append(list,tally,offer,save,download,feedback); summary.append(head); panel.append(summary,body);
+  body.append(list,tally,offer,save,download,feedback); summary.append(head); summary.insertAdjacentHTML('beforeend','<span class="go-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5 8 10.5 12 6.5"/></svg></span>'); panel.append(summary,body);
   /* motion in the site's ways (--ease-out; none when the visitor asks for less): the body slides open and shut like
      the phone menu's groups, a line grows in or folds away, what changes rises into place, the count jumps */
   const EASE = 'cubic-bezier(.16,1,.3,1)', calm = () => CALM || !body.animate;

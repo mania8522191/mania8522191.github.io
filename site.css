@@ -1571,14 +1571,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* ==================== css/../features/ff47-list/style.css ==================== */
-/* FF47's booth list on its catalog page, in the site's look: a gold heading that opens it with the menu's chevron,
+/* FF47's booth list on its catalog page, in the site's look: a heading of words and a round chevron button that opens it,
    plain lines (names in the body face, prices grey), the site's round buttons (.ring-btn) for − + ×, the
    message board's fields for the notes, a ring pill for the design picker, the gold pill (.btn) for the buttons */
 .ff-list{max-width:780px;margin:0 auto clamp(30px,5vw,70px);padding:14px clamp(14px,3vw,32px);border-block:1px solid var(--line)}
-.ff-list summary{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 auto;padding:8px 0;list-style:none;cursor:pointer;color:var(--g-gold);font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.06em}
+/* its head: words and a round button with the chevron, like the site's other links on (.go-btn, css/base.css); open, it
+   stays lit as on hover, like "more characters" (這個把它做成 文字+圓型按鈕 一樣的設計 展開時跟 更多角色那個按鈕一樣 維持懸停) */
+.ff-list summary{--gx:0px;--gy:0px;display:flex;width:fit-content;margin:0 auto;padding:8px 0;list-style:none}
 .ff-list summary::-webkit-details-marker{display:none}
-.ff-list summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
-.ff-list[open]:not(.ff-closing) summary::after{transform:translateY(2px) rotate(225deg)}   /* .ff-closing: on its way shut (main.js) */
+.ff-list[open]:not(.ff-closing) summary{color:var(--g-gold)}   /* .ff-closing: on its way shut (main.js) */
+.ff-list[open]:not(.ff-closing) summary .go-ic{border-color:var(--g-gold);background:var(--g-gold);color:#111;box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}
+.ff-list summary path{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--ease-out)}
+.ff-list[open]:not(.ff-closing) summary path{transform:rotate(180deg)}
 .ff-n{display:inline-block}   /* the count, which jumps when something is added */
 .ff-list summary:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 .ff-list ul{list-style:none;padding:0;margin:12px 0}.ff-list li{margin:0;padding:14px 0}
