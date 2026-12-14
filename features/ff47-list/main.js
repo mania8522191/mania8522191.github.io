@@ -158,6 +158,9 @@
         select.setAttribute('aria-label',L(g.name)+' · '+word('design'));
         choices.forEach((name,i) => select.add(new Option(name,String(i))));
         if (old != null) select.value=old;
+        /* which way the list will open, so it unrolls from the button's side */
+        const side=() => { const r=select.getBoundingClientRect(); select.toggleAttribute('data-up', r.bottom+choices.length*40+30>innerHeight && r.top>innerHeight-r.bottom); };
+        select.addEventListener('pointerdown',side); select.addEventListener('keydown',side);
         controls.append(select);
       }
       const add=button('btn',word('add'),L(g.name)+' · '+word('add'),() => {

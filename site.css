@@ -1595,7 +1595,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ff-note{box-sizing:border-box;grid-column:2 / -1;min-width:0;max-width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--fg);font:inherit;font-size:var(--fs-small);transition:border-color .35s,box-shadow .35s}
 .ff-note:focus{outline:none;border-color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo)}
 /* the design picker: a ring pill with the gold chevron, its list dark */
-.ff-pick select{box-sizing:border-box;width:100%;max-width:100%;height:36px;padding:0 40px 0 16px;border:1px solid var(--ring-line);border-radius:999px;box-shadow:var(--ring-shadow);background:var(--ring-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d0a65a'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--fg);font:inherit;font-size:var(--fs-small);text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .35s,box-shadow .35s,color .35s}
+.ff-pick select{box-sizing:border-box;width:100%;max-width:100%;height:36px;padding:0 16px;border:1px solid var(--ring-line);border-radius:999px;box-shadow:var(--ring-shadow);background:var(--ring-bg);color:var(--fg);font:inherit;font-size:var(--fs-small);text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .35s,box-shadow .35s,color .35s}
 .ff-pick select:focus-visible{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .ff-pick select:hover{outline:none;border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
 .ff-pick option{background:var(--bg-2);color:var(--fg)}
 /* its list, where the browser lets a page draw it (Chrome's customizable select): a dark panel in the pills' thin gold
@@ -1604,13 +1604,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @supports (appearance:base-select){
   .ff-pick select,.ff-pick ::picker(select){appearance:base-select}
   .ff-pick select{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
-  .ff-pick select::picker-icon{display:none}   /* its chevron is the gold one drawn in its background */
+  .ff-pick select::picker-icon{display:none}
   /* the same 8px from the button whether it opens downward or, short of room, upward (margin-block); it fades and
      grows in and out (下拉選單做補間動畫效果 選單往上跟往下展開時 跟按紐間距不一致) */
   @media (prefers-reduced-motion:no-preference){
-    .ff-pick ::picker(select){opacity:1;transform:none;transition:opacity .22s ease,transform .4s var(--ease-out),overlay .4s allow-discrete,display .4s allow-discrete}
-    .ff-pick ::picker(select):not(:popover-open){opacity:0;transform:scale(.96)}
-    @starting-style{.ff-pick ::picker(select):popover-open{opacity:0;transform:scale(.96)}}
+    /* unrolls like a scroll from the edge that touches the button: top-down when it opens below,
+       bottom-up when it opens above (main.js sets data-up); rolls back the same way */
+    .ff-pick ::picker(select){clip-path:inset(-40px round 20px);transition:clip-path .45s var(--ease-out),overlay .45s allow-discrete,display .45s allow-discrete}
+    .ff-pick ::picker(select):not(:popover-open){clip-path:inset(0 -40px 100% -40px round 20px)}
+    @starting-style{.ff-pick ::picker(select):popover-open{clip-path:inset(0 -40px 100% -40px round 20px)}}
+    .ff-pick select[data-up]::picker(select):not(:popover-open){clip-path:inset(100% -40px 0 -40px round 20px)}
+    @starting-style{.ff-pick select[data-up]::picker(select):popover-open{clip-path:inset(100% -40px 0 -40px round 20px)}}
   }
   .ff-pick ::picker(select){margin-block:8px;padding:6px;border:1px solid var(--ring-line);border-radius:20px;background:var(--bg-2);box-shadow:0 0 0 3px var(--ring-halo),0 22px 48px rgba(0,0,0,.6);color:var(--fg)}
   .ff-pick option{display:block;padding:9px 16px;border-radius:999px;background:none;color:var(--fg-2);font-size:var(--fs-small);letter-spacing:.06em;white-space:normal;cursor:pointer;transition:background-color .25s,color .25s}
