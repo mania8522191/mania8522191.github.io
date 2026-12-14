@@ -85,7 +85,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    a window's arrows, the play mark, a thumbnail's ✕). Their marks are in index.html (go-*); one with a way to go steps
    that way on hover (.go-back, .go-next), the others stay put (the play mark too). Turned off (the first or the last
    picture), a round one is dim and does not light */
-.go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font:400 var(--fs-small)/1.5 var(--f-body);letter-spacing:.06em;text-transform:none;text-decoration:none;cursor:pointer;transition:color .35s}
+.go-btn{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--fg);font-family:var(--f-body);font-size:var(--fs-small);line-height:1.5;letter-spacing:.06em;text-transform:none;text-decoration:none;cursor:pointer;transition:color .35s}
 .go-ic,.ring-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--ring-line);border-radius:50%;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--g-gold);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,opacity .3s}
 .ring-btn{--gx:0px;--gy:0px;position:relative;cursor:pointer}
 .ring-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%}
