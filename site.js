@@ -5316,10 +5316,11 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move
    there is one in this visit (each page's place in the visit is kept in its history entry, so a reload keeps it too);
    arrived straight on a page (a shared link), the page above it instead, in its place (a work: its category on the
    wall; a collection's piece: the collection; a tag: the wall; an item: its catalog, or the goods; a catalog: the
-   goods; an art book: the art books; a fan photo or a set: Fan Photos). A work's page (or a piece's) always goes to
-   the page above it, never back to the work the ← → under the pages came from (the user: work的上一頁按鈕 是要連到
-   work總覽, 2026-12-13): back in the history to it when the visit came from there, past the works (or the pieces) gone
-   through, so it is just as it was left; otherwise in this page's place. Only on the pages inside a part ---------- */
+   goods; an art book: the art books; a fan photo or a set: Fan Photos). A work's page (or a piece's), an art book's,
+   an item's and a fan set's always go to the page above, never back to the one the ← → under the pages came from (the
+   user: work的上一頁按鈕 是要連到 work總覽, then 畫冊、周邊、粉絲照片頁的上一頁，也改成直接回到列表, 2026-12-13/14):
+   back in the history to it when the visit came from there, past the pages of its kind gone through (sibling), so it
+   is just as it was left; otherwise in this page's place. Only on the pages inside a part ---------- */
 const backBtn = el('button', 'ring-btn back');
 backBtn.type = 'button';
 backBtn.dataset.i18nAria = backBtn.dataset.i18nTitle = 'nav.back';
@@ -5338,14 +5339,18 @@ for (const k of BACK_ON) {
   titleBox.set(k, box);
 }
 /* the button keeps to where the title's words start: its first line's (a title that wraps, or that fills the line
-   and shrinks to fit, is wider than its words); no room left of them (a long title on a phone): above them instead */
+   and shrinks to fit, is wider than its words); no room left of them (a long title on a phone): above them instead.
+   The room is measured on the page as laid out, without a transform: a page sliding in from the side (← →, a swipe:
+   js/main.js) would have it, and the button would stay left of the words, off the screen, once the page is in place */
 function backFit() {
   const box = backBtn.parentElement;
   if (!box || !box.offsetWidth) return;
   const words = document.createRange();
   words.selectNodeContents(box.querySelector('h1, h2'));
-  const line = [...words.getClientRects()].find((r) => r.width), left = box.getBoundingClientRect().left;
-  const x = line ? Math.max(0, line.left - left) : 0;
+  const line = [...words.getClientRects()].find((r) => r.width);
+  const x = line ? Math.max(0, line.left - box.getBoundingClientRect().left) : 0;
+  let left = 0;
+  for (let e = box; e; e = e.offsetParent) left += e.offsetLeft;
   box.style.setProperty('--back-x', `${x.toFixed(1)}px`);
   box.classList.toggle('tight', left + x < backBtn.offsetWidth + 24);   // (it sits that far left of the words)
 }
@@ -5365,12 +5370,19 @@ function upFrom() {
   if (r.next === 'fan') return 'fans';
   return 'home';   // (not reached: the button is only on the pages inside a part)
 }
+/* the pages a page's ← → step through (by their names), which its back button climbs past; none for a tag or a catalog */
+function sibling() {
+  if (view === 'work') return lastPiece < 0 ? (n) => /^w-[^/]+$/.test(n) : (n) => n.startsWith(`w-${lastWork}/`);   // the works, or the collection's pieces
+  if (view === 'book') return (n) => n.startsWith('ab-');
+  if (view === 'item') return (n) => GOODS.some((g) => 'g-' + g.slug === n);   // (not a catalog, g-<event>-catalog)
+  if (view === 'fan') return (n) => /^fp-\d+$/.test(n);
+  return null;
+}
 backBtn.addEventListener('click', () => {
-  const up = pagePath(upFrom());
-  if (view === 'work') {
-    const near = lastPiece < 0 ? (p) => /^w-[^/]+$/.test(pageName(p)) : (p) => pageName(p).startsWith(`w-${lastWork}/`);
+  const up = pagePath(upFrom()), near = sibling();
+  if (near) {
     let k = visitAt - 1;
-    while (k >= 0 && trail[k] && near(trail[k])) k--;
+    while (k >= 0 && trail[k] && near(pageName(trail[k]))) k--;
     if (k >= 0 && trail[k] === up) { history.go(k - visitAt); return; }
   } else if (visitAt > 0) { history.back(); return; }
   goingUp = true;   // in place of this entry: going on pressing it climbs, and never back down
