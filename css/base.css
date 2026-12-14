@@ -62,7 +62,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    below) are a link button's ring. A new button takes one of these classes (a link on or back: .go-btn, below), not a
    look of its own */
 .pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid var(--ring-line);border-radius:999px;background:var(--ring-bg);box-shadow:var(--ring-shadow);color:var(--fg);font:inherit;font-size:var(--fs-small);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s,color .35s}
-.btn{height:auto;gap:10px;padding:13px 26px;color:var(--g-gold)}
+.btn{padding:0 18px;color:var(--g-gold)}   /* as small as .pill (膠囊按鈕 全改小); no mark before its word */
 .btn.ghost{color:var(--fg)}
 .pill[aria-expanded="true"],.pill[aria-selected="true"]{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .pill:hover,:where(html:not(.touch)) .btn:hover{border-color:var(--g-gold);color:var(--g-gold);box-shadow:0 0 0 3px var(--ring-halo),var(--ring-shadow)}}
 .pill:focus-visible,.btn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
