@@ -211,6 +211,25 @@ const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
+/* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
+   links: [words, address]. Each is a link inside words (.peek), with its window */
+function linkLine(box, words, links) {
+  while (box.children.length > links.length) {
+    const last = box.lastElementChild;
+    last.previousSibling.remove();
+    last.remove();
+  }
+  links.forEach(([t, href], k) => {
+    let a = box.children[k];
+    if (!a) { a = el('a', 'peek'); a.append(''); box.append(document.createTextNode(''), a); }
+    a.previousSibling.data = k ? tr('list.sep') : words;
+    a.firstChild.data = t;
+    a.href = href;
+    a.classList.remove('open');   // (the page shown again, or another in its place: its windows closed)
+    peekSet(a);
+  });
+  box.hidden = !links.length;
+}
 /* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book's front
    cover (half of its cover's spread) or the game's picture. The picture loads when it is first wanted (peekLoad: a
    mouse coming onto its line, or a first tap), not with the page */
@@ -525,6 +544,7 @@ const I18N = {
     "wk.finalAlt": "{t}（第 {n} 張完稿）",
     "wk.altAlt": "{t}（第 {n} 張的差分 {k}）",
     "wk.sketchAlt": "{t}（第 {n} 張的草稿）",
+    "list.sep": "、",
     "list.prev": "上一個",
     "list.next": "下一個",
     "tl.h": "製作過程影片",
@@ -697,6 +717,7 @@ const I18N = {
     "fans.sub": "大家的戰利品分享牆！在任何社群@\u2060我附上照片就有機會出現在這裡！",
     "fans.others": "其他照片",
     "fans.shared": "{d} 分享",
+    "fans.goods": "照片裡的周邊：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "畫冊",
     "fans.type.goods": "周邊",
@@ -829,6 +850,7 @@ const I18N = {
     "wk.finalAlt": "{t} (piece {n})",
     "wk.altAlt": "{t} (variant {k} of piece {n})",
     "wk.sketchAlt": "{t} (sketch for piece {n})",
+    "list.sep": ", ",
     "list.prev": "Previous",
     "list.next": "Next",
     "tl.h": "Process timelapse",
@@ -1001,6 +1023,7 @@ const I18N = {
     "fans.sub": "Everyone's haul wall! Tag me with a photo on any social media, and it might show up here!",
     "fans.others": "Other photos",
     "fans.shared": "Shared {d}",
+    "fans.goods": "Goods in it: ",
     "fans.type.itasha": "Itasha",
     "fans.type.artbook": "Art book",
     "fans.type.goods": "Goods",
@@ -1133,6 +1156,7 @@ const I18N = {
     "wk.finalAlt": "{t}（{n}枚目）",
     "wk.altAlt": "{t}（{n}枚目の差分{k}）",
     "wk.sketchAlt": "{t}（{n}枚目のラフ）",
+    "list.sep": "、",
     "list.prev": "前へ",
     "list.next": "次へ",
     "tl.h": "メイキング動画",
@@ -1305,6 +1329,7 @@ const I18N = {
     "fans.sub": "みんなの戦利品シェアウォール！どのSNSでも、写真を添えてメンションしてくれたら、ここに載るかもしれません！",
     "fans.others": "ほかの写真",
     "fans.shared": "{d} シェア",
+    "fans.goods": "写っているグッズ：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "画集",
     "fans.type.goods": "グッズ",
@@ -6224,6 +6249,7 @@ function fanText(i) {
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
+  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => GOODS[bySlug[s]]).filter(Boolean).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   const box = $('#fn-imgs');
   if (box.classList.contains('pc-wall')) {   // a set's covers: words only for a reader, which photo it is
     box.querySelectorAll('.cover').forEach((a) => a.setAttribute('aria-label', `${fanAlt(p)} (${+a.dataset.n + 1} / ${p.pics.length})`));
