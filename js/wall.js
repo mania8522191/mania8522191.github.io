@@ -1,4 +1,4 @@
-/* Works wall: categories, year headers and bar, sort menu, the cover layout */
+/* Works wall: categories, year headers and bar, the cover layout (newest first) */
 /* ---------- cover wall: masonry; wide works span two columns so every cover shows its art at a similar
    scale, tall ones keep one full column, nothing is cropped, and later covers fill any hole ---------- */
 const wall = $('#wall');
@@ -172,7 +172,7 @@ function seeded(seed) {
 }
 /* the wall shows one category at a time (Fan Art / Original Art); the other category's covers are hidden */
 const allCovers = [...wall.querySelectorAll('.cover')].sort((a, b) => byMade(WORKS[byId[a.id.slice(2)]], WORKS[byId[b.id.slice(2)]]));
-let wallOrder = [], wallCat = '', wallSort = 'new';   // wallSort: 'new' newest first, 'old' oldest first
+let wallOrder = [], wallCat = '';
 let wallUnits = null;
 /* the wall doubles as the timeline: a header opens every year, and the year bar above jumps between them */
 let YEARS = [];   // in wall order
@@ -186,56 +186,6 @@ function setCat(cat) {
   wallCat = cat;
   indexWall();
   return true;
-}
-/* newest first or oldest first; returns whether it changed */
-function setSort(dir) {
-  if (dir === wallSort || (dir !== 'new' && dir !== 'old')) return false;
-  wallSort = dir;
-  if (wallCat) indexWall(); else sortText();
-  return true;
-}
-/* a SORT pill and its menu (works wall, art books): open / close, newest or oldest first, Esc and arrow keys;
-   the tap that closes it does not also open what is underneath. Returns the function that writes its words. */
-function sortControl(box, onPick) {
-  const btn = box.querySelector('.sortx-btn'), menu = box.querySelector('.sortx-menu');
-  const open = (on) => {
-    box.classList.toggle('open', on);
-    btn.setAttribute('aria-expanded', String(on));
-    if (on) menu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
-  };
-  btn.addEventListener('click', () => open(!box.classList.contains('open')));
-  menu.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-sort]');
-    if (!b) return;
-    open(false);
-    btn.focus({ preventScroll: true });
-    onPick(b.dataset.sort);
-  });
-  document.addEventListener('click', (e) => {
-    if (!box.classList.contains('open') || box.contains(e.target)) return;
-    open(false);
-    e.preventDefault(); e.stopPropagation();
-  }, true);
-  addEventListener('keydown', (e) => {
-    if (!box.classList.contains('open')) return;
-    if (e.key === 'Escape') { open(false); btn.focus(); }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const opts = [...menu.querySelectorAll('button')], k = opts.indexOf(document.activeElement);
-      opts[(k + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
-    }
-  });
-  /* current order on the pill; each option shows which way its years run (a: earliest, b: latest) */
-  return (dir, a, b) => {
-    box.dataset.dir = dir;
-    menu.querySelectorAll('button[data-sort]').forEach((x) => {
-      x.setAttribute('aria-checked', String(x.dataset.sort === dir));
-      x.querySelector('.sortx-hint').textContent = x.dataset.sort === 'new' ? `${b} → ${a}` : `${a} → ${b}`;
-    });
-    const v = tr(dir === 'new' ? 'sort.new' : 'sort.old');
-    box.querySelector('.sortx-v').textContent = v;
-    btn.setAttribute('aria-label', tr('sort.label', { v }));
-  };
 }
 /* a timeline's bar (the art books', the goods'): a button scrolls to its year; the one in view lights up in the
    bar, and the gold line shows how far down the list you are. headings: each button's key to its heading, in
@@ -276,29 +226,6 @@ function timelineNavigation(bar, list, headings) {
   addEventListener('resize', schedule);
   return update;
 }
-/* after a re-sort the year buttons slide from where they were to their new places */
-const yearSpots = (bar) => new Map([...bar.querySelectorAll('button')].map((y) => [y.dataset.y, y.getBoundingClientRect().left]));
-function slideYears(bar, was) {
-  if (CALM) return;
-  bar.querySelectorAll('button').forEach((y, i) => {
-    const dx = (was.get(y.dataset.y) ?? y.getBoundingClientRect().left) - y.getBoundingClientRect().left;
-    if (Math.abs(dx) > 1) y.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 750, delay: i * 25, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-  });
-}
-const worksSortText = sortControl($('#sort'), (dir) => {
-  const was = yearSpots(yearsIn);
-  if (!setSort(dir)) return;
-  const els = prime(wall);   // the covers fly back in, in the new order
-  layoutWall();
-  watch(els);
-  slideYears(yearsIn, was);
-  const top = wall.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - yearsBar.offsetHeight - 14;
-  if (scrollY > top + 4) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });   // start of the wall in its new order
-});
-function sortText() {
-  const { a, b } = catVars();
-  worksSortText(wallSort, a, b);
-}
 /* the character buttons (js/tag.js), on Fan Art only. Switched to, they rise in with the covers as the year bar and
    the wall make room; switched away, they sink and fade as the bar closes up over them (the user asked for the way
    out too). Switched again half way, they turn back from where they are. While the row is shorter than its buttons
@@ -326,9 +253,8 @@ function charsShow(show, move) {
 /* the covers of the category in date order, with their year headers and year bar */
 function indexWall() {
   wallOrder = allCovers.filter((c) => c.dataset.cat === wallCat);
-  if (wallSort === 'old') wallOrder.reverse();
   allCovers.forEach((c) => { c.hidden = c.dataset.cat !== wallCat; });
-  const nsfw = wallCat === 'nsfw';   // no wall, year bar or sort menu: the blurred previews and the album link instead
+  const nsfw = wallCat === 'nsfw';   // no wall or year bar: the blurred previews and the album link instead
   wall.hidden = yearsBar.hidden = nsfw;
   nsfwBox.hidden = !nsfw;
   charsShow(wallCat === 'fan', view === 'works' && !CALM);   // (a switch on the wall itself moves; arriving, it is just so)
@@ -347,7 +273,6 @@ function indexWall() {
   yearNow = '';
   yearText();
   catText();
-  sortText();
 }
 /* {n} works between {a} and {b} for the category on the wall */
 function catVars() {

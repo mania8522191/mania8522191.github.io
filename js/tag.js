@@ -37,7 +37,6 @@ charTg.addEventListener('click', () => charFold(!charMore.classList.contains('op
 function renderTag(tag) {
   tagNow = tag;
   const works = tagWorks(tag).sort(byMade);
-  if (wallSort === 'old') works.reverse();
   tagWall.replaceChildren(...works.map((w, i) => {
     const a = workCover(w, i < 4);   // as on the wall (js/wall.js)
     a.id = 'tc-' + w.id;

@@ -6,12 +6,10 @@
 /* goods list (template 2 "selected work" captions) */
 .goods{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px)}
 .g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(20px,3vw,40px);margin-top:0}
-/* by year (js/goods.js): the art books' timeline, each event under its year's heading, and their bar with the sort
-   menu at its end */
+/* by year (js/goods.js): the art books' timeline, each event under its year's heading, and their bar */
 #g-list h2{margin:0}
 #g-years .years-row{display:flex;align-items:center;gap:8px}
 #g-years .years-in{flex:1;min-width:0;margin-right:0}
-#g-years .sortx{position:relative;top:auto;transform:none;flex:none}
 /* an event's catalog, in its year's section: three of its pages dealt as a hand of cards (a collection's on the works
    wall, .frame.fan), each turning a little further on hover; beside them its event's full name in gold (as big as an
    art book's event: css/artbook.css), its name, page count and a round button (.go-ic) that lights on hover, in the middle of the

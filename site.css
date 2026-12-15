@@ -61,7 +61,7 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    same, 2026-12-07): the ring (--ring-*), a dim gold line round a see-through dark ground with a soft shadow; the word
    white, the mark before it gold; on hover, while its menu is open or when its tab is chosen, the line and the word
    light gold with a faint halo round it. Two sizes: .pill, 36px high, for a page's small buttons (share, the
-   timelapse, SORT, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
+   timelapse, add to calendar, the character buttons, a picture window's and the board's); .btn, taller, for its
    main actions (buy, go to the shop, send, follow), whose word is gold (a .ghost's white). The round ones (.ring-btn,
    below) are a link button's ring. A new button takes one of these classes (a link on or back: .go-btn, below), not a
    look of its own */
@@ -466,7 +466,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .b3v-stage .b3{--bw:calc(min(60cqw,62cqh * var(--arn)) * var(--q,1));position:absolute;left:50%;top:50%;width:var(--bw);margin:calc(var(--bw) / var(--arn) / -2) 0 0 calc(var(--bw) / -2)}
 
 /* ==================== css/works.css ==================== */
-/* Works: the cover wall with its year bar and sort menu, the work page, process videos */
+/* Works: the cover wall with its year bar, the work page, process videos */
 /* cover wall (template 1 browsing) */
 .works{padding-block:clamp(64px,9vw,128px) clamp(88px,10vw,150px)}
 /* a tag's page (js/tag.js): a gold TAG over the tag as the title, and how many works */
@@ -516,32 +516,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .years-in button:hover{color:var(--fg-2)}}
 .years-in button[aria-current="true"]{color:var(--fg)}
 .years-in button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
-/* sort menu at the right end of the year bar: a .pill (css/base.css) that opens a small panel (newest first / oldest first);
-   the gold arrow turns with the order and the years slide into their new places */
 .years-row{position:relative}
-.sortx{position:absolute;right:0;top:50%;z-index:2;transform:translateY(-50%)}
-.sortx-ic{fill:none;stroke:var(--g-gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s var(--ease-out)}
-.sortx[data-dir="old"] .sortx-ic{transform:rotate(180deg)}
-.sortx-k{font-size:var(--fs-label);letter-spacing:.3em;color:var(--g-gold)}
-.sortx-v{white-space:nowrap}
-.sortx-chev{width:9px;height:6px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;opacity:.7;transition:transform .4s var(--ease-out)}
-.sortx.open .sortx-chev{transform:rotate(180deg)}
-.sortx-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;padding:6px;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 22px 48px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-8px);transform-origin:100% 0;transition:opacity .2s ease,transform .45s var(--ease-out),visibility 0s linear .45s}
-.sortx-menu::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--g-gold),transparent);opacity:.7}
-.sortx.open .sortx-menu{visibility:visible;opacity:1;transform:none;transition:opacity .25s ease,transform .45s var(--ease-out),visibility 0s}
-.sortx-menu button{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--fs-small);letter-spacing:.04em;text-align:left;cursor:pointer;transition:background .25s,color .25s}
-@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .sortx-menu button:hover{background:rgba(242,239,233,.05);color:var(--fg-2)}}
-.sortx-menu button[aria-checked="true"]{color:var(--fg)}
-.sortx-menu button:focus-visible{outline:1px solid var(--fg);outline-offset:-1px}
-.sortx-dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--mute);transition:background .3s,border-color .3s,transform .4s var(--ease-out)}
-.sortx-menu button[aria-checked="true"] .sortx-dot{background:var(--g-gold);border-color:var(--g-gold);transform:scale(1.2)}
-.sortx-hint{font-family:var(--f-display);font-size:var(--fs-label);letter-spacing:.12em;color:var(--mute);font-variant-numeric:tabular-nums}
-.sortx-menu button[aria-checked="true"] .sortx-hint{color:var(--g-gold)}
-@media (max-width:900px){
-  .years-in{margin-right:48px}
-  .sortx-k,.sortx-v,.sortx-chev{display:none}
-  .sortx-btn{width:36px;padding:0}
-}
 .years-prog{display:block;height:1px;margin-top:6px;background:var(--line)}
 .years-prog i{display:block;height:1px;background:var(--g-gold);transform-origin:0 50%;transform:scaleX(0)}
 /* cover wall: JS places every cover (see collage() in js/wall.js); wide works fill a two-column lane, tall ones share it
@@ -718,12 +693,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* goods list (template 2 "selected work" captions) */
 .goods{padding-block:clamp(64px,9vw,128px) clamp(80px,10vw,150px)}
 .g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(20px,3vw,40px);margin-top:0}
-/* by year (js/goods.js): the art books' timeline, each event under its year's heading, and their bar with the sort
-   menu at its end */
+/* by year (js/goods.js): the art books' timeline, each event under its year's heading, and their bar */
 #g-list h2{margin:0}
 #g-years .years-row{display:flex;align-items:center;gap:8px}
 #g-years .years-in{flex:1;min-width:0;margin-right:0}
-#g-years .sortx{position:relative;top:auto;transform:none;flex:none}
 /* an event's catalog, in its year's section: three of its pages dealt as a hand of cards (a collection's on the works
    wall, .frame.fan), each turning a little further on hover; beside them its event's full name in gold (as big as an
    art book's event: css/artbook.css), its name, page count and a round button (.go-ic) that lights on hover, in the middle of the
@@ -1042,7 +1015,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zw{position:absolute;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);container-type:inline-size;border:1px solid var(--line);background:var(--bg);box-shadow:0 22px 48px rgba(0,0,0,.6);pointer-events:auto;transform-origin:0 0;transition:border-color .35s;animation:lb-in .35s var(--ease-out) both}
 .zw::before{content:"";position:absolute;left:0;right:0;top:-1px;z-index:2;height:1px;background:linear-gradient(90deg,transparent,var(--g-gold),transparent);opacity:0;transition:opacity .35s;pointer-events:none}
 .zw.front{border-color:rgba(208,166,90,.3)}
-.zw.front::before{opacity:.7}   /* the window in front: a gold line along its top, as on the SORT menu (css/works.css) */
+.zw.front::before{opacity:.7}   /* the window in front: a gold line along its top */
 .zw:focus{outline:none}
 .zw.zw-out{pointer-events:none;animation:lb-out .38s var(--ease-io) both}
 .zw.glide{transition:border-color .35s,left .5s var(--ease-out),top .5s var(--ease-out),width .5s var(--ease-out),height .5s var(--ease-out)}   /* maximizing, or moving aside for the next window */

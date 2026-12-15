@@ -1,17 +1,16 @@
 /* Art books: the list and the book page */
-/* ---------- art books: one per Fancy Frontier, on a timeline with a year bar and sort menu like the works wall ---------- */
+/* ---------- art books: one per Fancy Frontier, newest first, on a timeline with a year bar like the works wall ---------- */
 const NSFW_URL = 'https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing';
 const abList = $('#ab-list'), abYearsIn = $('#ab-years-in'), abYearsBar = $('#ab-years');
 const abHead = new Map();
-let abSort = 'new', abBuilt = false, lastBook = null;
-const abBooks = () => (abSort === 'old' ? [...BOOKS].reverse() : BOOKS);   // BOOKS is newest first
+let abBuilt = false, lastBook = null;
 function abVars() {
   const ys = BOOKS.map((b) => b.ym.slice(0, 4)).sort();
   return { n: BOOKS.length, a: ys[0], b: ys[ys.length - 1] };
 }
 function renderBooks() {
   abBuilt = true;
-  const list = abBooks();
+  const list = BOOKS;   // newest first
   abHead.clear();
   abYearsIn.replaceChildren();
   abList.replaceChildren(...[...new Set(list.map((b) => b.ym.slice(0, 4)))].map((y) => {
@@ -49,20 +48,7 @@ function abText() {
   });
   abYearsIn.querySelectorAll('button').forEach((b) => b.setAttribute('aria-label', tr('years.go', { y: b.dataset.y })));
   abList.querySelectorAll('.ab-card').forEach((a) => { const b = BOOKS[byBook[a.id.slice(4)]]; a.setAttribute('aria-label', tr('ab.card', { t: bkName(b), d: b.ym })); });
-  const { a, b } = abVars();
-  abSortText(abSort, a, b);
 }
-const abSortText = sortControl($('#ab-sort'), (dir) => {
-  if (dir === abSort) return;
-  const was = yearSpots(abYearsIn);
-  abSort = dir;
-  renderBooks();
-  watch(prime(abList));   // the books come back in, in the new order
-  slideYears(abYearsIn, was);
-  abYearsUpdate();
-  const top = abList.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - abYearsBar.offsetHeight - 14;
-  if (scrollY > top + 4) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
-});
 const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
@@ -86,7 +72,7 @@ function renderBook(i) {
     a.append(img, tag);
     return a;
   }));
-  const list = abBooks(), k = list.indexOf(b);   // previous / next follow the list's order
+  const list = BOOKS, k = list.indexOf(b);   // previous / next follow the list's order
   const p = list[(k - 1 + list.length) % list.length], nx = list[(k + 1) % list.length];
   $('#bk-prev').href = pagePath('ab-' + p.slug); $('#bk-prev-t').textContent = p.t;
   $('#bk-next').href = pagePath('ab-' + nx.slug); $('#bk-next-t').textContent = nx.t;

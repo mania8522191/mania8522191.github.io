@@ -11,7 +11,7 @@ function price(g, label) {
   return p;
 }
 
-/* ---------- goods list: by year, on a timeline with a bar and a sort menu like the art books'. Each event (a goods'
+/* ---------- goods list: by year, on a timeline with a bar like the art books', newest first. Each event (a goods'
    `ev`, "FF47") is under its year's heading: its catalog, which opens its own page (#g-ff47-catalog)
    with the event's goods under its pages; an event without a catalog lists its goods there. Only events that have
    goods or a catalog are listed ---------- */
@@ -27,7 +27,7 @@ function evYear(ev) {
 }
 const goodsYears = [...new Set(goodsEditions.map(evYear))].sort().reverse();
 const catalogCards = new Map();
-let goodsOrder = 'new', currentCatalog = null;
+let currentCatalog = null;
 
 /* A standalone product photo or the matching event's catalog page, in the same [path, width, height] format. */
 function goodsImage(g) {
@@ -94,7 +94,7 @@ function catalogCover(catalog) {
 /* the list in the order picked (the newest year first, or the oldest; its events the same way), and the bar's
    buttons to match */
 function renderGoods() {
-  const years = goodsOrder === 'new' ? goodsYears : [...goodsYears].reverse();
+  const years = goodsYears;   // newest first
   goodsHeadings.clear();
   goodsNav.replaceChildren();
   goodsList.replaceChildren(...years.map((y) => {
@@ -109,7 +109,7 @@ function renderGoods() {
     button.dataset.y = y;
     goodsNav.append(button);
     const events = goodsEditions.filter((code) => evYear(code) === y);
-    (goodsOrder === 'new' ? events : events.reverse()).forEach((code) => {
+    events.forEach((code) => {
       const catalog = catalogByEvent.get(code);
       if (catalog) {
         if (!catalogCards.has(code)) catalogCards.set(code, catalogCover(catalog));
@@ -122,9 +122,8 @@ function renderGoods() {
   }));
   goodsText();
 }
-/* the words that change with the language: the sort menu's, the bar's buttons, and the catalog's page count */
+/* the words that change with the language: the bar's buttons, and the catalog's page count */
 function goodsText() {
-  goodsSortText(goodsOrder, goodsYears[goodsYears.length - 1], goodsYears[0]);
   goodsNav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-label', tr('years.go', { y: b.dataset.y })));
   catalogCards.forEach((card, ev) => {
     const catalog = catalogByEvent.get(ev);
@@ -135,17 +134,6 @@ function goodsText() {
 /* the bar: a button goes to its year, the one in view lights up; another order lays the list out again, and the
    buttons slide to their new places */
 const goodsYearsUpdate = timelineNavigation(goodsBar, goodsList, goodsHeadings);
-const goodsSortText = sortControl($('#g-sort'), (dir) => {
-  if (dir === goodsOrder) return;
-  const was = yearSpots(goodsNav);
-  goodsOrder = dir;
-  renderGoods();
-  watch(prime(goodsList));
-  slideYears(goodsNav, was);
-  const top = goodsList.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - goodsBar.offsetHeight - 14;
-  if (scrollY > top) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
-  goodsYearsUpdate();
-});
 /* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right
    (strip); then the event's goods, the cards that open their item pages ---------- */
 const catalogPages = $('#catalog-pages');

@@ -79,7 +79,7 @@ function renderWork(i, piece = -1) {
     $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
     $('#wk-next').href = pagePath(`w-${w.id}/${nx + 1}`); $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
   } else {
-    const list = wallSort === 'old' ? [...CAT_LIST[w.cat]].reverse() : CAT_LIST[w.cat], k = list.indexOf(w);
+    const list = CAT_LIST[w.cat], k = list.indexOf(w);
     $('#wk-prev').href = pagePath('w-' + list[(k - 1 + list.length) % list.length].id);
     $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }

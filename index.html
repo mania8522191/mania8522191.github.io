@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
-<link rel="stylesheet" href="/site.css?v=e12a1684">
+<link rel="stylesheet" href="/site.css?v=712664a3">
 <!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
      work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
 <script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -132,13 +132,6 @@
       <div class="years" id="years">
         <div class="years-row">
           <nav class="years-in" id="years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
-          <div class="sortx" id="sort" data-dir="new" hidden>
-            <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-            <div class="sortx-menu" id="sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
-              <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
-              <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
-            </div>
-          </div>
         </div>
         <span class="years-prog" aria-hidden="true"><i id="years-prog"></i></span>
       </div>
@@ -203,20 +196,13 @@
     </div>
   </article>
 
-  <!-- art books: one per Fancy Frontier, on a timeline with a year bar and sort menu like the works wall -->
+  <!-- art books: one per Fancy Frontier, on a timeline with a year bar like the works wall, newest first -->
   <section class="view artbook in" id="v-artbook" hidden>
     <h1 class="sec-title">ART BOOK</h1>
     <p class="sec-sub" id="ab-sub" data-i18n="ab.sub">2021 — 2026 · 10 本畫冊 · 點選封面看內頁</p>
     <div class="years" id="ab-years">
       <div class="years-row">
         <nav class="years-in" id="ab-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
-        <div class="sortx" id="ab-sort" data-dir="new" hidden>
-          <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ab-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-          <div class="sortx-menu" id="ab-sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
-            <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
-            <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
-          </div>
-        </div>
       </div>
       <span class="years-prog" aria-hidden="true"><i id="ab-years-prog"></i></span>
     </div>
@@ -261,13 +247,6 @@
     <div class="years" id="g-years">
       <div class="years-row">
         <nav class="years-in" id="g-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
-        <div class="sortx" id="g-sort" data-dir="new" hidden>
-          <button type="button" class="pill sortx-btn" aria-haspopup="true" aria-expanded="false" aria-controls="g-sort-menu"><svg class="sortx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg><span class="sortx-k">SORT</span><span class="sortx-v">由新到舊</span><svg class="sortx-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-          <div class="sortx-menu" id="g-sort-menu" role="menu" aria-label="排序" data-i18n-aria="works.sort">
-            <button type="button" role="menuitemradio" data-sort="new" aria-checked="true"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.new">由新到舊</span><span class="sortx-hint"></span></button>
-            <button type="button" role="menuitemradio" data-sort="old" aria-checked="false"><i class="sortx-dot" aria-hidden="true"></i><span data-i18n="sort.old">由舊到新</span><span class="sortx-hint"></span></button>
-          </div>
-        </div>
       </div>
       <span class="years-prog" aria-hidden="true"><i id="g-years-prog"></i></span>
     </div>
@@ -701,6 +680,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="ring-btn zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg aria-hidden="true"><use href="#go-x"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=49f41519"></script>
+<script src="/site.js?v=c97c5228"></script>
 </body>
 </html>

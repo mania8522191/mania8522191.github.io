@@ -787,10 +787,6 @@ const I18N = {
     "wall.count": "{n} 件",
     "works.cats": "作品分類",
     "wk.made": "{d} 完成",
-    "works.sort": "排序",
-    "sort.new": "由新到舊",
-    "sort.old": "由舊到新",
-    "sort.label": "排序：{v}",
     "nsfw.sub": "18 歲以上 · 預覽已模糊處理 · 完整作品放在雲端相簿",
     "nsfw.note": "成人向作品不直接放在網站上。點圖片或下方按鈕，到 Google 雲端相簿看完整作品。",
     "nsfw.go": "前往 Google 雲端相簿",
@@ -1102,10 +1098,6 @@ const I18N = {
     "wall.count": "{n} works",
     "works.cats": "Work categories",
     "wk.made": "Completed {d}",
-    "works.sort": "Sort order",
-    "sort.new": "Newest first",
-    "sort.old": "Oldest first",
-    "sort.label": "Sort order: {v}",
     "nsfw.sub": "18+ only · Previews are blurred · The full works are in the cloud album",
     "nsfw.note": "Adult works are not shown on this site. Open the Google Drive album to see them in full.",
     "nsfw.go": "Open the Google Drive album",
@@ -1417,10 +1409,6 @@ const I18N = {
     "wall.count": "{n}作品",
     "works.cats": "作品カテゴリー",
     "wk.made": "{d} 完成",
-    "works.sort": "並び順",
-    "sort.new": "新しい順",
-    "sort.old": "古い順",
-    "sort.label": "並び順：{v}",
     "nsfw.sub": "18歳以上向け · プレビューはぼかし加工済み · 作品はクラウドアルバムで公開中",
     "nsfw.note": "成人向け作品はこのサイトには掲載していません。画像か下のボタンから Google ドライブのアルバムでご覧ください。",
     "nsfw.go": "Google ドライブで見る",
@@ -2382,7 +2370,7 @@ function price(g, label) {
   return p;
 }
 
-/* ---------- goods list: by year, on a timeline with a bar and a sort menu like the art books'. Each event (a goods'
+/* ---------- goods list: by year, on a timeline with a bar like the art books', newest first. Each event (a goods'
    `ev`, "FF47") is under its year's heading: its catalog, which opens its own page (#g-ff47-catalog)
    with the event's goods under its pages; an event without a catalog lists its goods there. Only events that have
    goods or a catalog are listed ---------- */
@@ -2398,7 +2386,7 @@ function evYear(ev) {
 }
 const goodsYears = [...new Set(goodsEditions.map(evYear))].sort().reverse();
 const catalogCards = new Map();
-let goodsOrder = 'new', currentCatalog = null;
+let currentCatalog = null;
 
 /* A standalone product photo or the matching event's catalog page, in the same [path, width, height] format. */
 function goodsImage(g) {
@@ -2465,7 +2453,7 @@ function catalogCover(catalog) {
 /* the list in the order picked (the newest year first, or the oldest; its events the same way), and the bar's
    buttons to match */
 function renderGoods() {
-  const years = goodsOrder === 'new' ? goodsYears : [...goodsYears].reverse();
+  const years = goodsYears;   // newest first
   goodsHeadings.clear();
   goodsNav.replaceChildren();
   goodsList.replaceChildren(...years.map((y) => {
@@ -2480,7 +2468,7 @@ function renderGoods() {
     button.dataset.y = y;
     goodsNav.append(button);
     const events = goodsEditions.filter((code) => evYear(code) === y);
-    (goodsOrder === 'new' ? events : events.reverse()).forEach((code) => {
+    events.forEach((code) => {
       const catalog = catalogByEvent.get(code);
       if (catalog) {
         if (!catalogCards.has(code)) catalogCards.set(code, catalogCover(catalog));
@@ -2493,9 +2481,8 @@ function renderGoods() {
   }));
   goodsText();
 }
-/* the words that change with the language: the sort menu's, the bar's buttons, and the catalog's page count */
+/* the words that change with the language: the bar's buttons, and the catalog's page count */
 function goodsText() {
-  goodsSortText(goodsOrder, goodsYears[goodsYears.length - 1], goodsYears[0]);
   goodsNav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-label', tr('years.go', { y: b.dataset.y })));
   catalogCards.forEach((card, ev) => {
     const catalog = catalogByEvent.get(ev);
@@ -2506,17 +2493,6 @@ function goodsText() {
 /* the bar: a button goes to its year, the one in view lights up; another order lays the list out again, and the
    buttons slide to their new places */
 const goodsYearsUpdate = timelineNavigation(goodsBar, goodsList, goodsHeadings);
-const goodsSortText = sortControl($('#g-sort'), (dir) => {
-  if (dir === goodsOrder) return;
-  const was = yearSpots(goodsNav);
-  goodsOrder = dir;
-  renderGoods();
-  watch(prime(goodsList));
-  slideYears(goodsNav, was);
-  const top = goodsList.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - goodsBar.offsetHeight - 14;
-  if (scrollY > top) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
-  goodsYearsUpdate();
-});
 /* ---------- an event's catalog page: its date and page count; its pages side by side, to be dragged left and right
    (strip); then the event's goods, the cards that open their item pages ---------- */
 const catalogPages = $('#catalog-pages');
@@ -3013,7 +2989,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ==================== js/wall.js ==================== */
-/* Works wall: categories, year headers and bar, sort menu, the cover layout */
+/* Works wall: categories, year headers and bar, the cover layout (newest first) */
 /* ---------- cover wall: masonry; wide works span two columns so every cover shows its art at a similar
    scale, tall ones keep one full column, nothing is cropped, and later covers fill any hole ---------- */
 const wall = $('#wall');
@@ -3187,7 +3163,7 @@ function seeded(seed) {
 }
 /* the wall shows one category at a time (Fan Art / Original Art); the other category's covers are hidden */
 const allCovers = [...wall.querySelectorAll('.cover')].sort((a, b) => byMade(WORKS[byId[a.id.slice(2)]], WORKS[byId[b.id.slice(2)]]));
-let wallOrder = [], wallCat = '', wallSort = 'new';   // wallSort: 'new' newest first, 'old' oldest first
+let wallOrder = [], wallCat = '';
 let wallUnits = null;
 /* the wall doubles as the timeline: a header opens every year, and the year bar above jumps between them */
 let YEARS = [];   // in wall order
@@ -3201,56 +3177,6 @@ function setCat(cat) {
   wallCat = cat;
   indexWall();
   return true;
-}
-/* newest first or oldest first; returns whether it changed */
-function setSort(dir) {
-  if (dir === wallSort || (dir !== 'new' && dir !== 'old')) return false;
-  wallSort = dir;
-  if (wallCat) indexWall(); else sortText();
-  return true;
-}
-/* a SORT pill and its menu (works wall, art books): open / close, newest or oldest first, Esc and arrow keys;
-   the tap that closes it does not also open what is underneath. Returns the function that writes its words. */
-function sortControl(box, onPick) {
-  const btn = box.querySelector('.sortx-btn'), menu = box.querySelector('.sortx-menu');
-  const open = (on) => {
-    box.classList.toggle('open', on);
-    btn.setAttribute('aria-expanded', String(on));
-    if (on) menu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
-  };
-  btn.addEventListener('click', () => open(!box.classList.contains('open')));
-  menu.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-sort]');
-    if (!b) return;
-    open(false);
-    btn.focus({ preventScroll: true });
-    onPick(b.dataset.sort);
-  });
-  document.addEventListener('click', (e) => {
-    if (!box.classList.contains('open') || box.contains(e.target)) return;
-    open(false);
-    e.preventDefault(); e.stopPropagation();
-  }, true);
-  addEventListener('keydown', (e) => {
-    if (!box.classList.contains('open')) return;
-    if (e.key === 'Escape') { open(false); btn.focus(); }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const opts = [...menu.querySelectorAll('button')], k = opts.indexOf(document.activeElement);
-      opts[(k + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
-    }
-  });
-  /* current order on the pill; each option shows which way its years run (a: earliest, b: latest) */
-  return (dir, a, b) => {
-    box.dataset.dir = dir;
-    menu.querySelectorAll('button[data-sort]').forEach((x) => {
-      x.setAttribute('aria-checked', String(x.dataset.sort === dir));
-      x.querySelector('.sortx-hint').textContent = x.dataset.sort === 'new' ? `${b} → ${a}` : `${a} → ${b}`;
-    });
-    const v = tr(dir === 'new' ? 'sort.new' : 'sort.old');
-    box.querySelector('.sortx-v').textContent = v;
-    btn.setAttribute('aria-label', tr('sort.label', { v }));
-  };
 }
 /* a timeline's bar (the art books', the goods'): a button scrolls to its year; the one in view lights up in the
    bar, and the gold line shows how far down the list you are. headings: each button's key to its heading, in
@@ -3291,29 +3217,6 @@ function timelineNavigation(bar, list, headings) {
   addEventListener('resize', schedule);
   return update;
 }
-/* after a re-sort the year buttons slide from where they were to their new places */
-const yearSpots = (bar) => new Map([...bar.querySelectorAll('button')].map((y) => [y.dataset.y, y.getBoundingClientRect().left]));
-function slideYears(bar, was) {
-  if (CALM) return;
-  bar.querySelectorAll('button').forEach((y, i) => {
-    const dx = (was.get(y.dataset.y) ?? y.getBoundingClientRect().left) - y.getBoundingClientRect().left;
-    if (Math.abs(dx) > 1) y.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 750, delay: i * 25, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-  });
-}
-const worksSortText = sortControl($('#sort'), (dir) => {
-  const was = yearSpots(yearsIn);
-  if (!setSort(dir)) return;
-  const els = prime(wall);   // the covers fly back in, in the new order
-  layoutWall();
-  watch(els);
-  slideYears(yearsIn, was);
-  const top = wall.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - yearsBar.offsetHeight - 14;
-  if (scrollY > top + 4) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });   // start of the wall in its new order
-});
-function sortText() {
-  const { a, b } = catVars();
-  worksSortText(wallSort, a, b);
-}
 /* the character buttons (js/tag.js), on Fan Art only. Switched to, they rise in with the covers as the year bar and
    the wall make room; switched away, they sink and fade as the bar closes up over them (the user asked for the way
    out too). Switched again half way, they turn back from where they are. While the row is shorter than its buttons
@@ -3341,9 +3244,8 @@ function charsShow(show, move) {
 /* the covers of the category in date order, with their year headers and year bar */
 function indexWall() {
   wallOrder = allCovers.filter((c) => c.dataset.cat === wallCat);
-  if (wallSort === 'old') wallOrder.reverse();
   allCovers.forEach((c) => { c.hidden = c.dataset.cat !== wallCat; });
-  const nsfw = wallCat === 'nsfw';   // no wall, year bar or sort menu: the blurred previews and the album link instead
+  const nsfw = wallCat === 'nsfw';   // no wall or year bar: the blurred previews and the album link instead
   wall.hidden = yearsBar.hidden = nsfw;
   nsfwBox.hidden = !nsfw;
   charsShow(wallCat === 'fan', view === 'works' && !CALM);   // (a switch on the wall itself moves; arriving, it is just so)
@@ -3362,7 +3264,6 @@ function indexWall() {
   yearNow = '';
   yearText();
   catText();
-  sortText();
 }
 /* {n} works between {a} and {b} for the category on the wall */
 function catVars() {
@@ -3737,7 +3638,7 @@ function renderWork(i, piece = -1) {
     $('#wk-prev').href = pagePath(`w-${w.id}/${p + 1}`); $('#wk-prev-t').textContent = `No.${no2(p + 1)}`;
     $('#wk-next').href = pagePath(`w-${w.id}/${nx + 1}`); $('#wk-next-t').textContent = `No.${no2(nx + 1)}`;
   } else {
-    const list = wallSort === 'old' ? [...CAT_LIST[w.cat]].reverse() : CAT_LIST[w.cat], k = list.indexOf(w);
+    const list = CAT_LIST[w.cat], k = list.indexOf(w);
     $('#wk-prev').href = pagePath('w-' + list[(k - 1 + list.length) % list.length].id);
     $('#wk-next').href = pagePath('w-' + list[(k + 1) % list.length].id);
   }
@@ -4034,7 +3935,6 @@ charTg.addEventListener('click', () => charFold(!charMore.classList.contains('op
 function renderTag(tag) {
   tagNow = tag;
   const works = tagWorks(tag).sort(byMade);
-  if (wallSort === 'old') works.reverse();
   tagWall.replaceChildren(...works.map((w, i) => {
     const a = workCover(w, i < 4);   // as on the wall (js/wall.js)
     a.id = 'tc-' + w.id;
@@ -4079,19 +3979,18 @@ if (document.fonts) document.fonts.ready.then(layoutTag);
 
 /* ==================== js/artbook.js ==================== */
 /* Art books: the list and the book page */
-/* ---------- art books: one per Fancy Frontier, on a timeline with a year bar and sort menu like the works wall ---------- */
+/* ---------- art books: one per Fancy Frontier, newest first, on a timeline with a year bar like the works wall ---------- */
 const NSFW_URL = 'https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing';
 const abList = $('#ab-list'), abYearsIn = $('#ab-years-in'), abYearsBar = $('#ab-years');
 const abHead = new Map();
-let abSort = 'new', abBuilt = false, lastBook = null;
-const abBooks = () => (abSort === 'old' ? [...BOOKS].reverse() : BOOKS);   // BOOKS is newest first
+let abBuilt = false, lastBook = null;
 function abVars() {
   const ys = BOOKS.map((b) => b.ym.slice(0, 4)).sort();
   return { n: BOOKS.length, a: ys[0], b: ys[ys.length - 1] };
 }
 function renderBooks() {
   abBuilt = true;
-  const list = abBooks();
+  const list = BOOKS;   // newest first
   abHead.clear();
   abYearsIn.replaceChildren();
   abList.replaceChildren(...[...new Set(list.map((b) => b.ym.slice(0, 4)))].map((y) => {
@@ -4129,20 +4028,7 @@ function abText() {
   });
   abYearsIn.querySelectorAll('button').forEach((b) => b.setAttribute('aria-label', tr('years.go', { y: b.dataset.y })));
   abList.querySelectorAll('.ab-card').forEach((a) => { const b = BOOKS[byBook[a.id.slice(4)]]; a.setAttribute('aria-label', tr('ab.card', { t: bkName(b), d: b.ym })); });
-  const { a, b } = abVars();
-  abSortText(abSort, a, b);
 }
-const abSortText = sortControl($('#ab-sort'), (dir) => {
-  if (dir === abSort) return;
-  const was = yearSpots(abYearsIn);
-  abSort = dir;
-  renderBooks();
-  watch(prime(abList));   // the books come back in, in the new order
-  slideYears(abYearsIn, was);
-  abYearsUpdate();
-  const top = abList.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight - abYearsBar.offsetHeight - 14;
-  if (scrollY > top + 4) scrollTo({ top, behavior: CALM ? 'auto' : 'smooth' });
-});
 const abYearsUpdate = timelineNavigation(abYearsBar, abList, abHead);
 
 /* ---------- single art book: the cover as a 3D book, then under "Preview" the cover spread and the inside pages; blurred pages lead to the album ---------- */
@@ -4166,7 +4052,7 @@ function renderBook(i) {
     a.append(img, tag);
     return a;
   }));
-  const list = abBooks(), k = list.indexOf(b);   // previous / next follow the list's order
+  const list = BOOKS, k = list.indexOf(b);   // previous / next follow the list's order
   const p = list[(k - 1 + list.length) % list.length], nx = list[(k + 1) % list.length];
   $('#bk-prev').href = pagePath('ab-' + p.slug); $('#bk-prev-t').textContent = p.t;
   $('#bk-next').href = pagePath('ab-' + nx.slug); $('#bk-next-t').textContent = nx.t;
@@ -5142,9 +5028,7 @@ const PART = { work: 'works', tag: 'works', book: 'artbook', catalog: 'goods', i
 const partOf = (v) => PART[v] || v;
 function startOver(next) {
   const p = partOf(next);
-  if (p === 'works') { setSort('new'); charFold(); }   // (the category: in apply)
-  else if (p === 'artbook' && abSort !== 'new') { abSort = 'new'; if (abBuilt) renderBooks(); }
-  else if (p === 'goods' && goodsOrder !== 'new') { goodsOrder = 'new'; if (goodsHeadings.size) renderGoods(); }
+  if (p === 'works') charFold();   // (the category: in apply)
   else if (p === 'game') { if (shotAt) showShot(0, false); deckTrack.scrollLeft = 0; }
   else if (p === 'about' && aboutPlush) { aboutPlush = false; paintAbout(); }
 }
@@ -6482,7 +6366,7 @@ function syncViewText(entering = false) {
     case 'fan': if (!entering) fanText(byFan.get(lastFan)); break;
     case 'game': gameText(); break;
     case 'works':
-      catText(); sortText(); yearText();
+      catText(); yearText();
       wall.querySelectorAll('.cover').forEach((a) => fillCover(a, WORKS[byId[a.id.slice(2)]]));
       layoutWall();
       break;
