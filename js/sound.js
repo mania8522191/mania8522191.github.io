@@ -90,6 +90,6 @@ addEventListener('pointerdown', sndWake, { capture: true, passive: true });
 addEventListener('keydown', sndWake, true);
 document.addEventListener('click', (e) => {
   if (!(e.target instanceof Element)) return;
-  if (e.target.closest('a[href], button, [role="button"]')) sndClick();
+  if (e.target.closest('a[href], button, [role="button"], summary')) sndClick();
 }, true);
 document.addEventListener('visibilitychange', bgmSync);

@@ -162,6 +162,7 @@
   }
   function setup() {
     if (view !== 'catalog' || currentCatalog !== catalog) { panel.hidden=true; return; }
+    if (panel.hidden) { panel.open=false; panel.classList.remove('ff-closing'); }   // shut each time the page opens
     panel.hidden=false;
     for (const g of products) {
       const card=document.getElementById('gc-'+g.slug);

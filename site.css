@@ -724,18 +724,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #g-years .years-row{display:flex;align-items:center;gap:8px}
 #g-years .years-in{flex:1;min-width:0;margin-right:0}
 #g-years .sortx{position:relative;top:auto;transform:none;flex:none}
-/* an event's catalog, in its year's section: three of its pages dealt as a hand of cards (a collection's on the works
-   wall, .frame.fan), each turning a little further on hover; beside them its event's full name in gold (as big as an
-   art book's event: css/artbook.css), its name, page count and an arrow that nudges on hover, in the middle of the
-   room left (under the cards on phones) */
-.catalog-cover{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:clamp(20px,3vw,44px);padding-block:clamp(8px,2vw,24px);text-decoration:none}
-.catalog-hand{justify-self:center;width:min(100%,640px)}
-.catalog-cover:focus-visible .fan-c{transform:rotate(calc(1.5 * var(--r)))}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .catalog-cover:hover .fan-c{transform:rotate(calc(1.5 * var(--r)))}}
+/* an event's catalog, in its year's section: its first page alone, with no frame or shadow, at rest or on hover;
+   beside it its event's full name in gold (as big as an art book's event: css/artbook.css), its name, page count and
+   a round button (.go-ic) that lights with the picture, in the middle of the room left (under it on phones). Only the
+   picture and the button open the page: the words between them are not part of it */
+.catalog-cover{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:clamp(20px,3vw,44px);padding-block:clamp(8px,2vw,24px);text-decoration:none;pointer-events:none;outline:none}
+.catalog-hand,.catalog-arrow{pointer-events:auto}
+.catalog-hand{justify-self:center;display:block;width:min(100%,520px);cursor:pointer}
+.catalog-hand img{display:block;width:100%;height:auto;transition:transform .6s var(--ease-out)}
+.catalog-cover:focus-visible .catalog-hand img{transform:scale(1.02)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .catalog-cover:hover .catalog-hand img{transform:scale(1.02)}}
 .catalog-caption{display:grid;justify-items:center;gap:8px;text-align:center}
 .catalog-caption .g-name{font-size:var(--fs-head)}
 .catalog-ev{color:var(--g-gold)}
-.catalog-arrow{margin-top:6px;color:var(--g-gold);transition:transform .4s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .catalog-cover:hover .catalog-arrow{transform:translateX(4px)}}
+.catalog-arrow{margin-top:8px;cursor:pointer}
+.catalog-cover:focus-visible .catalog-arrow{border-color:var(--g-gold);background:var(--g-gold);color:#111}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .catalog-cover:hover .catalog-arrow{border-color:var(--g-gold);background:var(--g-gold);color:#111}}
+.catalog-cover:focus-visible .catalog-arrow svg{transform:translateX(1px)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .catalog-cover:hover .catalog-arrow svg{transform:translateX(1px)}}
 /* the catalog's own page: its pages side by side, each a square as big as the screen allows (at most 680 px), the one
    in the middle snapped into place and the next ones peeking in at the sides (the spacers let the first and the last
    come to the middle). The mouse drags them (js/core.js strip; no snapping while held), a finger swipes them. Under
