@@ -269,12 +269,23 @@ function fanText(i) {
   pages.hidden = !pages.textContent;
   /* what is in it, by slug: goods, or an art book, each after its section's name as the menu has it (the user:
      「照片裡的周邊 周邊改成商品 ：後面加上分類 是Art Books 還是Goods」) and linking to its page */
-  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => (s in bySlug ? [L(GOODS[bySlug[s]].name), pagePath('g-' + s), 'Goods ']
-    : s in byBook ? [BOOKS[byBook[s]].t, pagePath('ab-' + s), 'Art Books '] : null)).filter(Boolean));
+  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => (s in bySlug ? [L(GOODS[bySlug[s]].name), pagePath('g-' + s), 'Goods - ']
+    : s in byBook ? [BOOKS[byBook[s]].t, pagePath('ab-' + s), 'Art Books - '] : null)).filter(Boolean));
   const box = $('#fn-imgs');
   /* the same windows over the photo, in its middle, while a mouse is on it (the user: 「下方照片懸停上去也顯示 圖一 位置放正中央」) */
   box.querySelector(':scope > .fn-pops')?.remove();
-  const pops = [...$('#fn-goods').querySelectorAll('.peek')].map((a) => peekPop(a.getAttribute('href'))).filter(Boolean);
+  /* each with its name under it, and all of it a link to its page (the user: 「照片裡的小視窗 要加上圖二的商品名 並且整個小視窗點擊
+     也可以到該商品頁」) */
+  const pops = [...$('#fn-goods').querySelectorAll('.peek')].map((a) => {
+    const href = a.getAttribute('href'), pop = peekPop(href);
+    if (!pop) return null;
+    pop.append(el('span', 'pop-t', a.firstChild.data));
+    const link = el('a', 'fn-pop');
+    link.href = href;
+    link.tabIndex = -1;   // (a reader has the same link in the line above)
+    link.append(pop);
+    return link;
+  }).filter(Boolean);
   if (pops.length) { const o = el('span', 'fn-pops'); o.setAttribute('aria-hidden', 'true'); o.append(...pops); box.append(o); }
   if (box.classList.contains('pc-wall')) {   // a set's covers: words only for a reader, which photo it is
     box.querySelectorAll('.cover').forEach((a) => a.setAttribute('aria-label', `${fanAlt(p)} (${+a.dataset.n + 1} / ${p.pics.length})`));
@@ -307,6 +318,7 @@ function fanPostZv(key) {
 }
 /* the photo, or a set's photo on its collage (a click, Enter or Space): in a picture window, the set's others a step away */
 function fanOpen(e) {
+  if (e.target.closest('.fn-pops')) return;   // a window over the photo: its link goes to its page
   const c = e.target.closest('.cover'), im = c ? c.querySelector('img') : e.target.closest('img');
   if (im) zvOpen('fan', c ? +c.dataset.n : 0, im);
 }
