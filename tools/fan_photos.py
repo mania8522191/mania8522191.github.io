@@ -29,7 +29,7 @@ usage: python tools/fan_photos.py <photo> [--to ID | --replace ID/N] [--type KIN
                   kind's words go there first
   --by            who took it, their account (@icchy_hsym): its title on its cover and page (left out: the kind is)
   --url           their post; the account links to it
-  --goods         the goods in it, by their slugs in js/data.js GOODS; each links to its page
+  --goods         the goods in it, by their slugs in js/data.js GOODS or BOOKS; each links to its page
   --date          the day it was shared (left out: no date)
                   (with --to or --replace, any of these five given change that one's)
   --blur          blur boxes of the photo past reading (a number plate, an address, a face): left, top, right,
@@ -216,10 +216,10 @@ def main(argv):
     if kind and kind not in kinds:
         sys.exit(f'--type: no kind "{kind}" in js/i18n.js (there: {", ".join(sorted(kinds))}); give it words there first')
     slugs = [s for s in (goods or '').split(',') if s]
-    known = {g['slug'] for g in C.load('GOODS')}
+    known = {g['slug'] for g in C.load('GOODS')} | {b['slug'] for b in C.load('BOOKS')}
     for s in slugs:
         if s not in known:
-            sys.exit(f'--goods: no goods "{s}" in js/data.js')
+            sys.exit(f'--goods: no goods or art book "{s}" in js/data.js')
     if redo:
         m = re.fullmatch(r'(fp-\d+)/(\d+)', redo)
         item = m and C.find(photos, 'id', m[1])

@@ -267,7 +267,9 @@ function fanText(i) {
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
-  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => GOODS[bySlug[s]]).filter(Boolean).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
+  /* what is in it, by slug: goods, or an art book (each links to its page) */
+  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => (s in bySlug ? [L(GOODS[bySlug[s]].name), pagePath('g-' + s)]
+    : s in byBook ? [BOOKS[byBook[s]].t, pagePath('ab-' + s)] : null)).filter(Boolean));
   const box = $('#fn-imgs');
   if (box.classList.contains('pc-wall')) {   // a set's covers: words only for a reader, which photo it is
     box.querySelectorAll('.cover').forEach((a) => a.setAttribute('aria-label', `${fanAlt(p)} (${+a.dataset.n + 1} / ${p.pics.length})`));
