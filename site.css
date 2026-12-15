@@ -28,7 +28,7 @@ body{margin:0}[hidden]{display:none!important}img{max-width:100%;-webkit-user-dr
   --head:76px;
   --ease-out:cubic-bezier(.16,1,.3,1);
   --ease-io:cubic-bezier(.65,0,.35,1);
-  --fg-2:#c9c5be;
+  --fg-2:var(--mute);   /* the second text color is the gray (the user: 「淺灰全改成深灰」) */
   /* game page accents, taken from the game's own design document */
   --g-gold:#d0a65a;
   /* the look the home page's event pill, corner buttons and their windows share (css/home.css), and every button
