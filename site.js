@@ -2440,18 +2440,18 @@ function goodsGrid(items) {
   return grid;
 }
 
-/* the catalog's place in its year: its first page alone, as it is (no frame, no shadow); then its event's full name
-   (as big as an art book's event under its name), its own name, how many pages, and a round button to its page.
-   Only the picture and the button open it, not the words (css/goods.css) */
+/* the catalog's place in its year: its first three pages dealt as a hand of cards, as a collection's cover on the
+   works wall, in page order from left to right, the first on top and each next one under it; then its event's full
+   name (as big as an art book's event under its name), its own name, how many pages, and a round button to its page */
 function catalogCover(catalog) {
   const a = el('a', 'catalog-cover');
   a.id = 'gc-' + catalogSlug(catalog);
   a.href = pagePath('g-' + catalogSlug(catalog));
-  const fan = el('span', 'catalog-hand');
-  const pic = el('img');
-  [pic.width, pic.height] = catalog.dims[0];
-  pic.src = src(catalog.id, 0); pic.alt = ''; pic.decoding = 'async'; pic.loading = 'lazy'; pic.draggable = false;
-  fan.append(pic);
+  const hand = handOf(catalog.dims.slice(0, 3).map(([W, H], n) => [src(catalog.id, n), W, H]), true);
+  const fan = el('span', 'catalog-hand frame fan');
+  fan.style.cssText = `--ar:${hand.r.toFixed(4)};--cw:${hand.cwp}`;
+  fan.innerHTML = hand.cards;
+  fan.append(...[...fan.children].reverse());   // the first page last, so in front
   const caption = el('span', 'catalog-caption');
   const title = el('span', 'g-name');
   const count = el('span', 'g-meta');
