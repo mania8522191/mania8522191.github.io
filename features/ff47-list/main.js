@@ -143,7 +143,8 @@
     drawn = new Map(rows.map(r => [identify(r),r.qty])); drawnCount = count; drawnSum = sum.line;
     save.textContent=word('save'); save.disabled=!count; download.textContent=word('ready');
   }
-  /* the design picker: each design's picture in a ring, the chosen one lit; a click or a tap picks it, the arrow keys go
+  /* the design picker: each design's original picture (its work, g.works in the designs' order) in a circle with no
+     frame, the chosen one full and the others dimmed; a click or a tap picks it, the arrow keys go
      along them (radios, one group a product). Its name under them: every name in one place, only the chosen one seen, so
      the place is as tall as the longest and nothing under it moves when another is picked (the user's pick of three
      previews: 「C 上線」) */
@@ -153,7 +154,7 @@
     choices.forEach((n,i) => {
       const one=el('label','ff-sw-one'), input=el('input'), img=el('img'), name=el('span',i===chosen ? 'on' : '',n);
       input.type='radio'; input.name='ff-'+g.slug; input.value=String(i); input.checked=i===chosen; input.setAttribute('aria-label',n);
-      img.src=thumbnail({slug:g.slug,variant:i}); img.alt=''; img.loading='lazy'; img.decoding='async';
+      img.src=g.works?.[i] ? src(g.works[i],0) : thumbnail({slug:g.slug,variant:i}); img.alt=''; img.loading='lazy'; img.decoding='async';
       img.addEventListener('load',() => one.classList.toggle('ff-tall',img.naturalHeight>img.naturalWidth),{once:true});   // a keychain
       input.addEventListener('change',() => { names.querySelector('.on')?.classList.remove('on'); name.classList.add('on'); keep(i); rise(name,400); });
       one.append(input,img); row.append(one); names.append(name);
