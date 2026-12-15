@@ -106,17 +106,18 @@ a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
    from a side of the screen (--px), its tail still at the words */
 .peek{--pw:168px;--ph:132px;--from:translate(-50%,10px) scale(.94);position:relative;display:inline-block;color:var(--fg);text-decoration:underline dotted rgba(208,166,90,.8);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s}
 .peek.below{--from:translate(-50%,-10px) scale(.94)}
-.peek .pop{position:absolute;left:calc(50% + var(--px,0px));bottom:calc(100% + 16px);z-index:5;display:none;place-items:center;width:var(--pw);height:var(--ph);border:1px solid var(--ring-line);border-radius:16px;background:rgba(11,11,11,.94);box-shadow:var(--ring-shadow),0 12px 28px rgba(0,0,0,.55);opacity:0;transform:var(--from);transform-origin:calc(50% - var(--px,0px)) 100%;transition:opacity .3s,transform .45s var(--ease-out),display .45s allow-discrete;pointer-events:none}
-.peek .pop::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--lit)}
+.pop{display:none;place-items:center;width:var(--pw,168px);height:var(--ph,132px);border:1px solid var(--ring-line);border-radius:16px;background:rgba(11,11,11,.94);box-shadow:var(--ring-shadow),0 12px 28px rgba(0,0,0,.55);opacity:0;transition:opacity .3s,transform .45s var(--ease-out),display .45s allow-discrete;pointer-events:none}
+.peek .pop{position:absolute;left:calc(50% + var(--px,0px));bottom:calc(100% + 16px);z-index:5;transform:var(--from);transform-origin:calc(50% - var(--px,0px)) 100%}
+.pop::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--lit)}
 .peek .pop::after{content:"";position:absolute;left:calc(50% - var(--px,0px));top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ring-line)}
 .peek.below .pop{top:calc(100% + 16px);bottom:auto;transform-origin:calc(50% - var(--px,0px)) 0}
 .peek.below .pop::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ring-line)}
-.peek img{position:relative;max-width:132px;max-height:100px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));opacity:0;transition:opacity .3s}
-.peek img.loaded{opacity:1}
-.peek img.bk,.peek img.gm{width:132px;height:93px;max-height:none;object-fit:cover;object-position:right;filter:none;box-shadow:0 4px 12px rgba(0,0,0,.6)}
-.peek img.bk{outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}   /* a black cover still a book on the dark */
-.peek img.rtl{object-position:left}   /* a book bound on the right: its front cover the spread's left half */
-.peek img.gm{height:74px}
+.pop img{position:relative;max-width:132px;max-height:100px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));opacity:0;transition:opacity .3s}
+.pop img.loaded{opacity:1}
+.pop img.gm{width:132px;height:74px;max-height:none;object-fit:cover;filter:none;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.pop-bk{--ph:150px}   /* a book: the 3D book of the art books' list (js/book3d.js), turned to show its spine and pages */
+.pop .b3{width:min(120px,calc(100px * var(--arn)));opacity:0;transition:opacity .3s}
+.pop .b3.loaded{opacity:1}
 @media (hover:hover) and (pointer:fine){
   :where(html:not(.touch)) .peek:hover{color:var(--g-gold);text-decoration-style:solid}
   :where(html:not(.touch)) .peek:hover .pop{display:grid;opacity:1;transform:translate(-50%,0) scale(1)}

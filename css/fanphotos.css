@@ -21,6 +21,14 @@
 .cap-s{font-size:var(--fs-small);color:var(--fg-2)}
 .ov-s:empty,.cap-s:empty{display:none}
 #fn-imgs .cover{cursor:zoom-in}
+/* what is in the photo (its "照片裡的周邊" windows, js/fanphotos.js), over its middle while a mouse is on it */
+#fn-imgs{position:relative}
+.fn-pops{position:absolute;inset:0;z-index:3;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:16px;pointer-events:none}
+.fn-pops .pop{position:relative;transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){
+  :where(html:not(.touch)) #fn-imgs:hover .fn-pops .pop{display:grid;opacity:1;transform:scale(1)}
+}
+@starting-style{#fn-imgs:hover .fn-pops .pop{opacity:0;transform:scale(.94)}}
 /* the post (js/fanphotos.js fanPost), laid out as a post, the user's words: at its head its author as X shows them,
    their picture, name and handle, its day by the handle; its words, plain text with no links; its photos as a
    catalog's pages are shown (.cat-strip, css/goods.css), all of one height (--p: the side of a square of the widest's

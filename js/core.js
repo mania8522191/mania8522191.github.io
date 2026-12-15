@@ -34,17 +34,17 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
 /* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
-   links: [words, address]. Each is a link inside words (.peek), with its window */
+   links: [words, address, words before it (optional)]. Each is a link inside words (.peek), with its window */
 function linkLine(box, words, links) {
   while (box.children.length > links.length) {
     const last = box.lastElementChild;
     last.previousSibling.remove();
     last.remove();
   }
-  links.forEach(([t, href], k) => {
+  links.forEach(([t, href, pre], k) => {
     let a = box.children[k];
     if (!a) { a = el('a', 'peek'); a.append(''); box.append(document.createTextNode(''), a); }
-    a.previousSibling.data = k ? tr('list.sep') : words;
+    a.previousSibling.data = (k ? tr('list.sep') : words) + (pre || '');
     a.firstChild.data = t;
     a.href = href;
     a.classList.remove('open');   // (the page shown again, or another in its place: its windows closed)
@@ -52,27 +52,41 @@ function linkLine(box, words, links) {
   });
   box.hidden = !links.length;
 }
-/* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book's front
-   cover (half of its cover's spread) or the game's picture. The picture loads when it is first wanted (peekLoad: a
+/* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book (in 3D)
+   or the game's picture. The picture loads when it is first wanted (peekLoad: a
    mouse coming onto its line, or a first tap), not with the page */
-function peekSet(a) {
-  const n = pageName(a.getAttribute('href')), book = n.startsWith('ab-') && BOOKS[byBook[n.slice(3)]];
-  const pic = n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : book ? `/img/ab/${book.slug}_p0.webp` : n === 'game' ? '/img/game-cover.webp' : '';
-  let pop = a.querySelector('.pop');
-  if (!pic) { if (pop) pop.remove(); return; }
-  if (!pop) { pop = el('span', 'pop'); pop.setAttribute('aria-hidden', 'true'); pop.append(el('img')); a.append(pop); }
-  const img = pop.firstChild;
+/* the window's inside for an address (null: it has none). A book shows as the 3D book of the art books' list (js/book3d.js,
+   the user's: 「圖一顯示的縮圖改成圖二」), drawn once its cover loads */
+function peekPop(href) {
+  const n = pageName(href), book = n.startsWith('ab-') && BOOKS[byBook[n.slice(3)]];
+  const pic = n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : n === 'game' ? '/img/game-cover.webp' : '';
+  if (!book && !pic) return null;
+  const pop = el('span', 'pop');
+  pop.setAttribute('aria-hidden', 'true');
+  pop.dataset.for = n;
+  if (book) { pop.classList.add('pop-bk'); pop.append(b3Make(book, false)); return pop; }
+  const img = el('img');
   img.alt = '';
-  img.classList.toggle('bk', !!book);
-  img.classList.toggle('rtl', !!(book && book.rtl));
+  img.dataset.src = pic;
   img.classList.toggle('gm', n === 'game');
-  if (img.dataset.src !== pic) { img.dataset.src = pic; img.removeAttribute('src'); img.classList.remove('loaded'); }
+  pop.append(img);
+  return pop;
 }
-const peekLoad = (line) => line.querySelectorAll('.peek img:not([src])').forEach((i) => {
-  i.decoding = 'async';
-  i.src = i.dataset.src;
-  i.decode().then(() => i.classList.add('loaded'), () => {});   // it fades in once it can be drawn
-});
+function peekSet(a) {
+  const href = a.getAttribute('href'), old = a.querySelector('.pop');
+  if (old && old.dataset.for === pageName(href)) return;
+  if (old) old.remove();
+  const pop = peekPop(href);
+  if (pop) a.append(pop);
+}
+const peekLoad = (line) => {
+  line.querySelectorAll('.pop img:not([src])').forEach((i) => {
+    i.decoding = 'async';
+    i.src = i.dataset.src;
+    i.decode().then(() => i.classList.add('loaded'), () => {});   // it fades in once it can be drawn
+  });
+  line.querySelectorAll('.pop .b3:not(.loaded)').forEach((b) => b3Load(b).then(() => b.classList.add('loaded')));
+};
 /* placed as it opens: under the words when the header leaves no room above them, and moved in from a side of the
    screen (--px), its tail staying at the words. Its size is css/base.css's (--pw, --ph): a closed one has none */
 function peekPlace(a) {
