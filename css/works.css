@@ -4,8 +4,6 @@
 /* a tag's page (js/tag.js): a gold TAG over the tag as the title, and how many works */
 .tag-k{margin:0 0 10px;text-align:center;font-size:var(--fs-label);letter-spacing:.32em;color:var(--g-gold)}
 .tag-title{letter-spacing:.02em;overflow-wrap:anywhere}
-/* under the count, centred like it: the goods and art books with the tag's works (.proj-goods lines) */
-.tag-rel{margin-top:14px;text-align:center}
 /* the Fan Art wall's character buttons, under its sub line: the gold label, then the names as the site's small
    buttons (.pill, css/base.css); "more characters" (its word gold) opens the rest under them */
 .fan-chars{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:900px;margin:18px auto 0}

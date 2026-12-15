@@ -165,8 +165,6 @@ function workText(i, piece = -1) {
   } else {
     box.querySelectorAll('img').forEach((img, n) => { img.alt = w.dims.length > 1 ? tr('wk.imgAlt', { t, n: n + 1, m: w.dims.length }) : t; });
   }
-  /* cross-link: the goods made from this piece */
-  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
   const procs = $('#wk-proc-box').querySelectorAll(':scope > img');   // the animations (the steps have their own words)
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });

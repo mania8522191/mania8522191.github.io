@@ -114,8 +114,8 @@ const CATALOGS = [
    order (FF47: as in its お品書き). shine: the numbers of its pieces (img/goods-<slug>-<n>.webp) that are acrylic,
    which catch the light once out of the page (js/goods.js) */
 const GOODS = [
-  {"ev":"FF47","slug":"set-a","pg":0,"name":{"zh":"新刊套組 A","en":"New Release Set A","ja":"新刊セットA"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":100,"meta":{"zh":"fanart book ＋ 明信片組 ＋ 紙袋","en":"Fan art book + postcard set + paper bag","ja":"ファンアートブック＋ポストカードセット＋紙袋"},"list_title":"contents","items":{"zh":["202602–202608 mania8522191 fanart book（A5 橫式、全彩、12 頁）","明信片組（冰白珠光紙）","紙袋（舊款，擇一）"],"en":["202602–202608 mania8522191 fan art book (A5 landscape, full color, 12 pages)","Postcard set (ice-white pearl paper)","Paper bag (previous design, choose one)"],"ja":["202602–202608 mania8522191 ファンアートブック（A5横・フルカラー・12P）","ポストカードセット（アイスホワイトパール紙）","紙袋（旧デザイン・1種選択）"]},"works":[],"books":["ff47"],"parts":[[-34,220,667,540],[421,298,732,544],[712,637,1042,1305]]},
-  {"ev":"FF47","slug":"set-b","pg":1,"name":{"zh":"新刊套組 B","en":"New Release Set B","ja":"新刊セットB"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":600,"was":800,"meta":{"zh":"新刊套組 A ＋ 壓克力畫板 2 款 ＋ 吊飾 ＋ 紙袋","en":"Set A + 2 acrylic boards + keychain + paper bag","ja":"新刊セットA＋アクリルパネル2種＋キーホルダー＋紙袋"},"list_title":"contents","items":{"zh":["新刊套組 A（fanart book、明信片組、紙袋）","miComet「シュガーラッシュ」「Lollipop」壓克力畫板 15 × 10 cm","星街すいせい「ビビデバ」壓克力畫板 15 × 10 cm","星街すいせい「星をみる少女」壓克力吊飾 6 cm","紙袋（新款，擇一）27 × 20 cm"],"en":["New Release Set A (fan art book, postcard set, paper bag)","miComet「シュガーラッシュ」「Lollipop」 acrylic board, 15 × 10 cm","星街すいせい「ビビデバ」 acrylic board, 15 × 10 cm","星街すいせい「星をみる少女」 acrylic keychain, 6 cm","Paper bag (new design, choose one), 27 × 20 cm"],"ja":["新刊セットA（ファンアートブック・ポストカードセット・紙袋）","miComet「シュガーラッシュ」「Lollipop」アクリルパネル 15×10cm","星街すいせい「ビビデバ」アクリルパネル 15×10cm","星街すいせい「星をみる少女」アクリルキーホルダー 6cm","紙袋（新デザイン・1種選択）27×20cm"]},"note":{"zh":"購買新刊套組 B，彩印簽繪板可再折 NT$50。","en":"With Set B, printed shikishi boards are NT$50 off.","ja":"新刊セットBと同時購入で、カラー色紙がNT$50引き。"},"works":["147595537","142549210","148313240","f-chibi-ina","f-chibi-arare"],"books":["ff47"],"parts":[[-145,-43,667,540],[-45,335,732,544],[441,209,514,376],[496,533,508,358],[865,222,194,308],[720,447,680,1004]],"shine":[3,4,5]},
+  {"ev":"FF47","slug":"set-a","pg":0,"name":{"zh":"新刊套組 A","en":"New Release Set A","ja":"新刊セットA"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":100,"meta":{"zh":"fanart book ＋ 明信片組 ＋ 紙袋","en":"Fan art book + postcard set + paper bag","ja":"ファンアートブック＋ポストカードセット＋紙袋"},"list_title":"contents","items":{"zh":["202602–202608 mania8522191 fanart book（A5 橫式、全彩、12 頁）","明信片組（冰白珠光紙）","紙袋（舊款，擇一）"],"en":["202602–202608 mania8522191 fan art book (A5 landscape, full color, 12 pages)","Postcard set (ice-white pearl paper)","Paper bag (previous design, choose one)"],"ja":["202602–202608 mania8522191 ファンアートブック（A5横・フルカラー・12P）","ポストカードセット（アイスホワイトパール紙）","紙袋（旧デザイン・1種選択）"]},"works":[],"parts":[[-34,220,667,540],[421,298,732,544],[712,637,1042,1305]]},
+  {"ev":"FF47","slug":"set-b","pg":1,"name":{"zh":"新刊套組 B","en":"New Release Set B","ja":"新刊セットB"},"eyebrow":{"zh":"2026 新刊","en":"2026 New Release","ja":"2026 新刊"},"price":600,"was":800,"meta":{"zh":"新刊套組 A ＋ 壓克力畫板 2 款 ＋ 吊飾 ＋ 紙袋","en":"Set A + 2 acrylic boards + keychain + paper bag","ja":"新刊セットA＋アクリルパネル2種＋キーホルダー＋紙袋"},"list_title":"contents","items":{"zh":["新刊套組 A（fanart book、明信片組、紙袋）","miComet「シュガーラッシュ」「Lollipop」壓克力畫板 15 × 10 cm","星街すいせい「ビビデバ」壓克力畫板 15 × 10 cm","星街すいせい「星をみる少女」壓克力吊飾 6 cm","紙袋（新款，擇一）27 × 20 cm"],"en":["New Release Set A (fan art book, postcard set, paper bag)","miComet「シュガーラッシュ」「Lollipop」 acrylic board, 15 × 10 cm","星街すいせい「ビビデバ」 acrylic board, 15 × 10 cm","星街すいせい「星をみる少女」 acrylic keychain, 6 cm","Paper bag (new design, choose one), 27 × 20 cm"],"ja":["新刊セットA（ファンアートブック・ポストカードセット・紙袋）","miComet「シュガーラッシュ」「Lollipop」アクリルパネル 15×10cm","星街すいせい「ビビデバ」アクリルパネル 15×10cm","星街すいせい「星をみる少女」アクリルキーホルダー 6cm","紙袋（新デザイン・1種選択）27×20cm"]},"note":{"zh":"購買新刊套組 B，彩印簽繪板可再折 NT$50。","en":"With Set B, printed shikishi boards are NT$50 off.","ja":"新刊セットBと同時購入で、カラー色紙がNT$50引き。"},"works":["147595537","142549210","148313240","f-chibi-ina","f-chibi-arare"],"parts":[[-145,-43,667,540],[-45,335,732,544],[441,209,514,376],[496,533,508,358],[865,222,194,308],[720,447,680,1004]],"shine":[3,4,5]},
   {"ev":"FF47","slug":"sign-board","pg":2,"name":{"zh":"彩印簽繪板","en":"Printed Shikishi Board","ja":"カラー色紙"},"eyebrow":"星街すいせい・miComet・あのそよ","price":150,"unit":true,"meta":{"zh":"21 × 15 cm・4 款","en":"21 × 15 cm · 4 designs","ja":"21×15cm・全4種"},"size":"21 × 15 cm","list_title":"designs","items":["星街すいせい × 宝鐘マリン「Chatter Chatter」","miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"note":{"zh":"購買新刊套組 B，可再折 NT$50。","en":"NT$50 off with New Release Set B.","ja":"新刊セットBと同時購入でNT$50引き。"},"works":["146954644","147595537","142549210","148068024"],"parts":[[-91,210,649,466],[92,373,653,464],[349,474,682,513],[721,374,717,579]]},
   {"ev":"FF47","slug":"acrylic-board","pg":3,"name":{"zh":"壓克力畫板","en":"Acrylic Board","ja":"アクリルパネル"},"eyebrow":"miComet・星街すいせい・あのそよ","price":300,"unit":true,"meta":{"zh":"15 × 10 cm・3 款","en":"15 × 10 cm · 3 designs","ja":"15×10cm・全3種"},"size":"15 × 10 cm","list_title":"designs","items":["miComet「シュガーラッシュ」「Lollipop」","星街すいせい「ビビデバ」","あのそよ「ブレンドの香る窓辺で」"],"works":["147595537","142549210","148068024"],"parts":[[154,289,501,392],[60,535,514,376],[630,514,510,348]],"shine":[1,2,3]},
   {"ev":"FF47","slug":"keychain","pg":4,"name":{"zh":"壓克力吊飾","en":"Acrylic Keychain","ja":"アクリルキーホルダー"},"eyebrow":"星街すいせい・一伊那尓栖・仲町あられ","price":100,"unit":true,"meta":{"zh":"6 cm・3 款","en":"6 cm · 3 designs","ja":"6cm・全3種"},"size":"6 cm","list_title":"designs","items":["星街すいせい「星をみる少女」","厨二イナちゃん","仲町あられ"],"works":["148313240","f-chibi-ina","f-chibi-arare"],"parts":[[682,536,183,295],[442,294,195,307],[335,606,195,303]],"shine":[1,2,3]},
@@ -211,25 +211,6 @@ const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
-/* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
-   links: [words, address]. Each is a link inside words (.peek), with its window */
-function linkLine(box, words, links) {
-  while (box.children.length > links.length) {
-    const last = box.lastElementChild;
-    last.previousSibling.remove();
-    last.remove();
-  }
-  links.forEach(([t, href], k) => {
-    let a = box.children[k];
-    if (!a) { a = el('a', 'peek'); a.append(''); box.append(document.createTextNode(''), a); }
-    a.previousSibling.data = k ? tr('list.sep') : words;
-    a.firstChild.data = t;
-    a.href = href;
-    a.classList.remove('open');   // (the page shown again, or another in its place: its windows closed)
-    peekSet(a);
-  });
-  box.hidden = !links.length;
-}
 /* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book's front
    cover (half of its cover's spread) or the game's picture. The picture loads when it is first wanted (peekLoad: a
    mouse coming onto its line, or a first tap), not with the page */
@@ -526,8 +507,6 @@ const I18N = {
     "works.moreChars": "更多角色",
     "tag.sub": "{y} · {n} 件作品",
     "tag.sub1": "{y} · 1 件作品",
-    "tag.goods": "相關周邊：",
-    "tag.books": "收錄畫冊：",
     "cover.pages": "{n} 張",
     "cover.video": "▶ 過程影片",
     "wk.posted": "{d} 發表",
@@ -538,7 +517,6 @@ const I18N = {
     "share.failed": "無法複製連結",
     "wk.tlJump": "製作過程影片",
     "wk.imgAlt": "{t}（第 {n} 張，共 {m} 張）",
-    "wk.madeGoods": "這張插畫做成了周邊：",
     "wk.others": "其他作品",
     "wk.all": "全部完稿",
     "wk.final": "完稿",
@@ -547,7 +525,6 @@ const I18N = {
     "wk.finalAlt": "{t}（第 {n} 張完稿）",
     "wk.altAlt": "{t}（第 {n} 張的差分 {k}）",
     "wk.sketchAlt": "{t}（第 {n} 張的草稿）",
-    "list.sep": "、",
     "list.prev": "上一個",
     "list.next": "下一個",
     "tl.h": "製作過程影片",
@@ -577,7 +554,6 @@ const I18N = {
     "item.retry": "商品圖片載入失敗，點一下重試",
     "item.putBack": "放回品書",
     "item.used": "使用插畫",
-    "item.books": "內含畫冊：",
     "item.others": "其他周邊",
     "item.imgAlt": "{t}實品示意圖",
     "price.event": "場次價",
@@ -721,7 +697,6 @@ const I18N = {
     "fans.sub": "大家的戰利品分享牆！在任何社群@\u2060我附上照片就有機會出現在這裡！",
     "fans.others": "其他照片",
     "fans.shared": "{d} 分享",
-    "fans.goods": "照片裡的周邊：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "畫冊",
     "fans.type.goods": "周邊",
@@ -796,7 +771,6 @@ const I18N = {
     "ab.count": "{n} 本",
     "ab.card": "{t} 畫冊（{d}）",
     "bk.date": "{d} 發行",
-    "bk.goods": "這本畫冊收錄在周邊：",
     "bk.pageAlt": "{t} 內頁（第 {n} 張）",
     "bk.coverAlt": "{t} 封面與封底",
     "bk.blurAlt": "{t} 內頁（成人向，已模糊處理）",
@@ -837,8 +811,6 @@ const I18N = {
     "works.moreChars": "More characters",
     "tag.sub": "{y} · {n} works",
     "tag.sub1": "{y} · 1 work",
-    "tag.goods": "Related goods: ",
-    "tag.books": "In the art books: ",
     "cover.pages": "{n} images",
     "cover.video": "▶ Timelapse",
     "wk.posted": "Posted {d}",
@@ -849,7 +821,6 @@ const I18N = {
     "share.failed": "Couldn’t copy the link",
     "wk.tlJump": "Process timelapse",
     "wk.imgAlt": "{t} (image {n} of {m})",
-    "wk.madeGoods": "Made into goods: ",
     "wk.others": "Other works",
     "wk.all": "All pieces",
     "wk.final": "Final",
@@ -858,7 +829,6 @@ const I18N = {
     "wk.finalAlt": "{t} (piece {n})",
     "wk.altAlt": "{t} (variant {k} of piece {n})",
     "wk.sketchAlt": "{t} (sketch for piece {n})",
-    "list.sep": ", ",
     "list.prev": "Previous",
     "list.next": "Next",
     "tl.h": "Process timelapse",
@@ -888,7 +858,6 @@ const I18N = {
     "item.retry": "The product images could not load. Click to retry.",
     "item.putBack": "Put them back",
     "item.used": "Artwork used",
-    "item.books": "Art book inside: ",
     "item.others": "Other goods",
     "item.imgAlt": "{t} product shot",
     "price.event": "event price",
@@ -1032,7 +1001,6 @@ const I18N = {
     "fans.sub": "Everyone's haul wall! Tag me with a photo on any social media, and it might show up here!",
     "fans.others": "Other photos",
     "fans.shared": "Shared {d}",
-    "fans.goods": "Goods in it: ",
     "fans.type.itasha": "Itasha",
     "fans.type.artbook": "Art book",
     "fans.type.goods": "Goods",
@@ -1107,7 +1075,6 @@ const I18N = {
     "ab.count": "{n} books",
     "ab.card": "{t} art book ({d})",
     "bk.date": "Released {d}",
-    "bk.goods": "Included in: ",
     "bk.pageAlt": "{t}: inside pages ({n})",
     "bk.coverAlt": "{t}: front and back cover",
     "bk.blurAlt": "{t}: inside pages (adult content, blurred)",
@@ -1148,8 +1115,6 @@ const I18N = {
     "works.moreChars": "もっと見る",
     "tag.sub": "{y} · 全{n}作品",
     "tag.sub1": "{y} · 1作品",
-    "tag.goods": "関連グッズ：",
-    "tag.books": "収録アートブック：",
     "cover.pages": "{n}枚",
     "cover.video": "▶ メイキング",
     "wk.posted": "{d} 投稿",
@@ -1160,7 +1125,6 @@ const I18N = {
     "share.failed": "コピーできませんでした",
     "wk.tlJump": "メイキング動画",
     "wk.imgAlt": "{t}（{m}枚中{n}枚目）",
-    "wk.madeGoods": "グッズ化：",
     "wk.others": "ほかの作品",
     "wk.all": "完成イラスト一覧",
     "wk.final": "完成",
@@ -1169,7 +1133,6 @@ const I18N = {
     "wk.finalAlt": "{t}（{n}枚目）",
     "wk.altAlt": "{t}（{n}枚目の差分{k}）",
     "wk.sketchAlt": "{t}（{n}枚目のラフ）",
-    "list.sep": "、",
     "list.prev": "前へ",
     "list.next": "次へ",
     "tl.h": "メイキング動画",
@@ -1199,7 +1162,6 @@ const I18N = {
     "item.retry": "商品画像を読み込めませんでした。タップして再試行してください。",
     "item.putBack": "お品書きに戻す",
     "item.used": "使用イラスト",
-    "item.books": "収録アートブック：",
     "item.others": "ほかのグッズ",
     "item.imgAlt": "{t}の商品イメージ",
     "price.event": "イベント価格",
@@ -1343,7 +1305,6 @@ const I18N = {
     "fans.sub": "みんなの戦利品シェアウォール！どのSNSでも、写真を添えてメンションしてくれたら、ここに載るかもしれません！",
     "fans.others": "ほかの写真",
     "fans.shared": "{d} シェア",
-    "fans.goods": "写っているグッズ：",
     "fans.type.itasha": "痛車",
     "fans.type.artbook": "画集",
     "fans.type.goods": "グッズ",
@@ -1418,7 +1379,6 @@ const I18N = {
     "ab.count": "{n}冊",
     "ab.card": "{t} 画集（{d}）",
     "bk.date": "{d} 発行",
-    "bk.goods": "収録グッズ：",
     "bk.pageAlt": "{t} 本文（{n}枚目）",
     "bk.coverAlt": "{t} 表紙と裏表紙",
     "bk.blurAlt": "{t} 本文（成人向け・ぼかし加工）",
@@ -2823,7 +2783,6 @@ function itemText(i) {
   $('#it-lab').textContent = L(g.eyebrow);
   $('#it-title').textContent = L(g.name);
   fitLine($('#it-title'));
-  linkLine($('#it-books'), tr('item.books'), (g.books || []).filter((s) => s in byBook).map((s) => [BOOKS[byBook[s]].t, pagePath('ab-' + s)]));
   itPage.alt = tr('item.imgAlt', { t: L(g.name) });
   if (itStage.getAttribute('role') === 'button') itStage.setAttribute('aria-label', tr(itHint.dataset.i18n));
   $('#it-spec').querySelectorAll('dd').forEach((dd) => {
@@ -3724,8 +3683,6 @@ function workText(i, piece = -1) {
   } else {
     box.querySelectorAll('img').forEach((img, n) => { img.alt = w.dims.length > 1 ? tr('wk.imgAlt', { t, n: n + 1, m: w.dims.length }) : t; });
   }
-  /* cross-link: the goods made from this piece */
-  linkLine($('#wk-goods'), tr('wk.madeGoods'), GOODS.filter((g) => g.works?.includes(w.id)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
 
   const procs = $('#wk-proc-box').querySelectorAll(':scope > img');   // the animations (the steps have their own words)
   procs.forEach((im, n) => { im.alt = tr('proc.alt', { t }) + (procs.length > 1 ? ` (${n + 1}/${procs.length})` : ''); });
@@ -3956,18 +3913,6 @@ function tagText() {
   sub.dataset.i18n = vars.n === 1 ? 'tag.sub1' : 'tag.sub';
   sub.textContent = tr(sub.dataset.i18n, vars);
   tagWall.querySelectorAll('.cover').forEach((a) => fillCover(a, WORKS[byId[a.id.slice(3)]]));
-  tagLinks();
-}
-/* under the count: the goods and art books with its works. A book has them in its "works"; goods have them in
-   theirs, or hold a book that has them */
-function tagLinks() {
-  const ids = new Set(tagWorks(tagNow).map((w) => w.id));
-  const books = BOOKS.filter((b) => (b.works || []).some((id) => ids.has(id)));
-  const slugs = new Set(books.map((b) => b.slug));
-  const goods = GOODS.filter((g) => (g.works || []).some((id) => ids.has(id)) || (g.books || []).some((s) => slugs.has(s)));
-  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), pagePath('g-' + g.slug)]));
-  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, pagePath('ab-' + b.slug)]));
-  $('#tag-rel').hidden = !goods.length && !books.length;
 }
 function layoutTag() {
   if (VIEWS.tag.hidden || !tagWall.clientWidth) return;
@@ -4071,8 +4016,6 @@ function bookText(i) {
     tr('bk.mat.' + (b.mat || 'gloss')) + (b.foil ? tr('bk.foil.' + b.foil) : ''),
   ];
   $('#bk-spec').querySelectorAll('dd').forEach((dd, index) => { dd.textContent = values[index]; });
-  /* cross-link: the goods it comes in */
-  linkLine($('#bk-goods'), tr('bk.goods'), GOODS.filter((g) => (g.books || []).includes(b.slug)).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   $('#bk-imgs').querySelectorAll('img').forEach((img) => {
     const n = +img.dataset.n;
     img.alt = tr(n === 0 ? 'bk.coverAlt' : blur.includes(n) ? 'bk.blurAlt' : 'bk.pageAlt', { t: bkName(b), n });
@@ -6281,7 +6224,6 @@ function fanText(i) {
   const pages = $('#fn-pages');
   pages.textContent = p.pics.length > 1 ? pagesText(p.pics.length) : '';
   pages.hidden = !pages.textContent;
-  linkLine($('#fn-goods'), tr('fans.goods'), (p.goods || []).map((s) => GOODS[bySlug[s]]).filter(Boolean).map((g) => [L(g.name), pagePath('g-' + g.slug)]));
   const box = $('#fn-imgs');
   if (box.classList.contains('pc-wall')) {   // a set's covers: words only for a reader, which photo it is
     box.querySelectorAll('.cover').forEach((a) => a.setAttribute('aria-label', `${fanAlt(p)} (${+a.dataset.n + 1} / ${p.pics.length})`));

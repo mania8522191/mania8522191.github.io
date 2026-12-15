@@ -58,18 +58,6 @@ function tagText() {
   sub.dataset.i18n = vars.n === 1 ? 'tag.sub1' : 'tag.sub';
   sub.textContent = tr(sub.dataset.i18n, vars);
   tagWall.querySelectorAll('.cover').forEach((a) => fillCover(a, WORKS[byId[a.id.slice(3)]]));
-  tagLinks();
-}
-/* under the count: the goods and art books with its works. A book has them in its "works"; goods have them in
-   theirs, or hold a book that has them */
-function tagLinks() {
-  const ids = new Set(tagWorks(tagNow).map((w) => w.id));
-  const books = BOOKS.filter((b) => (b.works || []).some((id) => ids.has(id)));
-  const slugs = new Set(books.map((b) => b.slug));
-  const goods = GOODS.filter((g) => (g.works || []).some((id) => ids.has(id)) || (g.books || []).some((s) => slugs.has(s)));
-  linkLine($('#tag-goods'), tr('tag.goods'), goods.map((g) => [L(g.name), pagePath('g-' + g.slug)]));
-  linkLine($('#tag-books'), tr('tag.books'), books.map((b) => [b.t, pagePath('ab-' + b.slug)]));
-  $('#tag-rel').hidden = !goods.length && !books.length;
 }
 function layoutTag() {
   if (VIEWS.tag.hidden || !tagWall.clientWidth) return;

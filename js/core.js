@@ -33,25 +33,6 @@ const LIT = { fig: 1.2, round: 1.4 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const VIEWS = { home: $('#v-home'), works: $('#v-works'), work: $('#v-work'), tag: $('#v-tag'), goods: $('#v-goods'), catalog: $('#v-catalog'), item: $('#v-item'), artbook: $('#v-artbook'), book: $('#v-book'), game: $('#v-game'), event: $('#v-event'), about: $('#v-about'), fans: $('#v-fans'), fan: $('#v-fan') };
 
-/* a page's cross-links, a line of them after its words ("這張插畫做成了周邊：A、B"); hidden when there are none.
-   links: [words, address]. Each is a link inside words (.peek), with its window */
-function linkLine(box, words, links) {
-  while (box.children.length > links.length) {
-    const last = box.lastElementChild;
-    last.previousSibling.remove();
-    last.remove();
-  }
-  links.forEach(([t, href], k) => {
-    let a = box.children[k];
-    if (!a) { a = el('a', 'peek'); a.append(''); box.append(document.createTextNode(''), a); }
-    a.previousSibling.data = k ? tr('list.sep') : words;
-    a.firstChild.data = t;
-    a.href = href;
-    a.classList.remove('open');   // (the page shown again, or another in its place: its windows closed)
-    peekSet(a);
-  });
-  box.hidden = !links.length;
-}
 /* a link inside words (.peek, css/base.css): its window holds what it goes to, a goods' first cut-out, a book's front
    cover (half of its cover's spread) or the game's picture. The picture loads when it is first wanted (peekLoad: a
    mouse coming onto its line, or a first tap), not with the page */
