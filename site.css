@@ -587,6 +587,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* the line under a page's title, a step bigger than the details under it: a work's month, a fan photo set's account */
 .proj-sub{margin:0;font-family:var(--f-display);font-size:var(--fs-lead);letter-spacing:.24em;color:var(--mute)}
 .proj-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-small);color:var(--mute)}
+/* a dot between its words (date · count …), in the gap, as everywhere else on the site (the user: 「統一改有點」); not
+   before a button */
+.proj-meta li{position:relative}
+.proj-meta li:not([hidden]):not(:has(a,button)) ~ li:not([hidden]):not(:has(a,button))::before{content:"·";position:absolute;left:-11px;transform:translateX(-50%)}
 .proj-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:var(--fs-small);color:var(--mute);max-width:46em}
 .proj-tags a{color:inherit;text-decoration:none;transition:color .3s}   /* each opens its tag's page */
 .proj-tags a:focus-visible{color:var(--g-gold)}@media (hover:hover) and (pointer:fine){:where(html:not(.touch)) .proj-tags a:hover{color:var(--g-gold)}}

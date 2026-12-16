@@ -144,6 +144,9 @@ const CHARACTERS = {
   "shown":["星街すいせい","さくらみこ","宝鐘マリン"],
   "more":["千早愛音","長崎そよ","がうる・ぐら","猫又おかゆ","戌神ころね","AZKi","森カリオペ","一伊那尓栖","ワトソン・アメリア","小鳥遊キアラ","戌亥とこ","天音かなた","桐生ココ","聖園ミカ","仲正イチカ","天童アリス","高垣楓","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)","ドイッチュラント(アズールレーン)"]
 };
+/* a character button's name where it is not the tag's (the user, 2026-12-16: 一伊那尓栖 改成 Ninomae Ina'nis, and the
+   rest of hololive English too): the official English names; the tags themselves stay as pixiv has them */
+const CHAR_NAMES = {"一伊那尓栖":"Ninomae Ina'nis","がうる・ぐら":"Gawr Gura","森カリオペ":"Mori Calliope","ワトソン・アメリア":"Watson Amelia","小鳥遊キアラ":"Takanashi Kiara"};
 
 /* conventions I take part in: js/event.js lists the ones not over yet as coming (the next one also on the home page),
    the rest as past. from / to: the first and last day; venue and city in each language */

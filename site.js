@@ -147,6 +147,9 @@ const CHARACTERS = {
   "shown":["星街すいせい","さくらみこ","宝鐘マリン"],
   "more":["千早愛音","長崎そよ","がうる・ぐら","猫又おかゆ","戌神ころね","AZKi","森カリオペ","一伊那尓栖","ワトソン・アメリア","小鳥遊キアラ","戌亥とこ","天音かなた","桐生ココ","聖園ミカ","仲正イチカ","天童アリス","高垣楓","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)","ドイッチュラント(アズールレーン)"]
 };
+/* a character button's name where it is not the tag's (the user, 2026-12-16: 一伊那尓栖 改成 Ninomae Ina'nis, and the
+   rest of hololive English too): the official English names; the tags themselves stay as pixiv has them */
+const CHAR_NAMES = {"一伊那尓栖":"Ninomae Ina'nis","がうる・ぐら":"Gawr Gura","森カリオペ":"Mori Calliope","ワトソン・アメリア":"Watson Amelia","小鳥遊キアラ":"Takanashi Kiara"};
 
 /* conventions I take part in: js/event.js lists the ones not over yet as coming (the next one also on the home page),
    the rest as past. from / to: the first and last day; venue and city in each language */
@@ -535,7 +538,7 @@ const I18N = {
     "home.dots": "切換作品",
     "home.dot": "第 {n} 張：{t}",
     "snd.label": "背景音樂",
-    "works.sub": "{a} — {b} · {n} 件作品 · 點選封面看完整作品",
+    "works.sub": "{a} — {b} · {n} 件作品",
     "works.chars": "依角色",
     "works.moreChars": "更多角色",
     "tag.sub": "{y} · {n} 件作品",
@@ -841,7 +844,7 @@ const I18N = {
     "home.dots": "Choose a work",
     "home.dot": "Slide {n}: {t}",
     "snd.label": "Background music",
-    "works.sub": "{a} — {b} · {n} works · Click a cover to see the full piece",
+    "works.sub": "{a} — {b} · {n} works",
     "works.chars": "By character",
     "works.moreChars": "More characters",
     "tag.sub": "{y} · {n} works",
@@ -1147,7 +1150,7 @@ const I18N = {
     "home.dots": "作品を切り替える",
     "home.dot": "{n}枚目：{t}",
     "snd.label": "BGM",
-    "works.sub": "{a} — {b} · 全{n}作品 · 表紙をクリックすると作品ページを開きます",
+    "works.sub": "{a} — {b} · 全{n}作品",
     "works.chars": "キャラクター別",
     "works.moreChars": "もっと見る",
     "tag.sub": "{y} · 全{n}作品",
@@ -3906,7 +3909,7 @@ const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
 const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => {
-  const a = el('a', 'pill', `${t.replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`);   // its count after a space: 星街すいせい (40)   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
+  const a = el('a', 'pill', `${CHAR_NAMES[t] || t.replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`);   // its count after a space: 星街すいせい (40)   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
   a.href = tagHref(t);
   return a;
 });
