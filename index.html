@@ -325,7 +325,7 @@
         <p class="g-tag" data-i18n="game.tag">組牌決策 × 魔力場站位 × 回合資源管理</p>
         <p class="g-lead" data-i18n="game.lead">讓每一次部署，成為下一個攻擊回合的優勢。</p>
         <!-- the day the game page last got new content: when it does, change both the datetime and the shown date -->
-        <p class="g-updated"><span data-i18n="game.updated">最後更新</span> <time datetime="2026-11-05">2026.11.05</time></p>
+        <p class="g-updated"><span data-i18n="game.updated">最後更新</span> <time datetime="2026-12-19">2026.12.19</time></p>
       </div>
     </section>
 
@@ -335,7 +335,17 @@
         <h2 class="g-h" data-rv="up" data-d=".08s" data-i18n="game.h">一個人做的卡牌策略遊戲</h2>
         <p data-rv="up" data-d=".16s" data-i18n="game.p1">用 54 張牌組成你的隊伍，在格子戰場上安排角色站位，一邊守住防線、一邊找機會反擊，把對手的總血量打到歸零。</p>
         <p data-rv="up" data-d=".22s" data-i18n="game.p2">從企劃、程式到美術，全部由 mania8522191 一個人製作。</p>
-        <ul class="chips" data-rv="up" data-d=".28s"><li data-i18n="chip.strategy">卡牌策略</li><li data-i18n="chip.turn">回合制</li><li>Windows</li><li data-i18n="chip.dev">開發中</li></ul>
+        <ul class="chips" data-rv="up" data-d=".28s"><li data-i18n="chip.strategy">卡牌策略</li><li data-i18n="chip.turn">回合制</li><li>Windows</li><li>Web</li><li data-i18n="chip.dev">開發中</li></ul>
+      </div>
+    </section>
+
+    <!-- the web build of the game (Godot export: tools/README.md 遊戲頁的線上試玩); a file path, so Cloudflare does not rewrite it -->
+    <section class="g-sec g-follow in" data-rv="up">
+      <p class="g-k">PLAY ONLINE</p>
+      <h2 class="g-h" data-i18n="play.h">線上試玩</h2>
+      <p data-i18n="play.p">在瀏覽器裡直接打一場戰場對戰：你用羈絆1・惡魔牌組，對手 AI 用羈絆2・惡魔。建議用電腦的 Chrome 或 Edge 開啟；第一次載入要下載約 120 MB。</p>
+      <div class="g-follow-btns">
+        <a class="go-btn" href="/game/play/index.html" target="_blank" rel="noopener"><span data-i18n="play.go">開始試玩</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
       </div>
     </section>
 
@@ -676,6 +686,6 @@
   <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="ring-btn zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg aria-hidden="true"><use href="#go-x"/></svg></button></div>
 </template>
 
-<script src="/site.js?v=8e34b7c4"></script>
+<script src="/site.js?v=10f0cd7e"></script>
 </body>
 </html>

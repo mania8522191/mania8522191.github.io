@@ -383,6 +383,18 @@ Tag 頁、粉絲照片頁的周邊名稱，和關於頁的「看遊戲介紹」�
 - 「即將參加」的每一場右邊有「加入行事曆」：Google 日曆（開新分頁，名稱、日期、地點都填好），
   或 Apple 行事曆・Outlook（下載一個 `.ics` 檔）。整天的活動，從第一天到最後一天，說明欄是展場頁的網址
 
+## 遊戲頁的線上試玩（/game/play/，2026-12-19）
+
+遊戲頁 ABOUT 下面的 PLAY ONLINE 一段，按「開始試玩」在新分頁打開 `/game/play/index.html`：遊戲的網頁版，
+開起來直接打一場戰場對戰（你用羈絆1・惡魔，AI 用羈絆2・惡魔），打完按「繼續」再開一場。
+- `game/play/` 裡的檔案是 Godot 輸出的，不要手改。要更新就在遊戲專案輸出 preset「Web」（會直接輸出到這個資料夾），
+  再照「上線」推上去；遊戲那邊的說明在遊戲專案的 `systems/web_demo.gd`。
+- 約 120 MB（`index.pck` 約 82 MB、`index.wasm` 約 40 MB）。GitHub 單一檔案超過 100 MB 就推不上去，超過 50 MB 會跳警告（可以忽略）；
+  每更新一次 repo 就多這麼大，repo 太大時再考慮改放別的地方。
+- 連結一定要寫到 `index.html`：沒有副檔名的網址會被 Cloudflare 的規則改回網站首頁（見「網址」）。
+- `OFL.txt` 是網頁版內建字型（Noto Sans TC、Noto Emoji）的授權，跟著遊戲檔案放。
+- 用的是單執行緒版本，不需要 GitHub Pages 設不了的 COOP／COEP 標頭。
+
 ## 首頁右下角的按鈕
 
 首頁右下角由上到下是 X、YouTube 兩顆 logo 按鈕（圓角方框，見上面；`index.html` 的 `#sns-dock`，程式在 `js/home.js`）。

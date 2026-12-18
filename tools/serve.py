@@ -21,7 +21,9 @@ class Site(http.server.SimpleHTTPRequestHandler):
             self.path = '/share' + path + '.html'
             return super().send_head()
         last = path.rstrip('/').rsplit('/', 1)[-1]
-        if path != '/' and '.' not in last and not os.path.exists(self.translate_path(path)):   # a page, not a file
+        # a page, not a file: a folder counts as a page too (/game is the Game page though game/ holds the web build),
+        # as on the live site, where every path without an extension gets index.html
+        if path != '/' and '.' not in last and not os.path.isfile(self.translate_path(path)):
             self.path = '/index.html' + ('?' + query if query else '')
         return super().send_head()
 
