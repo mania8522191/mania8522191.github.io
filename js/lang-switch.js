@@ -41,7 +41,7 @@ function syncViewText(entering = false) {
     case 'fan': if (!entering) fanText(byFan.get(lastFan)); break;
     case 'game': gameText(); break;
     case 'works':
-      catText(); yearText();
+      catText(); yearText(); charText();
       wall.querySelectorAll('.cover').forEach((a) => fillCover(a, WORKS[byId[a.id.slice(2)]]));
       layoutWall();
       break;

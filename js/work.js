@@ -4,14 +4,13 @@
    versions ("alt") and its sketch ("sk") beside it, where it has them ---------- */
 function renderWork(i, piece = -1) {
   const w = WORKS[i], one = w.pieces && piece >= 0;
-  $('#wk-lab').textContent = w.lab;
   $('#wk-ym').textContent = w.ym;
   $('#wk-ym').hidden = !w.ym;
   $('#wk-all-li').hidden = !one;   // a piece's page: back to the whole collection
   $('#wk-all').href = pagePath('w-' + w.id);
 
   const tags = $('#wk-tags');   // each opens its tag's page: every work with it (js/tag.js)
-  tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a', '', '#' + t); a.href = tagHref(t); li.append(a); return li; }));
+  tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a'); a.dataset.t = t; a.href = tagHref(t); li.append(a); return li; }));
 
   const box = $('#wk-imgs');
   box.removeAttribute('style');   // a collage's height, a piece page's columns
@@ -143,6 +142,8 @@ function pieceFigs(w, n) {
 function workText(i, piece = -1) {
   const w = WORKS[i], t = L(w.t), one = w.pieces && piece >= 0;
   $('#wk-title').textContent = t;
+  $('#wk-lab').textContent = labName(w.lab);
+  $('#wk-tags').querySelectorAll('a').forEach((a) => { a.textContent = '#' + tagName(a.dataset.t); });
   fitLine($('#wk-title'));
   $('#wk-date').textContent = tr(w.cat === 'original' ? 'wk.made' : 'wk.posted', { d: dot(w.d) });
   $('#wk-pages').textContent = one ? `No.${no2(piece + 1)} / ${no2(w.dims.length)}` : pagesText(w.dims.length);

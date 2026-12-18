@@ -147,9 +147,10 @@ const CHARACTERS = {
   "shown":["星街すいせい","さくらみこ","宝鐘マリン"],
   "more":["千早愛音","長崎そよ","がうる・ぐら","猫又おかゆ","戌神ころね","AZKi","森カリオペ","一伊那尓栖","ワトソン・アメリア","小鳥遊キアラ","戌亥とこ","天音かなた","桐生ココ","聖園ミカ","仲正イチカ","天童アリス","高垣楓","アドミラル・ヒッパー(アズールレーン)","プリンツ・オイゲン(アズールレーン)","アドミラル・グラーフ・シュペー(アズールレーン)","ドイッチュラント(アズールレーン)"]
 };
-/* a character button's name where it is not the tag's (the user, 2026-12-16: 一伊那尓栖 改成 Ninomae Ina'nis, and the
-   rest of hololive English too): the official English names; the tags themselves stay as pixiv has them */
-const CHAR_NAMES = {"一伊那尓栖":"Ninomae Ina'nis","がうる・ぐら":"Gawr Gura","森カリオペ":"Mori Calliope","ワトソン・アメリア":"Watson Amelia","小鳥遊キアラ":"Takanashi Kiara"};
+/* the words a work's tags and gold label show, in each language (the user, 2026-12-18: 作品上的金字小標跟tag，都改成要被
+   翻譯的文字 … vtuber公司名稱不用翻中，用英文就好); a missing language shows the tag as it is (pixiv's, Japanese), which
+   stays the tag itself, in its address */
+const TAG_TR = {"にじさんじ": {"zh": "NIJISANJI", "en": "NIJISANJI"}, "神椿スタジオ": {"zh": "KAMITSUBAKI STUDIO", "en": "KAMITSUBAKI STUDIO"}, "HololiveEN": {"zh": "hololive English", "en": "hololive English"}, "アズールレーン": {"zh": "碧藍航線", "en": "Azur Lane"}, "アイドルマスターシンデレラガールズ": {"zh": "偶像大師 灰姑娘女孩", "en": "THE IDOLM@STER CINDERELLA GIRLS"}, "バンドリ": {"zh": "BanG Dream!", "en": "BanG Dream!"}, "BanG_Dream!": {"zh": "BanG Dream!", "en": "BanG Dream!"}, "ガールズバンドクライ": {"zh": "少女樂團 吶喊吧", "en": "Girls Band Cry"}, "ブルーアーカイブ": {"zh": "蔚藍檔案", "en": "Blue Archive"}, "ブルアカ": {"zh": "蔚藍檔案", "en": "BlueArchive"}, "BlueArchive": {"zh": "蔚藍檔案", "en": "BlueArchive"}, "星街すいせい": {"zh": "星街彗星", "en": "Hoshimachi Suisei"}, "さくらみこ": {"zh": "櫻巫女", "en": "Sakura Miko"}, "AZKi": {"zh": "AZKi", "en": "AZKi"}, "戌亥とこ": {"zh": "戌亥床", "en": "Inui Toko"}, "花譜": {"zh": "花譜", "en": "KAF"}, "宝鐘マリン": {"zh": "寶鐘瑪琳", "en": "Houshou Marine"}, "猫又おかゆ": {"zh": "貓又小粥", "en": "Nekomata Okayu"}, "戌神ころね": {"zh": "戌神沁音", "en": "Inugami Korone"}, "天音かなた": {"zh": "天音彼方", "en": "Amane Kanata"}, "桐生ココ": {"zh": "桐生可可", "en": "Kiryu Coco"}, "一伊那尓栖": {"zh": "Ninomae Ina'nis", "en": "Ninomae Ina'nis", "ja": "Ninomae Ina'nis"}, "がうる・ぐら": {"zh": "Gawr Gura", "en": "Gawr Gura", "ja": "Gawr Gura"}, "森カリオペ": {"zh": "Mori Calliope", "en": "Mori Calliope", "ja": "Mori Calliope"}, "ワトソン・アメリア": {"zh": "Watson Amelia", "en": "Watson Amelia", "ja": "Watson Amelia"}, "小鳥遊キアラ": {"zh": "Takanashi Kiara", "en": "Takanashi Kiara", "ja": "Takanashi Kiara"}, "仲町あられ": {"zh": "仲町阿拉蕾", "en": "Arale Nakamachi"}, "高垣楓": {"zh": "高垣楓", "en": "Kaede Takagaki"}, "千早愛音": {"zh": "千早愛音", "en": "Anon Chihaya"}, "長崎そよ": {"zh": "長崎爽世", "en": "Soyo Nagasaki"}, "仲正イチカ": {"zh": "仲正一花", "en": "Ichika Nakamasa"}, "天童アリス": {"zh": "天童愛麗絲", "en": "Aris Tendou"}, "聖園ミカ": {"zh": "聖園未花", "en": "Mika Misono"}, "アドミラル・ヒッパー(アズールレーン)": {"zh": "希佩爾海軍上將", "en": "Admiral Hipper"}, "プリンツ・オイゲン(アズールレーン)": {"zh": "歐根親王", "en": "Prinz Eugen"}, "ドイッチュラント(アズールレーン)": {"zh": "德意志", "en": "Deutschland"}, "アドミラル・グラーフ・シュペー(アズールレーン)": {"zh": "斯佩伯爵海軍上將", "en": "Admiral Graf Spee"}, "miComet": {"zh": "miComet", "en": "miComet"}, "とこまち": {"zh": "Tokomachi", "en": "Tokomachi"}, "おかころ": {"zh": "OkaKoro", "en": "OkaKoro"}, "あのそよ": {"zh": "AnoSoyo", "en": "AnoSoyo"}, "バーチャルYouTuber": {"zh": "虛擬YouTuber", "en": "Virtual YouTuber"}, "マリンのお宝": {"zh": "瑪琳的寶藏", "en": "Marine's Treasure"}, "私服": {"zh": "便服", "en": "Casual clothes"}, "黒スト": {"zh": "黑絲襪", "en": "Black stockings"}, "水着": {"zh": "泳裝", "en": "Swimsuit"}, "らくがき": {"zh": "塗鴉", "en": "Doodle"}, "魅惑のふともも": {"zh": "魅惑的大腿", "en": "Alluring thighs"}, "メイド": {"zh": "女僕", "en": "Maid"}, "着物": {"zh": "和服", "en": "Kimono"}, "女の子": {"zh": "女孩", "en": "Girl"}, "原創": {"zh": "原創", "en": "Original", "ja": "オリジナル"}, "Original Art": {"zh": "原創作品", "en": "Original Art", "ja": "オリジナル"}};
 
 /* conventions I take part in: js/event.js lists the ones not over yet as coming (the next one also on the home page),
    the rest as past. from / to: the first and last day; venue and city in each language */
@@ -3564,14 +3565,13 @@ if (document.fonts) document.fonts.ready.then(layoutWall);
    versions ("alt") and its sketch ("sk") beside it, where it has them ---------- */
 function renderWork(i, piece = -1) {
   const w = WORKS[i], one = w.pieces && piece >= 0;
-  $('#wk-lab').textContent = w.lab;
   $('#wk-ym').textContent = w.ym;
   $('#wk-ym').hidden = !w.ym;
   $('#wk-all-li').hidden = !one;   // a piece's page: back to the whole collection
   $('#wk-all').href = pagePath('w-' + w.id);
 
   const tags = $('#wk-tags');   // each opens its tag's page: every work with it (js/tag.js)
-  tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a', '', '#' + t); a.href = tagHref(t); li.append(a); return li; }));
+  tags.replaceChildren(...w.tags.map((t) => { const li = el('li'), a = el('a'); a.dataset.t = t; a.href = tagHref(t); li.append(a); return li; }));
 
   const box = $('#wk-imgs');
   box.removeAttribute('style');   // a collage's height, a piece page's columns
@@ -3703,6 +3703,8 @@ function pieceFigs(w, n) {
 function workText(i, piece = -1) {
   const w = WORKS[i], t = L(w.t), one = w.pieces && piece >= 0;
   $('#wk-title').textContent = t;
+  $('#wk-lab').textContent = labName(w.lab);
+  $('#wk-tags').querySelectorAll('a').forEach((a) => { a.textContent = '#' + tagName(a.dataset.t); });
   fitLine($('#wk-title'));
   $('#wk-date').textContent = tr(w.cat === 'original' ? 'wk.made' : 'wk.posted', { d: dot(w.d) });
   $('#wk-pages').textContent = one ? `No.${no2(piece + 1)} / ${no2(w.dims.length)}` : pagesText(w.dims.length);
@@ -3905,11 +3907,14 @@ const TAG_SEED = (WALL_SEED ^ 0x85ebca6b) >>> 0;   // an arrangement of its own,
 let tagNow = null;   // the tag on the page
 const tagWorks = (tag) => WORKS.filter((w) => w.tags.includes(tag));
 const tagHref = (tag) => pagePath('t-' + encodeURIComponent(tag));
+const tagName = (tag) => (TAG_TR[tag] && TAG_TR[tag][LANG]) || tag;   // its words in this language (TAG_TR, js/data.js)
+const labName = (lab) => lab.split(' · ').map(tagName).join(' · ');   // a work's gold label: hololive · にじさんじ
 /* the Fan Art wall's character buttons (CHARACTERS in js/data.js): shortcuts to their tags' pages, the first few in
    the row, the rest behind "more characters"; a name without works is left out */
 const charMore = $('#fan-chars-more'), charRest = $('#fan-chars-rest'), charTg = $('#fan-chars-tg');
 const charLinks = (names) => names.filter((t) => tagWorks(t).length).map((t) => {
-  const a = el('a', 'pill', `${CHAR_NAMES[t] || t.replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`);   // its count after a space: 星街すいせい (40)   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
+  const a = el('a', 'pill');
+  a.dataset.t = t;   // its count after a space: 星街すいせい (40)   // without the series in brackets: ヒッパー, not ヒッパー(アズールレーン) (the user, 2026-12-13)
   a.href = tagHref(t);
   return a;
 });
@@ -3925,6 +3930,14 @@ charRest.append(...charLinks(charAll.slice(CHAR_ROW)).map((a, i) => {
   return a;
 }));
 charTg.hidden = !charRest.children.length;
+/* their names in this language */
+function charText() {
+  document.querySelectorAll('#fan-chars .pill[data-t]').forEach((a) => {
+    const t = a.dataset.t;
+    a.textContent = `${tagName(t).replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`;
+  });
+}
+charText();
 /* "more characters" open or not: css/works.css slides it open; folded again when the Work part starts over */
 function charFold(open = false) {
   charMore.classList.toggle('open', open);
@@ -3950,7 +3963,7 @@ function tagVars() {
 /* the words that change with the language */
 function tagText() {
   if (tagNow === null) return;
-  $('#tag-h').textContent = '#' + tagNow;
+  $('#tag-h').textContent = '#' + tagName(tagNow);
   const sub = $('#tag-sub'), vars = tagVars();
   sub.dataset.i18n = vars.n === 1 ? 'tag.sub1' : 'tag.sub';
   sub.textContent = tr(sub.dataset.i18n, vars);
@@ -6371,7 +6384,7 @@ function syncViewText(entering = false) {
     case 'fan': if (!entering) fanText(byFan.get(lastFan)); break;
     case 'game': gameText(); break;
     case 'works':
-      catText(); yearText();
+      catText(); yearText(); charText();
       wall.querySelectorAll('.cover').forEach((a) => fillCover(a, WORKS[byId[a.id.slice(2)]]));
       layoutWall();
       break;
