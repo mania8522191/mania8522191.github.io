@@ -905,3 +905,4 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 - 2026-12-18 刪除 tag：とこまち、おかころ、あのそよ、マリンのお宝、魅惑のふともも、ブルアカ、BlueArchive（蔚藍檔案只留 ブルーアーカイブ）（使用者：「那些tag全刪除」「要，日文留全名」）
 - 2026-12-18 人名不翻譯：角色名和 tag 裡的人名都改回原本的 tag（TAG_TR 拿掉人名；角色按鈕的 hololive English 五人照舊用英文，CHAR_NAMES）（使用者：「人名不要翻譯  tag裡的也改回去」）
 - 2026-12-18 hololive English 改成 hololive EN（金色小標題和 tag，日文ホロライブEN）；同一作品有 HololiveEN 就不再放 hololive（使用者：「hololive english 後面改成EN hololive english跟hololive這兩個tag不用同時放」）
+- 2026-12-18 tag 排序統一：バーチャルYouTuber → 公司 → 該公司角色 → 下一個公司或作品 → 其角色 → 服裝等一般詞（使用者：「要先公司名 再該公司的角色名」）
