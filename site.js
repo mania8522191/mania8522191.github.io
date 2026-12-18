@@ -242,10 +242,10 @@ function peekPop(href) {
   const n = pageName(href), book = n.startsWith('ab-') && BOOKS[byBook[n.slice(3)]];
   const pic = n.startsWith('g-') ? `/img/goods-${n.slice(2)}-1.webp` : n === 'game' ? '/img/game-cover.webp' : '';
   if (!book && !pic) return null;
-  const pop = el('span', 'pop');
+  const pop = el('span', 'pk');
   pop.setAttribute('aria-hidden', 'true');
   pop.dataset.for = n;
-  if (book) { pop.classList.add('pop-bk'); pop.append(b3Make(book, false)); return pop; }
+  if (book) { pop.classList.add('pk-bk'); pop.append(b3Make(book, false)); return pop; }
   const img = el('img');
   img.alt = '';
   img.dataset.src = pic;
@@ -254,24 +254,24 @@ function peekPop(href) {
   return pop;
 }
 function peekSet(a) {
-  const href = a.getAttribute('href'), old = a.querySelector('.pop');
+  const href = a.getAttribute('href'), old = a.querySelector('.pk');
   if (old && old.dataset.for === pageName(href)) return;
   if (old) old.remove();
   const pop = peekPop(href);
   if (pop) a.append(pop);
 }
 const peekLoad = (line) => {
-  line.querySelectorAll('.pop img:not([src])').forEach((i) => {
+  line.querySelectorAll('.pk img:not([src])').forEach((i) => {
     i.decoding = 'async';
     i.src = i.dataset.src;
     i.decode().then(() => i.classList.add('loaded'), () => {});   // it fades in once it can be drawn
   });
-  line.querySelectorAll('.pop .b3:not(.loaded)').forEach((b) => b3Load(b).then(() => b.classList.add('loaded')));
+  line.querySelectorAll('.pk .b3:not(.loaded)').forEach((b) => b3Load(b).then(() => b.classList.add('loaded')));
 };
 /* placed as it opens: under the words when the header leaves no room above them, and moved in from a side of the
    screen (--px), its tail staying at the words. Its size is css/base.css's (--pw, --ph): a closed one has none */
 function peekPlace(a) {
-  if (!a.querySelector('.pop')) return;
+  if (!a.querySelector('.pk')) return;
   peekLoad(a.parentElement);
   const s = getComputedStyle(a), pw = parseFloat(s.getPropertyValue('--pw')), ph = parseFloat(s.getPropertyValue('--ph'));
   const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, w = document.documentElement.clientWidth, m = 12;
@@ -6278,7 +6278,7 @@ function fanText(i) {
   const pops = [...$('#fn-goods').querySelectorAll('.peek')].map((a) => {
     const href = a.getAttribute('href'), pop = peekPop(href);
     if (!pop) return null;
-    pop.append(el('span', 'pop-t', a.firstChild.data));
+    pop.append(el('span', 'pk-t', a.firstChild.data));
     const link = el('a', 'fn-pop');
     link.href = href;
     link.tabIndex = -1;   // (a reader has the same link in the line above)

@@ -279,7 +279,7 @@ function fanText(i) {
   const pops = [...$('#fn-goods').querySelectorAll('.peek')].map((a) => {
     const href = a.getAttribute('href'), pop = peekPop(href);
     if (!pop) return null;
-    pop.append(el('span', 'pop-t', a.firstChild.data));
+    pop.append(el('span', 'pk-t', a.firstChild.data));
     const link = el('a', 'fn-pop');
     link.href = href;
     link.tabIndex = -1;   // (a reader has the same link in the line above)
