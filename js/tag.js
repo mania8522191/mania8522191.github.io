@@ -35,7 +35,7 @@ charTg.hidden = !charRest.children.length;
 function charText() {
   document.querySelectorAll('#fan-chars .pill[data-t]').forEach((a) => {
     const t = a.dataset.t;
-    a.textContent = `${tagName(t).replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`;
+    a.textContent = `${(CHAR_NAMES[t] || tagName(t)).replace(/\s*\([^)]*\)$/, '')} (${tagWorks(t).length})`;
   });
 }
 charText();
