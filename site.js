@@ -4460,7 +4460,7 @@ function b3vReset(w) {
 }
 /* the pages: the cover, the two inner spreads, the back cover. A closed book turned over to its back opens from the back */
 const B3_PG = ['COVER', 'SPREAD 1', 'SPREAD 2', 'BACK COVER'];
-const b3Near = (from, to) => to + ((((from - to) % 360) + 540) % 360 - 180);   // the same angle, the short way from where it is
+const b3Near = (from, to) => from + ((((to - from) % 360) + 540) % 360 - 180);   // the angle to, the short way round from where the book is
 function b3vSide(w) {   // where the book is: a closed one shows its front (0) or its back (3)
   const box = w.book;
   if (box.classList.contains('open') || box._fl) return box._k;
