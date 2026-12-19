@@ -925,3 +925,4 @@ GitHub 那邊部署逾時的話，推一個空的 commit 重試：`git commit --
 - 2026-12-18 tag 排序統一：バーチャルYouTuber → 公司 → 該公司角色 → 下一個公司或作品 → 其角色 → 服裝等一般詞（使用者：「要先公司名 再該公司的角色名」）
 - 2026-12-18 刪除重複 tag #VTuber（5 件）、#バンドリ（留 BanG_Dream! 全名）；兩件「夏」補上 #hololive、#HololiveEN（使用者：「1.要 3.要 3人那件是#hololive 2.兩個是一樣的詞阿」）
 - 2026-12-19 BanG Dream 改留日文全名 #バンドリーム！（刪英文 BanG_Dream!），金色小標題也是；中文顯示少女樂團派對、英文 BanG Dream!（使用者：「刪掉英文才對啊，然後日文改成全名，bangdream中文要翻」）
+- 2026-12-19 Fan Art 2025/04、2026/04 拿掉 miComet tag，2026/04 補上 さくらみこ（M：「micomet tag移除 2026的補上櫻巫女的日文tag」）
