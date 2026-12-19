@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var d=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');var b=document.createElement('base');b.href=d;document.head.prepend(b);try{history.replaceState(null,'','/art-books/2026/02')}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mania8522191 Gallery</title>
+<meta name="description" content="mania8522191 的插畫作品集：星街すいせい、hololive、BanG Dream!、アズールレーン 同人插畫。">
+<!-- what a link to the site shows on other sites (tools/share_images.py makes the pictures): Facebook, Threads, LINE,
+     Discord and the like read og:, X reads twitter: (its picture carries the name, as X shows no title). A work's, an
+     art book's or goods' page shows its own: Cloudflare gives the sites' crawlers its page in share/ (tools/share_pages.py) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mania8522191 Gallery">
+<meta property="og:title" content="mania8522191 Gallery">
+<meta property="og:description" content="mania8522191 的插畫作品集：星街すいせい、hololive、BanG Dream!、アズールレーン 同人插畫。">
+<meta property="og:url" content="https://mania8522191.com/">
+<meta property="og:image" content="https://mania8522191.com/img/share-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MANIA8522191 插畫作品集：三張作品疊成一手牌">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mania8522191">
+<meta name="twitter:image" content="https://mania8522191.com/img/share-x.jpg">
+<meta name="twitter:image:alt" content="MANIA8522191 插畫作品集：三張作品疊成一手牌">
+<link rel="alternate" hreflang="zh-Hant" href="https://mania8522191.com/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://mania8522191.com/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mania8522191.com/?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://mania8522191.com/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Figtree:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
+<!-- site.css and site.js are built from css/ and js/ by tools/build.py; ?v= is their version stamp -->
+<link rel="stylesheet" href="site.css">
+<!-- visitor stats (GoatCounter; dashboard is private to the site owner). One count per page load, plus one per
+     work / art book / goods page opened inside the site, so the dashboard shows which pieces people look at. -->
+<script data-goatcounter="https://mania8522191.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var first = true;   /* the page the visit starts on is counted by GoatCounter itself */
+  document.addEventListener('portfolio-view', function () {
+    var p = location.pathname;
+    if (first) { first = false; return; }
+    if (window.goatcounter && window.goatcounter.count && /^\/(illustrations\/(fanart|originalart)|art-books|goods)\/\d{4}\//.test(p)) window.goatcounter.count({ path: p, event: false });
+  });
+})();
+</script>
+</head>
+<body>
+<script>
+/* start the intro before the first paint so the hero never flashes in its final state */
+(function () {
+  /* language: ?lang= in the address, else the visitor's last choice, else the browser's language */
+  var q = (location.search.match(/[?&]lang=(zh|en|ja)\b/) || [])[1], saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+  var lang = q || (/^(zh|en|ja)$/.test(saved || '') ? saved : /^ja/.test(first) ? 'ja' : /^zh/.test(first) ? 'zh' : 'en');
+  window.__LANG = lang;
+  document.documentElement.lang = { zh: 'zh-Hant', en: 'en', ja: 'ja' }[lang];
+  var h = location.hash.slice(1);   /* the home page (the carousel): /, not an old address with # (#w-…) or 404.html's ?p= */
+  var home = location.pathname === '/' && (h === '' || h === 'home') && !/[?&]p=/.test(location.search);
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (home && !calm) document.documentElement.classList.add('intro');
+  if (document.startViewTransition && !calm) document.documentElement.classList.add('vt');
+})();
+</script>
+
+<header class="site-head">
+  <div class="in">
+    <a class="logo" href="/">MANIA8522191</a>
+    <nav class="nav" aria-label="主選單" data-i18n-aria="nav.main">
+      <a href="/" data-v="home">Home</a>
+      <div class="nav-grp">
+        <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-work" data-v="works work tag artbook book goods item catalog game"><span class="nav-lbl">Work</span><span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-sub" id="nav-work">
+          <a href="/illustrations/fanart" data-v="works work tag">Illustrations</a>
+          <a href="/art-books" data-v="artbook book">Art Books</a>
+          <a href="/goods" data-v="goods item catalog">Goods</a>
+          <a href="/game" data-v="game">Game</a>
+        </div>
+      </div>
+      <a href="/event" data-v="event">Event</a>
+      <a href="/fans" data-v="fans fan">Fans</a>
+      <a href="/about" data-v="about">About</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 語言 / 言語"><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
+    <button class="snd" type="button" aria-pressed="false" aria-label="背景音樂" data-i18n-aria="snd.label"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-nav"><span class="menu-lbl">MENU</span><span class="menu-ic" aria-hidden="true"></span></button>
+  </div>
+</header>
+<nav class="m-nav" id="m-nav" aria-label="主選單" data-i18n-aria="nav.main">
+  <a href="/" data-v="home">Home</a>
+  <div class="m-grp">
+    <button class="m-top" type="button" aria-expanded="false" aria-controls="m-work">Work<span class="nav-car" aria-hidden="true"></span></button>
+    <div class="m-sub" id="m-work"><div>
+      <a href="/illustrations/fanart" data-v="works work tag">Illustrations</a>
+      <a href="/art-books" data-v="artbook book">Art Books</a>
+      <a href="/goods" data-v="goods item catalog">Goods</a>
+      <a href="/game" data-v="game">Game</a>
+    </div></div>
+  </div>
+  <a href="/event" data-v="event">Event</a>
+  <a href="/fans" data-v="fans fan">Fans</a>
+  <a href="/about" data-v="about">About</a>
+  <div class="m-tools"><div class="lang" role="group" aria-label="Language / 語言 / 言語"><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button></div><button class="snd" type="button" aria-pressed="false" aria-label="背景音樂" data-i18n-aria="snd.label"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
+</nav>
+
+<main>
+  <!-- home: a carousel of featured works under the name (js/home.js; which works: HOME_SLIDES in js/data.js) -->
+  <div class="view" id="v-home">
+    <section class="hero" aria-roledescription="carousel" aria-label="精選作品" data-i18n-aria="home.featured">
+      <div class="hero-media" id="hero-slides"></div>
+      <div class="hero-txt">
+        <p class="hero-by">Illustrations by</p>
+        <h1 class="hero-name" aria-label="MANIA8522191"><span class="hl" aria-hidden="true" style="--i:0">M</span><span class="hl" aria-hidden="true" style="--i:1">A</span><span class="hl" aria-hidden="true" style="--i:2">N</span><span class="hl" aria-hidden="true" style="--i:3">I</span><span class="hl" aria-hidden="true" style="--i:4">A</span><span class="hl" aria-hidden="true" style="--i:5">8</span><span class="hl" aria-hidden="true" style="--i:6">5</span><span class="hl" aria-hidden="true" style="--i:7">2</span><span class="hl" aria-hidden="true" style="--i:8">2</span><span class="hl" aria-hidden="true" style="--i:9">1</span><span class="hl" aria-hidden="true" style="--i:10">9</span><span class="hl" aria-hidden="true" style="--i:11">1</span></h1>
+        <a class="hero-ev" id="hero-ev" href="/event" hidden><span class="hero-ev-k">NEXT EVENT</span><span class="hero-ev-n"></span><span class="hero-ev-d"></span><span class="hero-ev-p"></span><span class="hero-ev-c"></span></a>
+      </div>
+      <a class="hero-cap" id="hero-cap" href="/illustrations/fanart"><span class="hero-cap-t"></span><span class="hero-cap-ar" aria-hidden="true">→</span></a>
+      <div class="hero-dots" id="hero-dots" role="group" aria-label="切換作品" data-i18n-aria="home.dots"></div>
+    </section>
+  </div>
+
+  <!-- work: the cover wall (Fan Art / Original Art / NSFW) -->
+  <div class="view" id="v-works" hidden>
+    <section class="works in" aria-labelledby="works">
+      <h2 class="sec-title" id="works">WORKS</h2>
+      <nav class="cats" id="cats" aria-label="作品分類" data-i18n-aria="works.cats"><a href="/illustrations/fanart" data-cat="fan">Fan Art<span class="cats-n"></span></a><a href="/illustrations/originalart" data-cat="original">Original Art<span class="cats-n"></span></a><a href="/illustrations/nsfw" data-cat="nsfw">NSFW<span class="cats-n">18+</span></a></nav>
+      <p class="sec-sub" id="works-sub" data-i18n="works.sub">2019 — 2026 · 53 件作品</p>
+      <!-- fan art only: shortcuts to the characters' tag pages (js/tag.js) -->
+      <nav class="fan-chars" id="fan-chars" aria-label="依角色" data-i18n-aria="works.chars"><span class="fan-chars-in" id="fan-chars-in"></span><button class="ring-btn fan-chars-tg" id="fan-chars-tg" type="button" aria-expanded="false" aria-controls="fan-chars-more" aria-label="更多角色" data-i18n-aria="works.moreChars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button><div class="fan-chars-more" id="fan-chars-more"><div><div class="fan-chars-rest" id="fan-chars-rest"></div></div></div></nav>
+      <div class="years" id="years">
+        <div class="years-row">
+          <nav class="years-in" id="years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
+        </div>
+        <span class="years-prog" aria-hidden="true"><i id="years-prog"></i></span>
+      </div>
+      <div class="wall" id="wall"></div>
+      <!-- NSFW: blurred previews only (the blur is baked into the files); the full pieces are in the cloud album -->
+      <div class="nsfw" id="nsfw" hidden>
+        <div class="nsfw-pics">
+          <a class="nsfw-pic" href="https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing" target="_blank" rel="noopener" data-rv="up"><img src="img/nsfw/nsfw1.webp" width="600" height="750" alt="模糊處理的成人向作品預覽" data-i18n-alt="nsfw.alt" loading="lazy" decoding="async"><span class="nsfw-tag" aria-hidden="true">18+</span></a>
+          <a class="nsfw-pic" href="https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing" target="_blank" rel="noopener" data-rv="up" data-d=".1s"><img src="img/nsfw/nsfw2.webp" width="600" height="750" alt="模糊處理的成人向作品預覽" data-i18n-alt="nsfw.alt" loading="lazy" decoding="async"><span class="nsfw-tag" aria-hidden="true">18+</span></a>
+          <a class="nsfw-pic" href="https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing" target="_blank" rel="noopener" data-rv="up" data-d=".2s"><img src="img/nsfw/nsfw3.webp" width="600" height="429" alt="模糊處理的成人向作品預覽" data-i18n-alt="nsfw.alt" loading="lazy" decoding="async"><span class="nsfw-tag" aria-hidden="true">18+</span></a>
+        </div>
+        <p class="nsfw-note" data-i18n="nsfw.note" data-rv="up" data-d=".25s">成人向作品不直接放在網站上。點圖片或下方按鈕，到 Google 雲端相簿看完整作品。</p>
+        <a class="go-btn" href="https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing" target="_blank" rel="noopener" data-rv="up" data-d=".35s"><span data-i18n="nsfw.go">前往 Google 雲端相簿</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- a tag: every work with it, on the wall's collage, and the goods and art books with them (js/tag.js) -->
+  <div class="view" id="v-tag" hidden>
+    <section class="works in" aria-labelledby="tag-h">
+      <p class="tag-k">TAG</p>
+      <h2 class="sec-title tag-title" id="tag-h"></h2>
+      <p class="sec-sub" id="tag-sub" data-i18n="tag.sub"></p>
+      <div class="wall" id="tag-wall"></div>
+    </section>
+  </div>
+
+  <!-- single work -->
+  <article class="view in" id="v-work" hidden>
+    <div class="proj">
+      <header class="proj-head">
+        <p class="eyebrow" id="wk-lab"></p>
+        <h1 class="proj-title" id="wk-title"></h1>
+        <p class="proj-sub" id="wk-ym"></p>
+        <ul class="proj-meta">
+          <li id="wk-date"></li>
+          <li id="wk-pages"></li>
+          <li id="wk-all-li" hidden><a class="go-btn go-back" id="wk-all"><span class="go-ic" aria-hidden="true"><svg><use href="#go-back"/></svg></span><span data-i18n="wk.all">全部完稿</span></a></li>
+          <li id="wk-tl-li" hidden><button type="button" class="pill meta-btn" id="wk-tl-jump" data-i18n="wk.tlJump"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>製作過程影片</button></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+        </ul>
+        <ul class="proj-tags" id="wk-tags"></ul>
+      </header>
+      <div class="proj-imgs" id="wk-imgs"></div>
+      <section class="tl" id="wk-proc" data-rv="up" hidden>
+        <p class="g-k">PROCESS</p>
+        <h2 class="tl-h" data-i18n="proc.h">製作過程</h2>
+        <div class="proc-box" id="wk-proc-box"></div>
+      </section>
+      <section class="tl" id="wk-tl" data-rv="up" hidden>
+        <p class="g-k">PROCESS TIMELAPSE</p>
+        <h2 class="tl-h" data-i18n="tl.h">製作過程影片</h2>
+        <div class="tl-box" id="wk-tl-box"></div>
+        <p class="tl-cap"><span id="wk-tl-title"></span><a class="go-btn" id="wk-tl-link" target="_blank" rel="noopener"><span data-i18n="tl.yt">在 YouTube 觀看</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></p>
+      </section>
+      <nav class="proj-nav" aria-label="其他作品" data-i18n-aria="wk.others">
+        <a id="wk-prev" class="go-btn go-back"><span class="go-ic" aria-hidden="true"><svg><use href="#go-back"/></svg></span><span class="vh" data-i18n="list.prev">上一個</span><span class="nm" id="wk-prev-t"></span></a>
+        <a id="wk-next" class="go-btn go-next next"><span class="go-ic" aria-hidden="true"><svg><use href="#go-next"/></svg></span><span class="vh" data-i18n="list.next">下一個</span><span class="nm" id="wk-next-t"></span></a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- art books: one per Fancy Frontier, on a timeline with a year bar like the works wall, newest first -->
+  <section class="view artbook in" id="v-artbook" hidden>
+    <h1 class="sec-title">ART BOOK</h1>
+    <p class="sec-sub" id="ab-sub" data-i18n="ab.sub">2021 — 2026 · 10 本畫冊 · 點選封面看內頁</p>
+    <div class="years" id="ab-years">
+      <div class="years-row">
+        <nav class="years-in" id="ab-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
+      </div>
+      <span class="years-prog" aria-hidden="true"><i id="ab-years-prog"></i></span>
+    </div>
+    <div class="ab-list" id="ab-list"></div>
+  </section>
+
+  <!-- single art book: the cover as a 3D book, then the inside pages -->
+  <article class="view in" id="v-book" hidden>
+    <div class="proj">
+      <header class="proj-head">
+        <p class="eyebrow">ART BOOK</p>
+        <h1 class="proj-title" id="bk-title"></h1>
+        <ul class="proj-meta">
+          <li id="bk-date"></li>
+          <li id="bk-ev"></li>
+          <li id="bk-pages"></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+        </ul>
+        <dl class="bk-spec" id="bk-spec" data-i18n-aria="bk.spec">
+          <div><dt data-i18n="bk.spec.size"></dt><dd></dd></div>
+          <div><dt data-i18n="bk.spec.pages"></dt><dd></dd></div>
+          <div><dt data-i18n="bk.spec.print"></dt><dd></dd></div>
+          <div><dt data-i18n="bk.spec.cover"></dt><dd></dd></div>
+        </dl>
+        <p class="proj-goods" id="bk-r18" hidden><span data-i18n="bk.r18">這本是成人向作品，內頁已模糊處理。</span> <a class="go-btn" href="https://drive.google.com/drive/folders/13iLkmzd5KRhpaBNY8aJSam84H7y5rGQI?usp=sharing" target="_blank" rel="noopener"><span data-i18n="nsfw.go">前往 Google 雲端相簿</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></p>
+      </header>
+      <div class="bk-cover" id="bk-cover"></div>
+      <div class="tl bk-pv"><p class="g-k">PREVIEW</p><h2 class="tl-h" data-i18n="bk.pv">預覽</h2></div>
+      <div class="proj-imgs" id="bk-imgs"></div>
+      <nav class="proj-nav" aria-label="其他畫冊" data-i18n-aria="bk.others">
+        <a id="bk-prev" class="go-btn go-back"><span class="go-ic" aria-hidden="true"><svg><use href="#go-back"/></svg></span><span class="vh" data-i18n="list.prev">上一個</span><span class="nm" id="bk-prev-t"></span></a>
+        <a id="bk-next" class="go-btn go-next next"><span class="go-ic" aria-hidden="true"><svg><use href="#go-next"/></svg></span><span class="vh" data-i18n="list.next">下一個</span><span class="nm" id="bk-next-t"></span></a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- goods list -->
+  <section class="view goods in" id="v-goods" hidden>
+    <h1 class="sec-title">GOODS</h1>
+    <p class="sec-sub" data-i18n="goods.sub">依場次瀏覽周邊與品書。標示為場次價格，通販價格及庫存請以各賣場為準。</p>
+    <div class="years" id="g-years">
+      <div class="years-row">
+        <nav class="years-in" id="g-years-in" aria-label="依年份瀏覽" data-i18n-aria="years.nav"></nav>
+      </div>
+      <span class="years-prog" aria-hidden="true"><i id="g-years-prog"></i></span>
+    </div>
+    <div class="ab-list" id="g-list"></div>
+    <div class="g-shop">
+      <p class="g-shop-k">ONLINE SHOP</p>
+      <ul class="g-shops">
+        <li><div class="g-shop-l"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ma" x="10" y="10" width="30" height="30"/></svg><p class="g-shop-n" data-i18n="goods.shopName">買動漫賣場「Mania Art」</p></div><a class="go-btn" href="https://www.myacg.com.tw/seller_market.php?seller=217467" target="_blank" rel="noopener"><span data-i18n="goods.shopBtn">前往賣場</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></li>
+        <li><div class="g-shop-l"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ma" x="10" y="10" width="30" height="30"/></svg><p class="g-shop-n" data-i18n="goods.shopZjm">買動漫賣場「宅即門」馬尼 MANIA 專區</p></div><a class="go-btn" href="https://www.myacg.com.tw/seller_market.php?seller=73778&amp;market_id=18271" target="_blank" rel="noopener"><span data-i18n="goods.shopBtn">前往賣場</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></li>
+        <li><div class="g-shop-l"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-mb" x="10" y="10" width="30" height="30"/></svg><p class="g-shop-n" data-i18n="goods.shopMelon">Melonbooks 社團「Mania」</p></div><a class="go-btn" href="https://www.melonbooks.co.jp/circle/index.php?circle_id=116823" target="_blank" rel="noopener"><span data-i18n="goods.shopBtn">前往賣場</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <article class="view in" id="v-catalog" hidden>
+    <div class="proj">
+      <header class="proj-head">
+        <p class="eyebrow" id="catalog-event"></p>
+        <h1 class="proj-title" id="catalog-title"></h1>
+        <ul class="proj-meta">
+          <li id="catalog-date"></li><li id="catalog-count"></li>
+          <li><a class="go-btn" id="catalog-pixiv" target="_blank" rel="noopener"><span data-i18n="wk.pixiv">在 pixiv 查看</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a></li>
+          <li><button type="button" class="pill meta-btn share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button></li>
+        </ul>
+      </header>
+      <div class="cat-strip" id="catalog-pages" tabindex="0" role="region" aria-label="品書：左右拖曳翻頁" data-i18n-aria="catalog.strip"></div>
+      <div class="cat-turn">
+        <button type="button" class="ring-btn go-back" id="catalog-prev" aria-label="上一張" data-i18n-aria="catalog.prev"><svg aria-hidden="true"><use href="#go-back"/></svg></button>
+        <p class="cat-at" id="catalog-at"></p>
+        <button type="button" class="ring-btn go-next" id="catalog-next" aria-label="下一張" data-i18n-aria="catalog.next"><svg aria-hidden="true"><use href="#go-next"/></svg></button>
+      </div>
+      <section class="cat-goods" aria-labelledby="catalog-goods-h">
+        <h2 class="gd-h" id="catalog-goods-h" data-i18n="goods.all">全部周邊</h2>
+        <div class="g-grid" id="catalog-goods"></div>
+      </section>
+    </div>
+  </article>
+
+  <!-- single goods item -->
+  <article class="view in" id="v-item" hidden>
+    <div class="gd">
+      <header class="proj-head">
+        <p class="eyebrow" id="it-lab"></p>
+        <h1 class="proj-title" id="it-title"></h1>
+        <p class="price gd-price" id="it-price"></p>
+      </header>
+      <div class="gd-body">
+        <figure class="gd-fig">
+          <div class="gd-stage" id="it-stage"><img class="gd-bg" width="1800" height="1200" alt="" loading="lazy" decoding="async"><div class="gd-goods" id="it-goods"></div><img class="gd-page" id="it-page" alt=""></div>
+          <button type="button" class="ring-btn gd-out" id="it-out" aria-label="放回品書" data-i18n-aria="item.putBack"><svg aria-hidden="true"><use href="#go-x"/></svg></button>
+          <figcaption class="gd-hint" data-i18n="item.takeOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/><path d="M4.6 9.1V4.6h4.5M14.9 4.6h4.5v4.5M19.4 14.9v4.5h-4.5M9.1 19.4H4.6v-4.5"/></svg>點圖片拿出商品</figcaption>
+        </figure>
+        <div class="gd-info">
+          <dl class="gd-spec" id="it-spec"></dl>
+          <div class="gd-actions">
+            <a class="go-btn" href="https://www.myacg.com.tw/seller_market.php?seller=217467" target="_blank" rel="noopener"><span data-i18n="item.buy">到買動漫賣場購買</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+            <button type="button" class="btn ghost share-btn" data-i18n="share.btn"><svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8.5 10.5H6.2v10h11.6v-10h-2.3"/></svg>分享</button>
+          </div>
+        </div>
+      </div>
+      <section class="gd-works" id="it-works-box">
+        <h2 class="gd-h" data-i18n="item.used">使用插畫</h2>
+        <div class="mini" id="it-works"></div>
+      </section>
+      <nav class="proj-nav" aria-label="其他周邊" data-i18n-aria="item.others">
+        <a id="it-prev" class="go-btn go-back"><span class="go-ic" aria-hidden="true"><svg><use href="#go-back"/></svg></span><span class="vh" data-i18n="list.prev">上一個</span><span class="nm" id="it-prev-t"></span></a>
+        <a id="it-next" class="go-btn go-next next"><span class="go-ic" aria-hidden="true"><svg><use href="#go-next"/></svg></span><span class="vh" data-i18n="list.next">下一個</span><span class="nm" id="it-next-t"></span></a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- game: solo-developed indie card game, written for players -->
+  <article class="view game" id="v-game" hidden>
+    <section class="g-hero">
+      <div class="g-hero-media"><img src="img/game-cover.webp" width="1920" height="1080" alt="遊戲的戰場背景美術" data-i18n-alt="game.coverAlt" loading="lazy"></div>
+      <div class="g-hero-txt in">
+        <p class="g-kicker" data-i18n="game.kicker">INDIE GAME・開發中</p>
+        <h1 class="g-title">mania8522191 Card Game</h1>
+        <p class="g-tag" data-i18n="game.tag">組牌決策 × 魔力場站位 × 回合資源管理</p>
+        <p class="g-lead" data-i18n="game.lead">讓每一次部署，成為下一個攻擊回合的優勢。</p>
+        <!-- the day the game page last got new content: when it does, change both the datetime and the shown date -->
+        <p class="g-updated"><span data-i18n="game.updated">最後更新</span> <time datetime="2026-12-19">2026.12.19</time></p>
+      </div>
+    </section>
+
+    <section class="g-sec in">
+      <div class="g-intro">
+        <p class="g-k" data-rv="up">ABOUT THE GAME</p>
+        <h2 class="g-h" data-rv="up" data-d=".08s" data-i18n="game.h">一個人做的卡牌策略遊戲</h2>
+        <p data-rv="up" data-d=".16s" data-i18n="game.p1">用 54 張牌組成你的隊伍，在格子戰場上安排角色站位，一邊守住防線、一邊找機會反擊，把對手的總血量打到歸零。</p>
+        <p data-rv="up" data-d=".22s" data-i18n="game.p2">從企劃、程式到美術，全部由 mania8522191 一個人製作。</p>
+        <ul class="chips" data-rv="up" data-d=".28s"><li data-i18n="chip.strategy">卡牌策略</li><li data-i18n="chip.turn">回合制</li><li>Windows</li><li>Web</li><li data-i18n="chip.dev">開發中</li></ul>
+      </div>
+    </section>
+
+    <!-- the web build of the game (Godot export: tools/README.md 遊戲頁的線上試玩); a file path, so Cloudflare does not rewrite it -->
+    <section class="g-sec g-follow in" data-rv="up">
+      <p class="g-k">PLAY ONLINE</p>
+      <h2 class="g-h" data-i18n="play.h">線上試玩</h2>
+      <p data-i18n="play.p">在瀏覽器裡直接打一場戰場對戰：你用羈絆1・惡魔牌組，對手 AI 用羈絆2・惡魔。建議用電腦的 Chrome 或 Edge 開啟；第一次載入要下載約 120 MB。</p>
+      <!-- the web build's version and release day: change together with the game (tools/README.md 遊戲頁的線上試玩) -->
+      <p class="g-updated"><span data-i18n="play.ver">1.0版</span><span data-i18n="play.date">上線日期</span><time datetime="2026-12-19">2026.12.19</time></p>
+      <div class="g-follow-btns">
+        <a class="go-btn" href="/game/play/index.html" target="_blank" rel="noopener"><span data-i18n="play.go">開始試玩</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="g-sec in">
+      <header class="g-head"><p class="g-k">SCREENSHOTS</p><h2 class="g-h" data-i18n="shots.h">遊戲畫面</h2></header>
+      <div class="shots">
+        <figure class="shot-main" data-rv="up">
+          <button class="shot-big" id="shot-big" type="button" aria-label="放大看這張畫面" data-i18n-aria="shots.zoom"><img id="shot-img" src="img/shot1.webp" width="1600" height="900" alt="" loading="lazy"></button>
+          <figcaption><b id="shot-no">01 / 08</b><span id="shot-cap"></span></figcaption>
+        </figure>
+        <div class="shot-thumbs" id="shot-thumbs" data-rv="up" data-d=".1s"></div>
+        <p class="shot-note" data-rv="up" data-d=".15s" data-i18n="shots.note">開發中畫面，正式版可能會調整。</p>
+      </div>
+    </section>
+
+    <section class="g-sec in">
+      <header class="g-head"><p class="g-k">FEATURES</p><h2 class="g-h" data-i18n="feat.h">玩法特色</h2></header>
+      <div class="feats">
+        <div data-rv="up"><h3 data-i18n="f1.h">自由組牌</h3><p data-i18n="f1.p">角色、裝備、事件、天使與惡魔，用 54 張牌組出屬於你的戰術。</p></div>
+        <div data-rv="up" data-d=".1s"><h3 data-i18n="f2.h">站位決定勝負</h3><p data-i18n="f2.p">同一個角色，站的位置、帶的裝備不同，發揮也完全不一樣。</p></div>
+        <div data-rv="up" data-d=".2s"><h3 data-i18n="f3.h">每回合都是取捨</h3><p data-i18n="f3.p">行動點數、活力和魔力要怎麼分配，決定你下一回合的攻勢。</p></div>
+        <div data-rv="up" data-d=".3s"><h3 data-i18n="f4.h">生死之門</h3><p data-i18n="f4.p">10 回合內還沒分出勝負？雙方剩下的牌庫會被摧毀，打到有一方倒下為止。</p></div>
+      </div>
+    </section>
+
+    <section class="g-sec in">
+      <header class="g-head"><p class="g-k">CARDS</p><h2 class="g-h" data-i18n="cards.h">卡牌一覽</h2></header>
+      <p class="g-body chars-sub" data-rv="up" data-i18n="cards.sub">左右滑動看更多卡牌，點卡牌可以放大。</p>
+      <div class="deck" data-rv="up" data-d=".1s">
+        <button type="button" class="ring-btn go-back deck-arr prev" id="deck-prev" aria-label="上一組卡牌" data-i18n-aria="cards.prev"><svg aria-hidden="true"><use href="#go-back"/></svg></button>
+        <ol class="deck-track" id="deck-track"></ol>
+        <button type="button" class="ring-btn go-next deck-arr next" id="deck-next" aria-label="下一組卡牌" data-i18n-aria="cards.next"><svg aria-hidden="true"><use href="#go-next"/></svg></button>
+      </div>
+    </section>
+
+    <section class="g-sec in">
+      <header class="g-head"><p class="g-k">CHARACTERS</p><h2 class="g-h" data-i18n="chars.h">角色一覽</h2></header>
+      <p class="g-body chars-sub" data-rv="up" data-i18n="chars.sub">共 18 位角色，立繪陸續公開中。點角色可以看完整立繪；標有 CARD 的角色，滑鼠移上去會顯示卡牌。</p>
+      <ol class="chars" id="chars"></ol>
+    </section>
+
+    <section class="g-sec g-follow in" data-rv="up">
+      <p class="g-k">FOLLOW</p>
+      <h2 class="g-h" data-i18n="follow.h">追蹤最新消息</h2>
+      <p data-i18n="follow.p">遊戲還在開發中，上市時間和售價都還沒決定。想第一時間知道消息，可以追蹤這些地方。</p>
+      <div class="g-follow-btns">
+        <a class="go-btn" href="https://x.com/mania8522191" target="_blank" rel="noopener"><span>X</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+        <a class="go-btn" href="https://www.youtube.com/@mania852" target="_blank" rel="noopener"><span>YouTube</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+        <a class="go-btn" href="https://discord.com/invite/wMApsgyxZj" target="_blank" rel="noopener"><span>Discord</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+      </div>
+    </section>
+  </article>
+
+  <!-- About: the profile, then where to find me (one page since 2026-12-08, when the user merged the menu's
+       Profile and Contact; the old /profile and /contact open it, /contact at its part: js/router.js) -->
+  <div class="view" id="v-about" hidden>
+    <section class="about" aria-labelledby="about-h">
+      <img class="about-bg" loading="lazy" src="img/hero.webp" width="2000" height="1333" alt="">
+      <div class="in">
+        <h1 class="sec-title" id="about-h">ABOUT</h1>
+        <div class="about-grid">
+          <div class="about-fig" data-rv="clip"><span class="mask"><img id="about-main" src="img/me.webp" width="800" height="1000" alt="mania8522191 本人，拿著一杯飲料的自拍" loading="lazy"></span><button type="button" class="about-badge" id="about-swap" aria-label="換成布偶頭像"><img src="img/about-badge.webp" width="240" height="240" alt="" loading="lazy"><span class="about-swap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+          <div class="about-txt">
+            <p data-i18n="about.p1">mania8522191，以 hololive 的星街すいせい為主要題材的插畫創作者。2019 年開始在 pixiv 發表作品，內容包括紀念插畫、和其他 VTuber 的聯動圖，以及 BanG Dream!、アズールレーン 的同人創作。</p>
+            <p data-i18n="about.p2">也製作周邊，曾以攤位 J44 參加台灣 Fancy Frontier 47。</p>
+            <p><span data-i18n="about.p3">目前正一個人開發卡牌策略遊戲。</span><a href="/game" class="peek"><span data-i18n="about.gameLink">看遊戲介紹</span></a></p>
+            <dl class="facts">
+              <div><dt data-i18n="facts.works">件作品</dt><dd>44</dd></div>
+              <div><dt data-i18n="facts.pages">張圖</dt><dd>89</dd></div>
+              <div><dt data-i18n="facts.since">開始在 pixiv 發表</dt><dd>2019</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="contact in" id="contact" aria-labelledby="contact-h">
+      <h2 class="sec-title" id="contact-h">CONTACT</h2>
+      <p class="sec-sub" data-i18n="contact.sub">在以下平台都找得到我。作品相關的聯絡，請直接私訊。</p>
+      <div class="groups">
+        <section aria-labelledby="g-mail">
+          <h3 class="group-t" id="g-mail" data-i18n="grp.mail">信箱</h3>
+          <ul class="channels">
+            <li><a href="mailto:mania8522191@gmail.com"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-gm" x="10" y="10" width="30" height="30"/></svg><span class="ch">Gmail</span><span class="hd">mania8522191@gmail.com</span><span class="ar">↗</span></a></li>
+            <li><a href="mailto:fd606060@gmail.com"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-gm" x="10" y="10" width="30" height="30"/></svg><span class="ch">Gmail</span><span class="hd">fd606060@gmail.com</span><span class="ar">↗</span></a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g-social">
+          <h3 class="group-t" id="g-social" data-i18n="grp.social">社群</h3>
+          <ul class="channels">
+            <li><a href="https://x.com/mania8522191" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-x" x="10" y="10" width="30" height="30"/></svg><span class="ch">X</span><span class="hd">@mania8522191</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.instagram.com/mania8522191/" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ig" x="10" y="10" width="30" height="30"/></svg><span class="ch">Instagram</span><span class="hd">@mania8522191</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.tiktok.com/@mania8522191_tiktok" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-tt" x="10" y="10" width="30" height="30"/></svg><span class="ch">TikTok</span><span class="hd">@mania8522191_tiktok</span><span class="ar">↗</span></a></li>
+            <li class="ch-multi"><a href="https://www.facebook.com/mania8522191" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-fb" x="10" y="10" width="30" height="30"/></svg><span class="ch">Facebook</span><span class="hd" data-i18n="h.fbPage">mania8522191・粉絲專頁</span><span class="ar">↗</span></a>
+              <ul class="ch-subs">
+                <li><a href="https://www.facebook.com/mania8522191p2/" target="_blank" rel="noopener"><span class="sub-k" data-i18n="h.personal">個人帳號</span><span class="sub-h">mania8522191p2</span><span class="ar">↗</span></a></li>
+                <li><a class="is-off" href="https://www.facebook.com/mania8522191p1" target="_blank" rel="noopener"><span class="sub-k" data-i18n="h.personal">個人帳號</span><span class="sub-h">mania8522191p1</span><span class="off-tag" data-i18n="h.deactivated">已停用</span><span class="ar">↗</span></a></li>
+              </ul>
+            </li>
+            <li><a href="https://www.plurk.com/mncrew" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-pl" x="10" y="10" width="30" height="30"/></svg><span class="ch">Plurk</span><span class="hd">mncrew</span><span class="ar">↗</span></a></li>
+            <li><a href="https://discord.com/invite/wMApsgyxZj" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-dc" x="10" y="10" width="30" height="30"/></svg><span class="ch">Discord</span><span class="hd" data-i18n="h.discord">加入伺服器</span><span class="ar">↗</span></a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g-art">
+          <h3 class="group-t" id="g-art" data-i18n="grp.works">作品</h3>
+          <ul class="channels">
+            <li><a href="https://www.pixiv.net/users/8522191" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-px" x="10" y="10" width="30" height="30"/></svg><span class="ch">pixiv</span><span class="hd">users/8522191</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.artstation.com/artist/mania" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-as" x="10" y="10" width="30" height="30"/></svg><span class="ch">ArtStation</span><span class="hd">mania</span><span class="ar">↗</span></a></li>
+            <li><a href="https://home.gamer.com.tw/profile/index.php?owner=MNCrew" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-bh" x="10" y="10" width="30" height="30"/></svg><span class="ch" data-i18n="ch.baha">巴哈姆特</span><span class="hd">MNCrew</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.youtube.com/@mania852" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-yt" x="10" y="10" width="30" height="30"/></svg><span class="ch">YouTube</span><span class="hd">@mania852</span><span class="ar">↗</span></a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g-shop">
+          <h3 class="group-t" id="g-shop" data-i18n="grp.shop">周邊</h3>
+          <ul class="channels">
+            <li><a href="https://www.myacg.com.tw/seller_market.php?seller=217467" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ma" x="10" y="10" width="30" height="30"/></svg><span class="ch" data-i18n="ch.myacg">買動漫</span><span class="hd" data-i18n="h.shop">賣場 217467</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.myacg.com.tw/seller_market.php?seller=73778&amp;market_id=18271" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-ma" x="10" y="10" width="30" height="30"/></svg><span class="ch" data-i18n="ch.myacg">買動漫</span><span class="hd" data-i18n="h.zjm">宅即門・馬尼 MANIA</span><span class="ar">↗</span></a></li>
+            <li><a href="https://www.melonbooks.co.jp/circle/index.php?circle_id=116823" target="_blank" rel="noopener"><svg class="sns-badge" viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-mb" x="10" y="10" width="30" height="30"/></svg><span class="ch" data-i18n="ch.melon">Melonbooks</span><span class="hd" data-i18n="h.circle">社團 Mania</span><span class="ar">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- events: the conventions I take part in (js/event.js) -->
+  <section class="view event in" id="v-event" hidden>
+    <h1 class="sec-title">EVENT</h1>
+    <p class="sec-sub" data-i18n="event.sub">參加的同人展：時間與地點。</p>
+    <div class="groups">
+      <section aria-labelledby="g-ev-next">
+        <h2 class="group-t" id="g-ev-next" data-i18n="ev.next">即將參加</h2>
+        <ul class="evs evs-next" id="ev-next"></ul>
+      </section>
+      <section aria-labelledby="g-ev-past">
+        <h2 class="group-t" id="g-ev-past" data-i18n="ev.past">已結束</h2>
+        <ul class="evs evs-past" id="ev-past"></ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- Fans: the fan photos, then the board (one page since 2026-12-08, when the user merged the menu's Board and
+       Fan Photos; the old /fan-photos and /board open it, /board at its part: js/router.js) -->
+  <div class="view" id="v-fans" hidden>
+    <!-- fan photos: photos of my goods taken by the people who bought them, picked and added by me, shown the way the
+         works are: a collage of covers, a set dealt as a hand of cards (js/fanphotos.js; FAN_PHOTOS in js/data.js,
+         tools/fan_photos.py) -->
+    <section class="works in" id="fan-photos" aria-labelledby="fans-h">
+      <h1 class="sec-title" id="fans-h">FAN PHOTOS</h1>
+      <p class="sec-sub" data-i18n="fans.sub">大家的戰利品分享牆！在任何社群@&#8288;我附上照片就有機會出現在這裡！</p>
+      <div class="wall" id="fan-wall"></div>
+      <p class="fp-empty" id="fp-empty" data-i18n="fans.empty" hidden>還沒有照片。買了周邊拍張照分享給我，就有機會出現在這裡。</p>
+    </section>
+    <!-- board: visitors' posts, each shown only once accepted on the review page (/board/admin), and the form to send
+         one (js/board.js; the back end is worker/, tools/README.md: 留言板) -->
+    <section class="board in" id="board" aria-labelledby="board-h">
+      <h2 class="sec-title" id="board-h">BOARD</h2>
+      <p class="sec-sub" data-i18n="board.sub">留下想說的話，或貼上你畫的圖讓我幫你改圖。每則留言都會先經過我審核，通過後才會公開在這裡。</p>
+      <div class="bd-grid" id="bd-grid">
+        <form class="bd-form" id="bd-form" novalidate>
+          <h3 class="group-t" data-i18n="board.write">寫留言</h3>
+          <label class="bd-field"><span data-i18n="board.name">暱稱</span><input id="bd-name" maxlength="40" autocomplete="nickname"></label>
+          <label class="bd-field"><span data-i18n="board.text">留言</span><textarea id="bd-text" rows="5" maxlength="2000"></textarea></label>
+          <div class="bd-drop" id="bd-drop">
+            <input type="file" id="bd-file" accept="image/*" multiple hidden>
+            <button class="pill bd-add" id="bd-add" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span data-i18n="board.addPic">加入圖片</span></button>
+            <span class="bd-hint" data-i18n="board.picHint">最多 4 張，也可以直接拖進來或貼上</span>
+            <ul class="bd-thumbs" id="bd-thumbs"></ul>
+          </div>
+          <ul class="bd-rules">
+            <li data-i18n="board.rule1">送出後要先經過我審核，通過才會公開。</li>
+            <li data-i18n="board.rule2">只上傳你自己畫的圖。</li>
+            <li data-i18n="board.rule3">上傳圖片，就表示同意它公開在這裡，也同意我在回覆裡修改示範。</li>
+          </ul>
+          <div class="bd-ts" id="bd-ts"></div>
+          <button class="btn" id="bd-send" type="submit" data-i18n="board.send">送出</button>
+          <p class="bd-status" id="bd-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="bd-feed">
+          <h3 class="group-t" data-i18n="board.posts">留言</h3>
+          <ol class="bd-posts" id="bd-posts"></ol>
+          <p class="bd-empty" id="bd-empty" data-i18n="board.empty" hidden>還沒有公開的留言。</p>
+          <button class="btn ghost bd-more" id="bd-more" type="button" data-i18n="board.more" hidden>看更早的留言</button>
+        </div>
+      </div>
+      <!-- the review page: the owner's password once (the key it gives is kept in this browser for 30 days), then the
+           posts waiting, to accept, answer (words and pictures) or delete, and the ones shown -->
+      <div class="bd-admin" id="bd-admin" hidden>
+        <form class="bd-login" id="bd-login">
+          <h3 class="group-t" data-i18n="board.review">審核留言</h3>
+          <label class="bd-field"><span data-i18n="board.pw">審核密碼</span><input id="bd-pw" type="password" autocomplete="current-password"></label>
+          <button class="btn" type="submit" data-i18n="board.login">登入</button>
+          <p class="bd-status" id="bd-login-st" role="status" aria-live="polite"></p>
+        </form>
+        <div class="bd-review" id="bd-review" hidden>
+          <div class="bd-tabs" role="tablist">
+            <button type="button" class="pill" role="tab" data-state="wait" aria-selected="true"><span data-i18n="board.waiting">待審核</span><b id="bd-wait-n">0</b></button>
+            <button type="button" class="pill" role="tab" data-state="shown" aria-selected="false" data-i18n="board.shown">已公開</button>
+            <button class="go-btn bd-out" id="bd-logout" type="button"><span data-i18n="board.logout">登出</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-exit"/></svg></span></button>
+          </div>
+          <p class="bd-status" id="bd-rv-st" role="status" aria-live="polite"></p>
+          <ol class="bd-posts" id="bd-rv-posts"></ol>
+          <p class="bd-empty" id="bd-rv-empty" data-i18n="board.none" hidden>這裡沒有留言。</p>
+          <button class="btn ghost bd-more" id="bd-rv-more" type="button" data-i18n="board.more" hidden>看更早的留言</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- a fan photo's page or a set's (its photos on a collage, each opening in a picture window), laid out like a work's -->
+  <article class="view in" id="v-fan" hidden>
+    <div class="proj">
+      <header class="proj-head">
+        <p class="eyebrow">FAN PHOTOS</p>
+        <h1 class="proj-title" id="fn-title"></h1>
+        <p class="proj-sub" id="fn-sub" hidden></p>
+        <ul class="proj-meta">
+          <li id="fn-date" hidden></li>
+          <li id="fn-pages" hidden></li>
+        </ul>
+        <p class="proj-goods" id="fn-goods" hidden></p>
+      </header>
+      <div class="proj-imgs" id="fn-imgs"></div>
+      <section class="tl" id="fn-post" data-rv="up" hidden>
+        <p class="g-k">X</p>
+        <div class="fn-posts" id="fn-posts"></div>
+      </section>
+      <nav class="proj-nav" aria-label="其他照片" data-i18n-aria="fans.others">
+        <a id="fn-prev" class="go-btn go-back"><span class="go-ic" aria-hidden="true"><svg><use href="#go-back"/></svg></span><span class="vh" data-i18n="list.prev">上一個</span><span class="nm" id="fn-prev-t"></span></a>
+        <a id="fn-next" class="go-btn go-next next"><span class="go-ic" aria-hidden="true"><svg><use href="#go-next"/></svg></span><span class="vh" data-i18n="list.next">下一個</span><span class="nm" id="fn-next-t"></span></a>
+      </nav>
+    </div>
+  </article>
+</main>
+<p class="vh" id="said" role="status" aria-live="polite"></p>   <!-- what a screen reader is told: "link copied" (js/main.js) -->
+
+<div class="curtain" id="curtain" aria-hidden="true" hidden><div class="c2"><div class="curtain-label"><span class="curtain-t" id="curtain-t"></span><span class="curtain-s" id="curtain-s"></span></div></div><i class="ln ln-a"></i><i class="ln ln-b"></i></div>
+<!-- the external sites' logos, drawn in the site's gold (.sns in css/about.css). Most shapes are from
+     Simple Icons (CC0); 巴哈姆特's is the dragon of its favicon.svg, 買動漫's is its 16 px favicon (a bag with
+     an M) redrawn, and Melonbooks's is its app icon (an m under an arc, and a dot with three rays) redrawn.
+     Each viewBox is sized so that every logo looks about as big as the others in the same box. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <!-- the marks in the site's rings (css/base.css): a link button's (.go-btn): on to another site, back, download,
+       log out; the back button's (.back, js/router.js), an arrow whose tail turns down at a right angle (↰); and the
+       other round buttons' (.ring-btn): back (as above) and on, close, zoom, one more and one less; and a video's play
+       mark (.tl-play, js/work.js) -->
+  <symbol id="go-out" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></symbol>
+  <symbol id="go-back" viewBox="0 0 16 16"><path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5"/></symbol>
+  <symbol id="go-dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3.5 13.5h9"/></symbol>
+  <symbol id="go-exit" viewBox="0 0 16 16"><path d="M6.5 3h-3v10h3M9.5 5l3 3-3 3M12.5 8H6"/></symbol>
+  <symbol id="go-ret" viewBox="0 0 16 16"><path d="M6 2.5 2.5 6 6 9.5M2.5 6h10v7.5"/></symbol>
+  <symbol id="go-next" viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></symbol>
+  <symbol id="go-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="go-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14M5 7h4M7 5v4"/></symbol>
+  <symbol id="go-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+  <symbol id="go-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+  <symbol id="go-play" viewBox="0 0 16 16"><path d="M5.7 3.8v8.4L12.7 8z"/></symbol>
+  <symbol id="sns-x" viewBox="-7.83 -7.83 39.65 39.65"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  <symbol id="sns-ig" viewBox="-4.29 -4.29 32.57 32.57"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="sns-tt" viewBox="-5.54 -5.54 35.08 35.08"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="sns-fb" viewBox="-4.29 -4.29 32.57 32.57"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+  <symbol id="sns-px" viewBox="-5.54 -5.54 35.08 35.08"><path d="M4.94 0A4.953 4.953 0 0 0 0 4.94v14.12A4.953 4.953 0 0 0 4.94 24h14.12A4.953 4.953 0 0 0 24 19.06c-.014 1.355 0-14.12 0-14.12A4.953 4.953 0 0 0 19.06 0Zm1.783 5.465h.904a.37.37 0 0 1 .31.17l.752 1.17a6.172 6.172 0 0 1 10.01 4.834 6.172 6.172 0 0 1-9.394 5.265v2.016a.37.37 0 0 1-.37.367H6.724a.37.37 0 0 1-.37-.367V5.834a.37.37 0 0 1 .37-.37m5.804 2.951a3.222 3.222 0 1 0-.002 6.443 3.222 3.222 0 0 0 .002-6.443"/></symbol>
+  <symbol id="sns-as" viewBox="-4.29 -4.29 32.57 32.57"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/></symbol>
+  <symbol id="sns-yt" viewBox="-3.20 -3.20 30.40 30.40"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="sns-dc" viewBox="-3.20 -3.20 30.40 30.40"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+  <symbol id="sns-pl" viewBox="-3.20 -3.20 30.40 30.40"><path d="M12.9017 1.9056a10.0652 10.0652 0 00-7.8802 3.707 10.1803 10.1803 0 00-.283.357l.004-.003c.232-.196.473-.345.717-.445l.058-.023c.299-.112.602-.147.9-.088 1.4401.289 2.1901 2.6091 1.6751 5.1832-.515 2.574-2.1 4.4271-3.54 4.139-1.0101-.202-1.6781-1.405-1.8121-2.992v-.005.052c-.003.132-.003.266 0 .4v.073l.002.059c.005.149.013.296.024.443.005.067.012.134.019.2a10.0322 10.0322 0 00.961 3.4431c.06.126.03.276-.078.363l-.277.226a.906.906 0 00-.29.97c0 .006.003.01.006.017a.955.955 0 00.059.142l.05-.039.23-.174a.2612.2612 0 11.316.416l-.245.186-.037.028 1.177 1.4481a.91.91 0 001.275.131l.258-.21a.298.298 0 01.374 0 10.0502 10.0502 0 006.5272 2.181 10.0422 10.0422 0 005.5722-1.855.298.298 0 01.38.025l.163.156a.909.909 0 001.179.059l-.004-.004-.21-.197a.262.262 0 01.358-.382l.225.21 1.26-1.326a.91.91 0 00-.033-1.282l-.263-.25a.297.297 0 01-.054-.36 10.0602 10.0602 0 001.103-6.6712c.301-.278.853-.824 1.0691-1.292.231-.502.29-1.02-.323-.792-.476.177-.842.291-1.286.19-1.417-3.5932-4.8472-6.1932-8.8513-6.4002a9.7102 9.7102 0 00-.473-.014zM2.2645 6.2466a1.228 1.228 0 00-1.082 1.7641 1.23 1.23 0 10.754 2.236c.177-.124.306-.289.395-.47.186.342.46.627.778.823a5.5901 5.5901 0 00.017.6001c.102 1.228.62 2.16 1.401 2.316 1.114.223 2.34-1.21 2.738-3.2.3991-1.99-.181-3.7841-1.295-4.0071-.434-.087-.885.08-1.298.432-.45.383-.854.988-1.14 1.73-.01-.002-.02-.003-.03-.007-.14-.04-.215-.131-.312-.152a1.23 1.23 0 00-.926-2.065zm2.862 1.2441c.054 0 .107.004.16.015.726.143 1.104 1.312.844 2.608-.259 1.2981-1.058 2.2301-1.783 2.0851-.493-.098-.824-.67-.905-1.433.181.07.37.113.56.122.527.024.871-.154 1.14-.513.346-.465.084-1.753-.374-1.92-.356-.13-.567.027-.884.05.16-.298.351-.544.557-.72.219-.185.453-.292.686-.295z"/></symbol>
+  <symbol id="sns-bh" viewBox="4.4 9.3 130 130"><path d="M133.6,48c0,0-0.5-2.4-1.4-2.1c-0.5,0.2-2.1-0.4-3.3-1l-1.7-0.8l-5.4,0.1c-0.5-0.1-3.5,0-5.5,0.7 c0,0,3.2-0.3,7,0.8c0.2,0.1,0.3,0.1,0.4,0.2c-1.1,0.4-7.8,1.7-8.7,1.7c-1.4,0,4.5,0.5,7.7,0.3l-2.1,2c-0.2,0.2-3.6,1.7-4.2,2.2 c-0.8,0.3,2.2-0.2,2.2-0.2c-0.6,0.3-2.6,1.1-3.4,1.2c0,0,0.6,0.8,1.5,1c-1.2,0.3-3.1,0.7-3.6,0.7c0,0,1,0.2,1.6,0.6 c-1,0.1-1.9,0.3-2.5,0.5c-0.7-0.8-2-2.6-1.9-4.2l5.5-12.2c0.8,1.7,2.1,2.9,1.6,2.2c-0.4-0.5-0.7-1.8-1-2.9l-0.1-0.6l1.7-3.8l0.3-0.2 h0.4l0.7,0.4c0.3,0.5,0.9,1.4,1.4,1.8c0.2,0.8,0.6,1.7,1,2.4c0,0-0.7-2.5-0.2-3.9c-1.5-0.7-2.4-3.5-2.4-3.5l-1.2,0.5 c-0.5,0-1.1-0.1-1.4-0.1c-0.9-0.4-1.7-0.8-2.2-1c-3.6-1.8-14.2-6.8-27.7-9.2C70,18.7,28,18.3,18,19.7c-9.9,1.5-5.9,1.2-5.9,1.2 s19.1,2.3,36.5,8.2c-17.5,1.5-35.2,3.3-35.2,3.3l-8.2,2c3.2-0.4,7.1-0.6,11.4-0.7c2.6,0.2,5.7,0.4,9.1,0.7l10.4,1.8 C77.7,43.6,52,61,52,61l-1.9,1.6c14-8.3,24.5-8.3,24.5-8.3C85.6,55,78,69.6,78,69.6c8.7-8.8,17.7-10,22.7-9.8c1.2,0.2,2.5,0.5,3.5,1 c-0.3,0.3-2,2.2-2.3,2.5L94.2,65c-0.6,0.6,5.1,0,4.5,0.5c-0.8,0.6,0.3,0.3-0.5,0.9c-0.7,0.5-6.2,0.8-6.9,1.2c-0.7,0.4,3.9,0.7,3.2,1 c-0.7,0.3-0.5,0.3-0.5,0.3s-0.2,0.1-0.5,0.2c-0.7,0.2-8.4,0.3-9.1,0.5c-0.6,0.2,3.8,1.4,3.1,1.6c-7,1.7-7.7,3.9-17.7,0.8 c-0.8,0-4.9-3.6-5.6-3.7c-0.7,0,2.1,3.4,1.5,3.4c-0.5,0-6.9-3.1-7.3-3.1c-1.6-0.2,3.4,2.7,3.4,2.7c-1.1-0.2-1.7-0.6-2.7-0.7 c-0.8-0.1-6.8-2.3-7.5-2.4c-0.4,0,3.5,2.2,3.1,2.2c-1.5-0.1-2.4-0.2-3.7-0.2c-0.9,0-6.8-1.5-7.6-1.5c-0.8,0.1,3.6,1.7,2.9,1.8 c-3.6,0.4-5.8,1.1-5.8,1.1c-4.8,1.7-1.1,1.1-1.1,1.1c16-2.8,21.6,1.2,29,3.5C85,81.3,101.8,71,101.8,71l-1.1,2.1 c0.3,2.1-2.1,4.2-2.1,4.2l-1.4,0.2l-1-0.8L94.9,78l-0.4,2.3c-0.1,0.3-0.4,1.5-0.7,2.7c-2.2,0.9-4.4,2.2-6.3,3.8 c-10.3,8.6-11.6,23.9-3,34.2s24,11.6,34.3,3c0.1-0.1,0.2-0.2,0.3-0.3c-8.5,5.3-20.2,3.4-27.1-4.9c-7.6-9-6.8-22.2,1.8-29.4 s21.8-5.7,29.4,3.3c1,1.2,1.9,2.5,2.6,3.8c-0.9-2.4-2.2-4.6-4-6.6c-5.7-6.8-14.3-9.7-22.5-8.4c0-1.9,2.3-3.1,2.3-3.1l3.6-0.2 c4.5-2,6.5-6.1,6.5-6.1c0.6-2.2,0.5-3.8,0.3-4.7l5.1-3.6c0.6,0,1-0.1,1.3-0.1h1.5l1.2,0.2l0.8-0.3h0.3l0.1-0.2l5.7-2.1l-0.3,2.2 l1.8-1.3c0.1,0.2,0.6,0.6,0.3,1.7c-0.1,0.5,1.3-1,1.3-1l0.5-0.6c0.1,0.4,0.1,0.8,0.1,0.8l0.6-1.6l0,0l0,0l0.4-1l-2.9-2.4l-6,0.7 c-0.1,0.1-0.3,0.3-0.5,0.4c0.6-1.1,1.1-2.5,1.1-2.5l0.2-3.5l1.9-2.4l1-0.4c0.4,0.2,1,0.3,1.5,0.3c0.3,0.1,0.9,0.3,1.1,0.5l0.4,0.2 l1.4-1.1c0,0-0.3,0-0.8,0h0.1h-0.1c-0.1,0-0.3,0-0.5,0v-0.2l-0.4,0.1c-0.7-0.5-1.6-1.6-1.6-1.6l1.1-1.2h1.5c0.1,0,0.6,0.1,0.6,0.1 l0.5,0.7l0.2-0.4c0.8,0.2,0.7,0.8,0.7,0.8L133.6,48z M98.1,79.4L98.1,79.4L97,80.8C97.5,80,98.1,79.4,98.1,79.4z M128.4,46.3 l-1.5,0.3l-1.5-1.3l3.3,0.7L128.4,46.3z"/></symbol>
+  <symbol id="sns-ma" viewBox="-5.54 -5.54 35.08 35.08"><path fill-rule="evenodd" d="M2.6 5.6H21.4A1.6 1.6 0 0 1 23 7.2V21.4A1.6 1.6 0 0 1 21.4 23H2.6A1.6 1.6 0 0 1 1 21.4V7.2A1.6 1.6 0 0 1 2.6 5.6ZM7.65 5.6V5A4.35 4.35 0 0 1 16.35 5V5.6H14.85V5A2.85 2.85 0 0 0 9.15 5V5.6ZM7.45 8.2a.95 .95 0 1 0 1.9 0a.95 .95 0 1 0-1.9 0ZM14.65 8.2a.95 .95 0 1 0 1.9 0a.95 .95 0 1 0-1.9 0ZM6 21V10.6H8.7L12 17.6L15.3 10.6H18V21H15.8V14.8L13.2 21H10.8L8.2 14.8V21Z"/></symbol>
+  <symbol id="sns-mb" viewBox="-1.58 -5.5 70 70"><path d="M7.28 49.51A26.05 26.05 0 0 1 45.26 15.48A27.42 27.42 0 0 0 7.28 49.51Z"/><path d="M15.5 27.5L15.5 49A2.5 2.5 0 0 0 20.5 49L20.5 27.5A2.5 2.5 0 0 0 15.5 27.5Z"/><path d="M29.75 33L29.75 49A2.5 2.5 0 0 0 34.75 49L34.75 33A2.5 2.5 0 0 0 29.75 33Z"/><path d="M44 33L44 49A2.5 2.5 0 0 0 49 49L49 33A2.5 2.5 0 0 0 44 33Z"/><path d="M15.5 33A9.62 8.5 0 0 1 34.75 33H29.75A4.62 3.5 0 0 0 20.5 33Z"/><path d="M29.75 33A9.62 8.5 0 0 1 49 33H44A4.62 3.5 0 0 0 34.75 33Z"/><path d="M55.07 8.22L54.07 12.82A0.85 0.85 0 0 0 55.73 13.18L56.73 8.58A0.85 0.85 0 0 0 55.07 8.22Z"/><path d="M58.88 16.1L62.58 14.8A0.85 0.85 0 0 0 62.02 13.2L58.32 14.5A0.85 0.85 0 0 0 58.88 16.1Z"/><path d="M59.03 20.87L61.53 22.07A0.85 0.85 0 0 0 62.27 20.53L59.77 19.33A0.85 0.85 0 0 0 59.03 20.87Z"/><circle cx="53" cy="19.5" r="4.25"/></symbol>
+  <symbol id="sns-gm" viewBox="-4.89 -4.89 33.78 33.78"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
+</svg>
+<footer class="site-foot">
+  <div class="in">
+    <nav class="foot-links" aria-label="社群與作品平台" data-i18n-aria="foot.nav">
+      <a href="https://x.com/mania8522191" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-x"/></svg>X</a>
+      <a href="https://www.instagram.com/mania8522191/" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-ig"/></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@mania8522191_tiktok" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-tt"/></svg>TikTok</a>
+      <a href="https://www.facebook.com/mania8522191" target="_blank" rel="noopener" data-i18n="foot.fbPage"><svg class="sns" aria-hidden="true"><use href="#sns-fb"/></svg>Facebook（粉專）</a>
+      <a href="https://www.facebook.com/mania8522191p2/" target="_blank" rel="noopener" data-i18n="foot.fbPersonal"><svg class="sns" aria-hidden="true"><use href="#sns-fb"/></svg>Facebook（個人）</a>
+      <a href="https://www.pixiv.net/users/8522191" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-px"/></svg>pixiv</a>
+      <a href="https://www.artstation.com/artist/mania" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-as"/></svg>ArtStation</a>
+      <a href="https://www.youtube.com/@mania852" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-yt"/></svg>YouTube</a>
+      <a href="https://discord.com/invite/wMApsgyxZj" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-dc"/></svg>Discord</a>
+      <a href="https://www.plurk.com/mncrew" target="_blank" rel="noopener"><svg class="sns" aria-hidden="true"><use href="#sns-pl"/></svg>Plurk</a>
+      <a href="https://home.gamer.com.tw/profile/index.php?owner=MNCrew" target="_blank" rel="noopener" data-i18n="foot.baha"><svg class="sns" aria-hidden="true"><use href="#sns-bh"/></svg>巴哈姆特</a>
+      <a href="https://www.myacg.com.tw/seller_market.php?seller=217467" target="_blank" rel="noopener" data-i18n="foot.myacg"><svg class="sns" aria-hidden="true"><use href="#sns-ma"/></svg>買動漫</a>
+    </nav>
+    <span data-i18n="foot.copy">© 2019–2026 mania8522191 · 插畫可轉載，請附上來源與原作者</span>
+    <span class="foot-ai" data-i18n="foot.ai">本網站架設與背景音樂，有使用AI輔助工具：Claude、Suno</span>
+  </div>
+</footer>
+
+<div class="zw-layer" id="zw-layer"></div>
+<div class="zv-dock" id="zv-dock" role="group" aria-label="縮到最小的圖片" data-i18n-aria="zv.dock"></div>
+<!-- home: the latest videos and X posts, each behind a round button in the bottom right corner (js/home.js) -->
+<div class="sns-dock" id="sns-dock" hidden>
+  <section class="sns-pop" id="home-yt" aria-labelledby="home-yt-h" hidden><div class="sns-in"><div class="sns-body">
+    <p class="g-k">NEW ART IN PROGRESS</p>
+    <h2 class="tl-h" id="home-yt-h" data-i18n="yt.h">最新繪圖直播</h2>
+    <div class="yt-grid" id="yt-grid"></div></div>
+    <a class="go-btn home-more" href="https://www.youtube.com/@mania852" target="_blank" rel="noopener"><span data-i18n="yt.more">在 YouTube 看更多</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+  </div></section>
+  <section class="sns-pop" id="home-x" aria-labelledby="home-x-h" hidden><div class="sns-in"><div class="sns-body">
+    <p class="g-k">X</p>
+    <h2 class="tl-h" id="home-x-h" data-i18n="x.h">最新貼文</h2>
+    <div class="x-wall" id="x-wall"></div></div>
+    <a class="go-btn home-more" href="https://x.com/mania8522191" target="_blank" rel="noopener"><span data-i18n="x.more">在 X 看更多</span><span class="go-ic" aria-hidden="true"><svg><use href="#go-out"/></svg></span></a>
+  </div></section>
+  <p class="sns-tip" aria-hidden="true"><span class="sns-tip-b"><span data-i18n="sns.tip1">最新</span><span data-i18n="sns.tip2">動態</span></span></p>
+  <div class="sns-btns">
+    <button class="sns-btn" id="x-btn" type="button" aria-label="X" aria-controls="home-x" aria-expanded="false" hidden><svg viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-x" x="12" y="12" width="26" height="26"/></svg></button>
+    <button class="sns-btn" id="yt-btn" type="button" aria-label="YouTube" aria-controls="home-yt" aria-expanded="false" hidden><svg viewBox="0 0 50 50" aria-hidden="true"><rect class="sns-c" x="1" y="1" width="48" height="48" rx="11.5"/><use href="#sns-yt" x="12" y="12" width="26" height="26"/></svg></button>
+  </div>
+</div>
+<template id="zv-tpl">
+  <div class="zw" role="dialog" tabindex="-1">
+    <div class="zv-bar">
+      <p class="zv-cap"></p>
+      <button type="button" class="ring-btn zv-btn zv-min" aria-label="縮到最小" title="縮到最小" data-i18n-aria="zv.min" data-i18n-title="zv.min"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3.5 4.5 11.5M4.5 6.5v5h5"/></svg></button>
+      <button type="button" class="ring-btn zv-btn zv-max"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><rect class="zv-ic-max" x="3.5" y="3.5" width="9" height="9" rx="1"/><path class="zv-ic-unmax" d="M5.5 5.5v-2h7v7h-2M3.5 5.5h7v7h-7z"/></svg></button>
+      <button type="button" class="ring-btn zv-btn zv-close" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg aria-hidden="true"><use href="#go-x"/></svg></button>
+    </div>
+    <i class="zv-rs" data-d="n"></i><i class="zv-rs" data-d="e"></i><i class="zv-rs" data-d="s"></i><i class="zv-rs" data-d="w"></i><i class="zv-rs" data-d="ne"></i><i class="zv-rs" data-d="se"></i><i class="zv-rs" data-d="sw"></i><i class="zv-rs" data-d="nw"></i>
+  </div>
+</template>
+<template id="zv-pic-tpl">
+  <button type="button" class="pill zv-btn zv-zoom" aria-pressed="false"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14M5 7h4"/><path class="zv-plus" d="M7 5v4"/></svg><span class="zv-t"></span></button>
+  <div class="zv-stage"><div class="zv-canvas"><img class="zv-img" alt="" draggable="false"><div class="zv-tags" hidden><span></span><span></span></div></div></div>
+  <button type="button" class="ring-btn go-back zv-btn zv-prev" aria-label="上一張" data-i18n-aria="zv.prev"><svg aria-hidden="true"><use href="#go-back"/></svg></button>
+  <button type="button" class="ring-btn go-next zv-btn zv-next" aria-label="下一張" data-i18n-aria="zv.next"><svg aria-hidden="true"><use href="#go-next"/></svg></button>
+  <p class="zv-hint" data-i18n="zv.hint">滾輪縮放 · 拖曳移動 · 點一下放大或縮回</p>
+  <p class="zv-load" hidden data-i18n="zv.load">載入高解析度⋯</p>
+</template>
+<template id="b3v-tpl">
+  <button type="button" class="pill zv-btn b3v-reset"><svg class="zv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.4 3.2v3.6H5M2.9 9.8a5.4 5.4 0 1 0 1.28-5.62L1.4 6.8"/></svg><span class="zv-t" data-i18n="b3.reset">還原角度</span></button>
+  <div class="b3v-stage"><div class="b3v-fly"><div class="b3v-zoom"></div></div></div>
+  <button type="button" class="ring-btn go-back zv-btn zv-prev b3v-prev" aria-label="上一頁" data-i18n-aria="b3.prev" hidden><svg aria-hidden="true"><use href="#go-back"/></svg></button>
+  <button type="button" class="ring-btn go-next zv-btn zv-next b3v-next" aria-label="下一頁" data-i18n-aria="b3.next" hidden><svg aria-hidden="true"><use href="#go-next"/></svg></button>
+  <p class="zv-hint" data-i18n="b3.hint">左鍵拖曳移動 · 右鍵拖曳旋轉 · 滾輪縮放 · 點兩下還原</p>
+</template>
+<template id="zv-chip-tpl">
+  <div class="zv-chip"><button type="button" class="zv-chip-b"><img alt="" draggable="false"><span class="zv-chip-t"></span></button><button type="button" class="ring-btn zv-chip-x" aria-label="關閉" title="關閉" data-i18n-aria="zv.close" data-i18n-title="zv.close"><svg aria-hidden="true"><use href="#go-x"/></svg></button></div>
+</template>
+
+<script src="site.js"></script>
+</body>
+</html>
