@@ -4273,8 +4273,8 @@ const b3Bend = (box, i) => {   // a leaf's turn: the root's angle and how far ea
 function b3Lay(box) {
   const P = box._p, open = P.some((v) => v > 0) && !P.every((v) => v >= 1), st = box.style;
   box.classList.toggle('open', open);
-  const f = 1 + P[0] - P[B3_NL - 1], os = 1 / (1 + 0.6 * (f - 1));
-  st.setProperty('--ox', `${(50 * (P[0] + P[B3_NL - 1])).toFixed(3)}cqw`);
+  const f = open ? 1 + P[0] - P[B3_NL - 1] : 1, os = 1 / (1 + 0.6 * (f - 1));   // shut, front or back, the book is its own model again
+  st.setProperty('--ox', open ? `${(50 * (P[0] + P[B3_NL - 1])).toFixed(3)}cqw` : '0px');
   st.setProperty('--os', os.toFixed(4));
   box._sf = open ? f * os : 1;
   box._lv.forEach((lv, i) => {
