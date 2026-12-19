@@ -389,14 +389,14 @@ Tag 頁、粉絲照片頁的周邊名稱，和關於頁的「看遊戲介紹」�
 開起來直接打一場戰場對戰（你用羈絆1・惡魔，AI 用羈絆2・惡魔），打完按「繼續」再開一場。
 - `game/play/` 裡的檔案是 Godot 輸出的，不要手改。要更新就在遊戲專案輸出 preset「Web」（會直接輸出到這個資料夾），
   再照「上線」推上去；遊戲那邊的說明在遊戲專案的 `systems/web_demo.gd`。
-- 約 120 MB（`index.pck` 約 82 MB、`index.wasm` 約 40 MB）。GitHub 單一檔案超過 100 MB 就推不上去，超過 50 MB 會跳警告（可以忽略）；
+- 約 116 MB（`index.pck` 約 76 MB、`index.wasm` 約 40 MB）。GitHub 單一檔案超過 100 MB 就推不上去，超過 50 MB 會跳警告（可以忽略）；
   每更新一次 repo 就多這麼大，repo 太大時再考慮改放別的地方。
 - 連結一定要寫到 `index.html`：沒有副檔名的網址會被 Cloudflare 的規則改回網站首頁（見「網址」）。
-- `OFL.txt` 是網頁版內建字型（Noto Sans TC、Noto Emoji）的授權，跟著遊戲檔案放。
+- `OFL.txt` 是遊戲內建字型（思源宋體、Noto Color Emoji、Anton）的授權，跟著遊戲檔案放；從遊戲專案的 `assets/fonts/OFL.txt` 複製。
 - 說明下面那行「1.0版　上線日期 2026.12.19」是網頁版的版本和上線日期（`play.ver`、`play.date` 和 `<time>`）：
   遊戲改版時，跟遊戲專案的 `systems/web_demo.gd`（`VERSION`、`RELEASE_DATE`，遊戲設定視窗裡顯示）和讀取畫面一起改。
-- 遊戲的讀取畫面是遊戲專案的 `web/web_demo_shell.html`（輸出成這裡的 `index.html`），直接用網站的
-  `/img/char1.webp`（角色卡）和 `/img/game-cover.webp`（背景）：這兩張改名或刪掉，讀取畫面就只剩深色底。
+- 遊戲的讀取畫面是遊戲專案的 `web/web_demo_shell.html`（輸出成這裡的 `index.html`），背景是純深色（不放背景圖），
+  角色卡直接用網站的 `/img/char11.webp`：這張改名或刪掉，讀取畫面的角色卡就只剩卡框。
   分頁的小圖示是角色1 的頭（去背），輸出成 `index.icon.png`。
 - 用的是單執行緒版本，不需要 GitHub Pages 設不了的 COOP／COEP 標頭。
 

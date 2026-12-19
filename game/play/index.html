@@ -8,8 +8,8 @@
 		<!--
 			網頁試玩版的讀取畫面（export preset「Web」的 html/custom_html_shell），照 Godot 4.7 預設的 full-size.html 改的：
 			錢字號＋GODOT_ 開頭的佔位字串在輸出時換成實際內容，啟動引擎的流程跟預設一樣，只換掉畫面。
-			配色、字型跟網站（mania8522191.com）的遊戲頁一樣；角色圖直接用網站上的 /img/char1.webp（背景圖已拿掉，使用者 2026-12-19）
-			（遊戲輸出到網站的 game/play/，同一個網域），讀不到就只剩深色底。
+			配色、字型跟網站（mania8522191.com）的遊戲頁一樣；背景是純深色（沒有背景圖），角色圖直接用網站上的 /img/char11.webp
+			（遊戲輸出到網站的 game/play/，同一個網域），讀不到就只剩卡框。
 			版本、上線日期跟 systems/web_demo.gd 的 VERSION／RELEASE_DATE 一起改。
 		-->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,13 +83,11 @@ body {
 	pointer-events: none;
 }
 
+/* 背景：純深色，角色卡後面一圈淡淡的金光（固定在視窗上，捲動時不跟著跑，也不會多出捲軸） */
 .ld-veil {
 	position: fixed;
 	inset: 0;
-	background:
-		radial-gradient(ellipse 42% 60% at 74% 50%, rgba(208, 166, 90, .11), transparent 70%),
-		linear-gradient(90deg, rgba(11, 11, 11, .94) 0%, rgba(11, 11, 11, .72) 44%, rgba(11, 11, 11, .42) 70%, rgba(11, 11, 11, .78) 100%),
-		linear-gradient(0deg, rgba(11, 11, 11, .92) 0%, rgba(11, 11, 11, 0) 32%, rgba(11, 11, 11, 0) 78%, rgba(11, 11, 11, .7) 100%);
+	background: radial-gradient(ellipse 42% 60% at 74% 50%, rgba(208, 166, 90, .11), transparent 70%);
 }
 
 .ld {
@@ -287,7 +285,7 @@ body {
 	display: block;
 }
 
-/* 角色卡：角色1 的立繪，金色細框、微微傾斜浮動，表面一道反光掃過 */
+/* 角色卡：角色11 的立繪，金色細框、微微傾斜浮動，表面一道反光掃過 */
 .ld-art {
 	position: relative;
 	display: grid;
@@ -534,7 +532,7 @@ body {
 
 				<div class="ld-art" id="ld-art">
 					<figure class="ld-card">
-						<img id="ld-art-img" src="/img/char1.webp" alt="" decoding="async">
+						<img id="ld-art-img" src="/img/char11.webp" alt="" decoding="async">
 						<span class="ld-shine" aria-hidden="true"></span>
 					</figure>
 				</div>
@@ -548,7 +546,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81879072,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":75744044,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

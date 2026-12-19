@@ -1,7 +1,8 @@
-網頁版（WebDemo）才用的字型，其他平台不輸出（export_presets.cfg）。兩個都是 SIL Open Font License 1.1：
+遊戲隨附的字型（電腦版、網頁版共用，tools/subset_fonts.py 從完整字型縮成遊戲用到的字）。都是 SIL Open Font License 1.1：
 
-- NotoSansTC-VF.ttf：Noto Sans TC。© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
-- NotoEmoji-VariableFont_wght.woff2：Noto Emoji（單色），Google 的 Noto 字型計畫（https://github.com/googlefonts/noto-emoji）。
+- NotoSerifTC-Subset-VF.ttf：Noto Serif TC（思源宋體）。© 2017-2024 Adobe (http://www.adobe.com/).（https://github.com/notofonts/noto-cjk）
+- NotoColorEmoji-Subset.ttf：Noto Color Emoji（彩色表符）。Copyright 2022 Google Inc.（https://github.com/googlefonts/noto-emoji）
+- Anton-Subset.ttf：Anton（數字）。Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)（https://github.com/googlefonts/AntonFont）
 
 This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
