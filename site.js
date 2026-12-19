@@ -485,7 +485,7 @@ function oldName(p) {
 const fromRoot = (p) => (/^(\/|[a-z]+:)/.test(p) ? p : '/' + p);
 
 /* a url() for a CSS custom property, made absolute so it points at the same file whichever stylesheet uses it */
-const cssUrl = (path) => `url("${new URL(path, location.origin + '/').href}")`;
+const cssUrl = (path) => `url("${new URL(path, document.baseURI).href}")`;
 
 /* ---------- a row of choices with one gold line under the chosen one (the categories over the wall, .cats; the
    languages, .lang): the line glides from the old choice to the new one, as the header's does (.nav-ink, js/router.js).
