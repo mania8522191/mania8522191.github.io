@@ -8,7 +8,7 @@
 		<!--
 			網頁試玩版的讀取畫面（export preset「Web」的 html/custom_html_shell），照 Godot 4.7 預設的 full-size.html 改的：
 			錢字號＋GODOT_ 開頭的佔位字串在輸出時換成實際內容，啟動引擎的流程跟預設一樣，只換掉畫面。
-			配色、字型跟網站（mania8522191.com）的遊戲頁一樣；角色圖、背景圖直接用網站上的 /img/char1.webp、/img/game-cover.webp
+			配色、字型跟網站（mania8522191.com）的遊戲頁一樣；角色圖直接用網站上的 /img/char1.webp（背景圖已拿掉，使用者 2026-12-19）
 			（遊戲輸出到網站的 game/play/，同一個網域），讀不到就只剩深色底。
 			版本、上線日期跟 systems/web_demo.gd 的 VERSION／RELEASE_DATE 一起改。
 		-->
@@ -83,16 +83,6 @@ body {
 	pointer-events: none;
 }
 
-/* 背景：網站遊戲頁的戰場美術，壓暗後慢慢飄（固定在視窗上，捲動時不跟著跑，也不會多出捲軸） */
-.ld-bg {
-	position: fixed;
-	inset: -6%;
-	background: url("/img/game-cover.webp") center / cover no-repeat;
-	filter: brightness(.3) saturate(.85) blur(2px);
-	transform: scale(1.04);
-	animation: ld-drift 28s ease-in-out infinite alternate;
-}
-
 .ld-veil {
 	position: fixed;
 	inset: 0;
@@ -100,11 +90,6 @@ body {
 		radial-gradient(ellipse 42% 60% at 74% 50%, rgba(208, 166, 90, .11), transparent 70%),
 		linear-gradient(90deg, rgba(11, 11, 11, .94) 0%, rgba(11, 11, 11, .72) 44%, rgba(11, 11, 11, .42) 70%, rgba(11, 11, 11, .78) 100%),
 		linear-gradient(0deg, rgba(11, 11, 11, .92) 0%, rgba(11, 11, 11, 0) 32%, rgba(11, 11, 11, 0) 78%, rgba(11, 11, 11, .7) 100%);
-}
-
-@keyframes ld-drift {
-	from { transform: scale(1.04) translate3d(-1%, 0, 0); }
-	to { transform: scale(1.1) translate3d(1%, -1.2%, 0); }
 }
 
 .ld {
@@ -492,7 +477,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.ld-bg,
 	.ld,
 	.ld-card,
 	.ld-shine {
@@ -520,7 +504,6 @@ body {
 		</noscript>
 
 		<div id="status">
-			<div class="ld-bg" aria-hidden="true"></div>
 			<div class="ld-veil" aria-hidden="true"></div>
 
 			<main class="ld">
