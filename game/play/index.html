@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="theme-color" content="#0b0b0b">
 		<title>mania8522191 Card Game</title>
+		<!--
+			網頁試玩版的讀取畫面（export preset「Web」的 html/custom_html_shell），照 Godot 4.7 預設的 full-size.html 改的：
+			錢字號＋GODOT_ 開頭的佔位字串在輸出時換成實際內容，啟動引擎的流程跟預設一樣，只換掉畫面。
+			配色、字型跟網站（mania8522191.com）的遊戲頁一樣；角色圖、背景圖直接用網站上的 /img/char1.webp、/img/game-cover.webp
+			（遊戲輸出到網站的 game/play/，同一個網域），讀不到就只剩深色底。
+			版本、上線日期跟 systems/web_demo.gd 的 VERSION／RELEASE_DATE 一起改。
+		-->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+TC:wght@400&display=swap">
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -11,9 +22,13 @@ html, body, #canvas {
 	border: 0;
 }
 
+html {
+	background: #0b0b0b;
+}
+
 body {
-	color: white;
-	background-color: black;
+	color: #f2efe9;
+	background-color: #0b0b0b;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -26,68 +41,449 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
+[hidden] {
+	display: none !important;
 }
 
-#status, #status-splash {
+/* 讀取畫面：整個蓋在遊戲畫面上，遊戲啟動後淡出再移除 */
+#status {
+	--bg: #0b0b0b;
+	--fg: #f2efe9;
+	--mute: #8f8a83;
+	--line: #2a2825;
+	--gold: #d0a65a;
+	--f-display: "Cinzel", "Shippori Mincho", "Noto Serif JP", serif;
+	--f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+	--ease-out: cubic-bezier(.16, 1, .3, 1);
+	--ease-io: cubic-bezier(.65, 0, .35, 1);
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--f-body);
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+	-webkit-user-select: none;
+	user-select: none;
+	transition: opacity .8s var(--ease-out);
+}
+
+#status.is-done {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* 背景：網站遊戲頁的戰場美術，壓暗後慢慢飄 */
+.ld-bg {
+	position: absolute;
+	inset: -6%;
+	background: url("/img/game-cover.webp") center / cover no-repeat;
+	filter: brightness(.3) saturate(.85) blur(2px);
+	transform: scale(1.04);
+	animation: ld-drift 28s ease-in-out infinite alternate;
+}
+
+.ld-veil {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 42% 60% at 74% 50%, rgba(208, 166, 90, .11), transparent 70%),
+		linear-gradient(90deg, rgba(11, 11, 11, .94) 0%, rgba(11, 11, 11, .72) 44%, rgba(11, 11, 11, .42) 70%, rgba(11, 11, 11, .78) 100%),
+		linear-gradient(0deg, rgba(11, 11, 11, .92) 0%, rgba(11, 11, 11, 0) 32%, rgba(11, 11, 11, 0) 78%, rgba(11, 11, 11, .7) 100%);
+}
+
+@keyframes ld-drift {
+	from { transform: scale(1.04) translate3d(-1%, 0, 0); }
+	to { transform: scale(1.1) translate3d(1%, -1.2%, 0); }
+}
+
+.ld {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: clamp(40px, 7vw, 120px);
+	width: min(1100px, 100% - 2 * clamp(24px, 6vw, 96px));
+	animation: ld-rise 1s var(--ease-out) both;
+}
+
+@keyframes ld-rise {
+	from { opacity: 0; transform: translate3d(0, 14px, 0); }
+	to { opacity: 1; transform: none; }
+}
+
+.ld-k {
+	margin: 0 0 18px;
+	font-family: var(--f-display);
+	font-size: 12px;
+	letter-spacing: .32em;
+	color: var(--gold);
+}
+
+.ld-title {
+	margin: 0;
+	font-family: var(--f-display);
+	font-weight: 400;
+	font-size: clamp(34px, 5vw, 72px);
+	line-height: 1.08;
+	letter-spacing: .08em;
+	text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+}
+
+.ld-title span {
+	display: block;
+}
+
+.ld-tag {
+	margin: 20px 0 0;
+	font-size: clamp(14px, 1.3vw, 18px);
+	letter-spacing: .14em;
+	color: var(--fg);
+	opacity: .88;
+}
+
+/* 這場對戰：你和 AI 各用哪副牌組 */
+.ld-match {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	margin: 26px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+	letter-spacing: .12em;
+	color: var(--mute);
+}
+
+.ld-match b {
+	margin-left: .6em;
+	font-weight: 400;
+	color: var(--fg);
+}
+
+.ld-match i {
+	font-style: normal;
+	font-family: var(--f-display);
+	letter-spacing: .24em;
+	color: var(--gold);
+}
+
+/* 進度：上排訊息＋百分比，中間細線，下排已下載／總共多大 */
+.ld-prog {
+	max-width: 480px;
+	margin-top: clamp(32px, 6vh, 64px);
+}
+
+.ld-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.ld-msg {
+	font-size: 14px;
+	letter-spacing: .16em;
+}
+
+.ld-pct {
+	font-family: var(--f-display);
+	font-size: 22px;
+	letter-spacing: .08em;
+	color: var(--gold);
+	font-variant-numeric: tabular-nums;
+}
+
+.ld-bar {
+	position: relative;
+	height: 2px;
+	margin: 12px 0 10px;
+	overflow: hidden;
+	background: var(--line);
+}
+
+.ld-fill {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(208, 166, 90, .45), var(--gold));
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	transition: transform .3s linear;
+}
+
+/* 下載完到遊戲出現之間（引擎啟動）：整條滿格，上面一道光來回掃，讓人知道還在跑 */
+.ld-bar::after {
+	content: "";
+	position: absolute;
 	top: 0;
 	bottom: 0;
+	left: 0;
+	width: 36%;
+	background: linear-gradient(90deg, rgba(255, 236, 200, 0), rgba(255, 236, 200, .9), rgba(255, 236, 200, 0));
+	transform: translate3d(-110%, 0, 0);
+	opacity: 0;
 }
 
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
+#status.is-booting .ld-fill {
+	transform: scaleX(1);
 }
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+#status.is-booting .ld-bar::after,
+#status.is-indeterminate .ld-bar::after {
+	opacity: 1;
+	animation: ld-sweep 1.6s var(--ease-io) infinite;
 }
 
-#status-splash.show-image--false {
-	display: none;
+@keyframes ld-sweep {
+	from { transform: translate3d(-110%, 0, 0); }
+	to { transform: translate3d(310%, 0, 0); }
 }
 
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
+.ld-sub {
+	font-size: 12px;
+	letter-spacing: .1em;
+	color: var(--mute);
 }
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+.ld-size {
+	font-family: var(--f-display);
+	letter-spacing: .06em;
+	font-variant-numeric: tabular-nums;
 }
 
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
+/* 出錯時（瀏覽器不支援、下載失敗）：進度換成說明 */
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
+	display: none;
+	max-width: 480px;
+	margin-top: clamp(32px, 6vh, 64px);
+	padding: 16px 20px;
+	border: 1px solid rgba(200, 96, 96, .55);
+	border-radius: 10px;
+	background: rgba(64, 20, 24, .6);
+	font-size: 14px;
+	line-height: 1.8;
+	letter-spacing: .04em;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+#status-notice strong {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 400;
+	letter-spacing: .16em;
+	color: #f2b8b4;
+}
+
+#status-notice .ld-tip {
+	display: block;
+	margin-top: 8px;
+	color: var(--mute);
+}
+
+#status[data-mode="notice"] .ld-prog {
+	display: none;
+}
+
+#status[data-mode="notice"] #status-notice {
+	display: block;
+}
+
+/* 角色卡：角色1 的立繪，金色細框、微微傾斜浮動，表面一道反光掃過 */
+.ld-art {
+	position: relative;
+	display: grid;
+	place-items: center;
+}
+
+.ld-art::before {
+	content: "";
+	position: absolute;
+	inset: -22%;
+	background: radial-gradient(closest-side, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05) 50%, rgba(255, 255, 255, 0));
+	pointer-events: none;
+}
+
+.ld-card {
+	position: relative;
+	width: clamp(200px, 24vw, 330px);
+	aspect-ratio: 5 / 7;
+	margin: 0;
 	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
+	border: 1px solid rgba(208, 166, 90, .6);
+	border-radius: 16px;
+	background: #1a1816;
+	box-shadow:
+		0 0 0 7px rgba(11, 11, 11, .6),
+		0 0 0 8px rgba(208, 166, 90, .22),
+		0 50px 90px rgba(0, 0, 0, .7);
+	animation: ld-float 7s ease-in-out infinite;
+}
+
+.ld-card img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 6%;
+	opacity: 0;
+	transition: opacity .9s var(--ease-out);
+}
+
+.ld-card img.is-in {
+	opacity: 1;
+}
+
+.ld-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 -90px 70px -50px rgba(11, 11, 11, .6);
+	pointer-events: none;
+}
+
+.ld-shine {
+	position: absolute;
+	inset: -20% -70%;
+	background: linear-gradient(105deg, rgba(255, 244, 220, 0) 42%, rgba(255, 244, 220, .26) 50%, rgba(255, 244, 220, 0) 58%);
+	transform: translate3d(-60%, 0, 0);
+	animation: ld-shine 5.2s var(--ease-io) infinite 1.4s;
+	pointer-events: none;
+}
+
+@keyframes ld-float {
+	0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+	50% { transform: translate3d(0, -12px, 0) rotate(-1.6deg); }
+}
+
+@keyframes ld-shine {
+	0% { transform: translate3d(-60%, 0, 0); }
+	42%, 100% { transform: translate3d(60%, 0, 0); }
+}
+
+/* 頁尾：版本與上線日期（金色短線＋日期，跟網站遊戲頁的「最後更新」同一種樣子） */
+.ld-foot {
+	position: absolute;
+	left: clamp(24px, 6vw, 96px);
+	right: clamp(24px, 6vw, 96px);
+	bottom: clamp(16px, 4vh, 40px);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: 12px;
+	letter-spacing: .2em;
+	color: var(--mute);
+}
+
+.ld-foot p {
+	margin: 0;
+}
+
+.ld-ver {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ld-ver::before {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: var(--gold);
+}
+
+.ld-ver time {
+	font-family: var(--f-display);
+	letter-spacing: .12em;
+	color: var(--gold);
+	font-variant-numeric: tabular-nums;
+}
+
+.ld-site {
+	font-family: var(--f-display);
+	letter-spacing: .14em;
+}
+
+/* 直的畫面（手機）：角色卡放上面，文字置中 */
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+	.ld {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: 30px;
+		text-align: center;
+	}
+
+	.ld-art {
+		order: -1;
+	}
+
+	.ld-card {
+		width: min(40vw, 200px);
+	}
+
+	.ld-match {
+		justify-content: center;
+	}
+
+	.ld-prog,
+	#status-notice {
+		width: 100%;
+		margin-inline: auto;
+		text-align: left;
+	}
+
+	.ld-foot {
+		justify-content: center;
+	}
+
+	.ld-site {
+		display: none;
+	}
+}
+
+/* 矮的橫向畫面：縮小，避免擠出畫面 */
+@media (max-height: 560px) and (min-aspect-ratio: 4 / 5) {
+	.ld-title {
+		font-size: clamp(26px, 7vh, 48px);
+	}
+
+	.ld-card {
+		width: clamp(130px, 34vh, 220px);
+	}
+
+	.ld-prog,
+	#status-notice {
+		margin-top: 22px;
+	}
+
+	.ld-foot {
+		bottom: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ld-bg,
+	.ld,
+	.ld-card,
+	.ld-shine {
+		animation: none;
+	}
+
+	#status.is-booting .ld-bar::after,
+	#status.is-indeterminate .ld-bar::after {
+		animation: none;
+		opacity: 0;
+	}
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -96,45 +492,112 @@ body {
 	</head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			你的瀏覽器不支援 canvas。
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			要開啟 JavaScript 才能玩。
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+			<div class="ld-bg" aria-hidden="true"></div>
+			<div class="ld-veil" aria-hidden="true"></div>
+
+			<main class="ld">
+				<div class="ld-main">
+					<p class="ld-k">PLAY ONLINE</p>
+					<h1 class="ld-title"><span>mania8522191</span><span>Card Game</span></h1>
+					<p class="ld-tag">組牌決策 × 魔力場站位 × 回合資源管理</p>
+					<ul class="ld-match">
+						<li>你<b>羈絆1・惡魔</b></li>
+						<li><i>VS</i></li>
+						<li>AI<b>羈絆2・惡魔</b></li>
+					</ul>
+
+					<div class="ld-prog" id="ld-prog" role="progressbar" aria-label="遊戲讀取進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+						<div class="ld-row">
+							<span class="ld-msg" id="ld-msg" aria-live="polite">下載遊戲資料</span>
+							<span class="ld-pct" id="ld-pct">0%</span>
+						</div>
+						<div class="ld-bar"><span class="ld-fill" id="ld-fill"></span></div>
+						<div class="ld-row ld-sub">
+							<span class="ld-size" id="ld-size"></span>
+							<span id="ld-hint">建議用電腦版的 Chrome 或 Edge</span>
+						</div>
+					</div>
+
+					<div id="status-notice" role="alert"></div>
+				</div>
+
+				<div class="ld-art" id="ld-art">
+					<figure class="ld-card">
+						<img id="ld-art-img" src="/img/char1.webp" alt="" decoding="async">
+						<span class="ld-shine" aria-hidden="true"></span>
+					</figure>
+				</div>
+			</main>
+
+			<footer class="ld-foot">
+				<p class="ld-ver"><span>1.0版</span><span>上線日期</span><time datetime="2026-12-19">2026.12.19</time></p>
+				<p class="ld-site">mania8522191.com</p>
+			</footer>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81722052,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81879072,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const progress = document.getElementById('ld-prog');
+	const fill = document.getElementById('ld-fill');
+	const msg = document.getElementById('ld-msg');
+	const pct = document.getElementById('ld-pct');
+	const sizeLabel = document.getElementById('ld-size');
+	const hint = document.getElementById('ld-hint');
 
 	let initializing = true;
 	let statusMode = '';
+	let booting = false;
+
+	// 角色圖讀到才淡入；讀不到（例如不是放在網站上）就整張卡藏起來，只留文字
+	const artImg = document.getElementById('ld-art-img');
+	const showArt = () => artImg.classList.add('is-in');
+	if (artImg.complete && artImg.naturalWidth > 0) {
+		showArt();
+	} else {
+		artImg.addEventListener('load', showArt);
+		artImg.addEventListener('error', () => {
+			document.getElementById('ld-art').hidden = true;
+		});
+	}
+
+	function mb(bytes) {
+		return (bytes / 1048576).toFixed(1);
+	}
+
+	// 要下載的總大小（wasm＋pck）一開始就先寫上
+	const fileSizes = GODOT_CONFIG['fileSizes'] || {};
+	const totalBytes = Object.keys(fileSizes).reduce((sum, key) => sum + fileSizes[key], 0);
+	if (totalBytes > 0) {
+		sizeLabel.textContent = '0.0 / ' + mb(totalBytes) + ' MB';
+	}
 
 	function setStatusMode(mode) {
 		if (statusMode === mode || !initializing) {
 			return;
 		}
 		if (mode === 'hidden') {
-			statusOverlay.remove();
+			// 遊戲已經畫出第一格：讀取畫面淡出後移除
 			initializing = false;
+			statusOverlay.classList.add('is-done');
+			setTimeout(() => statusOverlay.remove(), 900);
 			return;
 		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusOverlay.dataset.mode = mode;
 		statusMode = mode;
 	}
 
@@ -142,11 +605,17 @@ const engine = new Engine(GODOT_CONFIG);
 		while (statusNotice.lastChild) {
 			statusNotice.removeChild(statusNotice.lastChild);
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
+		const head = document.createElement('strong');
+		head.textContent = '無法啟動遊戲';
+		statusNotice.appendChild(head);
+		text.split('\n').forEach((line) => {
 			statusNotice.appendChild(document.createTextNode(line));
 			statusNotice.appendChild(document.createElement('br'));
 		});
+		const tip = document.createElement('span');
+		tip.className = 'ld-tip';
+		tip.textContent = '建議用電腦版的 Chrome 或 Edge 開啟，或重新整理頁面再試一次。';
+		statusNotice.appendChild(tip);
 	}
 
 	function displayFailureNotice(err) {
@@ -156,10 +625,43 @@ const engine = new Engine(GODOT_CONFIG);
 		} else if (typeof err === 'string') {
 			setStatusNotice(err);
 		} else {
-			setStatusNotice('An unknown error occurred.');
+			setStatusNotice('發生了不明的錯誤。');
 		}
 		setStatusMode('notice');
 		initializing = false;
+	}
+
+	// 下載完了，接著引擎要編譯、啟動（這段時間網頁會卡住，只剩 CSS 動畫在跑）
+	function startBooting() {
+		if (booting) {
+			return;
+		}
+		booting = true;
+		statusOverlay.classList.remove('is-indeterminate');
+		statusOverlay.classList.add('is-booting');
+		msg.textContent = '啟動遊戲中';
+		pct.textContent = '100%';
+		progress.setAttribute('aria-valuenow', '100');
+		hint.textContent = '馬上就好，請稍候';
+	}
+
+	function onProgress(current, total) {
+		if (booting) {
+			return;
+		}
+		if (current > 0 && total > 0) {
+			statusOverlay.classList.remove('is-indeterminate');
+			const ratio = Math.min(current / total, 1);
+			fill.style.transform = 'scaleX(' + ratio + ')';
+			pct.textContent = Math.floor(ratio * 100) + '%';
+			progress.setAttribute('aria-valuenow', String(Math.floor(ratio * 100)));
+			sizeLabel.textContent = mb(Math.min(current, total)) + ' / ' + mb(total) + ' MB';
+			if (current >= total) {
+				startBooting();
+			}
+		} else {
+			statusOverlay.classList.add('is-indeterminate');
+		}
 	}
 
 	const missing = Engine.getMissingFeatures({
@@ -193,22 +695,12 @@ const engine = new Engine(GODOT_CONFIG);
 				console.error('Error while registering service worker:', err);
 			});
 		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			displayFailureNotice('你的瀏覽器缺少執行這個遊戲需要的功能：\n' + missing.join('\n'));
 		}
 	} else {
 		setStatusMode('progress');
 		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
+			'onProgress': onProgress,
 		}).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);

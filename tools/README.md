@@ -393,6 +393,11 @@ Tag 頁、粉絲照片頁的周邊名稱，和關於頁的「看遊戲介紹」�
   每更新一次 repo 就多這麼大，repo 太大時再考慮改放別的地方。
 - 連結一定要寫到 `index.html`：沒有副檔名的網址會被 Cloudflare 的規則改回網站首頁（見「網址」）。
 - `OFL.txt` 是網頁版內建字型（Noto Sans TC、Noto Emoji）的授權，跟著遊戲檔案放。
+- 說明下面那行「1.0版　上線日期 2026.12.19」是網頁版的版本和上線日期（`play.ver`、`play.date` 和 `<time>`）：
+  遊戲改版時，跟遊戲專案的 `systems/web_demo.gd`（`VERSION`、`RELEASE_DATE`，遊戲設定視窗裡顯示）和讀取畫面一起改。
+- 遊戲的讀取畫面是遊戲專案的 `web/web_demo_shell.html`（輸出成這裡的 `index.html`），直接用網站的
+  `/img/char1.webp`（角色卡）和 `/img/game-cover.webp`（背景）：這兩張改名或刪掉，讀取畫面就只剩深色底。
+  分頁的小圖示是角色1 的頭（去背），輸出成 `index.icon.png`。
 - 用的是單執行緒版本，不需要 GitHub Pages 設不了的 COOP／COEP 標頭。
 
 ## 首頁右下角的按鈕
