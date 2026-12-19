@@ -4183,7 +4183,6 @@ const b3Lazy = (box) => { if (b3io) b3io.observe(box); else b3Load(box); return 
    A laminated cover also mirrors a lamp left of the book. Its glare sits where the line from the eye to the lamp's mirror
    image crosses the cover, so it slides across as the book turns; the round spine catches it as a bright line */
 function b3Pose(box, rx, ry) {
-  if(box._pose&&box.closest&&box.closest('.b3v')&&(Math.abs(ry-box._pose.ry)>15||Math.abs(rx-box._pose.rx)>8)){window._bad=(window._bad||'')+'\n#'+(box._pose.rx|0)+','+(box._pose.ry|0)+' -> '+(rx|0)+','+(ry|0)+' '+(new Error()).stack.split('\n').slice(2,6).map(s=>s.trim().replace(/https?:\S*\//,'')).join(' | ');}
   box._pose = { rx, ry };
   const m = box._rtl ? -1 : 1;   // a right-bound book is lit as the mirror image of a left-bound one
   const st = box.style, a = m * ry * Math.PI / 180, c = rx * Math.PI / 180, [lx, ly, lz] = B3_LIGHT;
@@ -4314,7 +4313,7 @@ function b3Tween(box, to, ms = 650) {
   if (CALM) { b3Pose(box, to.rx, to.ry); return; }
   const from = box._pose, t0 = performance.now();
   const step = (now) => {
-    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    const k = Math.min(1, Math.max(0, now - t0) / ms), e = 1 - Math.pow(1 - k, 3);   // a frame's time can be a little before t0
     b3Pose(box, from.rx + (to.rx - from.rx) * e, from.ry + (to.ry - from.ry) * e);
     if (k < 1) box._tw = requestAnimationFrame(step);
   };
@@ -4503,7 +4502,7 @@ function b3vPage(w, dir) {
   if (CALM) { box._flEnd(); return; }
   const t0 = performance.now();
   const step = (now) => {
-    const s = Math.min(1, (now - t0) / ms), e = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+    const s = Math.min(1, Math.max(0, now - t0) / ms), e = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
     box._p[i] = a + (b - a) * e;
     b3Lay(box);
     if (s < 1) box._fl = requestAnimationFrame(step);
