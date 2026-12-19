@@ -4183,6 +4183,7 @@ const b3Lazy = (box) => { if (b3io) b3io.observe(box); else b3Load(box); return 
    A laminated cover also mirrors a lamp left of the book. Its glare sits where the line from the eye to the lamp's mirror
    image crosses the cover, so it slides across as the book turns; the round spine catches it as a bright line */
 function b3Pose(box, rx, ry) {
+  if((Math.abs(ry)>400||Math.abs(rx)>90)&&!window._bad){window._bad=(new Error('rx '+rx+' ry '+ry)).stack;}
   box._pose = { rx, ry };
   const m = box._rtl ? -1 : 1;   // a right-bound book is lit as the mirror image of a left-bound one
   const st = box.style, a = m * ry * Math.PI / 180, c = rx * Math.PI / 180, [lx, ly, lz] = B3_LIGHT;
