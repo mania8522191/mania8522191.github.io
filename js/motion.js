@@ -7,12 +7,11 @@ const onScreen = (e) => { if (!e) return false; const r = e.getBoundingClientRec
 
 /* static elements that tween in as they scroll into view: [selector, kind, delay] */
 [['.sec-title', 'track'], ['.cats', 'up', 0.08],['.sec-sub', 'up', 0.15],['.g-shop', 'up'], ['.group-t', 'up'],
- ['.facts', 'up', 0.3], ['.gd-actions', 'up', 0.35], ['#it-works-box', 'up'], ['.proj-nav', 'up']]
+ ['.gd-actions', 'up', 0.35], ['#it-works-box', 'up'], ['.proj-nav', 'up']]
   .forEach(([sel, kind, d]) => document.querySelectorAll(sel).forEach((e) => { e.dataset.rv = kind; if (d) e.dataset.d = d + 's'; }));
 document.querySelectorAll('.about-txt p').forEach((e, i) => { e.dataset.rv = 'up'; e.dataset.d = (0.15 + i * 0.12) + 's'; });
 document.querySelectorAll('.g-head').forEach((h) => [...h.children].forEach((e, i) => { e.dataset.rv = 'up'; e.dataset.d = (i * 0.08) + 's'; }));
 document.querySelectorAll('.channels, .evs').forEach((ul) => ul.querySelectorAll('li').forEach((li, i) => { li.dataset.rv = 'x'; li.dataset.d = (i * 0.07) + 's'; }));
-document.querySelectorAll('.facts dd').forEach((dd) => { if (+dd.textContent < 1000) dd.dataset.count = dd.textContent; });
 
 const io = !CALM && 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => {
@@ -20,7 +19,6 @@ const io = !CALM && 'IntersectionObserver' in window
         if (!e.isIntersecting) continue;
         e.target.classList.add('rv-in');
         io.unobserve(e.target);
-        if (e.target.querySelector('[data-count]')) countUp(e.target);
       }
     }, { rootMargin: '0px 0px -8% 0px' })
   : null;
@@ -45,18 +43,6 @@ function showNow(e) {
   if (!r) return;
   if (io) io.unobserve(r);
   r.classList.add('rv-pre', 'rv-in', 'rv-now');
-}
-function countUp(root) {
-  root.querySelectorAll('[data-count]').forEach((dd) => {
-    const to = +dd.dataset.count, t0 = performance.now(), dur = 1500;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      dd.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    dd.textContent = '0';
-    requestAnimationFrame(step);
-  });
 }
 
 /* hero parallax: the art drifts slower than the page, the name lifts. It stays clear as it goes: nothing waits below

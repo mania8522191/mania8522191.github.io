@@ -1165,10 +1165,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 ::view-transition-group(ab-ic){z-index:3}
 ::view-transition-group(site-head){z-index:4}
 .about-txt p{margin:0 0 1.2em;font-size:var(--fs-body);line-height:1.95;max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:28px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
-.facts div{display:grid}
-.facts dt{order:2;font-size:var(--fs-small);color:var(--mute)}
-.facts dd{order:1;margin:0;font-family:var(--f-display);font-size:var(--fs-head);line-height:1.3;font-variant-numeric:tabular-nums}
 
 /* contact: on the About page, under the profile (the user merged the two pages, 2026-12-08). The profile's room below
    is the gap between them; from the old /contact, its title comes under the header */

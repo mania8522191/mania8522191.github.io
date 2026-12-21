@@ -655,13 +655,7 @@ const I18N = {
     "about.photoAlt": "mania8522191 本人，拿著一杯飲料的自拍",
     "about.toPlush": "換成布偶頭像",
     "about.toPhoto": "換回本人照片",
-    "about.p1": "mania8522191，以 hololive 的星街すいせい為主要題材的插畫創作者。2019 年開始在 pixiv 發表作品，內容包括紀念插畫、和其他 VTuber 的聯動圖，以及 BanG Dream!、アズールレーン 的同人創作。",
-    "about.p2": "也製作周邊，曾以攤位 J44 參加台灣 Fancy Frontier 47。",
-    "about.p3": "目前正一個人開發卡牌策略遊戲。",
-    "about.gameLink": "看遊戲介紹",
-    "facts.works": "件作品",
-    "facts.pages": "張圖",
-    "facts.since": "開始在 pixiv 發表",
+    "about.p1": "mania8522191，本名吳文魁，畫圖仔。",
     "contact.sub": "在以下平台都找得到我。作品相關的聯絡，請直接私訊。",
     "event.sub": "參加的同人展：時間與地點。",
     "ev.next": "即將參加",
@@ -966,13 +960,7 @@ const I18N = {
     "about.photoAlt": "mania8522191, a selfie holding a drink",
     "about.toPlush": "Show the plush avatar",
     "about.toPhoto": "Show my photo",
-    "about.p1": "mania8522191 is an illustrator who mainly draws hololive's Hoshimachi Suisei. Posting on pixiv since 2019, with commemorative illustrations, collaborations with other VTubers, and fan art of BanG Dream! and Azur Lane.",
-    "about.p2": "Also makes goods, and exhibited at Fancy Frontier 47 in Taiwan (booth J44).",
-    "about.p3": "Currently developing a card strategy game solo. ",
-    "about.gameLink": "See the game",
-    "facts.works": "works",
-    "facts.pages": "images",
-    "facts.since": "first pixiv post",
+    "about.p1": "mania8522191, real name 吳文魁. Someone who draws.",
     "contact.sub": "You can find me on all of these platforms. For anything about my work, please send a direct message.",
     "event.sub": "The conventions I take part in: dates and venues.",
     "ev.next": "Upcoming",
@@ -1277,13 +1265,7 @@ const I18N = {
     "about.photoAlt": "mania8522191 本人、ドリンクを手にした自撮り",
     "about.toPlush": "ぬいぐるみのアイコンに切り替え",
     "about.toPhoto": "本人の写真に切り替え",
-    "about.p1": "hololive の星街すいせいを中心に描いているイラストレーターです。2019年から pixiv に作品を投稿しており、記念イラストや他の VTuber とのコラボイラスト、BanG Dream!・アズールレーンのファンアートなどを描いています。",
-    "about.p2": "グッズ制作も行っており、台湾の Fancy Frontier 47 にサークル参加しました（スペース J44）。",
-    "about.p3": "現在、カードストラテジーゲームを個人で開発中です。",
-    "about.gameLink": "ゲーム紹介へ",
-    "facts.works": "作品",
-    "facts.pages": "枚のイラスト",
-    "facts.since": "pixiv 投稿開始",
+    "about.p1": "mania8522191、本名は吳文魁。絵描きです。",
     "contact.sub": "以下のプラットフォームで活動しています。作品に関するご連絡は、各SNSのDMまでお願いします。",
     "event.sub": "参加するイベントの日程と会場です。",
     "ev.next": "参加予定",
@@ -4499,12 +4481,11 @@ const onScreen = (e) => { if (!e) return false; const r = e.getBoundingClientRec
 
 /* static elements that tween in as they scroll into view: [selector, kind, delay] */
 [['.sec-title', 'track'], ['.cats', 'up', 0.08],['.sec-sub', 'up', 0.15],['.g-shop', 'up'], ['.group-t', 'up'],
- ['.facts', 'up', 0.3], ['.gd-actions', 'up', 0.35], ['#it-works-box', 'up'], ['.proj-nav', 'up']]
+ ['.gd-actions', 'up', 0.35], ['#it-works-box', 'up'], ['.proj-nav', 'up']]
   .forEach(([sel, kind, d]) => document.querySelectorAll(sel).forEach((e) => { e.dataset.rv = kind; if (d) e.dataset.d = d + 's'; }));
 document.querySelectorAll('.about-txt p').forEach((e, i) => { e.dataset.rv = 'up'; e.dataset.d = (0.15 + i * 0.12) + 's'; });
 document.querySelectorAll('.g-head').forEach((h) => [...h.children].forEach((e, i) => { e.dataset.rv = 'up'; e.dataset.d = (i * 0.08) + 's'; }));
 document.querySelectorAll('.channels, .evs').forEach((ul) => ul.querySelectorAll('li').forEach((li, i) => { li.dataset.rv = 'x'; li.dataset.d = (i * 0.07) + 's'; }));
-document.querySelectorAll('.facts dd').forEach((dd) => { if (+dd.textContent < 1000) dd.dataset.count = dd.textContent; });
 
 const io = !CALM && 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => {
@@ -4512,7 +4493,6 @@ const io = !CALM && 'IntersectionObserver' in window
         if (!e.isIntersecting) continue;
         e.target.classList.add('rv-in');
         io.unobserve(e.target);
-        if (e.target.querySelector('[data-count]')) countUp(e.target);
       }
     }, { rootMargin: '0px 0px -8% 0px' })
   : null;
@@ -4537,18 +4517,6 @@ function showNow(e) {
   if (!r) return;
   if (io) io.unobserve(r);
   r.classList.add('rv-pre', 'rv-in', 'rv-now');
-}
-function countUp(root) {
-  root.querySelectorAll('[data-count]').forEach((dd) => {
-    const to = +dd.dataset.count, t0 = performance.now(), dur = 1500;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      dd.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    dd.textContent = '0';
-    requestAnimationFrame(step);
-  });
 }
 
 /* hero parallax: the art drifts slower than the page, the name lifts. It stays clear as it goes: nothing waits below
@@ -5160,7 +5128,7 @@ function toPart(part) {
    for it), then the site's; Home keeps the site's own. Other sites' link previews of a work, a book or goods get the
    same names (tools/share_pages.py) */
 const SITE_TITLE = document.title, TAB_HEADS = { work: '#wk-title', tag: '#tag-h', book: '#bk-title', catalog: '#catalog-title', item: '#it-title' };
-const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Game', about: 'About', fans: 'Fans' };
+const TAB_WORDS = { fan: 'Fan Art', original: 'Original Art', nsfw: 'NSFW', artbook: 'Art Books', goods: 'Goods', event: 'Event', game: 'Indie Game', about: 'About', fans: 'Fans' };
 function tabTitle() {
   const fan = () => ['Fan Photos', $('#fn-title').textContent, !$('#fn-sub').hidden && $('#fn-sub').textContent].filter(Boolean).join(' ');   // whose they are, then its kind
   const name = view === 'works' ? TAB_WORDS[wallCat] : view === 'fan' ? fan() : TAB_HEADS[view] ? $(TAB_HEADS[view]).textContent : TAB_WORDS[view];
@@ -5465,7 +5433,6 @@ function artOf(img) {
 /* About page: the photo and avatar swap */
 /* ---------- about: the photo and the plush avatar trade places when the small round one is clicked ---------- */
 const aboutMain = $('#about-main'), aboutSwap = $('#about-swap');
-document.querySelectorAll('.about-txt .peek').forEach(peekSet);   // the link to the game in the words, with its window (js/core.js)
 const aboutBadge = aboutSwap.querySelector('img'), aboutIc = aboutSwap.querySelector('.about-swap-ic');
 const ABOUT_PICS = {
   photo: { big: '/img/me.webp', small: '/img/me-badge.webp', alt: 'about.photoAlt' },
