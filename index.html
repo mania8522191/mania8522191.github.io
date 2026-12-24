@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSD 過程圖工具</title>
+<meta name="claude:search" content="一個在瀏覽器裡把 PSD 檔轉成繪圖過程動畫 GIF 或長條過程圖的工具。放進 PSD 後選要當階段的圖層、調整順序，再預覽並存成 GIF 或 PNG、JPG 長條圖。深色畫面配金色按鈕，像繪師用的製作過程產生器、timelapse 或 step-by-step 圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e0e0f);--panel:light-dark(#ffffff,#18181a);--ink:light-dark(#1b1a17,#ece9e2);--mute:light-dark(#6b675e,#9a968d);--line:light-dark(#e2ddd2,#2c2b2e);--gold:light-dark(#8a6a2c,#c9a76a);--goldbg:light-dark(#f1e7d2,#2a2416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px 16px 8px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:17px;margin:0 0 12px;font-weight:700}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed var(--gold);border-radius:12px;padding:26px 12px;cursor:pointer;background:var(--goldbg)}
+.drop.over{filter:brightness(1.1)}
+.drop b{color:var(--gold);font-size:17px}
+.drop small{color:var(--mute)}
+input[type=file]{display:none}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+button.main{background:var(--gold);color:var(--bg);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{font-size:15px}
+.field{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.field input,.field select{font:inherit;font-size:16px;min-height:40px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.field input[type=color]{padding:2px;width:60px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg label{flex:1;text-align:center;padding:9px 6px;cursor:pointer;font-size:14px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--gold);color:var(--bg);font-weight:700}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:-3px}
+#layers{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:440px;overflow:auto}
+#layers li{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px}
+#layers li.off{opacity:.45}
+#layers li.bg{border-color:var(--gold)}
+#layers canvas{width:56px;height:42px;object-fit:contain;background:#fff;border-radius:4px;display:block}
+#layers input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+.nm{font-size:14px;overflow-wrap:anywhere;line-height:1.3}
+.nm small{display:block;color:var(--mute);font-size:13px}
+.mv{display:flex;gap:2px}
+.mv button{min-height:36px;width:36px;padding:0;font-size:14px}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.stage{display:grid;gap:12px}
+.view{background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/20px 20px;border-radius:10px;display:grid;place-items:center;min-height:320px;padding:10px;overflow:hidden}
+.view canvas,.view img{max-width:100%;max-height:70vh;display:block;box-shadow:0 2px 14px #0005}
+.strip-view{max-height:70vh;overflow:auto;place-items:start center}
+.strip-view img{max-height:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--bg);font-weight:700}
+.count{font-size:14px;color:var(--mute)}
+#status{min-height:1.6em;font-size:14px;color:var(--gold)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.out{display:grid;gap:8px}
+.out img{max-width:100%;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>PSD 過程圖工具</h1>
+  <p>放進 PSD，挑出階段圖層，就能做出過程 GIF 和長條過程圖。檔案只在你的瀏覽器裡處理，不會上傳。</p>
+</header>
+<main>
+  <div class="stage">
+    <section>
+      <h2>1. 放進檔案</h2>
+      <label class="drop" id="drop" tabindex="0">
+        <b>選擇 PSD 檔</b>
+        <span>或把檔案拖到這裡</span>
+        <small>也可以一次選好幾張 PNG、JPG，當成依檔名排序的階段圖</small>
+        <input type="file" id="file" accept=".psd,image/png,image/jpeg,image/webp" multiple>
+      </label>
+      <div class="bar" style="margin-top:10px"><i id="loadbar"></i></div>
+      <p class="hint" id="fileinfo"></p>
+    </section>
+    <section>
+      <h2>2. 選階段圖層</h2>
+      <div class="field"><span>做法</span>
+        <div class="seg" role="radiogroup" aria-label="階段做法">
+          <label><input type="radio" name="mode" id="mode-each" value="each" checked>每層一張階段圖</label>
+          <label><input type="radio" name="mode" id="mode-stack" value="stack">從下往上疊加</label>
+        </div>
+      </div>
+      <p class="hint" id="modehint">每個勾選的圖層單獨放在底色上，當成一張階段圖。</p>
+      <div class="row" style="margin:10px 0">
+        <button id="all">全選</button><button id="none">全不選</button><button id="byname">依名稱排序</button><button id="flip">順序反轉</button>
+      </div>
+      <ul id="layers"><li class="empty" style="display:block;border:0">還沒有檔案</li></ul>
+      <p class="hint">順序由上到下就是播放順序，最後一張放完成圖。點圖層名稱可以設成「墊在每張下面的底圖」。</p>
+    </section>
+  </div>
+  <div class="stage">
+    <section>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-gif" aria-selected="true">過程 GIF</button>
+          <button role="tab" id="tab-strip" aria-selected="false">長條過程圖</button>
+        </div>
+        <span class="count" id="count">0 張階段圖</span>
+      </div>
+      <div id="pane-gif">
+        <div class="view"><canvas id="anim" width="400" height="300" aria-label="過程動畫預覽"></canvas></div>
+        <div class="field"><span>寬度（px）</span><input type="number" id="g-w" min="100" max="4000" step="10" value="1000"></div>
+        <div class="field"><span>每張秒數</span><input type="number" id="g-ms" min="0.1" max="20" step="0.1" value="1.5"></div>
+        <div class="field"><span>完成圖停留</span><input type="number" id="g-hold" min="0.1" max="30" step="0.1" value="3"></div>
+        <div class="field"><span>底色</span><input type="color" id="g-bg" value="#ffffff"></div>
+        <div class="row"><button class="main" id="make-gif" disabled>做成 GIF</button></div>
+      </div>
+      <div id="pane-strip" hidden>
+        <div class="view strip-view" id="strip-view"><p class="empty">選好圖層後這裡會出現長條圖預覽</p></div>
+        <div class="field"><span>排列方向</span>
+          <div class="seg" role="radiogroup" aria-label="排列方向">
+            <label><input type="radio" name="dir" id="dir-v" value="v" checked>直向</label>
+            <label><input type="radio" name="dir" id="dir-h" value="h">橫向</label>
+          </div>
+        </div>
+        <div class="field"><span>每格寬度（px）</span><input type="number" id="s-w" min="100" max="4000" step="10" value="1200"></div>
+        <div class="field"><span>間距（px）</span><input type="number" id="s-gap" min="0" max="400" step="2" value="20"></div>
+        <div class="field"><span>間距顏色</span><input type="color" id="s-gapc" value="#ffffff"></div>
+        <div class="field"><span>畫面底色</span><input type="color" id="s-bg" value="#ffffff"></div>
+        <div class="field"><span>格式</span>
+          <div class="seg" role="radiogroup" aria-label="格式">
+            <label><input type="radio" name="fmt" id="fmt-png" value="png">PNG</label>
+            <label><input type="radio" name="fmt" id="fmt-jpg" value="jpg" checked>JPG</label>
+          </div>
+        </div>
+        <div class="row"><button class="main" id="make-strip" disabled>做成長條圖</button></div>
+      </div>
+      <div class="bar" style="margin-top:12px"><i id="workbar"></i></div>
+      <p id="status" role="status"></p>
+      <div class="out" id="out"></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/ag-psd@34.2.3/dist/bundle.js"></script>
+<script type="module">
+import { GIFEncoder, quantize, applyPalette } from 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js';
+{
+const $ = (id) => document.getElementById(id);
+const st = { W: 0, H: 0, layers: [], bg: null, name: 'process' };   // layers: {name, path, canvas, left, top, opacity, on}
+const nat = new Intl.Collator('zh-Hant', { numeric: true, sensitivity: 'base' });
+const tick = () => new Promise((r) => setTimeout(r, 0));
+const say = (t) => { $('status').textContent = t; };
+const bar = (el, k) => { $(el).style.width = Math.round(k * 100) + '%'; };
+let downloads = null;
+window.claude?.use?.('downloads').then((d) => { downloads = d; }).catch(() => {});
+
+/* ---------- reading files ---------- */
+const drop = $('drop');
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => load([...e.dataTransfer.files]));
+$('file').addEventListener('change', (e) => { load([...e.target.files]); e.target.value = ''; });
+
+async function load(files) {
+  if (!files.length) return;
+  $('out').innerHTML = ''; say('讀取中…'); bar('loadbar', 0.1); await tick();
+  try {
+    const psd = files.find((f) => /\.psd$/i.test(f.name));
+    if (psd) await loadPsd(psd); else await loadImages(files);
+    bar('loadbar', 1); say('');
+  } catch (err) {
+    console.error(err); bar('loadbar', 0);
+    say('這個檔案讀不了。PSD 請確認是用「最大相容性」存檔，或改用 PNG、JPG。');
+    return;
+  }
+  renderList(); refresh();
+}
+
+async function loadPsd(file) {
+  const buf = await file.arrayBuffer();
+  bar('loadbar', 0.4); await tick();
+  const psd = agPsd.readPsd(buf, { skipThumbnail: true, skipLinkedFilesData: true });
+  st.W = psd.width; st.H = psd.height; st.name = file.name.replace(/\.psd$/i, '');
+  const out = [];
+  const walk = (list, path) => (list || []).forEach((l) => {
+    if (l.children) walk(l.children, path.concat(l.name));
+    else if (l.canvas && l.canvas.width && l.canvas.height) out.push({ name: l.name || '（無名稱）', path: path.join(' / '), canvas: l.canvas, left: l.left || 0, top: l.top || 0, opacity: l.opacity ?? 1, on: true });
+  });
+  walk(psd.children, []);
+  if (psd.canvas) out.push({ name: '完成圖（PSD 存檔時的樣子）', path: '', canvas: psd.canvas, left: 0, top: 0, opacity: 1, on: false, whole: true, comp: true });
+  st.layers = out; st.bg = null;
+  $('fileinfo').textContent = `${file.name}　${st.W} × ${st.H} px　${out.length - (psd.canvas ? 1 : 0)} 個圖層`;
+}
+
+async function loadImages(files) {
+  const imgs = files.filter((f) => /^image\//.test(f.type)).sort((a, b) => nat.compare(a.name, b.name));
+  if (!imgs.length) throw new Error('no images');
+  const out = [];
+  for (const [i, f] of imgs.entries()) {
+    const bmp = await createImageBitmap(f);
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    c.getContext('2d').drawImage(bmp, 0, 0);
+    out.push({ name: f.name, path: '', canvas: c, left: 0, top: 0, opacity: 1, on: true, whole: true });
+    bar('loadbar', 0.2 + 0.8 * (i + 1) / imgs.length); await tick();
+  }
+  st.W = out[0].canvas.width; st.H = out[0].canvas.height; st.layers = out; st.bg = null;
+  st.name = imgs[0].name.replace(/\.[^.]+$/, '').replace(/[-_ ]?\d+$/, '') || 'process';
+  const odd = out.filter((l) => l.canvas.width !== st.W || l.canvas.height !== st.H).length;
+  $('fileinfo').textContent = `${out.length} 張圖　${st.W} × ${st.H} px` + (odd ? `　（${odd} 張尺寸不同，會縮放到同一大小）` : '');
+}
+
+/* ---------- the layer list ---------- */
+function renderList() {
+  const ul = $('layers'); ul.innerHTML = '';
+  if (!st.layers.length) { ul.innerHTML = '<li class="empty" style="display:block;border:0">沒有可用的圖層</li>'; return; }
+  st.layers.forEach((l, i) => {
+    const li = document.createElement('li');
+    li.className = (l.on ? '' : 'off') + (st.bg === l ? ' bg' : '');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = l.on; cb.id = 'ly' + i;
+    cb.setAttribute('aria-label', '使用圖層 ' + l.name);
+    cb.addEventListener('change', () => { l.on = cb.checked; if (l.on && st.bg === l) st.bg = null; renderList(); refresh(); });
+    const th = document.createElement('canvas'); th.width = 112; th.height = 84; thumb(th, l);
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.style.cursor = 'pointer';
+    nm.textContent = l.name;
+    const sm = document.createElement('small');
+    sm.textContent = st.bg === l ? '底圖：墊在每張階段圖下面（再點一次取消）' : (l.path || (l.whole ? '' : '最上層'));
+    nm.append(sm);
+    nm.title = '點一下設成底圖';
+    nm.addEventListener('click', () => { st.bg = st.bg === l ? null : l; if (st.bg) l.on = false; renderList(); refresh(); });
+    const mv = document.createElement('div'); mv.className = 'mv';
+    [['↑', -1, '往前'], ['↓', 1, '往後']].forEach(([s, d, t]) => {
+      const b = document.createElement('button'); b.textContent = s; b.setAttribute('aria-label', t + '：' + l.name);
+      b.disabled = (i + d < 0) || (i + d >= st.layers.length);
+      b.addEventListener('click', () => { const a = st.layers; [a[i], a[i + d]] = [a[i + d], a[i]]; renderList(); refresh(); $('layers').children[i + d]?.querySelector(d < 0 ? '.mv button' : '.mv button:last-child')?.focus(); });
+      mv.append(b);
+    });
+    li.append(cb, th, nm, mv); ul.append(li);
+  });
+}
+function thumb(c, l) {
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  const k = Math.min(c.width / st.W, c.height / st.H), w = st.W * k, h = st.H * k, x = (c.width - w) / 2, y = (c.height - h) / 2;
+  g.save(); g.translate(x, y); g.scale(k, k); place(g, l); g.restore();
+}
+function place(g, l) {
+  g.globalAlpha = l.opacity;
+  if (l.whole) g.drawImage(l.canvas, 0, 0, st.W, st.H); else g.drawImage(l.canvas, l.left, l.top);
+  g.globalAlpha = 1;
+}
+$('all').addEventListener('click', () => { st.layers.forEach((l) => { if (l !== st.bg) l.on = true; }); renderList(); refresh(); });
+$('none').addEventListener('click', () => { st.layers.forEach((l) => { l.on = false; }); renderList(); refresh(); });
+$('byname').addEventListener('click', () => { st.layers.sort((a, b) => (a.comp ? 1 : 0) - (b.comp ? 1 : 0) || nat.compare(a.name, b.name)); renderList(); refresh(); });
+$('flip').addEventListener('click', () => { const comp = st.layers.filter((l) => l.comp); st.layers = st.layers.filter((l) => !l.comp).reverse().concat(comp); renderList(); refresh(); });
+document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => {
+  $('modehint').textContent = mode() === 'each' ? '每個勾選的圖層單獨放在底色上，當成一張階段圖。' : '第一張只有第一個圖層，之後每張多疊一層，最後一張是全部疊在一起。';
+  refresh();
+}));
+const mode = () => document.querySelector('input[name=mode]:checked').value;
+
+/* ---------- drawing the stages ---------- */
+const picked = () => st.layers.filter((l) => l.on);
+function stage(i, w, bgColor) {   // stage i at width w
+  const sel = picked(), k = w / st.W, h = Math.round(st.H * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  g.fillStyle = bgColor; g.fillRect(0, 0, w, h);
+  g.scale(k, k);
+  if (st.bg) place(g, st.bg);
+  const todo = mode() === 'each' || sel[i].whole ? [sel[i]] : sel.slice(0, i + 1).filter((l) => !l.whole);
+  todo.forEach((l) => place(g, l));
+  return c;
+}
+
+/* ---------- preview ---------- */
+let frames = [], at = 0, timer = 0;
+function refresh() {
+  const n = picked().length;
+  $('count').textContent = n + ' 張階段圖';
+  $('make-gif').disabled = $('make-strip').disabled = !n;
+  clearTimeout(timer); frames = [];
+  if (!n) { const c = $('anim'), g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); $('strip-view').innerHTML = '<p class="empty">選好圖層後這裡會出現長條圖預覽</p>'; return; }
+  const pw = Math.min(800, st.W);
+  frames = picked().map((_, i) => stage(i, pw, $('g-bg').value));
+  const c = $('anim'); c.width = frames[0].width; c.height = frames[0].height;
+  at = 0; play();
+  if (!$('pane-strip').hidden) previewStrip();
+}
+function play() {
+  if (!frames.length) return;
+  $('anim').getContext('2d').drawImage(frames[at], 0, 0);
+  const last = at === frames.length - 1;
+  const ms = 1000 * (last ? num('g-hold', 3) : num('g-ms', 1.5));
+  at = (at + 1) % frames.length;
+  timer = setTimeout(play, matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(ms, 1500) : ms);
+}
+const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : d; };
+['g-ms', 'g-hold'].forEach((id) => $(id).addEventListener('change', () => { clearTimeout(timer); play(); }));
+$('g-bg').addEventListener('change', refresh);
+['s-w', 's-gap', 's-gapc', 's-bg'].forEach((id) => $(id).addEventListener('change', previewStrip));
+document.querySelectorAll('input[name=dir]').forEach((r) => r.addEventListener('change', previewStrip));
+
+function tab(which) {
+  $('tab-gif').setAttribute('aria-selected', which === 'gif'); $('tab-strip').setAttribute('aria-selected', which === 'strip');
+  $('pane-gif').hidden = which !== 'gif'; $('pane-strip').hidden = which !== 'strip';
+  $('out').innerHTML = ''; say('');
+  if (which === 'strip') previewStrip();
+}
+$('tab-gif').addEventListener('click', () => tab('gif'));
+$('tab-strip').addEventListener('click', () => tab('strip'));
+
+/* ---------- the strip ---------- */
+const MAX_SIDE = 16000, MAX_AREA = 16e6;   // what phones and Safari can still draw in one picture
+function stripPlan(w) {
+  const n = picked().length, gap = Math.max(0, Math.round(num('s-gap', 0) || 0)), v = document.querySelector('input[name=dir]:checked').value === 'v';
+  let fw = w, fh = Math.round(st.H * fw / st.W), sc = 1;
+  const size = () => v ? [fw, n * fh + (n - 1) * gap * sc] : [n * fw + (n - 1) * gap * sc, fh];
+  let [W, H] = size();
+  const k = Math.min(1, MAX_SIDE / Math.max(W, H), Math.sqrt(MAX_AREA / (W * H)));
+  if (k < 1) { sc = k; fw = Math.floor(fw * k); fh = Math.round(st.H * fw / st.W); [W, H] = size(); }
+  return { n, v, fw, fh, gap: Math.round(gap * sc), W: Math.round(W), H: Math.round(H), shrunk: k < 1 };
+}
+function drawStrip(p, frameOf) {
+  const c = document.createElement('canvas'); c.width = p.W; c.height = p.H;
+  const g = c.getContext('2d'); g.fillStyle = $('s-gapc').value; g.fillRect(0, 0, p.W, p.H);
+  for (let i = 0; i < p.n; i++) {
+    const x = p.v ? 0 : i * (p.fw + p.gap), y = p.v ? i * (p.fh + p.gap) : 0;
+    g.drawImage(frameOf(i), x, y, p.fw, p.fh);
+  }
+  return c;
+}
+function previewStrip() {
+  if (!picked().length) return;
+  const p = stripPlan(300);
+  const c = drawStrip(p, (i) => stage(i, p.fw, $('s-bg').value));
+  const box = $('strip-view'); box.innerHTML = ''; c.style.maxWidth = '100%'; box.append(c);
+}
+
+/* ---------- making the files ---------- */
+async function save(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const out = $('out'); out.innerHTML = '';
+  const img = document.createElement('img'); img.src = url; img.alt = filename;
+  const mb = (blob.size / 1048576).toFixed(1);
+  const p = document.createElement('p'); p.className = 'hint'; p.textContent = `${filename}　${mb} MB`;
+  const row = document.createElement('div'); row.className = 'row';
+  const b = document.createElement('button'); b.className = 'main'; b.textContent = '存到裝置';
+  b.addEventListener('click', async () => {
+    if (!downloads) { say('這個檢視方式不能直接存檔。可以在電腦或瀏覽器打開這一頁，或長按上面的圖片儲存。'); return; }
+    try { await downloads.save({ filename, data: blob }); say('已存檔：' + filename); }
+    catch (e) {
+      const c = e && e.code;
+      say(c === 'declined' ? '沒有存檔。' : c === 'rate_limited' ? '存檔視窗已經開著，請稍等再試。' : c === 'host_unavailable' ? '這個 App 不能存檔，請在瀏覽器或電腦打開這一頁再存。' : '存檔失敗，可以長按上面的圖片儲存。');
+    }
+  });
+  row.append(b); out.append(p, row, img);
+  say('做好了，按「存到裝置」存檔。');
+}
+
+$('make-gif').addEventListener('click', async () => {
+  const btn = $('make-gif'); btn.disabled = true; $('out').innerHTML = '';
+  try {
+    const w = Math.round(Math.min(4000, Math.max(100, num('g-w', 1000)))), sel = picked(), n = sel.length;
+    const gif = GIFEncoder(), ms = num('g-ms', 1.5) * 1000, hold = num('g-hold', 3) * 1000;
+    for (let i = 0; i < n; i++) {
+      say(`正在做第 ${i + 1} / ${n} 張…`); bar('workbar', i / n); await tick();
+      const c = stage(i, w, $('g-bg').value), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      const pal = quantize(d, 256), idx = applyPalette(d, pal);
+      gif.writeFrame(idx, c.width, c.height, { palette: pal, delay: Math.round(i === n - 1 ? hold : ms), repeat: 0 });
+    }
+    gif.finish(); bar('workbar', 1);
+    await save(new Blob([gif.bytes()], { type: 'image/gif' }), `${st.name}_process.gif`);
+  } catch (err) { console.error(err); say('做 GIF 時出錯了。圖太大時，可以把寬度調小再試。'); bar('workbar', 0); }
+  btn.disabled = false;
+});
+
+$('make-strip').addEventListener('click', async () => {
+  const btn = $('make-strip'); btn.disabled = true; $('out').innerHTML = '';
+  try {
+    const p = stripPlan(Math.round(Math.min(4000, Math.max(100, num('s-w', 1200)))));
+    say('正在排長條圖…'); bar('workbar', 0.3); await tick();
+    const c = drawStrip(p, (i) => stage(i, p.fw, $('s-bg').value));
+    const jpg = document.querySelector('input[name=fmt]:checked').value === 'jpg';
+    bar('workbar', 0.7); await tick();
+    const blob = await new Promise((r) => c.toBlob(r, jpg ? 'image/jpeg' : 'image/png', 0.92));
+    bar('workbar', 1);
+    await save(blob, `${st.name}_process.${jpg ? 'jpg' : 'png'}`);
+    if (p.shrunk) say(`做好了。總長度太長，每格縮小成 ${p.fw} px 寬，手機和 Safari 才能存。`);
+  } catch (err) { console.error(err); say('做長條圖時出錯了。可以把每格寬度調小再試。'); bar('workbar', 0); }
+  btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>
