@@ -5,7 +5,7 @@
 .zw-layer{position:fixed;inset:calc(var(--head) + env(safe-area-inset-top,0px)) 0 0;z-index:40;overflow:hidden;pointer-events:none}
 .zw{position:absolute;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);container-type:inline-size;border:1px solid var(--line);background:var(--bg);box-shadow:0 22px 48px rgba(0,0,0,.6);pointer-events:auto;transform-origin:0 0;transition:border-color .35s;animation:lb-in .35s var(--ease-out) both}
 .zw::before{content:"";position:absolute;left:0;right:0;top:-1px;z-index:2;height:1px;background:linear-gradient(90deg,transparent,var(--g-gold),transparent);opacity:0;transition:opacity .35s;pointer-events:none}
-.zw.front{border-color:rgba(180,169,151,.3)}
+.zw.front{border-color:rgba(209,171,108,.3)}
 .zw.front::before{opacity:.7}   /* the window in front: a gold line along its top */
 .zw:focus{outline:none}
 .zw.zw-out{pointer-events:none;animation:lb-out .38s var(--ease-io) both}
@@ -109,7 +109,7 @@
    place on the page (.lift lets it out of the window on the way); closing, all of it fades where it is */
 .zw.b3v{border-color:transparent;background:none;box-shadow:none;animation:none}
 .zw.b3v::after{content:"";position:absolute;inset:-1px;z-index:-1;border:1px solid var(--line);background:var(--bg);box-shadow:0 22px 48px rgba(0,0,0,.6);transition:border-color .35s;pointer-events:none}
-.zw.b3v.front::after{border-color:rgba(180,169,151,.3)}
+.zw.b3v.front::after{border-color:rgba(209,171,108,.3)}
 .zw.b3v::after,.zw.b3v .zv-bar,.zw.b3v .zv-hint{animation:lb-in .35s var(--ease-out) both}   /* its hint stays */
 .zw.b3v.zw-out{animation:lb-out .38s var(--ease-io) both}
 .zw.lift .b3v-stage{overflow:visible}
